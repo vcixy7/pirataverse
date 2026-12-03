@@ -1,18 +1,21 @@
 # Era dos Piratas
 
-Jogo de navegador em português. Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele vive sozinho: viaja, briga com os piratas dos outros jogadores, faz amigos, entra em tripulação, vai preso e, com muita sorte, come uma **fruta maldita**. Você só manda 3 sussurros por dia.
+Jogo de navegador em português. Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele vive sozinho: viaja, briga com os piratas dos outros jogadores, faz amigos, entra em tripulação, vai preso e, com muita sorte, come uma **fruta maldita**. Você só manda 3 sussurros por dia: dá pra pedir que ele vá a algum lugar ou que foque em algo (treinar, explorar, se divertir, conversar…), e ele pode topar ou não.
 
-- Cada pirata nasce numa ilha sorteada, começa fraco e cresce aos poucos.
+- Cada pirata nasce numa ilha sorteada, começa fraco e cresce aos poucos. A ficha de criação tem 5 passos (nome, visual, caminho, jeito e alma), com retrato e cena ao vivo.
+- O pirata nunca fica parado: entre uma aventura e outra ele pesca no cais, joga dados, dança na festa do porto, nada, conserta o barco, cozinha, conversa com quem estiver por perto, dorme… Cada coisa aparece no mapa, e o que ele está fazendo agora aparece no perfil.
+- As brigas aparecem no mapa: os dois se aproximam, sobe o símbolo de espadas, voam poeira, golpes e faíscas, e quem perde fica estirado no chão. No mar, o barco troca tiros de canhão com a fera.
+- Ninguém nasce com apelido. Quando o pirata fica conhecido (primeira recompensa pela cabeça dele), você escolhe o apelido; se não pensar em nada, escolhe depois no perfil.
 - Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem um nível de perigo. Acima do seu nível, tempestades, maremotos, redemoinhos e feras do mar afundam o barco. Quem naufraga perde parte do que leva e acorda na praia mais perto.
 - O tempo é visível no mapa: a chuva e a tempestade que passam por cima do barco são as que o pirata enfrenta.
 - Tem 7 habilidades (luta, espada, pontaria, navegação, sobrevivência, escavação e lábia) que sobem com a prática.
 - O pirata cava por conta própria; todo dia de jogo aparecem uns X de tesouro em algumas ilhas.
 - Tripulações têm funções (o ofício de cada um) e uma **harmonia**: quanto mais postos cobertos e mais variada a tripulação, mais forte ela fica no mar. Capitanias podem fundar, convidar e fechar **alianças** entre tripulações.
-- Os NPCs são só lojistas, gente que passa serviço e monstros marinhos (um chefão a cada 2 horas, mais as feras que rondam águas fundas).
+- Os NPCs são só lojistas, gente que passa serviço e monstros marinhos (um chefão a cada 2 horas, mais as feras que rondam águas fundas). Todos os monstros são desenhados em pixel art animada: moreia, polvo, tubarão-martelo, arraia, caranguejo-rocha, baleia, lula colossal, tartaruga-ilha, gigante, kraken, leviatã, navio fantasma, hidra e outros.
 - São 54 frutas malditas raríssimas, com um dono só por mar.
-- O mapa é um planeta (quem sai por um lado volta pelo outro), com um globo no canto da tela. A Muralha Carmesim dá a volta de polo a polo e, com o equador, separa os quatro mares azuis, a Rota Dourada e o Novo Mundo. O Cinturão Calmo não se atravessa: a entrada é pelos canais do Monte das Correntes e o Novo Mundo fica depois da Passagem do Farol.
+- O mapa é um planeta (quem sai por um lado volta pelo outro). Afastando o zoom além do mapa inteiro, ele vira um globo: arraste pra girar e toque num lugar pra descer até lá. A Muralha Carmesim dá a volta de polo a polo e, com o equador, separa os quatro mares azuis, a Rota Dourada e o Novo Mundo. O Cinturão Calmo não se atravessa: a entrada é pelos canais do Monte das Correntes e o Novo Mundo fica depois da Passagem do Farol.
 - Cada ilha tem formato e cara próprios (caveira, crescente, atol, serpente, ilhas gêmeas, ilha nas nuvens, tartaruga gigante, ilha de doce, cascatas…), com marcos como árvore gigante, coliseu, pirâmide e farol. Os nomes são todos originais.
-- O mar tem vida: navios mercantes, da Marinha e piratas fazem rotas entre as ilhas, pescadores remam perto da costa e monstros sobem do fundo em lugares sorteados. O chefão aparece em pixel art (a hidra de três cabeças, por exemplo).
+- O mar tem vida: navios mercantes, da Marinha e piratas fazem rotas entre as ilhas, pescadores remam perto da costa e monstros sobem do fundo em lugares sorteados.
 - Tem 5 servidores (mares de jogo), cada um com seu próprio mapa.
 - Um dia de jogo dura 12 minutos.
 
