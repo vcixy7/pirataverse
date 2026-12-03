@@ -1,5 +1,6 @@
 -- Era dos Piratas: banco de dados no Supabase
--- Rode este arquivo inteiro uma vez em: Supabase > SQL Editor > New query > Run.
+-- Rode este arquivo inteiro em: Supabase > SQL Editor > New query > Run.
+-- Pode rodar de novo sempre que ele mudar: nada é apagado, só o que falta é criado.
 
 -- 1) Um pirata por conta. A ficha pública fica em "data".
 create table if not exists public.piratas (
@@ -55,7 +56,57 @@ drop policy if exists "diario so do dono" on public.diarios;
 create policy "diario so do dono" on public.diarios
   for all to authenticated using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
 
--- 5) Tempo real: avisa os navegadores quando um pirata muda.
+-- 5) Amigos: pedido de amizade entre jogadores (de quem pediu para quem recebeu).
+create table if not exists public.amigos (
+  de uuid not null references auth.users (id) on delete cascade,
+  para uuid not null references auth.users (id) on delete cascade,
+  ok boolean not null default false,
+  criado timestamptz not null default now(),
+  primary key (de, para),
+  check (de <> para)
+);
+create index if not exists amigos_para on public.amigos (para);
+alter table public.amigos enable row level security;
+
+drop policy if exists "amizade so dos dois" on public.amigos;
+create policy "amizade so dos dois" on public.amigos
+  for select to authenticated using ((select auth.uid()) in (de, para));
+
+drop policy if exists "pedir amizade" on public.amigos;
+create policy "pedir amizade" on public.amigos
+  for insert to authenticated with check ((select auth.uid()) = de and ok = false);
+
+drop policy if exists "aceitar amizade" on public.amigos;
+create policy "aceitar amizade" on public.amigos
+  for update to authenticated using ((select auth.uid()) = para) with check ((select auth.uid()) = para);
+
+drop policy if exists "desfazer amizade" on public.amigos;
+create policy "desfazer amizade" on public.amigos
+  for delete to authenticated using ((select auth.uid()) in (de, para));
+
+-- no máximo 200 pedidos por pessoa (evita spam)
+create or replace function public.limite_amigos() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if (select count(*) from public.amigos where de = new.de) >= 200 then
+    raise exception 'limite de pedidos de amizade';
+  end if;
+  return new;
+end $$;
+drop trigger if exists amigos_limite on public.amigos;
+create trigger amigos_limite before insert on public.amigos
+  for each row execute function public.limite_amigos();
+
+-- 6) Permissões das tabelas. Sem isto o Supabase responde "permission denied" e ninguém joga online.
+-- (As regras acima, de RLS, continuam decidindo QUAIS linhas cada um pode ver e mudar.)
+grant usage on schema public to anon, authenticated;
+grant select on public.piratas to anon, authenticated;
+grant insert, update, delete on public.piratas to authenticated;
+grant select, insert, update, delete on public.diarios to authenticated;
+grant select, insert, delete on public.amigos to authenticated;
+grant update (ok) on public.amigos to authenticated; -- quem recebe só pode mudar o "aceito"
+
+-- 7) Tempo real: avisa os navegadores quando um pirata muda ou chega um pedido de amizade.
 do $$
 begin
   if not exists (
@@ -64,9 +115,15 @@ begin
   ) then
     alter publication supabase_realtime add table public.piratas;
   end if;
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'amigos'
+  ) then
+    alter publication supabase_realtime add table public.amigos;
+  end if;
 end $$;
 
--- 6) Faxina opcional: apaga piratas parados há mais de 60 dias.
+-- 8) Faxina opcional: apaga piratas parados há mais de 60 dias.
 -- Para rodar sozinho todo dia, ative a extensão pg_cron (Database > Extensions) e rode:
 -- select cron.schedule('faxina-piratas', '0 4 * * *',
 --   $$delete from public.piratas where updated_at < now() - interval '60 days'$$);

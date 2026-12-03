@@ -18,6 +18,8 @@ Jogo de navegador em português. Cada pessoa cria **um** pirata e solta num mar 
 - O mapa é um planeta (quem sai por um lado volta pelo outro). Afastando o zoom além do mapa inteiro, o mapa vai se curvando aos poucos até virar um globo; arraste pra girar e toque num lugar pra ele desenrolar de volta, descendo até lá. A Muralha Carmesim dá a volta de polo a polo e, com o equador, separa os quatro mares azuis, a Rota Dourada e o Novo Mundo. O Cinturão Calmo não se atravessa: a entrada é pelos canais do Monte das Correntes e o Novo Mundo fica depois da Passagem do Farol.
 - Cada ilha tem formato e cara próprios (caveira, crescente, atol, serpente, ilhas gêmeas, ilha nas nuvens, tartaruga gigante, ilha de doce, cascatas…), com marcos como árvore gigante, coliseu, pirâmide e farol. Os nomes são todos originais.
 - O mar tem vida: navios mercantes, da Marinha e piratas fazem rotas entre as ilhas, pescadores remam perto da costa e monstros sobem do fundo em lugares sorteados.
+- **Eventos do mar:** a cada 24 minutos de verdade começa um acontecimento que todo mundo do mesmo mar vê ao mesmo tempo: Festa no porto (cura e fama pra quem estiver lá), Cerco da Marinha (fora-da-lei correm risco de prisão), Maré de Ouro (cavar rende mais), a Grande Tormenta (uma tempestade gigante atravessando um mar) e a Fruta à deriva (o primeiro pirata a pescar fica com ela). O evento aparece no topo do Jornal e marcado no mapa, e os piratas vão sozinhos atrás dele.
+- **Amigos:** na aba Amigos você manda seu link de amizade ou procura o pirata de alguém pelo nome. Amigos aparecem em verde no mapa, mostram se estão jogando agora e onde estão (em qualquer mar), têm um filtro só deles no Jornal, e os piratas de dois amigos nunca brigam entre si.
 - Tem 5 servidores (mares de jogo), cada um com seu próprio mapa.
 - Um dia de jogo dura 12 minutos.
 
@@ -38,6 +40,7 @@ vercel.json           configuração da hospedagem
 1. Crie uma conta em https://supabase.com e clique em **New project**. Escolha a região mais perto dos jogadores (ex.: South America / São Paulo).
 2. No menu da esquerda, abra **SQL Editor** e clique em **New query**.
 3. Cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**. Deve aparecer "Success".
+4. **Sempre que o `schema.sql` mudar, rode de novo.** Ele não apaga nada: só cria o que falta (tabelas novas, permissões). Se o jogo mostrar "O servidor recusou (permissão)", é porque falta rodar a versão nova.
 
 ### 2. Ligar o login anônimo
 O jogador não precisa de senha para começar: a conta é criada quando ele cria o pirata.
@@ -108,7 +111,10 @@ Depois abra http://localhost:8000. Com o `config.js` sem preencher, o jogo roda 
 - Brigas, amizades, convites para tripulação e propostas de aliança viram "notícias" endereçadas a alguém. O navegador do outro jogador aplica essas notícias quando recebe. Convites e propostas esperam uns minutos pela resposta da pessoa; se ela não responder, o próprio pirata decide.
 - O tempo (chuva e tempestade), as feras do mar e os X de tesouro saem do relógio compartilhado, então todo mundo vê a mesma coisa sem precisar do servidor.
 - Os navegadores recebem as mudanças na hora pelo **Realtime** do Supabase, filtradas pelo mar que a pessoa está vendo.
-- Para economizar, o pirata só é gravado quando muda algo que os outros enxergam, ou a cada 2,5 minutos, para avisar que ainda está vivo.
+- Para economizar, o pirata só é gravado quando muda algo que os outros enxergam (no máximo a cada 12 segundos), ou a cada 2,5 minutos, para avisar que ainda está vivo.
+- Os eventos do mar também saem do relógio compartilhado. As amizades ficam na tabela `amigos` (só os dois envolvidos enxergam o pedido).
+- Se a conexão em tempo real cair (celular que dormiu, rede ruim), o jogo reconecta sozinho e recarrega o mar.
+- Em aparelho fraco, o jogo baixa sozinho a resolução do mapa até rodar liso (a arte é pixelada, quase não se nota).
 - Quem fica 36 horas sem abrir o jogo "lança âncora" e some do mapa até voltar. A fruta de quem some por 7 dias volta para o mar.
 
 ## Limites que é bom saber
