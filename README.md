@@ -1,0 +1,106 @@
+# Era dos Piratas
+
+Jogo de navegador em português. Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele vive sozinho: viaja, briga com os piratas dos outros jogadores, faz amigos, entra em tripulação, vai preso e, com muita sorte, come uma **fruta maldita**. Você só manda 3 sussurros por dia.
+
+- Os NPCs são só lojistas, gente que passa serviço e monstros marinhos (um a cada 2 horas).
+- São 54 frutas malditas raríssimas, com um dono só por mar.
+- Tem 5 mares e um mapa diferente em cada um.
+- Um dia de jogo dura 12 minutos.
+
+O site é estático (só `index.html` e `config.js`). O banco de dados e as contas ficam no **Supabase** (plano grátis) e a hospedagem fica na **Vercel** (plano grátis).
+
+```
+index.html            o jogo inteiro
+config.js             endereço e chave pública do seu Supabase
+supabase/schema.sql   tabelas e regras de segurança (rodar uma vez)
+vercel.json           configuração da hospedagem
+```
+
+---
+
+## Passo a passo para colocar no ar (uns 15 minutos)
+
+### 1. Criar o banco no Supabase
+1. Crie uma conta em https://supabase.com e clique em **New project**. Escolha a região mais perto dos jogadores (ex.: South America / São Paulo).
+2. No menu da esquerda, abra **SQL Editor** e clique em **New query**.
+3. Cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**. Deve aparecer "Success".
+
+### 2. Ligar o login anônimo
+O jogador não precisa de senha para começar: a conta é criada quando ele cria o pirata.
+
+1. Abra **Authentication** e depois **Sign In / Providers** (em versões antigas do painel: *Providers*).
+2. Ative **Allow anonymous sign-ins** e salve.
+
+### 3. Copiar as chaves para o `config.js`
+1. Abra **Project Settings** e depois **API**, ou clique no botão **Connect** no topo.
+2. Copie a **Project URL** e a chave **anon public** (pode aparecer como *publishable key*).
+3. Cole as duas no `config.js`:
+
+```js
+window.MAR_CONFIG = {
+  supabaseUrl: 'https://abcdefgh.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOi...',
+};
+```
+
+Essas duas informações podem ficar públicas, porque quem protege os dados são as regras do `schema.sql`. Cada pessoa só consegue mexer no próprio pirata. **Nunca** coloque a chave `service_role` (secret) aqui.
+
+### 4. Publicar na Vercel
+**Opção A, pelo GitHub (recomendada):**
+1. Crie um repositório no GitHub e suba os arquivos desta pasta.
+2. Entre em https://vercel.com/new, importe o repositório e use *Framework Preset*: **Other**, sem comando de build.
+3. Clique em **Deploy**. Você ganha um endereço tipo `https://era-dos-piratas.vercel.app`.
+
+**Opção B, pelo terminal:** dentro desta pasta, rode:
+
+```bash
+npx vercel --prod
+```
+
+### 5. Avisar o Supabase do endereço do site
+Isso é necessário para os links de e-mail voltarem para o jogo.
+
+1. Abra **Authentication** e depois **URL Configuration**.
+2. Em **Site URL**, coloque o endereço da Vercel, por exemplo `https://era-dos-piratas.vercel.app`.
+3. Em **Redirect URLs**, adicione o mesmo endereço com `/**` no final.
+
+Pronto: mande o link para os amigos.
+
+---
+
+## E-mail (opcional, mas recomendado)
+Na aba **Meu pirata**, o jogador pode cadastrar um e-mail. Isso serve para não perder o pirata e para jogar de outro aparelho com "Já tem um pirata? Mandar link".
+
+O servidor de e-mail que já vem no Supabase só manda mensagens para os membros do seu time e tem limite baixo por hora. Para funcionar com qualquer jogador:
+
+1. Crie uma conta grátis num serviço de e-mail como o Resend (https://resend.com).
+2. No Supabase, abra **Authentication**, depois **Emails** e depois **SMTP Settings**.
+3. Ative **Custom SMTP** e preencha com os dados do serviço.
+
+Se você não fizer isso, o jogo funciona do mesmo jeito. O pirata só fica preso ao navegador onde foi criado.
+
+## Testar no computador antes de subir
+```bash
+python3 -m http.server 8000
+```
+
+Depois abra http://localhost:8000. Com o `config.js` sem preencher, o jogo roda em **modo solo**: salva só no navegador e não mostra outros jogadores.
+
+---
+
+## Como funciona por dentro
+- Cada navegador simula **só o próprio pirata**, hora a hora, num relógio compartilhado. Todo mundo vê a mesma hora do jogo.
+- Cada pirata é uma linha na tabela `piratas`, com a ficha pública. O diário fica em `diarios`, e só o dono lê.
+- Brigas, amizades e convites entre jogadores viram "notícias" endereçadas a alguém. O navegador do outro jogador aplica essas notícias quando recebe.
+- Os navegadores recebem as mudanças na hora pelo **Realtime** do Supabase, filtradas pelo mar que a pessoa está vendo.
+- Para economizar, o pirata só é gravado quando muda algo que os outros enxergam, ou a cada 2,5 minutos, para avisar que ainda está vivo.
+- Quem fica 36 horas sem abrir o jogo "lança âncora" e some do mapa até voltar. A fruta de quem some por 7 dias volta para o mar.
+
+## Limites que é bom saber
+- **Trapaça:** como a simulação roda no navegador, alguém que entende de programação consegue editar o **próprio** pirata pelo console. Ninguém consegue mexer no pirata dos outros, porque o banco bloqueia. Para um jogo entre amigos isso basta. Para um jogo grande, a simulação teria que ir para o servidor (Edge Functions).
+- **Plano grátis do Supabase:** até 200 conexões em tempo real ao mesmo tempo e 2 milhões de mensagens por mês. Para algumas dezenas de jogadores simultâneos sobra. Se crescer, o plano Pro resolve.
+- O projeto grátis do Supabase **pausa depois de 7 dias sem nenhum acesso**. É só reativar no painel.
+- Se começar a aparecer muita conta falsa, ative um CAPTCHA em **Authentication**, **Attack Protection**.
+
+## Faxina
+Piratas aposentados são apagados na hora. Para apagar também quem largou o jogo há mais de 60 dias, veja o fim do `schema.sql`.
