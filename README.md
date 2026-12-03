@@ -2,7 +2,13 @@
 
 Jogo de navegador em português. Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele vive sozinho: viaja, briga com os piratas dos outros jogadores, faz amigos, entra em tripulação, vai preso e, com muita sorte, come uma **fruta maldita**. Você só manda 3 sussurros por dia.
 
-- Os NPCs são só lojistas, gente que passa serviço e monstros marinhos (um a cada 2 horas).
+- Cada pirata nasce numa ilha sorteada, começa fraco e cresce aos poucos.
+- Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem um nível de perigo. Acima do seu nível, tempestades, maremotos, redemoinhos e feras do mar afundam o barco. Quem naufraga perde parte do que leva e acorda na praia mais perto.
+- O tempo é visível no mapa: a chuva e a tempestade que passam por cima do barco são as que o pirata enfrenta.
+- Tem 7 habilidades (luta, espada, pontaria, navegação, sobrevivência, escavação e lábia) que sobem com a prática.
+- O pirata cava por conta própria; todo dia de jogo aparecem uns X de tesouro em algumas ilhas.
+- Tripulações têm funções (o ofício de cada um) e uma **harmonia**: quanto mais postos cobertos e mais variada a tripulação, mais forte ela fica no mar. Capitanias podem fundar, convidar e fechar **alianças** entre tripulações.
+- Os NPCs são só lojistas, gente que passa serviço e monstros marinhos (um chefão a cada 2 horas, mais as feras que rondam águas fundas).
 - São 54 frutas malditas raríssimas, com um dono só por mar.
 - Tem 5 mares e um mapa diferente em cada um.
 - Um dia de jogo dura 12 minutos.
@@ -91,7 +97,8 @@ Depois abra http://localhost:8000. Com o `config.js` sem preencher, o jogo roda 
 ## Como funciona por dentro
 - Cada navegador simula **só o próprio pirata**, hora a hora, num relógio compartilhado. Todo mundo vê a mesma hora do jogo.
 - Cada pirata é uma linha na tabela `piratas`, com a ficha pública. O diário fica em `diarios`, e só o dono lê.
-- Brigas, amizades e convites entre jogadores viram "notícias" endereçadas a alguém. O navegador do outro jogador aplica essas notícias quando recebe.
+- Brigas, amizades, convites para tripulação e propostas de aliança viram "notícias" endereçadas a alguém. O navegador do outro jogador aplica essas notícias quando recebe. Convites e propostas esperam uns minutos pela resposta da pessoa; se ela não responder, o próprio pirata decide.
+- O tempo (chuva e tempestade), as feras do mar e os X de tesouro saem do relógio compartilhado, então todo mundo vê a mesma coisa sem precisar do servidor.
 - Os navegadores recebem as mudanças na hora pelo **Realtime** do Supabase, filtradas pelo mar que a pessoa está vendo.
 - Para economizar, o pirata só é gravado quando muda algo que os outros enxergam, ou a cada 2,5 minutos, para avisar que ainda está vivo.
 - Quem fica 36 horas sem abrir o jogo "lança âncora" e some do mapa até voltar. A fruta de quem some por 7 dias volta para o mar.
