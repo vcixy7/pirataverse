@@ -512,19 +512,15 @@ const FRUTAS=[
  ['munch','Munch-Munch','fe','rara','Come qualquer coisa, até ferro, e vira o que comeu.'],
  ['heal','Heal-Heal','fe','epica','Cura qualquer ferida com lágrimas e toque.'],
  ['love','Love-Love','fe','lend','Quem se encanta vira pedra.'],
- // Zoan: comuns
- ['jackal','Dog-Dog: Jackal','bi','rara','Vira chacal: faro pra achar ouro e mordida que não solta.'],
- ['wolf','Dog-Dog: Wolf','bi','epica','Vira lobo: faro, presas e uivo que gela a espinha.'],
- ['leopard','Cat-Cat: Leopard','bi','epica','Vira leopardo: o predador mais rápido em terra.'],
- ['giraffe','Ox-Ox: Giraffe','bi','rara','Vira girafa: o pescoço é um aríete.'],
- ['bison','Ox-Ox: Bison','bi','rara','Vira bisão: chifrada que derruba porta.'],
- ['horse','Horse-Horse','bi','rara','Vira cavalo: corre pela praia mais rápido que o vento.'],
- ['mole','Mole-Mole','bi','rara','Vira toupeira: cava túnel em qualquer chão e acha o que está enterrado.'],
- ['falcon','Bird-Bird: Falcon','bi','epica','Vira falcão: mergulha do céu e não erra.'],
+ // Zoan: comuns (o bicho simples vira homem-fera, a forma híbrida de briga)
+ ['wolf','Dog-Dog: Wolf','bi','epica','Vira homem-lobo: faro, presas e uivo que gela a espinha.'],
+ ['leopard','Cat-Cat: Leopard','bi','epica','Vira homem-leopardo: o predador mais rápido em terra, de pé e de garra.'],
+ ['bison','Ox-Ox: Bison','bi','rara','Vira homem-bisão: corcova de pelo e chifrada que derruba porta.'],
+ ['falcon','Bird-Bird: Falcon','bi','epica','Vira homem-falcão: asas nas costas, mergulha do céu e não erra.'],
  ['anaconda','Snake-Snake: Anaconda','bi','epica','Vira sucuri gigante: abraço que esmaga navio.'],
  ['cobra','Snake-Snake: King Cobra','bi','epica','Vira naja-rei: veneno e bote mais rápido que bala.'],
- ['beetle','Bug-Bug: Rhinoceros Beetle','bi','rara','Vira besouro-rinoceronte: armadura e chifre.'],
- ['hornet','Bug-Bug: Hornet','bi','rara','Vira vespa: ferrão e voo.'],
+ ['beetle','Bug-Bug: Rhinoceros Beetle','bi','rara','Vira homem-besouro: carapaça de ferro e chifre de aríete.'],
+ ['hornet','Bug-Bug: Hornet','bi','rara','Vira homem-vespa: asas, ferrão e mandíbula.'],
  // Zoan: antigas
  ['elephant','Elephant-Elephant: Mammoth','bi','lend','Vira mamute antigo: força bruta de uma montanha.'],
  ['sabertooth','Cat-Cat: Sabertooth','bi','lend','Vira tigre-dentes-de-sabre: presas do tamanho de facas.'],
@@ -532,10 +528,11 @@ const FRUTAS=[
  ['spino','Dino-Dino: Spinosaurus','bi','lend','Vira espinossauro: vela nas costas e dente de serra, nada no mar raso.'],
  ['ptera','Dino-Dino: Pteranodon','bi','lend','Vira pteranodonte: voa sobre o mar e ataca de cima.'],
  ['tricera','Dino-Dino: Triceratops','bi','lend','Vira tricerátops: três chifres e um escudo na cabeça.'],
+ ['spider','Spider-Spider: Rosamygale','bi','lend','Vira a aranha ancestral gigante: oito patas, teia que prende navio e veneno que derruba.'],
  ['brachio','Dino-Dino: Brachiosaurus','bi','lend','Vira braquiossauro: pescoço de torre e pisada que racha o cais.'],
  ['pachy','Dino-Dino: Pachycephalosaurus','bi','lend','Vira paquicefalossauro: a cabeçada derruba muralha de prisão.'],
  // Zoan: míticas
- ['bat','Bat-Bat: Vampire','bi','mit','Vira morcego-vampiro: suga a força de quem morde e se cura com ela.'],
+ ['bat','Bat-Bat: Vampire','bi','mit','Vira o vampiro, meio homem, meio morcego: suga a força de quem morde e se cura com ela.'],
  ['fox','Dog-Dog: Nine-Tailed Fox','bi','mit','Vira raposa de nove caudas: ilusões e fogo-fátuo.'],
  ['makami','Dog-Dog: Okuchi no Makami','bi','mit','Vira o lobo guardião branco: sopro gelado e corpo que protege quem está perto.'],
  ['orochi','Snake-Snake: Eight-Headed','bi','mit','Vira serpente de oito cabeças: corta uma e sobram sete.'],
@@ -546,7 +543,7 @@ const FRUTAS=[
 ];
 const FR=Object.fromEntries(FRUTAS.map(f=>[f[0],{id:f[0],n:f[1],cat:f[2],rar:f[3],d:f[4],w:f[5]||1}]));
 // frutas da versão antiga que viram as novas (quem tinha não perde)
-const FRMIG={brasa:'flame',trovao:'thunder',geada:'ice',aurora:'light',estrela:'light',nevoa:'smoke',cinza:'smoke',polen:'gas',rocha:'stone',ambar:'wax',mare:'quake',vendaval:'float',sal:'sand',chuva:'bubble','relampago-frio':'thunder',cristal:'barrier',mercurio:'swamp',coral:'forest',
+const FRMIG={jackal:'wolf',giraffe:'leopard',horse:'bison',mole:'beetle',brasa:'flame',trovao:'thunder',geada:'ice',aurora:'light',estrela:'light',nevoa:'smoke',cinza:'smoke',polen:'gas',rocha:'stone',ambar:'wax',mare:'quake',vendaval:'float',sal:'sand',chuva:'bubble','relampago-frio':'thunder',cristal:'barrier',mercurio:'swamp',coral:'forest',
  jaguar:'leopard',crocodilo:'allosaur',aguia:'falcon',golfinho:'azure',moreia:'anaconda',tamandua:'bison',tatu:'beetle',hiena:'wolf',peixeboi:'elephant',arara:'falcon',tubarao:'spino',escorpiao:'hornet',polvo:'anaconda',tartaruga:'tricera',grifo:'phoenix',kraken:'orochi',quimera:'fox',hidra:'orochi',
  sono:'calm',calmaria:'calm',eco:'paw',sorte:'soul',memoria:'toy',origami:'chop',bussola:'door',tatuagem:'shadow',cardume:'chop',raiz:'stone',vozes:'clone',sonho:'hollow',pegada:'spike',brilho:'heat',giro:'spring',arrepio:'hollow',sino:'quake',carimbo:'string'};
 // raridade extrema: chance por ação
@@ -575,30 +572,27 @@ const LGv=(a,k,d)=>{const id=a&&a.fruta&&a.fruta.id;const g=id&&(LG[id]||ZO[id])
  flee: fugir de fera · storm: dano de tempestade · heal: saúde por hora · loot: ouro levado · dig: escavação · fear: o bandido foge só de olhar
  regen: renasce quando está quase morrendo (1 vez por dia) · jail: fugir da cadeia */
 const ZO={
- jackal:{f:'can',c:'#c9a05a',c2:'#8a6a35',t:'chacal',pw:1.08,loot:1.3,dig:1,w:['Farejou a bolsa do inimigo antes da briga começar.','Virou chacal e mordeu o tornozelo do inimigo até ele largar o sabre.']},
- wolf:{f:'can',c:'#8d939e',c2:'#5d636e',t:'lobo',pw:1.14,fear:.1,w:['Uivou e metade do cais saiu correndo.','Virou lobo e derrubou o inimigo com uma patada.','Rodeou o inimigo e atacou pelas costas.']},
- makami:{f:'can',c:'#f2f6ff',c2:'#9fc4ff',c3:'#7fd0ff',big:1.3,t:'lobo guardião',pw:1.24,storm:.7,heal:2,fear:.18,w:['Soprou um vento gelado que congelou o sabre do inimigo.','Virou o lobo branco gigante e cobriu os amigos com o próprio corpo.','O uivo do lobo guardião fez a neblina descer no cais.']},
+ wolf:{f:'hyb',h:'wolf',c:'#8d939e',c2:'#5d636e',c4:'#dfe2ea',t:'homem-lobo',pw:1.17,fear:.1,w:['Uivou e metade do cais saiu correndo.','Virou lobo e derrubou o inimigo com uma patada.','Rodeou o inimigo e atacou pelas costas.']},
+ makami:{f:'can',c:'#f2f6ff',c2:'#9fc4ff',c3:'#7fd0ff',c4:'#ffffff',big:1.3,t:'lobo guardião',pw:1.24,storm:.7,heal:2,fear:.18,w:['Soprou um vento gelado que congelou o sabre do inimigo.','Virou o lobo branco gigante e cobriu os amigos com o próprio corpo.','O uivo do lobo guardião fez a neblina descer no cais.']},
  fox:{f:'fox',c:'#ffd27a',c2:'#ff9a3d',c3:'#9be7ff',t:'raposa de nove caudas',pw:1.15,dodge:.3,flee:.2,fear:.12,w:['Criou três cópias de si e o inimigo bateu na errada.','Fogo-fátuo azul dançou em volta do inimigo até ele ficar tonto.','Virou raposa de nove caudas e sumiu numa ilusão.']},
- leopard:{f:'cat',c:'#e8b44a',c2:'#5a3a1a',spot:1,t:'leopardo',pw:1.18,dodge:.15,w:['Virou leopardo e atacou antes do inimigo piscar.','Pulou do telhado direto no pescoço do inimigo.']},
- sabertooth:{f:'cat',c:'#e0a35a',c2:'#7a4a20',big:1.2,fang:1,t:'tigre-dentes-de-sabre',pw:1.24,fear:.12,w:['As presas de sabre rasgaram o casaco do inimigo.','Rugiu e o inimigo largou tudo e correu.']},
- giraffe:{f:'gir',c:'#e9c46a',c2:'#9a6a2a',spot:1,t:'girafa',pw:1.08,w:['Esticou o pescoço e deu uma cabeçada do alto.','Virou girafa e chutou o inimigo pra dentro do mar.']},
- bison:{f:'ox',c:'#6a4a32',c2:'#3a2618',t:'bisão',pw:1.12,heal:1,w:['Investiu de chifre baixo e o inimigo voou longe.','Virou bisão e atropelou a barraca toda.']},
- horse:{f:'horse',c:'#a0663a',c2:'#3a2414',t:'cavalo',pw:1.05,sp:1.1,flee:.12,w:['Deu um coice que mandou o inimigo pro outro lado do cais.','Virou cavalo e saiu a galope antes da Marinha chegar.']},
- mole:{f:'mole',c:'#5a4a5e',c2:'#e8a0a8',t:'toupeira',pw:1.04,dig:4,jail:.012,w:['Cavou um túnel embaixo do inimigo e ele caiu no buraco.','Sumiu debaixo da terra e saiu atrás do inimigo.']},
- falcon:{f:'bird',c:'#8a6a4a',c2:'#f2e6d0',t:'falcão',pw:1.08,fly:1,dodge:.1,w:['Mergulhou do céu e acertou em cheio.','Virou falcão e arrancou o chapéu do inimigo no voo.']},
- anaconda:{f:'snake',c:'#5f7a3a',c2:'#2a3a18',t:'sucuri',pw:1.14,fear:.08,w:['Enrolou o inimigo e apertou até ele desistir.','Virou sucuri e engoliu o sabre do inimigo inteiro.']},
- cobra:{f:'snake',c:'#c9a640',c2:'#4a3a10',hood:1,t:'naja-rei',pw:1.14,dodge:.1,w:['Deu o bote antes do inimigo sacar a arma.','Abriu o capuz e o inimigo ficou paralisado de medo.']},
- beetle:{f:'bug',c:'#3a4a7a',c2:'#1a2238',horn:1,t:'besouro',pw:1.08,dodge:.12,storm:.85,w:['O golpe bateu na carapaça e voltou.','Virou besouro e levantou o inimigo com o chifre.']},
- hornet:{f:'bug',c:'#f2c230',c2:'#2a2010',fly:1,t:'vespa',pw:1.06,flee:.1,w:['Ferroou o inimigo e ele inchou feito baiacu.','Voou em zigue-zague e o inimigo não acertou nada.']},
- elephant:{f:'mam',c:'#7a5a40',c2:'#f2ead8',big:1.35,t:'mamute',pw:1.3,sp:.92,storm:.8,fear:.15,w:['Pisou no chão e o cais inteiro tremeu.','Virou mamute e passou por cima de tudo.','A tromba jogou o inimigo em cima do telhado.']},
+ leopard:{f:'hyb',h:'cat',c:'#e8b44a',c2:'#5a3a1a',c4:'#f6ead0',spot:1,t:'homem-leopardo',pw:1.2,dodge:.15,w:['Virou leopardo e atacou antes do inimigo piscar.','Pulou do telhado direto no pescoço do inimigo.']},
+ sabertooth:{f:'cat',c:'#e0a35a',c2:'#6a3a14',big:1.25,t:'tigre-dentes-de-sabre',pw:1.24,fear:.12,w:['As presas de sabre rasgaram o casaco do inimigo.','Rugiu e o inimigo largou tudo e correu.']},
+ bison:{f:'hyb',h:'ox',c:'#8a6040',c2:'#3e2818',big:1.15,heavy:1,t:'homem-bisão',pw:1.16,fear:.08,heal:1,w:['Investiu de chifre baixo e o inimigo voou longe.','Virou bisão e atropelou a barraca toda.']},
+ falcon:{f:'hyb',h:'bird',c:'#8a6a4a',c2:'#4a3420',c4:'#f2e6d0',t:'homem-falcão',pw:1.12,fly:1,dodge:.1,w:['Mergulhou do céu e acertou em cheio.','Virou falcão e arrancou o chapéu do inimigo no voo.']},
+ anaconda:{f:'snake',c:'#5f7a3a',c2:'#2a3a18',c4:'#d8d090',t:'sucuri',pw:1.14,fear:.08,w:['Enrolou o inimigo e apertou até ele desistir.','Virou sucuri e engoliu o sabre do inimigo inteiro.']},
+ cobra:{f:'snake',c:'#c9a640',c2:'#4a3a10',c4:'#f2e6b0',hood:1,t:'naja-rei',pw:1.14,dodge:.1,w:['Deu o bote antes do inimigo sacar a arma.','Abriu o capuz e o inimigo ficou paralisado de medo.']},
+ beetle:{f:'hyb',h:'beetle',c:'#34447a',c2:'#1e2848',c3:'#1a1e30',c4:'#8a9ae0',t:'homem-besouro',pw:1.12,dodge:.12,storm:.85,w:['O golpe bateu na carapaça e voltou.','Virou besouro e levantou o inimigo com o chifre.']},
+ hornet:{f:'hyb',h:'wasp',c:'#f2c230',c2:'#2a2010',c3:'#2a2010',fly:1,t:'homem-vespa',pw:1.1,flee:.1,w:['Ferroou o inimigo e ele inchou feito baiacu.','Voou em zigue-zague e o inimigo não acertou nada.']},
+ elephant:{f:'mam',c:'#8a6446',c2:'#f2ead8',c3:'#4a3020',big:1.35,t:'mamute',pw:1.3,sp:.92,storm:.8,fear:.15,w:['Pisou no chão e o cais inteiro tremeu.','Virou mamute e passou por cima de tudo.','A tromba jogou o inimigo em cima do telhado.']},
  allosaur:{f:'dino',c:'#b0703a',c2:'#5a3218',big:1.25,t:'alossauro',pw:1.25,fear:.12,w:['A mandíbula fechou bem em cima do sabre do inimigo.','Rugiu de dinossauro e o cais esvaziou.']},
- spino:{f:'dino',c:'#4a7a6a',c2:'#c0502a',sail:1,big:1.3,t:'espinossauro',pw:1.22,sea:1.15,w:['A vela das costas cortou o vento e o inimigo junto.','Virou espinossauro e arrastou o inimigo pro raso.']},
+ spino:{f:'dino',c:'#4a7a6a',c2:'#c0502a',c3:'#33594c',sail:1,big:1.3,t:'espinossauro',pw:1.22,sea:1.15,w:['A vela das costas cortou o vento e o inimigo junto.','Virou espinossauro e arrastou o inimigo pro raso.']},
  ptera:{f:'ptera',c:'#7a8aa0',c2:'#c05a3a',big:1.2,t:'pteranodonte',pw:1.14,fly:1,sea:1.1,w:['Pegou o inimigo pelo colarinho e soltou no mar.','Mergulhou do céu de bico aberto.']},
- tricera:{f:'tri',c:'#8a7a50',c2:'#e8d8a0',big:1.25,t:'tricerátops',pw:1.22,dodge:.12,w:['Os três chifres empurraram o inimigo pra fora do cais.','O escudo da cabeça aguentou o tiro de mosquete.']},
+ tricera:{f:'tri',c:'#8a7a50',c2:'#e8d8a0',big:1.25,t:'tricerátops',pw:1.22,dodge:.12,w:['Os três chifres empurraram o inimigo pra fora do cais.','O escudo da cabeça aguentou o tiro de mosquete.']}, 
+ spider:{f:'spider',c:'#3a2a44',c2:'#d04070',c3:'#2a1a30',big:1.25,t:'aranha ancestral',pw:1.22,dodge:.1,fear:.15,jail:.015,w:['Prendeu o inimigo numa teia e foi tomar rum.','Oito patas, oito golpes ao mesmo tempo.','Desceu do mastro num fio de teia bem atrás do inimigo.']},
  brachio:{f:'bra',c:'#6a8a5a',c2:'#3a5230',big:1.45,t:'braquiossauro',pw:1.26,sp:.9,heal:1,fear:.15,w:['Pisou no cais e a madeira rachou embaixo do inimigo.','Virou braquiossauro e varreu a rua com o pescoço.']},
  pachy:{f:'pachy',c:'#9a6a8a',c2:'#e8c0d0',big:1.15,t:'paquicefalossauro',pw:1.2,jail:.02,w:['Deu uma cabeçada que derrubou a porta e o inimigo junto.','Correu de cabeça baixa e o inimigo voou.']},
- bat:{f:'bat',c:'#3a2a4a',c2:'#c03a4a',fly:1,t:'morcego-vampiro',pw:1.16,heal:3,loot:1.2,w:['Mordeu o inimigo e roubou um pouco da força dele.','Virou uma nuvem de morcegos e atacou de todos os lados.']},
- orochi:{f:'oro',c:'#5a3a7a',c2:'#c9a0e0',big:1.4,t:'serpente de oito cabeças',pw:1.26,regen:1,fear:.2,w:['O inimigo cortou uma cabeça. Sobraram sete, e todas com raiva.','Oito cabeças atacaram de uma vez.']},
+ bat:{f:'hyb',h:'bat',c:'#5a4868',c2:'#2a1a3a',c3:'#3a2448',pants:'#5a1420',fly:1,t:'vampiro',pw:1.16,heal:3,loot:1.2,w:['Mordeu o inimigo e roubou um pouco da força dele.','Virou uma nuvem de morcegos e atacou de todos os lados.']},
+ orochi:{f:'oro',c:'#6a4a8a',c2:'#c9a0e0',c3:'#3a2256',big:1.4,t:'serpente de oito cabeças',pw:1.26,regen:1,fear:.2,w:['O inimigo cortou uma cabeça. Sobraram sete, e todas com raiva.','Oito cabeças atacaram de uma vez.']},
  phoenix:{f:'bird',c:'#3a8aff',c2:'#ffd23a',c3:'#7fe0ff',big:1.35,flame:1,t:'fênix',pw:1.18,fly:1,sp:1.1,heal:5,regen:1,flee:.15,w:['Pegou fogo azul e as feridas fecharam na hora.','Virou fênix e chutou com garras de chama.','O golpe abriu um buraco e as chamas azuis fecharam de novo.']},
  azure:{f:'dragon',c:'#4a8ad8',c2:'#9fd4ff',c3:'#ffb03a',big:1.6,t:'dragão azul',pw:1.3,sea:1.3,fly:1,sp:1.2,storm:.3,fear:.25,w:['Soprou fogo do céu e o cais virou brasa.','Virou dragão azul e enrolou o barco inimigo numa nuvem.','Chamou um vento que jogou o inimigo longe.']},
  buddha:{f:'giant',c:'#f2c230',c2:'#c08a18',c3:'#fff2a8',big:1.6,t:'Grande Buda',pw:1.32,sea:1.15,fear:.25,w:['Deu um tapa de onda de choque e o cais inteiro balançou.','Virou o Grande Buda dourado e o inimigo se ajoelhou.']},
@@ -1958,80 +1952,214 @@ function lgAttack(g,k,AX,AY,BX,BY,s,ph,t,sd){const P5=LGP[k];if(!P5)return;const
 // de longe: um anelzinho com a cor do elemento em volta do ponto
 function lgDot(g,k,X,Y,r,t){const c=(LG[k]||ZO[k]||{}).c;if(!c)return;g.globalCompositeOperation='lighter';glow_(g,X,Y,r*2.4,c,.45+.15*Math.sin(t*4));g.globalCompositeOperation='source-over'}
 /* ---------------- ZOAN: A FORMA DE BICHO ---------------- */
-// cada Zoan vira um bicho desenhado em pixel art (64×48, olhando pra direita, pé no chão em y=45)
+// cada Zoan vira uma fera (ou um homem-fera, a forma híbrida) em pixel art: 64×48, olhando pra direita, pé no chão em y=45
 const ZW=64,ZH=48,ZG=45;
 const zP=(g,p,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let k=1;k<p.length;k++)g.lineTo(p[k][0],p[k][1]);g.closePath();g.fill()};
 const zLeg=(g,x,y0,len,w,c,ph)=>{const dx=Math.sin(ph)*3;zP(g,[[x-w/2,y0],[x+w/2,y0],[x+w/2+dx,y0+len],[x-w/2+dx,y0+len]],c);gR(g,x-w/2+dx-1,y0+len-2,w+2,2,c)};
-const zEye=(g,x,y,c)=>{gR(g,x,y,2,2,'#fff');gR(g,x+1,y,1,2,c||'#111')};
-const ZF={
- can(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;
-  zP(g,[[12,24],[3,15+(fr?-2:0)],[6,13+(fr?-2:0)],[16,22]],d);// rabo
-  zLeg(g,18,30,13,4,d,a);zLeg(g,40,30,13,4,d,-a);gE(g,29,27,16,8,c);gE(g,29,31,13,4,d);zLeg(g,23,30,13,4,c,-a);zLeg(g,44,29,14,4,c,a);
-  gE(g,47,19,8,7,c);zP(g,[[52,17],[62,20],[61,24],[52,24]],c);gR(g,59,19,3,2,'#222');zP(g,[[42,14],[44,4],[48,12]],c);zP(g,[[47,13],[50,4],[52,13]],d);zEye(g,50,16)},
- fox(g,Z,fr){for(let k=0;k<9;k++){const an=-.9-k*.16+(fr?.06:0);const L=17+(k%3)*2;g.save();g.translate(14,26);g.rotate(an);gE(g,L/2,0,L/2+1,3.4,k%2?Z.c:Z.c2);gE(g,L,0,3,2.4,'#fff');g.restore()}
-  ZF.can(g,{c:Z.c,c2:Z.c2},fr);gR(g,58,22,5,2,'#fff')},
- cat(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;
-  g.strokeStyle=c;g.lineWidth=3;g.beginPath();g.moveTo(14,26);g.quadraticCurveTo(2,24,6,12+(fr?2:0));g.stroke();
-  zLeg(g,19,31,12,4,d,a);zLeg(g,41,31,12,4,d,-a);gE(g,30,29,17,7,c);zLeg(g,24,31,12,4,c,-a);zLeg(g,45,30,13,4,c,a);
-  if(Z.spot)for(let k=0;k<9;k++)gD(g,18+k*3.3,25+(k%3)*2.5,1.3,d);else for(let k=0;k<5;k++)gR(g,20+k*5,24,2,8,d);
-  gE(g,49,22,8,7,c);zP(g,[[43,17],[45,11],[48,16]],c);zP(g,[[50,16],[53,11],[54,17]],c);gE(g,55,25,4,3,'#f2e6d0');zEye(g,51,19,'#2a6a10');
-  if(Z.fang){zP(g,[[54,26],[56,26],[55,33]],'#fff');zP(g,[[57,26],[59,26],[58,32]],'#fff')}},
- gir(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;zLeg(g,20,30,14,3,d,a);zLeg(g,38,30,14,3,d,-a);gE(g,28,27,13,7,c);zLeg(g,24,30,14,3,c,-a);zLeg(g,42,29,15,3,c,a);
-  zP(g,[[36,24],[44,3],[49,4],[42,26]],c);gE(g,50,5,6,4,c);gR(g,47,0,2,3,d);gR(g,51,0,2,3,d);zEye(g,50,3);
-  for(let k=0;k<10;k++)gR(g,18+(k*7)%22+(k>5?14:0)*(k%2),22+(k%4)*2-(k>6?12:0),3,3,d)},
- ox(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;zLeg(g,18,30,12,5,d,a);zLeg(g,38,30,12,5,d,-a);gE(g,28,26,16,10,c);gE(g,38,20,10,9,d);zLeg(g,22,30,12,5,c,-a);zLeg(g,42,30,12,5,c,a);
-  gE(g,50,26,7,7,d);zP(g,[[47,20],[44,13],[49,18]],'#e8dcc0');zP(g,[[53,20],[57,13],[55,21]],'#e8dcc0');gE(g,52,33,3,4,d);zEye(g,52,23);gR(g,12,22,2,10,d)},
- horse(g,Z,fr){const a=fr?.2:Math.PI,c=Z.c,d=Z.c2;zP(g,[[14,24],[6,36+(fr?-3:0)],[10,37],[17,27]],d);zLeg(g,19,30,14,3,d,a);zLeg(g,38,30,14,3,d,-a);gE(g,28,27,14,7,c);zLeg(g,23,30,14,3,c,-a);zLeg(g,42,29,15,3,c,a);
-  zP(g,[[37,25],[46,10],[52,12],[44,28]],c);zP(g,[[46,9],[58,16],[57,21],[50,18]],c);zP(g,[[38,22],[45,8],[43,7],[36,20]],d);gR(g,47,6,2,4,c);zEye(g,51,12)},
- mole(g,Z,fr){gE(g,30,34,18,11,Z.c);gE(g,30,39,15,5,'#4a3a4e');gE(g,50,35,7,5,Z.c);gE(g,57,35,3,2.5,Z.c2);gR(g,48,32,2,1,'#111');
-  for(const x of [20,40])for(let k=0;k<3;k++)gR(g,x+k*2+(fr?1:0),43,1,3,'#e8dcc8')},
- bird(g,Z,fr){const c=Z.c,d=Z.c2;
-  if(Z.flame)for(let k=0;k<6;k++){zP(g,[[16,26],[1+k*2,30+k*3+(fr?2:0)],[8+k*2,28+k*2]],k%2?Z.c3:d)}else zP(g,[[16,26],[4,34],[8,36],[18,30]],c);
-  gE(g,28,26,12,7,c);gE(g,30,29,9,4,d);gE(g,42,19,6,6,c);zP(g,[[47,18],[54,21],[47,22]],'#f2c230');zEye(g,43,17);
-  if(fr)zP(g,[[22,22],[30,2],[40,6],[34,22]],c);else zP(g,[[22,26],[28,44],[40,40],[34,26]],c);
-  gR(g,26,32,2,10,'#d9a020');gR(g,32,32,2,10,'#d9a020');if(Z.flame){zP(g,[[40,14],[44,4],[46,13]],Z.c3);zP(g,[[43,14],[49,6],[48,15]],d)}},
- ptera(g,Z,fr){const c=Z.c,d=Z.c2;if(fr)zP(g,[[8,10],[30,22],[54,10],[40,26],[20,26]],c);else zP(g,[[4,34],[30,22],[60,34],[40,28],[20,28]],c);
-  gE(g,30,25,8,5,c);zP(g,[[34,20],[58,24],[34,26]],d);zP(g,[[30,20],[18,12],[32,18]],d);zEye(g,36,21)},
- snake(g,Z,fr){const c=Z.c,d=Z.c2;g.lineCap='round';g.strokeStyle=c;g.lineWidth=7;g.beginPath();g.moveTo(4,42);g.bezierCurveTo(14,30+(fr?4:0),24,46,34,40);g.bezierCurveTo(44,34,40,22,46,14);g.stroke();
-  g.strokeStyle=d;g.lineWidth=2;g.beginPath();g.moveTo(6,44);g.bezierCurveTo(16,33,24,48,34,43);g.stroke();
-  if(Z.hood)gE(g,46,15,7,9,c);gE(g,49,11,6,4,c);gR(g,48,9,2,2,'#ff3');zP(g,[[54,12],[60,10+(fr?2:0)],[59,13],[54,13]],'#e04040')},
- bug(g,Z,fr){const c=Z.c,d=Z.c2;if(Z.horn){gE(g,30,32,17,10,c);gE(g,26,28,9,4,'rgba(255,255,255,.35)');gE(g,48,34,6,6,d);zP(g,[[50,30],[60,16],[62,18],[54,32]],d);
-   for(let k=0;k<3;k++){gR(g,22+k*9+(fr?1:0),40,2,6,d)}}
-  else{gE(g,22,34,10,8,c);for(let k=0;k<3;k++)gR(g,15+k*6,27,3,14,d);gE(g,36,32,6,5,d);gE(g,44,30,5,5,c);zEye(g,45,28);zP(g,[[12,36],[4,38],[12,40]],d);
-   g.globalAlpha=.7;if(fr)gE(g,30,18,10,5,'#e8f6ff',-.4);else gE(g,30,24,11,4,'#e8f6ff',.2);g.globalAlpha=1}},
- mam(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;zLeg(g,16,30,13,6,'#5a4030',a);zLeg(g,38,30,13,6,'#5a4030',-a);gE(g,27,24,19,13,c);zLeg(g,21,30,13,6,c,-a);zLeg(g,43,30,13,6,c,a);
-  gE(g,45,18,9,9,c);g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.moveTo(52,22);g.quadraticCurveTo(58,34,54,42);g.stroke();
-  g.strokeStyle=d;g.lineWidth=2.5;g.beginPath();g.moveTo(49,26);g.quadraticCurveTo(62,32,60,22);g.stroke();zEye(g,47,15);for(let k=0;k<8;k++)gR(g,12+k*4,34+(k%2),2,4,'#5a4030')},
- dino(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;if(Z.sail)zP(g,[[16,22],[22,4],[28,2],[36,6],[40,20]],d);
-  zP(g,[[16,26],[1,30],[2,33],[18,32]],c);zLeg(g,24,30,13,5,d,a);gE(g,28,25,13,9,c);zLeg(g,30,30,13,5,c,-a);
-  zP(g,[[34,20],[44,10],[48,18],[38,28]],c);gE(g,51,13,9,6,c);zP(g,[[46,17],[60,15],[59,20],[47,20]],d);for(let k=0;k<4;k++)gR(g,49+k*3,17,1,2,'#fff');zEye(g,51,10);gR(g,40,24,4,2,c)},
- tri(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;zP(g,[[12,26],[2,30],[12,30]],c);zLeg(g,18,30,12,5,'#6a5a3a',a);zLeg(g,36,30,12,5,'#6a5a3a',-a);gE(g,27,26,15,9,c);zLeg(g,22,30,12,5,c,-a);zLeg(g,40,30,12,5,c,a);
-  gE(g,44,20,7,11,d);gE(g,50,26,8,6,c);zP(g,[[50,21],[62,14],[52,24]],'#f2ead8');zP(g,[[46,19],[56,10],[48,21]],'#f2ead8');zP(g,[[56,28],[62,26],[57,30]],'#f2ead8');zEye(g,50,23)},
- bra(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;zP(g,[[12,30],[2,36],[14,34]],c);zLeg(g,18,32,12,5,d,a);zLeg(g,34,32,12,5,d,-a);gE(g,26,30,14,8,c);zLeg(g,22,32,12,5,c,-a);zLeg(g,38,31,13,5,c,a);
-  zP(g,[[34,26],[48,4],[52,6],[40,30]],c);gE(g,52,5,6,3.5,c);zEye(g,53,3)},
- pachy(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;zP(g,[[18,28],[2,24],[3,27],[20,32]],c);zLeg(g,26,32,12,4,d,a);gE(g,30,28,11,8,c);zLeg(g,31,32,12,4,c,-a);
-  zP(g,[[36,24],[42,16],[46,20],[40,28]],c);gE(g,48,17,8,7,c);gE(g,47,12,7,5,d);for(let k=0;k<4;k++)gD(g,42+k*3,9+(k%2),1.3,'#fff');zEye(g,51,17);gR(g,38,26,3,2,c)},
- bat(g,Z,fr){const c=Z.c,d=Z.c2;const up=fr?-10:6;zP(g,[[30,26],[6,14+up],[10,24+up/2],[4,30+up/3],[16,30],[30,32]],c);zP(g,[[34,26],[58,14+up],[54,24+up/2],[60,30+up/3],[48,30],[34,32]],c);
-  gE(g,32,29,6,8,c);zP(g,[[28,21],[29,15],[31,21]],c);zP(g,[[33,21],[35,15],[36,21]],c);gR(g,29,24,2,2,d);gR(g,34,24,2,2,d);gR(g,30,30,1,2,'#fff');gR(g,33,30,1,2,'#fff')},
- oro(g,Z,fr){const c=Z.c,d=Z.c2;gE(g,26,38,22,8,c);gE(g,26,41,18,4,d);for(let k=0;k<8;k++){const bx=10+k*4.5,tx=4+k*7.5+(fr&&k%2?2:0),ty=4+(k%3)*5+(k%2?3:0);
-   g.strokeStyle=k%2?c:'#4a2e66';g.lineWidth=3.4;g.lineCap='round';g.beginPath();g.moveTo(bx,34);g.quadraticCurveTo(bx+(tx-bx)*.2,20,tx,ty+3);g.stroke();gE(g,tx+1,ty+2,3.8,2.6,k%2?c:'#4a2e66');gR(g,tx+1,ty+1,1,1,'#ffe066')}},
- dragon(g,Z,fr){const c=Z.c,d=Z.c2,ph=fr?1:0;g.lineCap='round';g.strokeStyle=c;g.lineWidth=7;g.beginPath();g.moveTo(2,26+ph*3);g.bezierCurveTo(12,12,20,40-ph*3,32,26);g.bezierCurveTo(40,16,44,26,50,18);g.stroke();
-  g.strokeStyle=d;g.lineWidth=2;g.beginPath();g.moveTo(3,29+ph*3);g.bezierCurveTo(13,15,21,43-ph*3,32,29);g.bezierCurveTo(40,19,44,29,50,21);g.stroke();
-  for(let k=0;k<6;k++)zP(g,[[6+k*7,22-(k%2?4:-2)+ph*(k%2?2:-2)],[9+k*7,16-(k%2?4:-2)],[11+k*7,22-(k%2?4:-2)]],d);
-  gE(g,54,17,7,5,c);zP(g,[[56,18],[63,19],[62,22],[55,22]],c);zP(g,[[50,12],[46,4],[52,11]],Z.c3);zP(g,[[54,12],[54,3],[56,12]],Z.c3);zEye(g,56,14,'#c00');
-  g.strokeStyle='#fff';g.lineWidth=1;g.beginPath();g.moveTo(60,22);g.quadraticCurveTo(62,30,58,34);g.stroke();gR(g,20,32,2,5,c);gR(g,40,24,2,5,c)},
- giant(g,Z,fr){const c=Z.c,d=Z.c2;gD(g,32,12,13,Z.c3);gE(g,32,34,15,11,c);gE(g,32,38,17,6,d);gE(g,32,14,7,8,c);gE(g,32,8,6,4,'#5a3a10');for(let k=0;k<7;k++)gD(g,27+k*1.7,6+(k%2),1.2,'#3a2408');
-  gR(g,29,14,2,1,'#3a2408');gR(g,33,14,2,1,'#3a2408');gE(g,32,17,1.6,1,'#a0601a');gR(g,26,28,12,2,d);
-  if(fr){gE(g,49,22,6,5,c);gR(g,44,24,7,4,c)}else{gE(g,46,30,5,4,c)}gE(g,16,30,5,4,c)},
- sun(g,Z,fr){const c=Z.c;// nuvens de vapor em volta do pescoço e cabelo de fogo branco
-  for(let k=0;k<7;k++)gD(g,20+k*4,26+(k%2)*2,4,'#e8eef6');for(let k=0;k<9;k++)zP(g,[[22+k*2.5,10],[20+k*2.5+(fr?1:-1)*(k%2),1+(k%3)],[25+k*2.5,10]],'#ffffff');
-  gE(g,32,13,8,7,'#f0c8a0');gR(g,27,12,3,2,'#c03030');gR(g,34,12,3,2,'#c03030');gE(g,32,17,5,2,'#ffffff');gR(g,28,16,8,1,'#3a1a1a');
-  gE(g,32,34,9,9,c);gR(g,24,36,16,3,'#c03030');gR(g,26,40,4,6,c);gR(g,34,40,4,6,c);
-  if(fr){g.strokeStyle='#f0c8a0';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(40,30);g.quadraticCurveTo(52,24,62,28);g.stroke();gD(g,61,28,4,'#f0c8a0')}else{gD(g,44,32,4,'#f0c8a0')}gD(g,20,32,4,'#f0c8a0')},
+// olho de fera brava: íris, pupila e a sobrancelha franzida por cima
+const zMad=(g,x,y,c)=>{gR(g,x,y,3,2,c||'#ffd23a');gR(g,x+1,y,1,2,'#120808');gR(g,x-1,y-1,4,1,'#140a0a')};
+// braço/perna em pedaços, grosso e arredondado
+const zLimb=(g,p,w,c)=>{g.strokeStyle=c;g.lineCap='round';g.lineJoin='round';for(let k=0;k<p.length-1;k++){g.lineWidth=w[Math.min(k,w.length-1)];g.beginPath();g.moveTo(p[k][0],p[k][1]);g.lineTo(p[k+1][0],p[k+1][1]);g.stroke()}};
+const zLine=(g,p,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let k=1;k<p.length;k++)g.lineTo(p[k][0],p[k][1]);g.stroke()};
+// ponto numa curva (para pôr escama e espinho em cima do corpo)
+const zBez=(P,t)=>{const u=1-t;return[0,1].map(i=>u*u*u*P[0][i]+3*u*u*t*P[1][i]+3*u*t*t*P[2][i]+t*t*t*P[3][i])};
+// três garras
+const zClaw=(g,x,y,dir,c)=>{for(let k=0;k<3;k++)zP(g,[[x,y-1.6+k*1.7],[x+dir*4.5,y-.4+k*2],[x,y+.4+k*1.7]],c||'#f4efe0')};
+// acabamento: tira o serrilhado, põe luz em cima, sombra embaixo e um contorno escuro e grosso
+function zPix(g,w,h){const im=g.getImageData(0,0,w,h),d=im.data;for(let k=3;k<d.length;k+=4)d[k]=d[k]>110?255:0;
+ const o=new Uint8ClampedArray(d),A=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&o[(y*w+x)*4+3]>0,L=q=>o[q]*.3+o[q+1]*.59+o[q+2]*.11;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=(y*w+x)*4;
+  if(o[q+3]){let f=1;if(!A(x,y-1))f=1.3;else if(!A(x,y-2))f=1.12;if(!A(x,y+1))f*=.68;else if(!A(x,y+2))f*=.84;if(!A(x-1,y))f*=1.06;if(!A(x+1,y))f*=.88;
+   // onde duas cores bem diferentes se encontram, a mais escura ganha uma linha (separa braço do peito, crina do corpo)
+   const l=L(q);for(const[nx,ny]of[[x,y-1],[x-1,y]])if(A(nx,ny)){const n=(ny*w+nx)*4;if(L(n)-l>70){f*=.78;break}}
+   if(f!==1)for(let c=0;c<3;c++)d[q+c]=Math.min(255,o[q+c]*f+(f>1?10:0))}
+  else{let n=-1;if(A(x+1,y))n=q+4;else if(A(x-1,y))n=q-4;else if(A(x,y+1))n=q+w*4;else if(A(x,y-1))n=q-w*4;
+   if(n>=0){d[q]=o[n]*.14+10;d[q+1]=o[n+1]*.14+6;d[q+2]=o[n+2]*.14+14;d[q+3]=255}}}
+ g.putImageData(im,0,0)}
+
+/* homem-fera: a forma híbrida (meio gente, meio bicho), de pé e em guarda */
+const ZH_={
+ // cabeça de lobo: focinho comprido, orelha em pé e juba
+ wolf(g,Z,fr){const c=Z.c,b=Z.c4||'#e8e8ee';zP(g,[[33,13],[34,6],[37,8],[37,2],[40,5],[42,1],[44,5],[41,14]],Z.c2);gE(g,42,8,5.5,5,c);
+  zP(g,[[37,5],[38,1],[41,3]],c);zP(g,[[42,3],[45,1],[46,5]],c);gR(g,39,3,1,2,'#d08080');gR(g,44,3,1,2,'#d08080');
+  if(fr){zP(g,[[45,5],[56,6],[56,9],[46,9]],c);zP(g,[[46,10],[55,12],[54,14],[46,13]],c);gR(g,47,9,8,2,'#7a1a1a');for(let k=0;k<4;k++){gR(g,48+k*2,9,1,1,'#fff');gR(g,48+k*2,11,1,1,'#fff')}}
+  else{zP(g,[[45,5],[56,7],[56,10],[46,12]],c);gR(g,47,10,8,1,'#2a1a1a');gR(g,53,10,1,2,'#fff')}
+  gR(g,55,6,2,2,'#111');gE(g,46,11,3,2,b);zMad(g,44,5,'#ffd23a')},
+ // cabeça de felino: redonda, focinho curto, bigode
+ cat(g,Z,fr){const c=Z.c,b=Z.c4||'#f6ead0';gE(g,43,7,5.5,5,c);gD(g,39.5,3,2.2,c);gD(g,45.5,2.6,2.2,c);gR(g,39,3,1,1,'#d08080');gR(g,45,2,1,1,'#d08080');
+  gE(g,48,9,3.6,2.8,b);gR(g,50,7,2,1,'#d0607a');
+  if(fr){gR(g,46,11,5,2,'#7a1a1a');gR(g,47,11,1,3,'#fff');gR(g,50,11,1,3,'#fff')}else gR(g,47,11,4,1,'#2a1a1a');
+  for(let k=0;k<3;k++){gR(g,51,8+k,4,1,'#fff')}zMad(g,44,5,'#9ae040');if(Z.spot)for(const[x,y]of[[40,9],[41,5],[38,7]])gR(g,x,y,1,1,Z.c2)},
+ // cabeça de bisão: corcova de pelo, chifre pra cima, barba
+ ox(g,Z,fr){const c=Z.c,d=Z.c2;gE(g,34,12,10,7,d);for(let k=0;k<7;k++)gD(g,26+k*2.6,6+(k%2),2.4,d);gE(g,45,12,5.5,5.5,d);gE(g,49,14,3.5,3.2,c);
+  zP(g,[[42,8],[37,4],[37,1],[40,3],[44,7]],'#efe4c8');zP(g,[[47,8],[51,3],[52,0.6],[53,3],[49,9]],'#efe4c8');
+  zP(g,[[43,15],[47,23],[50,16]],d);gR(g,50,13,2,1,'#111');zMad(g,46,10,'#ff5a3a');gR(g,49,17,2,2,'#e0b040');if(fr)gR(g,48,17,4,2,'#5a1414')},
+ // cabeça de falcão: bico curvo, “bigode” escuro embaixo do olho
+ bird(g,Z,fr){const c=Z.c,b=Z.c4||'#f2e6d0';gE(g,42,7,5,5,c);zP(g,[[38,4],[36,0.8],[41,3]],c);gE(g,44,10,3.5,2.5,b);gR(g,44,8,2,4,Z.c2);
+  zP(g,[[46,4],[52,6],[53,9],[50,8],[47,9]],'#f2c230');gR(g,51,8,2,1,'#c08a10');if(fr)gR(g,47,8,4,1,'#5a1414');zMad(g,44,5,'#ffcf3a')},
+ // besouro-rinoceronte: elmo, chifre enorme
+ beetle(g,Z,fr){const c=Z.c;gE(g,42,8,5,4.5,c);zP(g,[[42,6],[47,2],[52,1],[57,1.2],[53,3],[48,6],[45,9]],Z.c3||'#2a2a3a');zP(g,[[51,2],[53,-1+1.4],[54,2]],Z.c3||'#2a2a3a');
+  gR(g,45,7,2,2,'#ff4040');zP(g,[[46,10],[50,11],[46,12]],'#1a1a28');if(fr)zP(g,[[46,12],[50,14],[46,13]],'#1a1a28')},
+ // vespa: olhão composto, antena, mandíbula
+ wasp(g,Z,fr){const c=Z.c;gE(g,42,8,5,4.5,c);gE(g,44.5,6.5,2.8,3.4,'#8a1414');gR(g,44,5,1,1,'#ff8080');zLine(g,[[40,4],[37,1],[34,1.5]],1.2,'#1a1408');zLine(g,[[42,4],[42,1],[45,1]],1.2,'#1a1408');
+  zP(g,[[45,11],[50,12],[47,13]],'#1a1408');zP(g,[[44,12],[48,15],[44,14]],'#1a1408')},
+ // vampiro: orelhão, nariz amassado, presas
+ bat(g,Z,fr){const c=Z.c;zP(g,[[36,9],[35,1],[40,5]],c);zP(g,[[42,4],[46,0.6],[46,7]],c);gR(g,37,4,1,3,'#c06a8a');gR(g,44,3,1,3,'#c06a8a');gE(g,42,8,5,4.6,c);
+  gE(g,47,9,2.6,2,'#6a4a6a');gR(g,48,8,1,1,'#111');gR(g,44,5,3,2,'#ff2a2a');gR(g,45,5,1,1,'#fff');gR(g,43,4,4,1,'#140a0a');
+  gR(g,44,11,4,fr?3:1,'#3a0a14');gR(g,44,11,1,3,'#fff');gR(g,47,11,1,3,'#fff')},
 };
-function zoSpr(id,fr){const Z=ZO[id];return artSpr('zo'+id+(fr?1:0),ZW,ZH,g=>ZF[Z.f](g,Z,fr))}
-// tamanho na tela: bicho comum ~3 casas de largura; os grandes crescem
-const zoSize=id=>{const Z=ZO[id];return(Z.big||1)*(Z.f==='mole'||Z.f==='bug'||Z.f==='bat'?.75:1)};
+function zHyb(g,Z,fr){const c=Z.c,d=Z.c2,b=Z.c4,h=Z.h,pant=Z.pants||'#2a2838';const legC=h==='bird'?'#e0b030':h==='wasp'||h==='beetle'?Z.c3||'#2a2010':c;
+ const bug=h==='wasp'||h==='beetle';
+ // atrás de tudo: asa, carapaça, rabo
+ if(h==='bird'){const F=fr?[[26,14],[14,1],[9,2.5],[11,6],[5,7],[9,11],[3,13],[9,16],[5,20],[15,20],[25,21]]:[[26,14],[15,9],[9,15],[11,18],[5,22],[11,24],[6,29],[16,28],[26,23]];zP(g,F,d);zP(g,F.map(([x,y])=>[x+(26-x)*.3+1,y+(14-y)*.25+1]),c);
+  for(let k=1;k<F.length-2;k++)zLine(g,[[24,17],[F[k][0]+(24-F[k][0])*.15,F[k][1]+(17-F[k][1])*.15]],1,k%2?'#2a1a0a':'#c0a080')}
+ if(h==='bat'){const up=fr?-9:0;for(const s of[0,1]){const ox=s?2:0;const W=[[26+ox,14],[14+ox,4+up],[8+ox,8+up],[3+ox,16+up*.6],[6+ox,22],[10+ox,20],[13+ox,26],[17+ox,22],[21+ox,27],[26+ox,22]];zP(g,W,s?Z.c3||'#2a1430':d);
+   if(s)for(const[x,y]of[[14,4+up],[8,8+up],[3,16+up*.6]])zLine(g,[[28,14],[x+ox,y]],1.2,c)}}
+ if(h==='wasp'){const a=fr?1.05:.45;for(let k=0;k<2;k++){g.save();g.translate(28,14+k*2);g.rotate(a-k*.4);gE(g,-10,0,11,3.6,k?'#bfe4ff':'#e8f8ff');zLine(g,[[-1,0],[-18,0]],.8,'#8ab8d8');g.restore()}
+  g.save();g.translate(24,32);g.rotate(.55);gE(g,0,0,7,4.5,c);for(let k=0;k<3;k++)gR(g,-4+k*3.2,-5,1.6,10,'#1a1408');g.restore();zP(g,[[19,35],[13,40],[20,37]],'#1a1408')}
+ if(h==='beetle'){gE(g,28,20,8.5,11,d);gE(g,26,17,3,6,Z.c4||'#7a8ad0');gR(g,28,10,1,20,'#10141e')}
+ if(h==='wolf'){g.save();g.translate(26,27);g.rotate(fr?-.9:-.6);gE(g,-7,0,8,3.6,c);gE(g,-13,0,3,2.6,b||'#e8e8ee');g.restore()}
+ if(h==='cat')zLine(g,[[27,27],[17,26],[12,20],[13,13],[16,11]],2.6,c);
+ if(h==='ox'){zLine(g,[[26,26],[19,30],[17,35]],1.6,c);gE(g,17,36,2,2.6,d)}
+ // perna de trás (pé de fera: joelho pra frente, calcanhar pra trás)
+ const sk=fr?2:0;
+ zLimb(g,[[29,29],[25+sk,36],[23,41],[27,45]],[7,5,4],bug?legC:d);if(!bug)zLine(g,[[29,29],[25.5+sk,35]],8,pant);
+ // braço de trás
+ const BA=fr?[[27,15],[20,18],[17,11]]:[[27,15],[21,22],[24,28]];zLimb(g,BA,[6,5],bug?legC:d);if(bug)for(let k=1;k<3;k++)gD(g,BA[k][0],BA[k][1],2.2,Z.c3||'#1a1408');else zClaw(g,BA[2][0],BA[2][1],fr?-1:1,'#e8e0d0');
+ // tronco: peito largo e cintura fina
+ const T=[[25,13],[41,11],[41,19],[38,29],[27,29],[26,21]];zP(g,T,c);
+ if(b&&h!=='ox')zP(g,[[34,13],[41,12],[40,20],[37,28],[33,28],[32,20]],b);
+ if(h==='wasp')for(let k=0;k<3;k++)zP(g,[[26,16+k*5],[40,15+k*5],[40,17+k*5],[26,18+k*5]],'#1a1408');
+ if(h==='beetle'){gR(g,32,14,1,14,'#10141e');gR(g,28,19,12,1,'#10141e');gR(g,28,24,11,1,'#10141e')}
+ else if(h!=='wasp'){gR(g,34,21,5,1,d);gR(g,34,24,4,1,d);gR(g,31,16,1,4,d)}
+ if(Z.spot)for(const[x,y]of[[28,16],[30,22],[36,18],[38,24],[27,25],[33,27],[24,35],[38,33],[20,21]])gR(g,x,y,2,1.5,Z.c2);
+ if(h==='ox')for(let k=0;k<6;k++)gD(g,30+k*2.2,14+(k%2)*2,2.4,d);
+ // cinto
+ if(!bug){zP(g,[[26,27],[39,26.5],[38.5,30],[27,30]],'#3a2414');gR(g,32,27,3,3,'#e0b040')}
+ // perna da frente
+ zLimb(g,[[35,29],[40-sk,35],[37,41],[42,45]],[7,5,4],legC);if(!bug){zLine(g,[[35,29],[39.5-sk,34.5]],8.4,pant);zP(g,[[36,36],[38,38.5],[40,36.5],[42,38.5],[43,35]],pant)}
+ if(h==='bird'||h==='bat'||h==='wolf'||h==='cat')zClaw(g,42,44,1,h==='bird'?'#2a2010':'#e8e0d0');if(h==='ox'){gR(g,40,43,4,2,'#2a2428');gR(g,25,43,4,2,'#2a2428')}
+ // cabeça
+ ZH_[h](g,Z,fr);
+ // braço da frente: em guarda ou no golpe
+ const FA=fr?[[38,15],[47,15],[57,13]]:[[38,15],[44,22],[50,19]];zLimb(g,FA,[6.4,5.4],bug?legC:c);
+ if(h==='wasp'&&fr)zP(g,[[56,11],[63,13],[56,15]],'#1a1408');
+ else if(bug){gD(g,FA[2][0],FA[2][1],2.6,Z.c3||'#1a1408');gD(g,FA[1][0],FA[1][1],2.4,Z.c3||'#1a1408')}
+ else{gD(g,FA[2][0],FA[2][1],3,h==='ox'?d:c);zClaw(g,FA[2][0]+1.5,FA[2][1]-1.5,1);if(Z.spot)gR(g,44,17,2,1.5,Z.c2)}
+ if(h==='bird'){gR(g,FA[1][0]-2,FA[1][1]-2,4,2,d)}}
+
+/* feras inteiras */
+const ZF={
+ hyb:zHyb,
+ // canídeo grande (lobo guardião, raposa): juba, rabo cheio, focinho comprido
+ can(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2,b=Z.c4||c;
+  g.save();g.translate(13,24);g.rotate(fr?-.7:-.45);gE(g,-6,0,8,4,c);gE(g,-12,0,3.4,3,Z.c3||b);g.restore();
+  zLimb(g,[[18,30],[15+(fr?2:0),37],[17,44]],[6,4],d);zLimb(g,[[41,30],[44-(fr?2:0),37],[43,44]],[6,4],d);
+  gE(g,29,27,16,8,c);gE(g,30,32,12,3.4,b);zP(g,[[38,16],[44,13],[50,20],[46,34],[36,32]],d);
+  zLimb(g,[[23,30],[20,37],[23,44]],[6,4],c);zLimb(g,[[44,29],[47,37],[46,44]],[6,4],c);zClaw(g,47,43,1);zClaw(g,25,43,1);
+  gE(g,48,18,7,6,c);zP(g,[[42,14],[43,5],[47,12]],c);zP(g,[[47,12],[51,4],[53,13]],c);gR(g,44,9,1,3,'#d08080');gR(g,50,8,1,3,'#d08080');
+  if(fr){zP(g,[[51,15],[63,16],[62,19],[52,20]],c);zP(g,[[52,22],[61,23],[59,26],[52,25]],c);gR(g,53,20,8,2,'#7a1a1a');for(let k=0;k<4;k++){gR(g,54+k*2,20,1,1,'#fff');gR(g,54+k*2,22,1,1,'#fff')}}
+  else{zP(g,[[51,15],[63,17],[62,21],[52,23]],c);gR(g,53,21,8,1,'#2a1a1a')}gR(g,61,16,2,2,'#111');zMad(g,49,15,Z.c3&&Z.f==='can'?'#7fd0ff':'#ffd23a')},
+ fox(g,Z,fr){for(let k=0;k<9;k++){const an=-1.05-k*.17+(fr?.08:0)*(k%2?1:-1);const L=16+(k%3)*2;g.save();g.translate(14,26);g.rotate(an);gE(g,L/2,0,L/2+1,3.6,k%2?Z.c:Z.c2);gE(g,L+1,0,3.2,2.6,'#fff8e8');g.restore()}
+  ZF.can(g,{c:Z.c,c2:Z.c2,c4:'#fff2d8',c3:'#fff8e8'},fr);for(let k=0;k<3;k++)gR(g,45+k*3,12-k,1,2,'#b0301a')},
+ // dentes-de-sabre: ombro enorme, rabo curto, presa de faca
+ cat(g,Z,fr){const c=Z.c,d=Z.c2,b=Z.c4||'#f6e6c8';zLine(g,[[13,24],[8,22],[7,18]],3.4,c);
+  zLimb(g,[[17,29],[14+(fr?3:0),36],[16,44]],[8,5],d);zLimb(g,[[40,29],[45-(fr?3:0),37],[44,44]],[8,6],d);
+  gE(g,27,27,15,8,c);gE(g,40,24,10,10,c);gE(g,31,32,12,3,b);
+  for(const[x,y,l]of[[18,21,8],[23,20,9],[28,20,9],[33,19,8],[38,16,7],[14,24,6]])zLine(g,[[x,y],[x-1.5,y+l*.5],[x,y+l]],2,d);
+  zLimb(g,[[22,30],[19,37],[22,44]],[8,5],c);zLimb(g,[[45,28],[49,36],[49,44]],[9,6],c);zClaw(g,51,43,1);zClaw(g,24,43,1);
+  gE(g,51,22,8,7,c);gD(g,46,15.5,2.4,c);gD(g,52,14.5,2.4,c);gE(g,56,25,4.6,3.4,b);gR(g,58,22,2,1.5,'#d0607a');
+  if(fr){gR(g,52,27,7,3,'#7a1a1a')}zP(g,[[53,26],[55.5,26],[55,37],[54,37]],'#fffaf0');zP(g,[[57,26],[59,26],[58.6,35],[57.6,35]],'#fffaf0');
+  zMad(g,52,19,'#ffc23a');for(const[x,y]of[[49,17],[47,20]])gR(g,x,y,2,1,d)},
+ // mamute: pelo comprido caindo, presa curvada
+ mam(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2,h_=Z.c3||'#4a3020';zLeg(g,16,30,13,7,h_,a);zLeg(g,38,30,13,7,h_,-a);
+  gE(g,27,23,19,14,c);gE(g,33,11,9,6,c);for(let k=0;k<12;k++)zLine(g,[[10+k*3.3,28+(k%3)],[9.5+k*3.3,36+(k%2)*2]],2.2,h_);
+  zLeg(g,21,31,13,7,c,-a);zLeg(g,43,31,13,7,c,a);gE(g,46,19,9,10,c);gE(g,41,17,3.4,5,h_);
+  zLine(g,[[51,24],[56,33],[54,42],[57,44]],4.4,c);zLine(g,[[50,26],[60,34],[63,26],[60,22]],2.6,d);zLine(g,[[48,27],[55,36],[58,32]],2,d);
+  zMad(g,48,16,'#ffb03a');for(let k=0;k<6;k++)gR(g,30+k*4,8+(k%2),2,3,h_)},
+ // terópode: cabeçorra, dentes, braço curto com garra, rabo de contrapeso
+ dino(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2,b=Z.c4||'#e8d8b0';if(Z.sail){zP(g,[[15,23],[19,6],[24,2],[29,1.5],[34,4],[39,12],[40,21]],d);for(let k=0;k<5;k++)zLine(g,[[19+k*4.5,21],[20+k*4.5,6+Math.abs(k-2)*2]],1,'#7a2a10')}
+  zP(g,[[17,24],[1,29],[2,32],[19,32]],c);zLimb(g,[[26,29],[22+(fr?3:0),36],[25,44]],[7,5],Z.c3||d);gE(g,28,25,13,9,c);gE(g,30,30,10,3.4,b);
+  zLimb(g,[[32,29],[36-(fr?3:0),36],[34,44]],[8,5],c);zClaw(g,36,43,1);zClaw(g,27,43,1);
+  zP(g,[[34,19],[43,11],[48,17],[40,27]],c);gE(g,51,12,9,6,c);
+  if(fr){zP(g,[[46,14],[62,13],[61,17],[47,18]],c);zP(g,[[47,19],[59,22],[57,25],[47,22]],c);gR(g,48,17,12,3,'#7a1a1a');for(let k=0;k<5;k++){gR(g,49+k*2.4,17,1,1.5,'#fff');gR(g,49+k*2.4,20,1,1.5,'#fff')}}
+  else{zP(g,[[46,15],[62,14],[61,19],[47,20]],c);gR(g,48,17,12,1,'#2a1a1a');for(let k=0;k<5;k++)gR(g,49+k*2.4,18,1,1.4,'#fff')}
+  zMad(g,51,9,'#ffd23a');zLimb(g,[[41,23],[45,26],[47,24]],[2.4,2],c);for(const[x,y]of[[20,20],[24,19],[28,19],[32,20]])gR(g,x,y,2,1,d)},
+ tri(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;zP(g,[[13,25],[2,30],[13,30]],c);zLeg(g,18,30,12,6,Z.c3||'#6a5a3a',a);zLeg(g,36,30,12,6,Z.c3||'#6a5a3a',-a);gE(g,27,26,15,9,c);
+  for(let k=0;k<5;k++)gR(g,16+k*5,20+(k%2),3,2,Z.c3||'#6a5a3a');zLeg(g,22,30,12,6,c,-a);zLeg(g,40,30,12,6,c,a);
+  zP(g,[[40,30],[38,16],[42,9],[47,8],[50,14],[48,28]],d);for(let k=0;k<5;k++)gD(g,39+k*2.4,10.5-(k%2),1.3,'#f2ead8');
+  gE(g,51,25,8,6,c);zP(g,[[50,20],[63,11],[53,23]],'#f2ead8');zP(g,[[46,18],[58,6],[49,20]],'#f2ead8');zP(g,[[56,27],[63,25],[57,30]],'#f2ead8');zMad(g,50,22,'#ffd23a')},
+ bra(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;zLine(g,[[13,30],[6,34],[1,33]],3.6,c);zLeg(g,18,32,12,6,d,a);zLeg(g,34,32,12,6,d,-a);gE(g,26,29,15,9,c);
+  for(let k=0;k<6;k++)gD(g,17+k*4,24+(k%2),1.4,d);zLeg(g,22,32,12,6,c,-a);zLeg(g,39,31,13,6,c,a);
+  zLine(g,[[36,27],[44,14],[49,6],[51,4]],5.4,c);gE(g,53,5,6,3.6,c);gR(g,56,7,6,1,'#2a1a1a');zMad(g,53,2.4,'#ffd23a')},
+ pachy(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2;zP(g,[[18,28],[2,24],[3,27],[20,32]],c);zLimb(g,[[26,31],[22+(fr?3:0),37],[25,44]],[6,4],d);gE(g,30,27,11,8,c);
+  zLimb(g,[[31,31],[35-(fr?3:0),37],[33,44]],[7,4],c);zClaw(g,35,43,1);zLine(g,[[36,24],[42,18]],5,c);gE(g,48,18,8,7,c);gE(g,47,12,7.5,5.6,d);
+  for(let k=0;k<5;k++)gD(g,41+k*3,9+(k%2)*1.5,1.4,'#fff');gR(g,53,21,3,1,'#2a1a1a');zMad(g,51,16,'#ffd23a');for(let k=0;k<3;k++)gR(g,22+k*5,21,2,2,d)},
+ ptera(g,Z,fr){const c=Z.c,d=Z.c2;if(fr)zP(g,[[6,6],[16,10],[30,21],[46,10],[58,4],[44,22],[34,27],[22,27]],c);else zP(g,[[2,33],[16,28],[30,22],[46,28],[62,33],[44,30],[34,30],[22,30]],c);
+  zLine(g,fr?[[30,21],[16,10],[6,6]]:[[30,23],[16,28],[2,33]],1.4,d);zLine(g,fr?[[34,21],[46,10],[58,4]]:[[34,23],[46,28],[62,33]],1.4,d);
+  gE(g,31,25,8,5,c);zP(g,[[35,20],[61,23],[35,26]],'#e0c060');gR(g,40,24,18,1,'#8a6a20');zP(g,[[31,21],[16,12],[33,18]],d);zMad(g,36,20,'#ffd23a');zClaw(g,28,30,1)},
+ // cobra gigante: escama em losango, boca aberta e presa
+ snake(g,Z,fr){const c=Z.c,d=Z.c2,b=Z.c4||'#e8d8a0';g.lineCap='round';g.strokeStyle=c;g.lineWidth=9;g.beginPath();g.moveTo(3,42);g.bezierCurveTo(14,30+(fr?4:0),24,48,35,40);g.bezierCurveTo(46,32,40,22,46,15);g.stroke();
+  g.strokeStyle=b;g.lineWidth=2.4;g.beginPath();g.moveTo(5,45);g.bezierCurveTo(16,35,24,50,36,44);g.stroke();
+  for(let k=0;k<12;k++){const t=(k+.5)/12;const[x,y]=k<6?zBez([[3,42],[14,30+(fr?4:0)],[24,48],[35,40]],t*2):zBez([[35,40],[46,32],[40,22],[46,15]],t*2-1);zP(g,[[x,y-2.2],[x+1.8,y-.2],[x,y+1.8],[x-1.8,y-.2]],d)}
+  if(Z.hood){gE(g,46,17,8,10,c);gE(g,46,18,4,6,b);for(const[x,y]of[[43,13],[49,13]])gD(g,x,y,1.4,d)}
+  gE(g,50,11,7,4.6,c);
+  if(fr){zP(g,[[52,9],[62,6],[61,9],[54,11]],c);zP(g,[[53,13],[61,16],[59,18],[52,15]],c);gR(g,54,11,7,3,'#8a1a2a');gR(g,56,10,1,3,'#fff');gR(g,59,10,1,3,'#fff');zLine(g,[[58,13],[63,14.5]],1,'#e04040')}
+  else{zP(g,[[52,9],[61,10],[60,14],[52,14]],c);gR(g,54,13,6,1,'#2a1a1a');zLine(g,[[60,13],[63,15],[62,16]],1,'#e04040')}zMad(g,51,8,'#ffe040')},
+ // aranha ancestral: barrigão com marca, oito patas dobradas
+ spider(g,Z,fr){const c=Z.c,d=Z.c2,e=Z.c3||'#1a1020';const L=(k,far)=>{const sd=k<2?-1:1,j=k%2,w=(fr?(k%2?2:-2):0)*(far?-1:1);const ox=far?-3:0;
+   return sd<0?[[36+ox,30],[28-j*8+ox+w,14+j*3],[22-j*10+ox+w,44]]:[[40+ox,30],[48+j*6+ox-w,13+j*4],[52+j*8+ox-w,44]]};
+  for(let k=0;k<4;k++)zLimb(g,L(k,1),[2.6,2],e);gE(g,19,25,11,9.5,c);zP(g,[[20,17],[24,23],[20,29],[16,23]],d);gD(g,13,19,2,'#5a3a6a');gD(g,26,31,1.6,'#5a3a6a');
+  for(let k=0;k<5;k++)gR(g,10+k*4,32-(k%2),2,1,'#5a3a6a');gE(g,39,30,8,6,c);for(let k=0;k<4;k++)zLimb(g,L(k,0),[3,2.2],Z.c4||'#6a5078');
+  for(const[x,y]of[[43,27],[45,26],[44,29],[46,28.5]])gR(g,x,y,1.5,1.5,'#ff3050');zP(g,[[46,32],[49,38],[45,35]],'#f2e6d0');zP(g,[[43,33],[44,39],[42,35]],'#f2e6d0')},
+ // serpente de oito cabeças: corpo grosso e oito pescoços com olho de ouro
+ oro(g,Z,fr){const c=Z.c,d=Z.c2;gE(g,30,38,24,8,c);gE(g,30,42,20,3.4,d);for(let k=0;k<8;k++){const bx=12+k*4.4,tx=6+k*7.4+(fr&&k%2?2:0),ty=6+(k%3)*4+(k%2?3:0);
+   zLine(g,[[bx,36],[bx+(tx-bx)*.3,24],[tx,ty+3]],3.8,k%2?c:Z.c3||'#3a2256');gE(g,tx+1.5,ty+2,4.2,3,k%2?c:Z.c3||'#3a2256');gR(g,tx+1,ty+.6,2,1.4,'#ffe066');gR(g,tx+4,ty+3,2,1,'#fff')}
+  for(let k=0;k<6;k++)zP(g,[[14+k*6,33],[16+k*6,30],[18+k*6,33]],d)},
+ // fênix: corpo de chama azul, asa aberta, cauda dourada
+ bird(g,Z,fr){const c=Z.c,d=Z.c2,e=Z.c3;
+  for(let k=0;k<6;k++)zP(g,[[20,28],[1+k*1.5,31+k*2.6+(fr?2:-1)*(k%2)],[6+k*2,29+k*2]],k%2?d:e);
+  const W=fr?[[24,22],[10,4],[16,6],[14,1],[22,5],[24,0.6],[30,6],[36,20]]:[[24,24],[6,34],[12,33],[8,40],[18,36],[20,42],[28,34],[36,26]];zP(g,W,c);
+  for(let k=0;k<4;k++){const p=W[1+k];zP(g,[[p[0],p[1]],[p[0]+(fr?-2:-3),p[1]+(fr?-1:3)],[p[0]+2,p[1]+1]],k%2?e:'#e0fbff')}
+  gE(g,30,26,11,7,c);gE(g,32,29,8,4,e);zP(g,[[38,22],[42,16],[46,18],[42,27]],c);gE(g,46,15,5.4,5,c);
+  for(let k=0;k<4;k++)zP(g,[[41+k*2,12],[38+k*2.6,3+(k%2)*2],[44+k*2,12]],k%2?e:d);zP(g,[[50,13],[57,15],[51,18]],d);zMad(g,46,12.5,'#ffffff');
+  zLine(g,[[29,32],[28,40],[31,44]],2,d);zLine(g,[[34,32],[35,40],[38,44]],2,d);zClaw(g,31,43,1,d);zClaw(g,38,43,1,d);
+  for(let k=0;k<W.length-1;k++){const[x,y]=W[k];zP(g,[[x-2,y+1],[x-1+(k%2),y-5-(k%3)],[x+2,y+1]],k%2?e:'#e8fcff')}
+  for(let k=0;k<3;k++)zLine(g,[[20,30],[10-k*2,36+k*3+(fr?-2:2)],[3,40+k*2-(fr?3:0)]],1.6,d);
+  if(!fr){zP(g,[[28,18],[34,5],[40,10],[36,22]],c);gR(g,33,9,2,8,e)}},
+ // dragão azul: corpo de serpente, juba, chifre, bigode e pata com garra
+ dragon(g,Z,fr){const c=Z.c,d=Z.c2,ph=fr?1:0;g.lineCap='round';g.strokeStyle=c;g.lineWidth=8;g.beginPath();g.moveTo(2,26+ph*3);g.bezierCurveTo(12,11,20,42-ph*3,32,27);g.bezierCurveTo(40,16,44,26,50,18);g.stroke();
+  g.strokeStyle=d;g.lineWidth=2.6;g.beginPath();g.moveTo(3,30+ph*3);g.bezierCurveTo(13,15,21,45-ph*3,32,31);g.bezierCurveTo(40,20,44,30,50,22);g.stroke();
+  for(let k=0;k<9;k++){const t=(k+.5)/9;const[x,y]=k<5?zBez([[2,26+ph*3],[12,11],[20,42-ph*3],[32,27]],t*1.8):zBez([[32,27],[40,16],[44,26],[50,18]],t*2.25-1.25);zP(g,[[x-2.2,y-2],[x-.5,y-8],[x+2,y-2.4]],Z.c3)}
+  zLimb(g,[[16,26],[14,34],[17,36]],[3,2.4],c);zLimb(g,[[38,24],[41,31],[44,30]],[3,2.4],c);zClaw(g,17,36,1,'#fff2c0');zClaw(g,44,30,1,'#fff2c0');
+  gE(g,54,16,7,5.5,c);if(fr){zP(g,[[56,14],[64,14],[63,17],[57,18]],c);zP(g,[[56,20],[63,22],[61,24],[55,22]],c);gR(g,57,18,6,2,'#7a1a1a')}else zP(g,[[56,16],[64,17],[63,21],[55,22]],c);
+  zP(g,[[50,11],[44,1.2],[52,9]],Z.c3);zP(g,[[54,11],[55,1],[57,11]],Z.c3);zMad(g,55,13,'#ff3030');
+  zLine(g,[[61,20],[64,28],[60,33]],1.2,'#fff2c0');zLine(g,[[58,21],[57,29],[53,33]],1.2,'#fff2c0');for(let k=0;k<4;k++)gD(g,48-k*2,10+k*2,2.2,Z.c3)},
+ // Grande Buda: gigante dourado, auréola, mão aberta
+ giant(g,Z,fr){const c=Z.c,d=Z.c2,e=Z.c3;g.strokeStyle=e;g.lineWidth=2.4;g.beginPath();g.arc(32,13,13,0,7);g.stroke();
+  zP(g,[[14,45],[18,26],[25,21],[39,21],[46,26],[50,45]],c);zP(g,[[18,26],[25,21],[36,22],[24,45],[14,45]],d);gR(g,22,38,24,2,d);
+  gE(g,32,14,7.5,8,c);for(let k=0;k<12;k++)gD(g,25.5+(k%6)*2.6,6.5+Math.floor(k/6)*2.4,1.5,'#2a3a7a');gD(g,32,4.5,2,'#2a3a7a');
+  gR(g,24,15,2,6,c);gR(g,38,15,2,6,c);gR(g,28,14,3,1,'#5a3a08');gR(g,33,14,3,1,'#5a3a08');gD(g,32,11,1,'#e04040');gR(g,30,19,4,1,'#9a5a10');
+  if(fr){zLimb(g,[[44,26],[52,24],[60,18]],[6,5],c);zP(g,[[56,9],[63,12],[63,22],[56,23]],c);for(let k=0;k<4;k++)gR(g,57+k*1.6,9-k*.2,1,3,d)}
+  else{zLimb(g,[[44,26],[50,32],[50,22]],[6,5],c);zP(g,[[47,14],[53,14],[54,24],[47,24]],c)}
+  zLimb(g,[[20,26],[14,34],[24,37]],[6,5],c)},
+ // deus do sol: cabelo de nuvem branca, sorriso enorme, faixa vermelha e o vapor no pescoço
+ sun(g,Z,fr){const sk='#f4cca6',w_='#ffffff';
+  for(let k=0;k<13;k++){const a=-3.3+k*.29;const r=10.5+(k%2)*2;gD(g,32+Math.cos(a)*r*1.05+(fr?1:-1)*(k%2),15+Math.sin(a)*r*.95,3.6+(k%3)*.7,w_)}
+  for(let k=0;k<9;k++){const a=-2.9+k*.27,x=32+Math.cos(a)*13,y=14+Math.sin(a)*12;zP(g,[[x-2.4,y+1],[x+Math.cos(a)*5+(fr?1.5:-1.5),Math.max(.6,y+Math.sin(a)*5)],[x+2.4,y+1]],w_)}
+  gE(g,32,15,7.6,7,sk);zP(g,[[25,9],[32,6],[39,9],[38,11],[26,11]],w_);
+  for(const x of[27,34]){gR(g,x,11,3,3,'#d02020');gR(g,x+1,12,1,1,'#111')}gR(g,26,10,5,1,'#e8b090');gR(g,33,10,5,1,'#e8b090');
+  for(let k=0;k<6;k++){const a=-2.8+k*.42;zLine(g,[[32+Math.cos(a)*9,13+Math.sin(a)*9],[32+Math.cos(a+.25)*12,13+Math.sin(a+.25)*11]],1,'#cfd8e6')}
+  zP(g,[[25,17],[39,17],[37,22],[27,22]],'#5a1414');gR(g,26,17,12,2,'#fff');gR(g,28,20,8,1.4,'#e85a6a');
+  for(let k=0;k<9;k++)gD(g,20+k*3,25+(k%2)*1.6,3.4,'#e6ecf4');
+  zP(g,[[22,25],[42,25],[41,37],[23,37]],w_);zP(g,[[30,25],[34,25],[33,34],[31,34]],sk);gR(g,22,35,20,3,'#c82828');zP(g,[[38,36],[43,41],[40,42]],'#c82828');
+  zLimb(g,[[27,38],[24+(fr?-2:1),42],[22,45]],[6,5],w_);zLimb(g,[[37,38],[40+(fr?2:-1),42],[42,45]],[6,5],w_);gR(g,20,44,5,1.5,'#6a4020');gR(g,40,44,5,1.5,'#6a4020');
+  if(fr){zLine(g,[[42,27],[50,22],[58,24],[63,22]],4,sk);gD(g,61,22,3.6,sk);zLine(g,[[22,27],[16,18],[13,10]],4,sk);gD(g,13,9,3,sk)}
+  else{zLine(g,[[42,27],[48,20],[50,12]],4,sk);gD(g,50,11,3,sk);zLine(g,[[22,27],[16,20],[14,12]],4,sk);gD(g,14,11,3,sk)}},
+};
+function zoSpr(id,fr){const Z=ZO[id];return artSpr('zo'+id+(fr?1:0),ZW,ZH,g=>{ZF[Z.f](g,Z,fr);zPix(g,ZW,ZH)},false)}
+// tamanho na tela: fera comum ~3 casas de largura; os grandes crescem; o homem-fera é mais alto que gente
+const zoSize=id=>{const Z=ZO[id];return Z.big||1};
 // desenha o bicho no mapa (wx,wy = onde o pé encosta)
 function drawZoan(id,wx,wy,f,now,mv,g_,X_,Y_,s_){const Z=ZO[id];if(!Z)return;const g=g_||cx;const s=s_||cam.z;let X=X_,Y=Y_;if(X==null)[X,Y]=w2s(wx,wy);
  const fr=mv?Math.floor(now/200)%2:Math.floor(now/600)%2,sz=zoSize(id),w=s*3.4*sz,h=w*ZH/ZW;const fly=Z.fly||Z.f==='dragon';const lift=fly?s*(1.2+Math.sin(now/300)*.3)*sz:0;
@@ -2060,10 +2188,12 @@ function zoAttack(g,id,AX,AY,BX,BY,s,ph,t){const Z=ZO[id];if(!Z)return;const hit
   if(ph>.15&&ph<.9){const e=Math.min(1,(ph-.15)/.3),x=MX+(BX-MX)*e,y=MY+(BY-s*.9-MY)*e;g.strokeStyle='#f0c8a0';g.lineWidth=Math.max(3,s*.45);g.lineCap='round';g.beginPath();g.moveTo(MX,MY);g.quadraticCurveTo((MX+x)/2,MY-s*1.5*(1-e),x,y);g.stroke();gD(g,x,y,Math.max(4,s*.7),'#f0c8a0')}
   for(let k=0;k<2;k++){const r=((t*1.5+k*.5)%1);g.globalAlpha=.5*(1-r);g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.arc(AX,AY-s*1.8*sz,s*(1+r*3),0,7);g.stroke()}g.globalAlpha=1}
  else if(id==='bat'){if(hit)for(let k=0;k<12;k++){const v=((t*1.6+k/12)%1);px_(g,BX+(AX-BX)*v,BY-s*.8+(AY-s-BY+s*.8)*v+Math.sin(k*2+v*6)*s*.4,Math.max(2,s*.25),'#e0304a',.9*(1-v*.3))}}
+ else if(id==='spider'){if(ph>.15&&ph<.9){const e=Math.min(1,(ph-.15)/.25);g.strokeStyle='#f4f4f8';g.lineWidth=Math.max(1,s*.1);g.globalAlpha=.85;for(let k=0;k<5;k++){g.beginPath();g.moveTo(MX,MY);g.lineTo(MX+(BX-MX)*e,MY+(BY-s*(.4+k*.3)-MY)*e);g.stroke()}
+  if(hit){for(let k=0;k<3;k++){g.beginPath();g.arc(BX,BY-s,s*(.4+k*.35),0,7);g.stroke()}}g.globalAlpha=1}}
  else if(id==='orochi'){if(hit)for(let k=0;k<4;k++){const a=k*.9+t*6;g.strokeStyle='#fff';g.globalAlpha=.8;g.lineWidth=2;g.beginPath();g.arc(BX+Math.cos(a)*s*.6,BY-s*(.6+k*.25),s*.6,a,a+1.6);g.stroke()}g.globalAlpha=1}
  // garra/dente/chifre: três riscos brancos no inimigo
  if(hit){g.strokeStyle='#ffffff';g.lineWidth=Math.max(1.5,s*.18);for(let k=0;k<3;k++){g.globalAlpha=.9;g.beginPath();g.moveTo(BX-s*.6+k*s*.35,BY-s*1.8);g.lineTo(BX-s*.2+k*s*.35,BY-s*.3);g.stroke()}g.globalAlpha=1;
-  if(['mam','dino','tri','bra','pachy','ox','giant'].includes(Z.f))for(let k=0;k<8;k++){const v=(ph-.45)/.4;px_(g,BX+(h2(k,1,2)-.5)*s*3,BY-v*s*(1+h2(k,2,3)*2),Math.max(2,s*.25),'#b08a50',1-v)}}}
+  if(Z.heavy||['mam','dino','tri','bra','pachy','giant','spider'].includes(Z.f))for(let k=0;k<8;k++){const v=(ph-.45)/.4;px_(g,BX+(h2(k,1,2)-.5)*s*3,BY-v*s*(1+h2(k,2,3)*2),Math.max(2,s*.25),'#b08a50',1-v)}}}
 function zoStats(k){const g=ZO[k];if(!g)return[];const o=[];const pc=v=>Math.round(v*100);
  o.push(`🐾 vira ${g.t} nas brigas`);if(g.pw>1)o.push(`💪 +${pc(g.pw-1)}% de força nas brigas`);if(g.sea>1)o.push(`🌊 +${pc(g.sea-1)}% contra feras e no mar`);
  if(g.fly)o.push('🪽 voa: viaja mais rápido e foge fácil de fera');if(g.dodge)o.push(`🛡️ até ${pc(g.dodge*.7)}% menos dano`);if(g.sp&&g.sp!==1)o.push(g.sp>1?`⛵ barco ${pc(g.sp-1)}% mais rápido`:`🐢 pesado: barco ${pc(1-g.sp)}% mais lento`);
@@ -3201,7 +3331,7 @@ function renderDrawer(){
   <details><summary>Mar bravo: tempestade, maremoto e feras</summary><p>As chuvas e tempestades que você vê passando no mapa são de verdade: barco que atravessa uma tempestade apanha. Em mar perigoso também tem maremoto, redemoinho e feras do mar. Algumas feras rondam sempre as mesmas águas fundas (chegue perto no mapa pra ver o nível delas); outras andam de mar em mar, deixando um rastro de espuma; e outras sobem do fundo sem aviso, em lugares sorteados que mudam a cada pouco (todo mundo vê os mesmos). No Cinturão Calmo elas são maiores e aparecem mais.</p><p>Quem não tem força pra encarar uma fera quase sempre perde. Um bom navegador às vezes consegue fugir. Quem perde <b>naufraga</b>: perde parte dos dobrões, às vezes um item, e acorda quase sem vida na praia mais perto. Fora-da-lei que dá na praia de uma base da Marinha costuma acordar no Presídio.</p></details>
   <details><summary>Cavar</summary><p>Seu pirata cava sozinho de vez em quando, ou quando você sussurra “cavar”. Quase sempre sai só terra. Às vezes saem moedas, relíquias, um mapa ou um baú pequeno. Todo dia de jogo aparecem uns <b style="color:#ff6b6b">X</b> vermelhos em algumas ilhas: quem cavar no X naquele dia tem boa chance de achar um baú de verdade.</p></details>
   <details><summary>Habilidades</summary><p>São sete: luta, espada, pontaria, navegação, sobrevivência, escavação e lábia. Vão de 0 a 10 e só sobem com a prática: brigar treina luta, atravessar tempestade treina navegação, cavar treina escavação, conversar na taverna treina lábia. O ofício dá um empurrão no começo. Chegar no 10 leva muito tempo.</p></details>
-  <details><summary>Frutas Malditas</summary><p>São ${FRUTAS.length} frutas malditas, em três famílias: <b>Logia</b> (vira um elemento), <b>Paramecia</b> (poder estranho no corpo) e <b>Zoan</b> (vira bicho). Quem come ganha um poder, mas nunca mais consegue nadar. Cada uma tem um dono só por mar e elas são raríssimas.</p><p>As Logias já funcionam de verdade: o golpe comum atravessa o corpo (menos contra Pedra Abissal e Dark-Dark), cada uma tem seu jeito (Light-Light viaja mais rápido, Thunder-Thunder não sente tempestade, Sand-Sand e Swamp-Swamp levam mais ouro, Smoke-Smoke e Gas-Gas fogem da cadeia, Forest-Forest se cura sozinha…) e o poder aparece no mapa e nas brigas. Na aba Frutas, toque em “Ver o poder” pra assistir.</p><p>As Zoans também já funcionam: nas brigas o pirata vira o bicho de verdade no mapa. As comuns (lobo, leopardo, falcão, cobra…) dão força e um jeito próprio (o falcão voa e foge de fera, a toupeira cava muito melhor, o chacal fareja ouro). As antigas (mamute, dinossauros, dentes-de-sabre) são força bruta. As míticas são as mais raras: a fênix se cura e renasce, o dragão azul voa e sopra fogo, o Grande Buda solta onda de choque, a serpente de oito cabeças não morre fácil, e o deus do sol, a mais rara de todas, estica o corpo de borracha. Toque em “Ver a transformação” na aba Frutas.</p></details>
+  <details><summary>Frutas Malditas</summary><p>São ${FRUTAS.length} frutas malditas, em três famílias: <b>Logia</b> (vira um elemento), <b>Paramecia</b> (poder estranho no corpo) e <b>Zoan</b> (vira bicho). Quem come ganha um poder, mas nunca mais consegue nadar. Cada uma tem um dono só por mar e elas são raríssimas.</p><p>As Logias já funcionam de verdade: o golpe comum atravessa o corpo (menos contra Pedra Abissal e Dark-Dark), cada uma tem seu jeito (Light-Light viaja mais rápido, Thunder-Thunder não sente tempestade, Sand-Sand e Swamp-Swamp levam mais ouro, Smoke-Smoke e Gas-Gas fogem da cadeia, Forest-Forest se cura sozinha…) e o poder aparece no mapa e nas brigas. Na aba Frutas, toque em “Ver o poder” pra assistir.</p><p>As Zoans também já funcionam: nas brigas o pirata se transforma de verdade no mapa. Bicho simples não vira bicho de quatro patas: vira homem-fera, a forma híbrida de briga, de pé e de garra (homem-lobo, homem-leopardo, homem-bisão, homem-falcão com asas, homem-besouro, homem-vespa e o vampiro). As cobras viram serpente gigante. As antigas (mamute, dinossauros, dentes-de-sabre, aranha ancestral) são força bruta. As míticas são as mais raras: a fênix se cura e renasce, o dragão azul voa e sopra fogo, o Grande Buda solta onda de choque, a serpente de oito cabeças não morre fácil, e o deus do sol, a mais rara de todas, estica o corpo de borracha. Toque em “Ver a transformação” na aba Frutas.</p></details>
   <details><summary>Tripulação, funções e harmonia</summary><p>Ter tripulação não é obrigatório. Com uma chalupa (ou 200 dobrões) você funda a sua na aba Meu pirata e convida quem quiser pela ficha da pessoa. A pessoa convidada aceita ou recusa; se não responder em uns minutos, o pirata dela decide. O seu pirata também funda e convida sozinho quando dá vontade.</p><p>Cada um entra com a função que tem, que é o ofício: lutador, espadachim, atirador, navegador, médico, cozinheiro, carpinteiro, arqueólogo, músico ou comerciante. A <b>harmonia</b> sobe quando a tripulação cobre os cinco postos (combate, navegador, médico, cozinheiro e carpinteiro) e tem gente variada. Pode ter três espadachins, mas a harmonia cai. Harmonia alta deixa a tripulação mais forte no mar; harmonia baixa faz gente ir embora.</p></details>
   <details><summary>Alianças</summary><p>Duas capitanias podem se juntar numa aliança, uma facção só com várias tripulações. Abra a ficha da outra capitania e toque em “Propor aliança”. Aliados não brigam entre si e aparecem juntos no ranking. Outras tripulações podem entrar na mesma aliança depois.</p></details>
   <details><summary>E quando eu fecho a aba?</summary><p>Com o jogo fechado seu pirata continua vivendo, mas no <b>modo calmo</b>: faz bem menos coisas, só viaja pra lugar que aguenta, não sai atrás de fruta maldita e tem um limite de níveis, ouro e fama por ausência. Quando bate no limite, sossega e espera você. Ao voltar aparece um resumo do que aconteceu, e as notícias saem no jornal com a hora em que aconteceram. Brigas com outros jogadores só acontecem com ele acordado. Depois de 36 horas sem entrar ele lança âncora e some do mapa até você voltar. Um dia de jogo dura 12 minutos.</p></details>
