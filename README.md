@@ -10,7 +10,10 @@ Jogo de navegador em português. Cada pessoa cria **um** pirata e solta num mar 
 - Tripulações têm funções (o ofício de cada um) e uma **harmonia**: quanto mais postos cobertos e mais variada a tripulação, mais forte ela fica no mar. Capitanias podem fundar, convidar e fechar **alianças** entre tripulações.
 - Os NPCs são só lojistas, gente que passa serviço e monstros marinhos (um chefão a cada 2 horas, mais as feras que rondam águas fundas).
 - São 54 frutas malditas raríssimas, com um dono só por mar.
-- Tem 5 mares e um mapa diferente em cada um.
+- O mapa é um planeta (quem sai por um lado volta pelo outro), com um globo no canto da tela. A Muralha Carmesim dá a volta de polo a polo e, com o equador, separa os quatro mares azuis, a Rota Dourada e o Novo Mundo. O Cinturão Calmo não se atravessa: a entrada é pelos canais do Monte das Correntes e o Novo Mundo fica depois da Passagem do Farol.
+- Cada ilha tem formato e cara próprios (caveira, crescente, atol, serpente, ilhas gêmeas, ilha nas nuvens, tartaruga gigante, ilha de doce, cascatas…), com marcos como árvore gigante, coliseu, pirâmide e farol. Os nomes são todos originais.
+- O mar tem vida: navios mercantes, da Marinha e piratas fazem rotas entre as ilhas, pescadores remam perto da costa e monstros sobem do fundo em lugares sorteados. O chefão aparece em pixel art (a hidra de três cabeças, por exemplo).
+- Tem 5 servidores (mares de jogo), cada um com seu próprio mapa.
 - Um dia de jogo dura 12 minutos.
 
 O site é estático (só `index.html` e `config.js`). O banco de dados e as contas ficam no **Supabase** (plano grátis) e a hospedagem fica na **Vercel** (plano grátis).
