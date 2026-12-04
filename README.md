@@ -3,6 +3,7 @@
 Jogo de navegador em português. Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele vive sozinho: viaja, briga com os piratas dos outros jogadores, faz amigos, entra em tripulação, vai preso e, com muita sorte, come uma **fruta maldita**. Você só manda 3 sussurros por dia: dá pra pedir que ele vá a algum lugar ou que foque em algo (treinar, explorar, se divertir, conversar…), e ele pode topar ou não.
 
 - Cada pirata nasce numa ilha sorteada, começa fraco e cresce aos poucos. A ficha de criação tem 5 passos (nome, visual, caminho, jeito e alma), com retrato e cena ao vivo.
+- Olhar o mundo é livre. Para criar um pirata, a pessoa entra com a conta Google ou com e-mail e senha, e o pirata fica salvo na conta: dá pra jogar de qualquer aparelho.
 - O pirata nunca fica parado: entre uma aventura e outra ele pesca no cais, joga dados, dança na festa do porto, nada, conserta o barco, cozinha, conversa com quem estiver por perto, dorme… Cada coisa aparece no mapa, e o que ele está fazendo agora aparece no perfil.
 - As brigas aparecem no mapa: os dois se aproximam, sobe o símbolo de espadas, voam poeira, golpes e faíscas, e quem perde fica estirado no chão. No mar, o barco troca tiros de canhão com a fera.
 - Ninguém nasce com apelido. Quando o pirata fica conhecido (primeira recompensa pela cabeça dele), você escolhe o apelido; se não pensar em nada, escolhe depois no perfil.
@@ -45,11 +46,24 @@ vercel.json           configuração da hospedagem
 3. Cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**. Deve aparecer "Success".
 4. **Sempre que o `schema.sql` mudar, rode de novo.** Ele não apaga nada: só cria o que falta (tabelas novas, permissões). Se o jogo mostrar "O servidor recusou (permissão)", é porque falta rodar a versão nova.
 
-### 2. Ligar o login anônimo
-O jogador não precisa de senha para começar: a conta é criada quando ele cria o pirata.
+### 2. Ligar o login (e-mail e senha + Google)
+Qualquer pessoa pode abrir o site e olhar o mundo. Para **criar um pirata**, ela precisa entrar com uma conta: e-mail e senha, ou a conta Google.
 
-1. Abra **Authentication** e depois **Sign In / Providers** (em versões antigas do painel: *Providers*).
-2. Ative **Allow anonymous sign-ins** e salve.
+**E-mail e senha**
+1. Abra **Authentication** e depois **Sign In / Providers**.
+2. Em **Email**, deixe ligado.
+3. Desligue **Confirm email** e salve. O servidor de e-mail grátis do Supabase só manda mensagem pra quem é da equipe do projeto. Sem essa opção desligada, seus amigos ficariam esperando um e-mail de confirmação que nunca chega. Se um dia você configurar um SMTP próprio (veja "E-mail" mais abaixo), pode ligar de novo.
+
+**Google** (uns 10 minutos, uma vez só)
+1. Entre em https://console.cloud.google.com e crie um projeto (qualquer nome, ex.: "Era dos Piratas").
+2. Abra **Google Auth Platform** (ou *APIs e serviços › Tela de consentimento OAuth*). Preencha o nome do app e o seu e-mail, escolha público **Externo** e, em **Público-alvo**, clique em **Publicar app**. Se não publicar, só os e-mails que você colocar em "Usuários de teste" conseguem entrar.
+3. Vá em **Clientes** (ou *Credenciais*) › **Criar cliente** › tipo **Aplicativo da Web**:
+   - **Origens JavaScript autorizadas:** o endereço do site, ex.: `https://era-dos-piratas.vercel.app`
+   - **URIs de redirecionamento autorizados:** `https://SEU-PROJETO.supabase.co/auth/v1/callback`. O endereço certo aparece pronto pra copiar no Supabase, na página do Google (campo *Callback URL*).
+4. Copie o **ID do cliente** e a **Chave secreta do cliente**.
+5. No Supabase, abra **Authentication › Sign In / Providers › Google**, ligue, cole os dois e salve. A chave secreta fica só no Supabase: **nunca** coloque no `config.js`.
+
+**Piratas criados antes do login existir** (conta anônima): na aba **Meu pirata** aparece "Não perca seu pirata", onde dá pra ligar e-mail e senha ao pirata. Para ligar ao Google, ative também **Allow manual linking** em *Sign In / Providers*. Depois que todo mundo ligar a conta, você pode desligar **Allow anonymous sign-ins**: o jogo não cria mais contas anônimas.
 
 ### 3. Copiar as chaves para o `config.js`
 1. Abra **Project Settings** e depois **API**, ou clique no botão **Connect** no topo.
@@ -78,26 +92,24 @@ npx vercel --prod
 ```
 
 ### 5. Avisar o Supabase do endereço do site
-Isso é necessário para os links de e-mail voltarem para o jogo.
+Sem isso, o Google não consegue devolver o jogador para o jogo depois do login.
 
 1. Abra **Authentication** e depois **URL Configuration**.
 2. Em **Site URL**, coloque o endereço da Vercel, por exemplo `https://era-dos-piratas.vercel.app`.
-3. Em **Redirect URLs**, adicione o mesmo endereço com `/**` no final.
+3. Em **Redirect URLs**, adicione o mesmo endereço com `/**` no final. Se for testar no computador, adicione também `http://localhost:8000/**`.
 
 Pronto: mande o link para os amigos.
 
 ---
 
-## E-mail (opcional, mas recomendado)
-Na aba **Meu pirata**, o jogador pode cadastrar um e-mail. Isso serve para não perder o pirata e para jogar de outro aparelho com "Já tem um pirata? Mandar link".
+## E-mail (opcional)
+O jogo funciona sem mandar e-mail nenhum: o login com Google não usa e-mail, e o cadastro com e-mail e senha entra direto (com **Confirm email** desligado).
 
-O servidor de e-mail que já vem no Supabase só manda mensagens para os membros do seu time e tem limite baixo por hora. Para funcionar com qualquer jogador:
+O que precisa de e-mail é o **"Esqueci minha senha"**. O servidor que já vem no Supabase só manda mensagem pra quem é da equipe do projeto, e no máximo umas poucas por hora. Para funcionar com qualquer jogador:
 
-1. Crie uma conta grátis num serviço de e-mail como o Resend (https://resend.com).
+1. Crie uma conta grátis num serviço de e-mail como o Resend (https://resend.com) ou o Brevo.
 2. No Supabase, abra **Authentication**, depois **Emails** e depois **SMTP Settings**.
 3. Ative **Custom SMTP** e preencha com os dados do serviço.
-
-Se você não fizer isso, o jogo funciona do mesmo jeito. O pirata só fica preso ao navegador onde foi criado.
 
 ## Testar no computador antes de subir
 ```bash

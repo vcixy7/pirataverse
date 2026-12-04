@@ -127,7 +127,7 @@ h3.sec{font-size:16px;margin:18px 0 8px;color:var(--gold)}
 .opt.on{border-color:var(--gold);background:#1a3358}
 .opt:disabled{opacity:.35}
 label.f{display:block;font-weight:700;margin:12px 0 6px}
-input[type=text],input[type=email]{width:100%;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+input[type=text],input[type=email],input[type=password]{width:100%;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
 .sw{display:flex;gap:6px;flex-wrap:wrap}
 .sw button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line)}
 .sw button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
@@ -188,6 +188,12 @@ summary{font-weight:800;cursor:pointer}
 .fpb{float:right;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid var(--lc);color:var(--lc);background:rgba(255,255,255,.04);margin-left:8px}
 .fpb:hover{background:rgba(255,255,255,.1)}
 .fps{margin:10px 0 4px;padding-left:4px;list-style:none;font-size:14px;line-height:1.6}
+.authb{width:min(440px,100%)}.authb h2{margin-top:0}.authb .mut{font-size:15px}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border-color:#dadce0;font-weight:800}
+.authb .gbtn{width:100%;min-height:46px;font-size:16px}.gbtn:disabled,.auf .btn:disabled{opacity:.6}
+.aud{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--mut);font-size:13px}.aud:before,.aud:after{content:'';flex:1;height:1px;background:var(--line)}
+.aut{display:flex;gap:6px;margin-bottom:10px}.aut button{flex:1;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:8px;font-weight:800;color:var(--mut)}.aut button.on{border-color:var(--gold);color:var(--gold)}
+.auf{display:grid;gap:8px}.auf .btn{min-height:46px}.aum{min-height:1.2em;font-size:14px;color:var(--gold);margin:10px 0 0}
 .lnk{background:none;border:0;padding:0;color:var(--gold);font-weight:800;text-decoration:underline}
 .habs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:8px 0}
 .habs div{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:13px;column-gap:6px}
@@ -229,7 +235,7 @@ summary{font-weight:800;cursor:pointer}
  <div class="chip"><label class="hideM" for="marSel">Você está no</label><select id="marSel" aria-label="Escolher mar"></select></div>
  <div class="chip"><span id="clock">Dia 1 · 06:00</span></div>
  <div class="sp"></div>
- <button class="chip btn" id="followBtn" hidden>Seguir <span class="hideM">meu pirata</span></button><button class="chip btn gold" id="newBtn">+ Novo <span class="hideM">pirata</span></button>
+ <button class="chip btn" id="followBtn" hidden>Seguir <span class="hideM">meu pirata</span></button><button class="chip btn" id="inBtn" hidden>Entrar</button><button class="chip btn gold" id="newBtn">+ Novo <span class="hideM">pirata</span></button>
 </header>
 <aside id="drawer">
  <nav class="tabs" id="tabs">
@@ -720,21 +726,33 @@ const store={mode:'solo',db:null,sb:null,user:null,uid:'solo',err:'',rows:new Ma
  async init(){
   if(SB_ON){try{
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-    this.sb=createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    this.sb=createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+    this.sb.auth.onAuthStateChange((ev,s)=>{const u=s?s.user:null;if(ev==='PASSWORD_RECOVERY'){this.recovery=true;this.user=u;if(this.ready)setTimeout(()=>openAuth('senha'),0);return}if(!this.ready)return;
+     if((u&&u.id)!==(this.user&&this.user.id)){const was=this.user;this.user=u;this.uid=u?u.id:this.uid;if(ev==='SIGNED_IN'&&!P&&!this.creating&&!this.leaving){this.leaving=true;location.reload()}else if(ev==='SIGNED_OUT'&&was&&!this.leaving)location.reload()}else this.user=u;dirty=true});
+    const q=new URLSearchParams(location.search),hq=new URLSearchParams(location.hash.slice(1));
+    this.authErr=q.get('error_description')||hq.get('error_description')||'';if(q.get('rec')||q.get('type')==='recovery'||hq.get('type')==='recovery')this.recovery=true;
     const {data}=await this.sb.auth.getSession();this.user=data&&data.session?data.session.user:null;this.uid=this.user?this.user.id:null;
-    this.sb.auth.onAuthStateChange((ev,s)=>{const u=s?s.user:null;if((u&&u.id)!==(this.user&&this.user.id)){this.user=u;if(ev==='SIGNED_IN'&&!P&&!this.creating)location.reload()}else this.user=u;dirty=true});
-    this.mode='sb';this.canWrite=true;return this.mode;
+    // volta do Google ou do link do e-mail: tira o código da barra de endereço
+    if(q.has('code')||q.has('rec')||q.has('error')||hq.has('access_token')||hq.has('error')){q.delete('code');q.delete('error');q.delete('error_code');q.delete('error_description');q.delete('type');q.delete('rec');const qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+(hq.has('access_token')||hq.has('error')?'':location.hash))}
+    this.ready=true;this.mode='sb';this.canWrite=true;return this.mode;
    }catch(e){console.error(e);this.err='Não deu pra conectar ao servidor do jogo. Você está jogando sozinho.';this.mode='solo';this.uid='solo';this.sb=null}}
   if(window.claude&&typeof claude.use==='function'){try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
    if(db&&user){const id=await user.id();if(id){this.db=db;this.uid=String(id);this.mode='mar';let w=null;try{w=await user.can('data.write')}catch(e){}this.canWrite=w!==false}}}catch(e){}}
   return this.mode;
  },
- // cria a conta anônima na hora de criar o pirata
- async ensureUser(){
-  if(this.mode!=='sb'||this.uid)return this.uid;
-  this.creating=true;const {data,error}=await this.sb.auth.signInAnonymously();this.creating=false;
-  if(error)throw error;this.user=data.user;this.uid=data.user.id;return this.uid;
- },
+ // conta de verdade (Google ou e-mail e senha); a anônima é só de quem criou pirata antes do login existir
+ get real(){return this.mode!=='sb'||!!(this.user&&!this.user.is_anonymous)},
+ back(){return location.origin+location.pathname},
+ async google(){const o={provider:'google',options:{redirectTo:this.back(),queryParams:{prompt:'select_account'}}};
+  const {error}=this.user&&this.user.is_anonymous&&P?await this.sb.auth.linkIdentity(o):await this.sb.auth.signInWithOAuth(o);if(error)throw error},
+ async signUp(email,password){const {data,error}=await this.sb.auth.signUp({email,password,options:{emailRedirectTo:this.back()}});if(error)throw error;
+  if(data&&data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)throw new Error('already registered');return !!(data&&data.session)},
+ async signIn(email,password){const {error}=await this.sb.auth.signInWithPassword({email,password});if(error)throw error},
+ async resetPw(email){const {error}=await this.sb.auth.resetPasswordForEmail(email,{redirectTo:this.back()+'?rec=1'});if(error)throw error},
+ async newPw(password){const {data,error}=await this.sb.auth.updateUser({password});if(error)throw error;this.recovery=false;if(data&&data.user)this.user=data.user},
+ // pirata antigo (conta anônima) passa a ter e-mail e senha
+ async linkEmail(email,password){await flush(true);const {data,error}=await this.sb.auth.updateUser({email,password},{emailRedirectTo:this.back()});if(error)throw error;
+  const r=await this.sb.auth.getUser();this.user=r.data&&r.data.user||data.user||this.user;return !this.user.is_anonymous&&!!this.user.email},
  async getMine(){
   if(this.mode==='solo'){try{return JSON.parse(localStorage.getItem('eraPiratas-solo')||'null')}catch(e){return null}}
   if(this.mode==='sb'){if(!this.uid)return null;
@@ -754,11 +772,11 @@ const store={mode:'solo',db:null,sb:null,user:null,uid:'solo',err:'',rows:new Ma
    if(ds!==this.diaSig&&(force||now-this.lastDia>60e3)){const {error}=await this.sb.from('diarios').upsert({id:this.uid,dia:(dia||[]).slice(0,90)});if(!error){this.diaSig=ds;this.lastDia=now}}
    return}
   await this.db.doc('piratas/'+this.uid).set(JSON.parse(JSON.stringify(p)))},
- async del(){
+ async del(mar){
   if(this.mode==='solo'){try{localStorage.removeItem('eraPiratas-solo')}catch(e){}return}
   if(this.mode==='sb'){await this.sb.from('diarios').delete().eq('id',this.uid);
    // o tempo real não avisa exclusões filtradas por mar: primeiro marca como aposentado, depois apaga
-   await this.sb.from('piratas').upsert({id:this.uid,mar:(P&&P.mar)||MAR,data:{gone:true}});await new Promise(r=>setTimeout(r,1500));
+   await this.sb.from('piratas').upsert({id:this.uid,mar:mar||MAR,data:{gone:true}});await new Promise(r=>setTimeout(r,1500));
    await this.sb.from('piratas').delete().eq('id',this.uid);this.sig='';return}
   await this.db.doc('piratas/'+this.uid).delete()},
  listen(cb){if(this.mode==='solo'){cb([]);return}
@@ -780,9 +798,7 @@ const store={mode:'solo',db:null,sb:null,user:null,uid:'solo',err:'',rows:new Ma
     else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED'){this.live=false;this.err='A conexão em tempo real caiu. Reconectando…';dirty=true;setTimeout(()=>{if(this.ch===ch&&mar===MAR)this.listenSb(cb)},5000)}});
   this.cb=cb;
  },
- async saveEmail(email){const {error}=await this.sb.auth.updateUser({email},{emailRedirectTo:location.origin+location.pathname});if(error)throw error},
- async loginEmail(email){const {error}=await this.sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});if(error)throw error},
- async logout(){await flush(true);await this.sb.auth.signOut();location.hash='';location.reload()},
+ async logout(){this.leaving=true;await flush(true);try{sessionStorage.removeItem('eraPiratas-criar')}catch(e){}await this.sb.auth.signOut();location.reload()},
 };
 let wDirty=false,writing=false,lastW=0;
 const persist=()=>{wDirty=true};
@@ -3370,7 +3386,7 @@ $('#dbody').addEventListener('click',e=>{
  {const x=e.target.closest('[data-evgo]');if(x){const i=I[+x.dataset.evgo];if(i){openIsle(i.id);animZoom(i.x,i.y,2.4);if(innerWidth<=760)$('#drawer').classList.remove('open')}return}}
  {const x=e.target.closest('[data-evz]');if(x){const Z=ZONES[x.dataset.evz];if(Z){animZoom((Z.x0+Z.x1)/2,(Z.y0+Z.y1)/2,Math.max(minZ*1.4,1));if(innerWidth<=760)$('#drawer').classList.remove('open')}return}}
  {const x=e.target.closest('[data-evwh]');if(x&&P){if(whLeft()<=0){toast('Acabaram os sussurros de hoje.');return}whisper('rumo',+x.dataset.evwh);toast(P.st==='mar'?`${P.n} levantou âncora!`:`${P.n} não quis ir agora.`);if(P.st==='mar')follow=true;renderDrawer();return}}
- if(e.target.closest('#emB')||e.target.closest('#lgB')){acctAction(e.target.closest('button').id);return}
+ {const ab=e.target.closest('#emB,#lgB,#ggB,#crB');if(ab){acctAction(ab.id);return}}
  if(e.target.closest('#outB')){store.logout();return}
  if(e.target.closest('#retireBtn')){confirmRetire();return}
  const ib=e.target.closest('[data-inb]');if(ib&&P){const [k,u]=ib.dataset.inb.split('|');const ix=(P.inbox||[]).findIndex(x=>x.k===k&&x.u===u);if(ix>=0){const y=ib.dataset.yes==='1';resolveInbox(ix,y,true);flush(true);toast(y?'Feito!':'Recusado.')}renderDrawer();return}
@@ -3608,7 +3624,7 @@ function amigosTab(){
  ${amRes?amRes.map(d=>{AMP.set(d.uid,AMP.get(d.uid)||d);return amCard(d.uid,amSt(d.uid)||'novo')}).join(''):''}
  ${env.length?`<h3 class="sec">Esperando resposta</h3>${env.map(r=>amCard(r.para,'enviado')).join('')}`:''}`}
 function renderDrawer(){
- if(document.activeElement&&(document.activeElement.id==='em'||document.activeElement.id==='amq'))return; // não apaga o que a pessoa está digitando
+ if(document.activeElement&&(document.activeElement.id==='em'||document.activeElement.id==='pw'||document.activeElement.id==='amq'))return; // não apaga o que a pessoa está digitando
  dirty=false;const b=$('#dbody');let h='';
  document.querySelectorAll('#tabs [data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tab&&view==null));
  const banner=store.mode==='solo'?`<div class="reply" style="font-style:normal;margin:0 0 12px">Modo solo: este jogo não está ligado a um servidor, então não aparecem outros jogadores e seu pirata fica salvo só neste navegador.${store.err?' '+esc(store.err):''}</div>`:readOnly&&!P?`<div class="reply" style="font-style:normal;margin:0 0 12px">Você está só assistindo este mar. Para jogar, peça ao dono para te convidar por e-mail como Editor.</div>`:store.err?`<div class="reply" style="font-style:normal;margin:0 0 12px">${esc(store.err)}</div>`:'';
@@ -3780,7 +3796,7 @@ function showAway(list,gm){
 function confirmRetire(){
  if(!P)return;
  modal(`<h2>Aposentar ${esc(P.n)}?</h2><p>${G(P,'Ele','Ela')} vai pendurar o sabre e viver numa rede. Some do mar e não tem volta${P.fruta?'; a fruta '+esc(FR[P.fruta.id].n)+' volta para o mar':''}. Você pode criar outro pirata depois.</p><div class="nav"><button class="btn" id="noR">Deixa quieto</button><button class="btn gold" id="yesR">Aposentar</button></div>`);
- $('#noR').onclick=closeModal;$('#yesR').onclick=async()=>{closeModal();try{await store.del()}catch(e){}P=null;updFollow();renderDrawer()};
+ $('#noR').onclick=closeModal;$('#yesR').onclick=async()=>{closeModal();const mar=P.mar;P=null;wDirty=false;updFollow();renderDrawer();for(let k=0;k<60&&writing;k++)await new Promise(r=>setTimeout(r,50));try{await store.del(mar)}catch(e){}updFollow();renderDrawer()};
 }
 async function takeOver(){if(!P)return;readOnly=false;P.sess=SESS;persist();await flush(true);toast('Agora seu pirata vive nesta aba.');renderDrawer()}
 
@@ -3788,6 +3804,7 @@ let cr;
 function openCreator(){
  const me=P;
  if(readOnly&&!P){modal(`<h2>Só assistindo</h2><p>Para jogar neste mar, peça ao dono da página para te convidar por e-mail como Editor.</p><div class="nav"><span></span><button class="btn gold" id="okc">Entendi</button></div>`);$('#okc').onclick=closeModal;return}
+ if(!me&&!store.real){openAuth('criar');return}
  if(me){modal(`<h2>Você já tem um pirata</h2><p>${esc(nm(me))} ainda está por aí, no ${esc(MARES[me.mar-1])}. Cada conta tem um pirata só. Para criar outro, aposente ${G(me,'ele','ela')} na aba Meu pirata.</p><div class="nav"><span></span><button class="btn gold" id="okc">Entendi</button></div>`);$('#okc').onclick=closeModal;return}
  const g=R()<.5?'m':'f';
  cr={step:0,n:'',ep:'',g,look:randLook(g),fac:'',tr:[],of:'',dr:'',sit:[...SIT].sort(()=>R()-.5).slice(0,2),ans:[null,null]};
@@ -3873,9 +3890,7 @@ $('#mbox').addEventListener('click',e=>{
 
 
 async function launch(){
- if(store.mode==='sb'&&!store.uid){const b=$('#cf');if(b){b.disabled=true;b.textContent='Criando conta…'}
-  try{await store.ensureUser()}catch(e){store.creating=false;console.error(e);const msg=String(e&&e.message||e);
-   toast(/anonymous/i.test(msg)?'O login anônimo está desligado no Supabase (Authentication › Sign In / Providers).':/captcha/i.test(msg)?'O Supabase está pedindo CAPTCHA: desligue em Authentication › Attack Protection.':/rate|limit/i.test(msg)?'Muitas contas criadas agora. Espere um pouco e tente de novo.':'Não deu pra criar a conta: '+msg.slice(0,120));renderCreator();return}}
+ if(store.mode==='sb'&&(!store.real||!store.uid)){closeModal();openAuth('criar');return}
  const tr=buildTraits();
  let fac=cr.fac;if(!fac)fac=pick(['cor','cor','gua','can','cac','pov']);
  const fac0=fac==='gua'||fac==='cac'?fac:fac==='pov'?'pov':(chance(.6)?fac:'pov');
@@ -3896,9 +3911,9 @@ async function launch(){
  tab='meu';view=null;renderDrawer();updFollow();follow=true;animZoom(isl.x,isl.y,14);if(amOK()){store.amListen();setTimeout(amPending,1500)}toast(`${P.n} está no mar. Agora é com ${G(P,'ele','ela')}!`);
 }
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3600)}
-function updFollow(){const mine=!!(P&&P.mar===MAR);$('#followBtn').hidden=!mine;$('#newBtn').hidden=!!P||readOnly}
+function updFollow(){const mine=!!(P&&P.mar===MAR);$('#followBtn').hidden=!mine;$('#newBtn').hidden=!!P||readOnly;$('#inBtn').hidden=!!P||store.real}
 $('#followBtn').onclick=()=>{if(!P)return;if(GL.M){glOff();fit()}follow=true;const p=posOf(P);if(p)animZoom(p.x,p.y,Math.max(cam.z,14))};
-$('#newBtn').onclick=openCreator;
+$('#newBtn').onclick=openCreator;$('#inBtn').onclick=()=>openAuth('entrar');
 $('#zIn').onclick=()=>{if(GL.M){exitGlobe();return}follow=false;zoomAt(vw/2,vh/2,cam.z*1.8)};$('#zOut').onclick=()=>{if(GL.M)return;follow=false;zoomAt(vw/2,vh/2,Math.max(cam.z/1.8,minZ*.9))};$('#zAll').onclick=()=>{follow=false;anim=null;if(GL.on&&!glBusy()){exitGlobe();return}if(GL.M)glOff();fit()};
 
 function normalize(p){
@@ -3937,24 +3952,83 @@ function onRows(rows){
  dirty=true;
 }
 
-/* ---------------- CONTA (Supabase) ---------------- */
+/* ---------------- CONTA (Supabase: Google ou e-mail e senha) ---------------- */
 let acctMsg='',acctEmail='';
+const GICON=`<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
+function authErrMsg(e){const m=String(e&&e.message||e||'');
+ if(/invalid login|invalid_credentials/i.test(m))return'E-mail ou senha errados.';
+ if(/not confirmed/i.test(m))return'Falta confirmar o e-mail: abra o link que chegou na sua caixa de entrada.';
+ if(/already|registered|exists/i.test(m))return'Esse e-mail já tem conta. Use “Entrar”.';
+ if(/password.*(least|short|characters)|weak/i.test(m))return'A senha precisa ter pelo menos 6 caracteres.';
+ if(/provider is not enabled|unsupported provider/i.test(m))return'O login com Google ainda não foi ligado no Supabase (Authentication › Sign In / Providers › Google).';
+ if(/manual linking/i.test(m))return'Pra ligar o Google a um pirata antigo, ative “Allow manual linking” no Supabase (Authentication › Sign In / Providers). Ou use e-mail e senha.';
+ if(/signups not allowed|signup.*disabled/i.test(m))return'Cadastro de contas novas está desligado no Supabase.';
+ if(/not authorized|address not authorized/i.test(m))return'O Supabase não conseguiu mandar o e-mail (o envio grátis só vai pra quem é da equipe do projeto). Veja o README.';
+ if(/rate|limit|seconds|too many/i.test(m))return'Muitas tentativas. Espere um pouco e tente de novo.';
+ if(/captcha/i.test(m))return'O Supabase está pedindo CAPTCHA: desligue em Authentication › Attack Protection.';
+ if(/fetch|network/i.test(m))return'Sem conexão com o servidor. Tente de novo.';
+ return'Não deu certo: '+m.slice(0,140)}
+const au={tab:'entrar',why:'',msg:'',busy:false,email:''};
+function openAuth(why){
+ if(store.mode!=='sb'){openCreator();return}
+ au.why=why||'entrar';au.msg='';au.busy=false;if(au.why==='criar'){au.tab=store.user&&!store.user.is_anonymous?'entrar':'nova';try{sessionStorage.setItem('eraPiratas-criar','1')}catch(e){}}else if(au.why==='senha')au.tab='senha';else au.tab='entrar';
+ renderAuth()}
+function renderAuth(){const t=au.tab;const busy=au.busy?'disabled':'';
+ if(t==='senha'){modal(`<h2>Nova senha</h2><p class="mut">Escolha a senha nova da sua conta.</p><form id="auForm" class="auf" novalidate><input type="password" id="auP" placeholder="nova senha (6 ou mais letras)" autocomplete="new-password" minlength="6" required><button class="btn gold" ${busy}>Salvar senha</button></form><p class="aum" id="auM">${esc(au.msg)}</p>`,'authb');$('#mbox').dataset.lock='1';bindAuth();return}
+ const head=au.why==='criar'?`<h2>Crie sua conta pra entrar no mar</h2><p class="mut">Olhar o mundo é livre. Pra ter um pirata, você precisa de uma conta: ele fica salvo nela e você joga de qualquer aparelho. O e-mail não aparece pra ninguém.</p>`:`<h2>Entrar</h2><p class="mut">Entre com a conta onde está o seu pirata.</p>`;
+ modal(`${head}
+ <button class="btn gbtn" id="auG" ${busy}>${GICON}<span>Continuar com Google</span></button>
+ <div class="aud"><span>ou com e-mail</span></div>
+ <div class="aut"><button data-aut="entrar" class="${t==='entrar'?'on':''}">Já tenho conta</button><button data-aut="nova" class="${t==='nova'?'on':''}">Criar conta</button></div>
+ <form id="auForm" class="auf" novalidate>
+  <input type="email" id="auE" placeholder="seu@email.com" autocomplete="email" value="${esc(au.email)}" required>
+  ${t==='esqueci'?'':`<input type="password" id="auP" placeholder="${t==='nova'?'crie uma senha (6 ou mais letras)':'senha'}" autocomplete="${t==='nova'?'new-password':'current-password'}" minlength="6" required>`}
+  <button class="btn gold" ${busy}>${t==='nova'?'Criar conta':t==='esqueci'?'Mandar link pra trocar a senha':'Entrar'}</button>
+ </form>
+ <p class="aum" id="auM">${esc(au.msg)}</p>
+ <div class="nav"><button class="lnk" id="auF">${t==='esqueci'?'Voltar':'Esqueci minha senha'}</button><button class="btn" id="auX">Só olhar o mundo</button></div>`,'authb');
+ delete $('#mbox').dataset.lock;bindAuth()}
+function bindAuth(){
+ const say=m=>{au.msg=m;const e=$('#auM');if(e)e.textContent=m};
+ const g=$('#auG');if(g)g.onclick=async()=>{au.busy=true;say('Abrindo o Google…');try{await store.google()}catch(e){console.error(e);au.busy=false;au.msg=authErrMsg(e);renderAuth()}};
+ document.querySelectorAll('[data-aut]').forEach(b=>b.onclick=()=>{au.email=($('#auE')||{}).value||au.email;au.tab=b.dataset.aut;au.msg='';renderAuth()});
+ const f=$('#auF');if(f)f.onclick=()=>{au.email=($('#auE')||{}).value||au.email;au.tab=au.tab==='esqueci'?'entrar':'esqueci';au.msg='';renderAuth()};
+ const x=$('#auX');if(x)x.onclick=()=>{try{sessionStorage.removeItem('eraPiratas-criar')}catch(e){}closeModal()};
+ $('#auForm').onsubmit=async ev=>{ev.preventDefault();if(au.busy)return;
+  const email=(($('#auE')||{}).value||'').trim(),pw=($('#auP')||{}).value||'';au.email=email;
+  if(au.tab!=='senha'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('Esse e-mail não parece certo.');return}
+  if(au.tab!=='esqueci'&&pw.length<6){say('A senha precisa ter pelo menos 6 caracteres.');return}
+  au.busy=true;say('Um instante…');
+  try{
+   if(au.tab==='entrar'){store.creating=false;await store.signIn(email,pw);say('Entrando…');setTimeout(()=>{if(!store.leaving){store.leaving=true;location.reload()}},400);return}
+   if(au.tab==='nova'){const ok=await store.signUp(email,pw);if(ok){say('Conta criada! Entrando…');setTimeout(()=>{if(!store.leaving){store.leaving=true;location.reload()}},400);return}
+    au.busy=false;au.tab='entrar';au.msg='Conta criada! Abra o link que mandamos pro seu e-mail pra confirmar e depois entre aqui.';renderAuth();return}
+   if(au.tab==='esqueci'){await store.resetPw(email);au.busy=false;say('Se esse e-mail tiver conta, chegou um link pra trocar a senha. Abra neste aparelho.');return}
+   if(au.tab==='senha'){await store.newPw(pw);au.busy=false;delete $('#mbox').dataset.lock;closeModal();toast('Senha nova salva!');dirty=true;return}
+  }catch(e){console.error(e);au.busy=false;au.msg=authErrMsg(e);renderAuth()}}}
 $('#dbody').addEventListener('input',e=>{if(e.target.id==='em')acctEmail=e.target.value;if(e.target.id==='amq')amQ=e.target.value});
-$('#dbody').addEventListener('keydown',e=>{if(e.target.id==='amq'&&e.key==='Enter'){e.preventDefault();amQ=e.target.value;e.target.blur();store.amBusca(amQ);return}if(e.target.id==='em'&&e.key==='Enter'){e.preventDefault();e.target.blur();acctAction($('#emB')?'emB':'lgB')}});
+$('#dbody').addEventListener('keydown',e=>{if(e.target.id==='amq'&&e.key==='Enter'){e.preventDefault();amQ=e.target.value;e.target.blur();store.amBusca(amQ);return}if((e.target.id==='em'||e.target.id==='pw')&&e.key==='Enter'){e.preventDefault();e.target.blur();acctAction('emB')}});
 function acctBox(){
  if(store.mode!=='sb')return'';const u=store.user;
- if(!P){if(u&&!u.is_anonymous)return'';return`<h3 class="sec">Já tem um pirata?</h3><p class="mut" style="margin-top:0;font-size:14px">Se você salvou seu pirata com e-mail, entre por aqui pra jogar neste aparelho.</p><div class="row"><input type="email" id="em" value="${esc(acctEmail)}" placeholder="seu@email.com" autocomplete="email" style="flex:1"><button class="btn" id="lgB">Mandar link</button></div>${acctMsg?`<p class="mut" style="font-size:14px">${esc(acctMsg)}</p>`:''}`}
+ if(!P){if(u&&!u.is_anonymous)return`<h3 class="sec">Conta</h3><p class="mut" style="margin-top:0;font-size:14px">Você entrou como ${esc(u.email||'jogador')}. Ainda não tem pirata nesta conta. <button class="lnk" id="crB">Criar meu pirata</button> · <button class="lnk" id="outB">Sair</button></p>`;
+  return`<h3 class="sec">Já tem um pirata?</h3><p class="mut" style="margin-top:0;font-size:14px">Entre com a sua conta (Google ou e-mail e senha) pra jogar com ele neste aparelho.</p><div class="row"><button class="btn gbtn" id="ggB">${GICON}<span>Continuar com Google</span></button><button class="btn" id="lgB">Entrar com e-mail</button></div>`}
  if(!u)return'';
- if(u.is_anonymous)return`<h3 class="sec">Não perca seu pirata</h3><p class="mut" style="margin-top:0;font-size:14px">Por enquanto ${esc(P.n)} está ${G(P,"guardado","guardada")} só neste navegador. Cadastre um e-mail pra poder jogar de outro aparelho ou depois de limpar o navegador. O e-mail não aparece pra ninguém.</p>${u.new_email?`<p class="mut" style="font-size:14px">Falta confirmar: abra o link que mandamos pra ${esc(u.new_email)}.</p>`:''}<div class="row"><input type="email" id="em" value="${esc(acctEmail)}" placeholder="seu@email.com" autocomplete="email" style="flex:1"><button class="btn" id="emB">Salvar</button></div>${acctMsg?`<p class="mut" style="font-size:14px">${esc(acctMsg)}</p>`:''}`;
- return`<h3 class="sec">Conta</h3><p class="mut" style="margin-top:0;font-size:14px">Pirata salvo no e-mail ${esc(u.email||'')}. Pode entrar de qualquer aparelho. <button class="lnk" id="outB">Sair desta conta</button></p>`;
+ if(u.is_anonymous)return`<h3 class="sec">Não perca seu pirata</h3><p class="mut" style="margin-top:0;font-size:14px">${esc(P.n)} foi ${G(P,'criado','criada')} antes do login existir e está ${G(P,"guardado","guardada")} só neste navegador. Ligue uma conta pra jogar de outro aparelho. O e-mail não aparece pra ninguém.</p>${u.new_email?`<p class="mut" style="font-size:14px">Falta confirmar: abra o link que mandamos pra ${esc(u.new_email)}.</p>`:''}
+  <div class="row"><button class="btn gbtn" id="ggB">${GICON}<span>Ligar ao Google</span></button></div>
+  <div class="row" style="margin-top:8px"><input type="email" id="em" value="${esc(acctEmail)}" placeholder="seu@email.com" autocomplete="email" style="flex:1 1 180px"><input type="password" id="pw" placeholder="senha (6+)" autocomplete="new-password" style="flex:1 1 120px"><button class="btn" id="emB">Salvar</button></div>${acctMsg?`<p class="mut" style="font-size:14px">${esc(acctMsg)}</p>`:''}`;
+ const prov=(u.app_metadata&&u.app_metadata.provider)==='google'||(u.identities||[]).some(i=>i.provider==='google')?'Google':'e-mail';
+ return`<h3 class="sec">Conta</h3><p class="mut" style="margin-top:0;font-size:14px">Pirata salvo na conta ${esc(u.email||'')} (${prov}). Pode entrar de qualquer aparelho. <button class="lnk" id="outB">Sair desta conta</button></p>`;
 }
 async function acctAction(id){
- const v=($('#em')||{}).value||acctEmail;const email=v.trim();
+ if(id==='lgB'){openAuth('entrar');return}
+ if(id==='crB'){openCreator();return}
+ if(id==='ggB'){acctMsg='Abrindo o Google…';renderDrawer();try{await flush(true);await store.google()}catch(e){console.error(e);acctMsg=authErrMsg(e);renderDrawer()}return}
+ const email=(($('#em')||{}).value||acctEmail).trim(),pw=($('#pw')||{}).value||'';
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){acctMsg='Esse e-mail não parece certo.';renderDrawer();return}
- acctMsg='Enviando…';renderDrawer();
- try{if(id==='emB'){await flush(true);await store.saveEmail(email);acctMsg='Pronto! Abra o link que mandamos pro seu e-mail pra confirmar.';const {data}=await store.sb.auth.getUser();if(data&&data.user)store.user=data.user}
-  else{await store.loginEmail(email);acctMsg='Se esse e-mail tiver um pirata, chegou um link nele. Abra neste aparelho.'}}
- catch(e){console.error(e);acctMsg=/rate|limit|seconds/i.test(e.message||'')?'Muitas tentativas. Espere um pouco e tente de novo.':/registered|exists|already/i.test(e.message||'')?'Esse e-mail já tem outra conta. Use “Já tem um pirata?” depois de aposentar este.':'Não deu certo: '+(e.message||'erro desconhecido')}
+ if(pw.length<6){acctMsg='A senha precisa ter pelo menos 6 caracteres.';renderDrawer();return}
+ acctMsg='Salvando…';renderDrawer();
+ try{const ok=await store.linkEmail(email,pw);acctMsg=ok?'':'Quase lá: abra o link que mandamos pro seu e-mail pra confirmar.';if(ok)toast('Pronto! Agora é só entrar com esse e-mail e senha em qualquer aparelho.')}
+ catch(e){console.error(e);acctMsg=authErrMsg(e)}
  renderDrawer();
 }
 
@@ -3997,6 +4071,11 @@ async function boot(){
  if(!P&&readOnly===false&&store.shared&&store.canWrite===false)readOnly=true;
  updFollow();dirty=true;renderDrawer();
  if(P&&P.mar===MAR){const p=posOf(P);if(p){follow=true;animZoom(p.x,p.y,14)}}
+ if(store.mode==='sb'){let want=false;try{want=sessionStorage.getItem('eraPiratas-criar')==='1'}catch(e){}
+  if(store.recovery&&store.user)openAuth('senha');
+  else if(store.authErr){toast('Login: '+authErrMsg(store.authErr))}
+  else if(want&&store.real&&!P&&!readOnly){try{sessionStorage.removeItem('eraPiratas-criar')}catch(e){}openCreator()}
+  if(P||store.real&&want===false)try{sessionStorage.removeItem('eraPiratas-criar')}catch(e){}}
  if(amOK()){store.amListen();amPending()}
 }
 window.__jogo={cv:{cvTry:(t,o)=>cvTry(t,o),moradores:i=>moradores(i),cvOn:(d,t)=>cvOn(d,t),CVLD},gnow:()=>gnow(),zo:{ZO,zoSpr:(i,f)=>zoSpr(i,f),drawZoan:(...a)=>drawZoan(...a),zoAura:(...a)=>zoAura(...a),zoAttack:(...a)=>zoAttack(...a)},dpr:()=>DPR,glPick:(x,y)=>glPick(x,y),camCenter:()=>({x:wrapX(cam.x+vw/2/cam.z),y:cam.y+vh/2/cam.z,z:cam.z}),ev:{now:()=>seaEvent(gnow()),at:s=>evAt(s),next:()=>nextEvent(gnow()),hour:t=>evHour(t),EVS},am:{get AM(){return AM},get AMP(){return AMP}},GL,avatar:(L,s)=>avatar(L,s),mon:{get MSPEC(){return MSPEC},monFrames:id=>monFrames(id)},get P(){return P},get OTH(){return OTH},get store(){return store},get I(){return I},look:(x,y,z)=>{anim=null;follow=false;cam.z=z;cam.x=x-vw/2/z;cam.y=y-vh/2/z},persist:()=>persist(),flush:f=>flush(f),get FER(){return FER},storms:t=>storms(t),sim:{step:()=>step(),setLive:v=>{live=v},hour:t=>hour(t),seaHour:t=>seaHour(t),cavar:t=>cavar(t),feraLuta:(t,n,l)=>feraLuta(t,n,l),naufragio:(t,w)=>naufragio(t,w),go:(to,w)=>go(to,w),crewInfo:c=>crewInfo(c),fundar:(n,c)=>fundar(n,c),tripDg:(a,b)=>tripDg(a,b),xMarks:()=>xMarks(),render:()=>renderDrawer(),surf:(t,b)=>surfNow(t,b),merchants:()=>merchants(),seaDg:(x,y)=>seaDg(x,y),zoneAt:(x,y)=>zoneAt(x,y),pathOf:(a,b)=>pathOf(a,b),seaPos:(v,t)=>seaPos(v,t),boss:()=>bossNow(),hydra:()=>hydraFrames().map(c=>c.toDataURL())},get cam(){return cam},get T(){return T},get OWN(){return OWN}}; // para testes e depuração no console
