@@ -1050,7 +1050,13 @@ const PRISON=()=>I.find(i=>i.prisao&&i.sec===3)||I.find(i=>i.prisao);
 const LENDA=()=>I.find(i=>i.lenda);
 const nm=a=>(a.n||'?')+(a.ep&&a.fk?` “${a.ep}”`:'');
 const G=(a,m,f)=>a.g==='f'?f:m;
-const need=l=>40+l*l*6;
+/* cada mar de jogo tem a sua dificuldade: inimigos mais fortes, e a experiência rende mais.
+ No último, ninguém fica pra trás: quem é mais fraco que o pirata luta quase no nível dele. */
+const MDIF=[{n:'Fácil',k:1,rw:1,d:'Pra começar com calma.'},{n:'Médio',k:1.2,rw:1.15,d:'Inimigos um pouco mais duros.'},{n:'Difícil',k:1.45,rw:1.35,d:'Cada briga pesa.'},
+ {n:'Muito difícil',k:1.75,rw:1.6,d:'Só pra quem já sabe o que está fazendo.'},{n:'Além do limite',k:2.1,rw:1.9,sc:1,d:'Os inimigos crescem junto com o pirata. Sempre tem alguém do seu tamanho ou maior.'}];
+const DIF=()=>MDIF[((P&&P.mar)||MAR||1)-1]||MDIF[0];
+const difF=lv=>{const d=DIF();return d.k*(d.sc&&P&&lv<P.lvl*.9?(8+P.lvl*.9*6)/(8+lv*6):1)};
+const need=l=>Math.round((40+l*l*6)/DIF().rw);
 const strH=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const mkS=s=>mk(strH(s));
 const isleName=id=>I[id]?I[id].n:'alto-mar';
@@ -1827,7 +1833,7 @@ function cvTry(t,o,mor){
  return c}
 const cap1=s=>s?s[0].toUpperCase()+s.slice(1):s;
 // briga com morador depois do bate-boca
-function cvBrawl(t,B){const isl=I[P.isl];const fl=clamp(isl.dg+(B.k==='guar'?2:0)+ri(-1,2),1,80);const won=power(P)*roll()>=(8+fl*6)*roll();treino(estilo(P),2);
+function cvBrawl(t,B){const isl=I[P.isl];const fl=clamp(isl.dg+(B.k==='guar'?2:0)+ri(-1,2),1,80);const won=power(P)*roll()>=(8+fl*6)*difF(fl)*roll();treino(estilo(P),2);
  const q=live?posOf(P):null;P.cb={t,k:'n',vs:null,n:B.n,w:won?1:0,x:q?q.x:isl.x,y:q?q.y:isl.y,lv:fl,g:B.k==='guar'?1:0};P.ac={k:'briga',t,d:CBD};
  const rr=relGet('m'+B.m.id,B.n);rr.lf=won?1:-1;rr.lw=isl.n;
  if(won){P.xp+=8+fl*2;P.hp=Math.max(5,P.hp-ri(5,20));if(B.k==='guar'){P.crimes+=2;P.last=t;feito(5e5+fl*fl*2e4,`derrubar ${B.full}`)}else if(OUT(P.fac))P.crimes++;diary(`Derrubou ${B.full} depois do bate-boca.`);return}
@@ -1949,6 +1955,8 @@ function bauDia(){if(!P.bau||!P.bau.length)return;const rk=id=>['rara','epica','
 
 /* ---------- morte de verdade ---------- */
 const EXECB=1e8; // recompensa a partir da qual a Marinha pode executar
+const FOSSAB=1e8; // cartaz mínimo pra ir pra segurança máxima
+const vaiFossa=a=>!!a.exec||!!a.perp||(a.bounty||0)>=FOSSAB;
 // devolve true se morreu
 // a Revive-Revive cumpre a promessa: uma volta da morte, uma vez na vida
 function reviver(t,por){if(!P.fruta||P.fruta.id!=='revive'||P.fruta.rv)return false;P.fruta.rv=1;P.hp=Math.max(P.hp,40);P.fame+=25;maestria(30);feito(2e7+P.lvl*P.lvl*1e5,'voltar da morte');
@@ -2161,7 +2169,7 @@ const tmPow=a=>a&&a.tm&&a.tm.length?1+Math.min(.35,a.tm.reduce((s,m)=>s+.04+m.a/
 const morBom=m=>mkS('mor2'+MAR+':'+m.id)()<.72;
 function moradorAto(t){const i=I[P.isl];const ms=moradores(i);if(!ms.length)return;const m=pick(ms);const S=situ(i,t);
  if(!morBom(m)){
-  if(m.k==='guar'||m.k==='cont'||m.k==='tav'){if(OUT(P.fac)&&P.bounty>0&&!corOn(P)&&chance(.4)){pub(`${m.n}, ${m.role} de ${i.n}, dedurou ${nm(P)} pra Marinha.`,1);if(power(P)*roll()<(8+(i.dg+3)*6)*roll()){arrest(t,ri(1,3)*1440)}else diary(`Os marinheiros vieram, mas ${nm(P)} escapou pelos telhados.`);return}}
+  if(m.k==='guar'||m.k==='cont'||m.k==='tav'){if(OUT(P.fac)&&P.bounty>0&&!corOn(P)&&chance(.4)){pub(`${m.n}, ${m.role} de ${i.n}, dedurou ${nm(P)} pra Marinha.`,1);if(power(P)*roll()<(8+(i.dg+3)*6)*difF(i.dg+3)*roll()){arrest(t,ri(1,3)*1440)}else diary(`Os marinheiros vieram, mas ${nm(P)} escapou pelos telhados.`);return}}
   if(chance(S.k==='crime'?.7:.4)){const g=Math.min(P.gold,Math.round(P.gold*(.05+R()*.1)));if(g>0){P.gold-=g;diary(`${m.n}, ${m.role}, bateu a carteira de ${nm(P)}: menos ${fmt(g)} dobrões.`)}}
   return}
  if(P.hp<60&&chance(.5)){P.hp=Math.min(100,P.hp+15);diary(`${m.n}, ${m.role}, deu um prato de sopa e um curativo pra ${nm(P)}. Gente boa.`);return}
@@ -3338,7 +3346,7 @@ function maoLeve(t){if(P.st!=='terra'||LAW(P.fac)||P.conv)return;const L=figsAt(
   else{const g=ri(8,30)+x.lvl*2;P.gold+=g;diary(`${nm(P)} esbarrou em ${f.n} no cais e saiu com ${fmt(g)} dobrões a mais. Nem percebeu.`)}P.crimes++;return}
  diary(`${nm(P)} tentou meter a mão no bolso de ${f.n}. Foi pego no flagra.`);figLuta(t,x,'briga')}
 function figLuta(t,x,ctx){const f=x.f,J=JEITO[f.jeito],isl=I[P.isl];
- const pp=power(P,{crew:1,pedra:false,nul:x.fr&&LG[x.fr]&&LG[x.fr].nul})*roll()*spM(P),fp=figPow(x,fogPedra(P))*roll()*(1-espWk(P));const won=pp>=fp;treino(estilo(P),3);maestria(2);lutaFx(won);espFx(won);fogFx(won);
+ const pp=power(P,{crew:1,pedra:false,nul:x.fr&&LG[x.fr]&&LG[x.fr].nul})*roll()*spM(P),fp=figPow(x,fogPedra(P))*difF(x.lvl)*roll()*(1-espWk(P));const won=pp>=fp;treino(estilo(P),3);maestria(2);lutaFx(won);espFx(won);fogFx(won);
  const q=live?posOf(P):null;P.cb={t,k:'n',vs:null,n:f.n,w:won?1:0,x:q?q.x:isl.x,y:q?q.y:isl.y,lv:x.lvl,g:f.k==='mar'?1:0,fg:f.id};P.ac={k:'briga',t,d:CBD};
  const r=relGet('f'+f.id,f.n,{k:'f'});r.lf=won?1:-1;r.lw=isl.n;
  const fl=frLine(P);if(fl&&chance(.6))diary(fl);
@@ -3742,7 +3750,7 @@ function hour(t){
  if(P.st!=='preso'&&(P.perp||P.resg)){P.perp=0;P.resg=null}
  // ninguém fica de bobeira na ilha do presídio depois de sair: um bote leva até a ilha mais perto
  if(P.st==='terra'&&I[P.isl]&&I[P.isl].prisao){const pr=I[P.isl];let nb=null,bd=1e9;for(const i of I){if(i.prisao||i.base)continue;const d=wdist(i.x,i.y,pr.x,pr.y);if(d<bd){bd=d;nb=i}}if(nb){P.isl=nb.id;P.via=null;if(!P.vis.includes(nb.id))P.vis.push(nb.id);diary(`Um bote de pescador levou ${nm(P)} ${prDo(pr)} até ${nb.n}.`)}}
- if(P.st==='preso'){if(execHora(t))return;if(P.perp&&resgHora(t))return;if(t>=P.jail){P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} cumpriu a pena e saiu ${prDo(I[P.isl])}.${b0>0?` A dívida com a lei foi paga: o cartaz caiu pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
+ if(P.st==='preso'){if(execHora(t))return;fossaCheca(t);if(P.perp&&resgHora(t))return;if(t>=P.jail){P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} cumpriu a pena e saiu ${prDo(I[P.isl])}.${b0>0?` A dívida com a lei foi paga: o cartaz caiu pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
   // fiança: quem tem ouro e não é pão-duro pode pagar e sair antes (menos quem vai ser executado)
   const fi=fianca(P)*(I[P.isl].sec===3?3:1);if(!P.exec&&!P.perp&&P.gold>=fi&&chance(.02+(10-P.tr[4])*.006)){P.gold-=fi;P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} pagou ${fmt(fi)} dobrões de fiança e saiu ${prDo(I[P.isl])}.${b0>0?` O cartaz baixou pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
   // às vezes alguém invade o presídio; na confusão dá pra fugir (não é garantido)
@@ -4076,7 +4084,7 @@ function fightNPC(t){
  if((zoOf(P)||paOf(P))&&chance(LGv(P,'fear',0))){const z=ZO[zoOf(P)],q=pick(['bandido','valentão','arruaceiro','pirata sem nome']);P.xp+=4;P.ac={k:'briga',t,d:30};maestria(1);diary(z?`Virou ${z.t} só de aviso e o ${q} de ${isl.n} saiu correndo sem nem tentar.`:`Mostrou só um pouquinho do poder da ${FR[P.fruta.id].n} e o ${q} de ${isl.n} desistiu da briga na hora.`);return}const lawHere=isl.base||(isl.npc&&isl.npc.lado==='lei');
  const vsGuard=OUT(P.fac)&&!corOn(P)&&(lawHere||EVG?chance(.75):chance(.3));
  const foe=vsGuard?pick(NPCF.gua):pick(NPCF.bad);const fl=clamp(Math.round(isl.dg+ri(-2,2)+(lawHere?2:0)),1,80);
- const fp=(8+fl*6)*roll()*(1-LGv(P,'weak',0))*(1-espWk(P)),pp=power(P)*roll()*spM(P);const won=pp>=fp;treino(estilo(P),ri(1,3));lutaFx(won);espFx(won);fogFx(won);const dodge=Math.min(.8,LGv(P,'dodge',0)+espDf(P));if(P.fruta){maestria(1);if(chance(.5)){const l=frLine(P);if(l)diary(l)}}
+ const fp=(8+fl*6)*difF(fl)*roll()*(1-LGv(P,'weak',0))*(1-espWk(P)),pp=power(P)*roll()*spM(P);const won=pp>=fp;treino(estilo(P),ri(1,3));lutaFx(won);espFx(won);fogFx(won);const dodge=Math.min(.8,LGv(P,'dodge',0)+espDf(P));if(P.fruta){maestria(1);if(chance(.5)){const l=frLine(P);if(l)diary(l)}}
  {const q=live?posOf(P):null;P.cb={t,k:'n',vs:null,n:foe,w:won?1:0,x:q?q.x:isl.x,y:q?q.y:isl.y,lv:fl,g:vsGuard?1:0};P.ac={k:'briga',t,d:CBD}}
  if(won){P.xp+=Math.round((10+fl*2)*(fl<P.lvl-4?.5:1));P.fame+=chance(.3)?1:0;P.hp=Math.max(5,P.hp-Math.round(ri(5,20)*(1-dodge*.7)));const g=ri(5,30)*(1+isl.dg/5)*LGv(P,'loot',1)|0;P.gold+=g;
   if(vsGuard){P.crimes+=2;P.last=t;if(fl>=8)feito(fl*fl*1.5e4,`enfrentar a Marinha em ${isl.n}`)}else if(OUT(P.fac)){P.crimes++;P.last=t}
@@ -4101,6 +4109,9 @@ function quebraFossa(t){const d=Math.floor(t/1440);for(let k=d;k>=d-1;k--){const
   const T=k*1440+h;if(t>=T&&t<T+60)return{t:T,n:f?`O bando de ${f.n}`:'Um bando sem bandeira'}}}return null}
 // sentença: o Tribunal decide e o jogador sempre fica sabendo. Perpétua é rara e só pra cartaz gigantesco.
 const PERPB=5e8;
+// ninguém fica na segurança máxima sem cartaz de 100 milhões (a não ser com execução marcada ou perpétua)
+function fossaCheca(t){if(P.st!=='preso'||!I[P.isl]||I[P.isl].sec!==3||vaiFossa(P))return;const to=prisaoPara(P.isl,false);if(!to||to.sec===3)return;
+ P.isl=to.id;P.jail=Math.min(P.jail||t,t+Math.round(Math.max(0,(P.jail||t)-t)*.7));diary(`A Marinha transferiu ${nm(P)} da Fossa Negra pra ${to.n}: segurança máxima é só pra cartaz de 100 milhões pra cima.`);persist();dirty=true}
 function sentenca(t){const b=P.bounty||0;P.perp=0;P.resg=null;
  if(!P.exec&&b>=PERPB&&chance(b>=2e9?.7:b>=1e9?.4:.15)){P.perp=1;P.jail=9e8}
  const k=P.exec?'exec':P.perp?'perp':'pena',d=k==='pena'?Math.max(1,Math.round((P.jail-t)/1440)):0;
@@ -4130,7 +4141,7 @@ function sentModal(){const s=P.sen;s.v=1;persist();if(P.st!=='preso')return;
 function arrest(t,dur,por){if(corOn(P)){diary(`Mostrou a carta de corso do Governo Central. Ninguém encostou n${G(P,'ele','ela')}.`);return}P.pby=cut(por||'a Marinha',40);P.pT=t;const from=P.st==='mar'&&P.via?P.via.to:P.isl;
  if(P.crew&&P.crew!==P.uid)leaveCrew('');if(P.crew===P.uid)leaveCrew('');
  P.st='preso';P.isl=PRISON().id;P.via=null;P.jail=t+dur;P.hp=Math.max(P.hp,20);P.mis=null;execMarca(t);
- P.isl=prisaoPara(from,!!P.exec||(P.bounty||0)>=1e8).id;if(I[P.isl].sec!==3)P.jail=t+Math.round(dur*.7);sentenca(t);
+ P.isl=prisaoPara(from,vaiFossa(P)).id;if(I[P.isl].sec!==3)P.jail=t+Math.round(dur*.7);sentenca(t);
 }
 function comprar(){
  const isl=I[P.isl];if(!isl.npc||isl.npc.k!=='loja')return;
@@ -4208,7 +4219,7 @@ function maremoto(t,dz){
 function feraLuta(t,n,ml,caca){if(P.casco!=null&&P.st==='mar')P.casco=Math.max(0,P.casco-ri(3,10));
  const flee=clamp(.12+hl(P,'nav')*.03+(P.of==='nav'?.2:perk('nav')?.12:0)+(P.tr[3]-5)*.03-(P.tr[0]-5)*.02+LGv(P,'flee',0)+(LGv(P,'fly',0)?.15:0),.05,.85);
  if(!caca&&ml>P.lvl+1&&chance(flee)){treino('nav',2);P.xp+=4;diary(`${umx(n)==='uma'?'Uma':'Um'} ${n} de nível ${ml} subiu do fundo do mar. ${nm(P)} fugiu a todo pano.`);return}
- const pp=power(P,{mar:1,crew:1})*roll()*spM(P),fp=(8+ml*6)*1.3*roll();treino(estilo(P)==='mira'?'mira':estilo(P),2);
+ const pp=power(P,{mar:1,crew:1})*roll()*spM(P),fp=(8+ml*6)*1.3*difF(ml)*roll();treino(estilo(P)==='mira'?'mira':estilo(P),2);
  P.cb={t,k:'f',vs:null,n,w:pp>=fp?1:0,x:0,y:0,lv:ml,g:0};
  if(P.fruta){maestria(2);if(chance(.5)){const l=frLine(P);if(l)diary(l)}}
  if(pp>=fp){const dif=Math.max(0,ml-P.lvl);const g=Math.round(ri(10,40)*(1+ml/4)*(caca?2.5+dif*.4:1));P.gold+=g;P.xp+=(15+ml*3)*(caca?2:1);P.fame+=Math.max(1,Math.round(ml/5))*(caca?3:1);P.hp=Math.max(1,P.hp-ri(5,25));P.last=t;
@@ -7287,6 +7298,7 @@ function ficha(a,full){
  <div class="row"><button class="btn" data-go="${esc(a.uid)}">Ver no mapa</button>${full&&a===P&&P.fk&&!P.ep&&!readOnly?'<button class="btn gold" data-epk="1">Escolher apelido</button>':''}${socialActs(a)}${amBtn(a)}</div></div>`;
 }
 const MARES=['Mar Fundador','Mar Carmesim','Mar Esmeralda','Mar de Prata','Mar das Tormentas'];
+
 /* ---------------- NOTÍCIAS DO MUNDO ---------------- */
 // o mar não para: fugas, prisões, roubos, naufrágios, feras… Saem do relógio compartilhado, então todo mundo lê o mesmo jornal.
 // quanto mais jogadores vivos no mar, menos espaço o jornal dá pros NPCs
@@ -7544,7 +7556,8 @@ function renderDrawer(){
   <details><summary>Lojas, serviços e monstros</summary><p>Ilhas com <b style="color:var(--green)">$</b> têm loja; ilhas com <b style="color:var(--gold)">!</b> têm quem pague por serviço (entrega, caçar bandido, achar relíquia, prender fora-da-lei, saquear a Marinha). De duas em duas horas um monstro do mar aparece perto de uma ilha e fica 75 minutos; quem bate nele leva parte do prêmio.</p></details>
   <details><summary>Comércio, mercado clandestino e trocas</summary><p>Peixe e achados só viram dinheiro vendidos no comércio. A loja tem três abas: <b>Comprar</b>, <b>Vender</b> e <b>Trocar</b> (dá uma coisa sua e leva outra; a diferença sai em dobrões). Fruta maldita quase nunca aparece em loja comum, e loja comum não compra fruta.</p><p>O <b>mercado clandestino</b> aparece raramente, numa ilha só: um mercador sozinho num canto afastado, parado no tapete roxo. Vende poucas frutas, por preços que vão de dezenas de milhares a mais de um milhão de dobrões, e compra fruta do baú por pouco mais da metade do preço. Some em um dia e meio de jogo e volta outra vez, noutra ilha, com outras frutas.</p><p>Na troca entre jogadores, cada um põe o que oferece. A troca só acontece se os dois concordarem com a mesma oferta.</p></details>
   <details><summary>Cartazes de PROCURA-SE</summary><p>O cartaz só sobe por <b>façanha</b>: derrubar alguém famoso, enfrentar a Marinha, ficar do lado do povo contra o governador, saquear palácio ou navio, fugir da cadeia. O novo valor sai no amanhecer seguinte, com o motivo. Três dias sem dar o que falar e a Marinha começa a baixar o valor.</p><p>Ninguém nasce com apelido: ele é escolhido no primeiro cartaz.</p></details>
-  <details><summary>Prisão</summary><p>Fora-da-lei pego pela Marinha vai pro presídio. Sai cumprindo a pena, pagando fiança, fugindo ou sendo resgatado, e a recompensa cai quando a dívida é paga. Quem tem cartaz acima de 100 milhões pode ser executado: a data é anunciada com 5 dias de antecedência.</p></details>
+  <details><summary>Prisão</summary><p>Fora-da-lei pego pela Marinha vai pro presídio. Sai cumprindo a pena, pagando fiança, fugindo ou sendo resgatado, e a recompensa cai quando a dívida é paga. Cada mar tem cadeias regionais. A segurança máxima, o Presídio da Fossa Negra, é só pra cartaz de 100 milhões pra cima, execução marcada ou prisão perpétua; quem estiver lá sem isso é transferido pra uma cadeia regional. Quem tem cartaz acima de 100 milhões pode ser executado: a data é anunciada com 5 dias de antecedência.</p></details>
+  <details><summary>Mares de jogo e dificuldade</summary><p>Cada mar de jogo tem a sua dificuldade, escolhida no topo da tela: Mar Fundador (fácil), Mar Carmesim (médio), Mar Esmeralda (difícil), Mar de Prata (muito difícil) e Mar das Tormentas (além do limite). Quanto mais difícil, mais fortes são figuras, feras, guardas e brigas, e menos experiência o pirata precisa pra subir de nível. No Mar das Tormentas os inimigos crescem junto com o pirata: quem é mais fraco luta quase no nível dele.</p></details>
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, fraco e com 60 dobrões. Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo e ninguém avisa. Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos; a Rota Dourada é brava; o Novo Mundo, do outro lado da Muralha Carmesim, é quase mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35 (25 pra quem sonha com ela).</p></details>
   <details><summary>Mar bravo: tempestade, maremoto e feras</summary><p>As tempestades do mapa são de verdade: barco que atravessa uma apanha. Em mar perigoso tem maremoto, redemoinho e feras: umas rondam sempre as mesmas águas, outras andam de mar em mar, outras sobem do fundo sem aviso. No Cinturão Calmo elas são maiores e mais comuns.</p><p>Quem perde pra uma fera <b>naufraga</b>: perde dobrões, às vezes um item, e acorda quase sem vida na praia mais perto, com o barco em pedaços. Fora-da-lei que dá na praia de uma base da Marinha costuma acordar preso.</p></details>
   <details><summary>Cavar</summary><p>Quase sempre sai só terra. Às vezes saem moedas, relíquias, um mapa ou um baú pequeno. Todo dia de jogo surgem uns <b style="color:#ff6b6b">X</b> vermelhos em algumas ilhas: quem cava no X naquele dia tem boa chance de achar um baú de verdade.</p></details>
@@ -7817,7 +7830,7 @@ function normalize(p){
  if(!p.sent||typeof p.sent!=='object')p.sent={};for(const k in p.sent)if(typeof p.sent[k]!=='number'||Date.now()-p.sent[k]>3600e3)delete p.sent[k];
  if(p.wv!==WV&&I.length){p.wv=WV;const ok=I.filter(i=>!i.prisao&&!i.lenda&&!i.base&&(i.z!=='ab'&&i.z!=='ba'||p.lvl>=20));
   const fica=p.isl<OLDCANON&&I[p.isl]&&!(p.st==='mar'&&p.via&&p.via.to>=OLDCANON);const dest=p.st==='mar'&&p.via&&p.via.to<OLDCANON?I[p.via.to]:null;
-  const isl=p.st==='preso'&&PRISON()?PRISON():dest||(fica?I[p.isl]:ok[Math.floor(Math.random()*ok.length)]);
+  const isl=p.st==='preso'&&PRISON()?prisaoPara(p.isl,vaiFossa(p)):dest||(fica?I[p.isl]:ok[Math.floor(Math.random()*ok.length)]);
   if(p.st==='mar')p.st='terra';p.via=null;p.isl=isl.id;p.vis=[...new Set([...(p.vis||[]).filter(v=>v<OLDCANON),isl.id])];p.mis=null;p.xd=null;p.wh=null;p.dica=null;
   p.dia.unshift({t:gnow(),txt:`O mar cresceu. Cartógrafos voltaram com mapas novos: ilhas que ninguém tinha visto, recifes, geleiras e um coração no Mar do Norte. ${p.n} está em ${isl.n}.`})}
  p.uid=store.uid;return p;
@@ -7949,7 +7962,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date
   if(store.mode==='sb'&&hidAt&&Date.now()-hidAt>60e3){store.listen(onRows);if(amOK())store.amLoad()}}});
 addEventListener('pagehide',()=>flush(true));
 addEventListener('resize',()=>{resize();clampCam()});
-const ms=$('#marSel');MARES.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=n;ms.appendChild(o)});
+const ms=$('#marSel');MARES.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=n+' · '+MDIF[i].n;o.title=MDIF[i].d;ms.appendChild(o)});
 ms.value=MAR;ms.onchange=()=>{location.hash='mar-'+ms.value};
 addEventListener('hashchange',()=>{if(amFromHash()){if(amOK())amPending();else toast('Crie seu pirata e o pedido de amizade sai na hora.');return}const m=marFromHash();if(m===MAR)return;flush(true);MAR=m;ms.value=MAR;sel=null;view=null;$('#isle').hidden=true;genWorld(MAR*1013);buildOff();fit();catchUp();updFollow();renderDrawer();if(store.mode==='sb'){OTH=new Map();store.listen(onRows)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden&&!$('#mbox').dataset.lock)closeModal()});
