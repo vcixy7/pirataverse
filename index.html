@@ -71,7 +71,7 @@ select{background:var(--pan2);border:1px solid var(--line);border-radius:8px;pad
 .btn.red{color:#ffb3ae}
 .btn:disabled{opacity:.45;cursor:default}
 .mut{color:var(--mut)}
-.figs{display:flex;flex-direction:column;gap:8px}.fig{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--fc);border-radius:10px;cursor:pointer;background:rgba(255,255,255,.02)}.fig:hover{background:rgba(255,255,255,.05)}.fig .fa{flex:none}.fig .fb{display:flex;flex-direction:column;min-width:0;flex:1}.fig .fb small{font-size:12px;color:var(--mut)}.fbn{font-weight:800;color:var(--gold,#f2c230);font-size:13px;white-space:nowrap}.fhead{display:flex;gap:14px;align-items:center;margin-bottom:8px}.rip{text-align:center;padding:10px 4px}.rip-s{font-size:54px;line-height:1}.golpes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.golpes span{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}.golpes span.on{color:var(--ink);border-color:var(--rc)}.frtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.frtags span{font-size:11.5px;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.06);color:#d9e6f5}.espL{display:flex;flex-direction:column;gap:5px;margin:7px 0 2px}.espI{border-left:3px solid var(--ec);padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.03);opacity:.7}.espI.on{opacity:1;background:rgba(255,255,255,.06)}.espI b{color:var(--ec);font-size:14px}.espI small{margin:0}[data-esf] small{opacity:.7;font-size:11px}.nika{margin-top:6px;font-weight:800;color:#fff3c4;text-shadow:0 0 8px #ffd24a}.situ{margin:10px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--sc);background:rgba(255,255,255,.03)}.situ small{color:var(--mut)}
+.figs{display:flex;flex-direction:column;gap:8px}.fig{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--fc);border-radius:10px;cursor:pointer;background:rgba(255,255,255,.02)}.fig:hover{background:rgba(255,255,255,.05)}.fig .fa{flex:none}.fig .fb{display:flex;flex-direction:column;min-width:0;flex:1}.fig .fb small{font-size:12px;color:var(--mut)}.fbn{font-weight:800;color:var(--gold,#f2c230);font-size:13px;white-space:nowrap}.fhead{display:flex;gap:14px;align-items:center;margin-bottom:8px}.rip{text-align:center;padding:10px 4px}.rip-s{font-size:54px;line-height:1}.golpes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.golpes span{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}.golpes span.on{color:var(--ink);border-color:var(--rc)}.frtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.frtags span{font-size:11.5px;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.06);color:#d9e6f5}.espL{display:flex;flex-direction:column;gap:5px;margin:7px 0 2px}.espPic{image-rendering:pixelated;display:block;max-width:100%;height:auto;margin:2px 0 3px}.espPv{margin:2px 0 4px}.espI{border-left:3px solid var(--ec);padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.03);opacity:.7}.espI.on{opacity:1;background:rgba(255,255,255,.06)}.espI b{color:var(--ec);font-size:14px}.espI small{margin:0}[data-esf] small{opacity:.7;font-size:11px}.nika{margin-top:6px;font-weight:800;color:#fff3c4;text-shadow:0 0 8px #ffd24a}.situ{margin:10px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--sc);background:rgba(255,255,255,.03)}.situ small{color:var(--mut)}
 .pcs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.pcs .pc{flex:none}.pc{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;border-radius:99px;border:1px solid var(--line);border-left:3px solid var(--pc,var(--line));background:rgba(255,255,255,.03);color:var(--ink);font:600 12px Nunito,sans-serif;cursor:pointer}.pc:hover{background:rgba(255,255,255,.08)}.pc.loja{border-color:#1fae63;padding-left:9px}.pc canvas,.pc img{border-radius:50%}.isfeed .news{font-size:13.5px;padding:7px 10px}.isfeed .news.amb{opacity:.85;border-left-color:rgba(255,255,255,.18)}
 .posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .poster{background:var(--kraft);color:#1c140a;border:3px solid #1c140a;padding:8px 8px 10px;text-align:center;box-shadow:3px 4px 0 rgba(0,0,0,.5);cursor:pointer;background-image:radial-gradient(rgba(120,80,20,.15) 1px,transparent 1.5px);background-size:7px 7px}
@@ -2013,12 +2013,9 @@ function espDawn(){if(!P)return;const own=espOwners();for(const e of [...(P.esp|
 const ESCOL={k:['#16161f','#e0405a'],d:['#2e2346','#a060ff'],f:['#dff4ff','#8fd8ff'],q:['#ffc08a','#ff7a2a'],t:['#fff6b0','#ffe14a'],a:['#d6f3ff','#3fc8ff'],v:['#d2f2a8','#7ad04a'],m:['#eeeef4','#d02838'],h:['#ffffff','#fff2b0'],r:['#eef4fa','#cfe8ff']};
 const espCor=id=>{const f=ES[id]?ES[id].fl:'';for(const c of 'kdqtfavmhr')if(f.includes(c))return ESCOL[c];return['#e6edf4','#ffffff']};
 // espadas na cintura do pirata (só de perto)
-function espHip(ids,wx,wy,f){const z=cam.z;if(z<3||!ids||!ids.length)return;const [x,y]=w2s(wx,wy);const hy=y-z*.62,bx=x-f*z*.12;
- ids.slice(0,3).forEach((id,k)=>{const e=ES[id];if(!e)return;const big=espSz(id)===2,L=z*(big?1.15:.8),a=(big?.55:.9)+k*.18,[bl,gl]=espCor(id);
-  const ex=bx-f*Math.cos(a)*L,ey=hy+Math.sin(a)*L*.35-(big?z*.55:0)+k*z*.05;
-  cx.strokeStyle='rgba(0,0,0,.45)';cx.lineWidth=Math.max(1.5,z*.16);cx.beginPath();cx.moveTo(bx,hy-(big?z*.5:0));cx.lineTo(ex,ey);cx.stroke();
-  cx.strokeStyle=e.fl.includes('k')?'#2a2a36':'#9aa6b4';cx.lineWidth=Math.max(1,z*.09);cx.beginPath();cx.moveTo(bx,hy-(big?z*.5:0));cx.lineTo(ex,ey);cx.stroke();
-  cx.fillStyle=EGR[e.g].c;cx.fillRect(Math.round(bx-z*.08),Math.round(hy-(big?z*.5:0)-z*.08),Math.max(2,z*.17|0),Math.max(2,z*.17|0))})}
+function espHip(ids,wx,wy,f){const z=cam.z;if(z<3||!ids||!ids.length)return;const [x,y]=w2s(wx,wy);const hy=y-z*.62,bx=x-f*z*.05;
+ ids.slice(0,3).forEach((id,k)=>{if(!ES[id])return;const big=espSz(id)===2,s=espSprite(id),len=s.height*z/(big?48:54);
+  if(big)espDraw(cx,id,x-f*z*.25,y-z*.95,-f*.45,-1,len);else{const a=.55+k*.22;espDraw(cx,id,bx+f*z*.12,hy-k*z*.04,-f*Math.cos(a),Math.sin(a),len)}})}
 // o golpe de espada na luta: uma, duas ou três lâminas; a grande racha o chão
 function espAttack(g,k,AX,AY,BX,BY,s,ph,t,sd){if(!k)return;const f=BX>=AX?1:-1,hx=AX+f*s*.35,hy=AY-s*.75,tx=BX,ty=BY-s*.75;
  const seg=(a,b)=>clamp((ph-a)/(b-a),0,1),n=k.big?1:k.n;
@@ -2026,8 +2023,7 @@ function espAttack(g,k,AX,AY,BX,BY,s,ph,t,sd){if(!k)return;const f=BX>=AX?1:-1,h
   // lâmina na mão (ou na boca, a terceira): levanta, desce no corte
   const w=seg(0,.32),st=seg(.32,.5),bk=seg(.75,1),ang=mouth?0:(-1.9+w*.5)+st*2.6-bk*1.2+j*.45,L=s*(k.big?1.5:.95)*(mouth?.7:1);
   const ox=mouth?AX+f*s*.15:hx,oy=mouth?AY-s*1.12:hy+off*.4;const ex=ox+f*Math.cos(ang)*L,ey=oy+Math.sin(ang)*L;
-  g.lineCap='round';g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=Math.max(2,s*(k.big?.22:.13));g.beginPath();g.moveTo(ox,oy);g.lineTo(ex,ey);g.stroke();
-  g.strokeStyle=bl;g.lineWidth=Math.max(1,s*(k.big?.15:.08));g.beginPath();g.moveTo(ox,oy);g.lineTo(ex,ey);g.stroke();g.lineCap='butt';
+  espDraw(g,id,ox,oy,f*Math.cos(ang),Math.sin(ang),L*1.3);
   if(st>0&&st<1||ph>.5&&ph<.62){g.globalCompositeOperation='lighter';glow_(g,ex,ey,s*.35,gl,.5);g.globalCompositeOperation='source-over'}
   // o rastro do corte: a primeira lâmina corta por cima, a segunda por baixo (um X), a da boca vai reto
   const d0=j*.05,u=seg(.36+d0,.62+d0);if(u>0&&u<1||ph>=.62+d0&&ph<.8+d0){const a=ph<.62+d0?1:1-seg(.62+d0,.8+d0),mx=(hx+tx)/2,r=Math.abs(tx-hx)*.55+s*.3;
@@ -2050,16 +2046,234 @@ function espAttack(g,k,AX,AY,BX,BY,s,ph,t,sd){if(!k)return;const f=BX>=AX?1:-1,h
 function espBox(a,me){const k=espKit(a);if(!k)return me?`<p class="mut" style="margin:6px 0;font-size:13px">⚔️ Nenhuma espada. Ainda.</p>`:'';const gk=k.big?'g':k.n,sk=hl(a,'lamina');
  const car=espIds(a),bau=me?(a.espB||[]).map(e=>e.id):[];
  return`<div class="enc esp" style="--rc:${EGR[ES[k.ids[0]].g].c}"><b>⚔️ ${esc(ESTN[gk])}</b> <span class="rar">${esc(ESTJ[gk])} · espada ${sk}/10</span>
-  <div class="espL">${car.map(id=>{const e=ES[id];return`<div class="espI${k.ids.includes(id)?' on':''}" style="--ec:${EGR[e.g].c}"><b>${esc(e.n)}</b><small>${esc(espGr(id))}${e.fl?' · '+[...e.fl].map(c=>EFL[c][0]+' '+EFL[c][1]).join(' · '):''}</small></div>`}).join('')}</div>
+  <div class="espL">${car.map(id=>{const e=ES[id];return`<div class="espI${k.ids.includes(id)?' on':''}" style="--ec:${EGR[e.g].c}">${espPic(id,1.5)}<b>${esc(e.n)}</b><small>${esc(espGr(id))}${e.fl?' · '+[...e.fl].map(c=>EFL[c][0]+' '+EFL[c][1]).join(' · '):''}</small></div>`}).join('')}</div>
   <div class="golpes">${EGOL[gk].map((x,i)=>`<span class="${sk>=EMAE[i]?'on':''}">${sk>=EMAE[i]?'⚔':'🔒'} ${esc(x)}${sk>=EMAE[i]?'':' · espada '+EMAE[i]}</span>`).join('')}</div>
   ${bau.length?`<small>No baú: ${bau.map(id=>esc(ES[id].n)).join(', ')}</small>`:''}</div>`}
 function espPfLine(a){const k=espKit(a);if(!k)return'';const gk=k.big?'g':k.n;return`<p style="margin:6px 0"><b>Espadas:</b> ${espIds(a).map(espTag).join(', ')} <span class="mut">· luta com ${esc(ESTN[gk].toLowerCase())}</span></p>`}
 function espBauHTML(){const L=[...(P.esp||[]).map(e=>[e.id,1]),...(P.espB||[]).map(e=>[e.id,0])];if(!L.length)return`<p class="mut">Nenhuma espada. ${esc(P.n)} compra no ferreiro, acha cavando ou toma de quem derrubar.</p>`;
- return`<div class="bzG">${L.map(([id,c])=>{const e=ES[id];return`<div class="bzI"><span>⚔️</span><b style="color:${EGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(espGr(id)))} · ${c?'na cintura':'guardada'}${e.fl?' · '+[...e.fl].map(x=>EFL[x][0]+' '+EFL[x][1]).join(' · '):''}</small></div>`}).join('')}</div>`}
+ return`<div class="bzG">${L.map(([id,c])=>{const e=ES[id];return`<div class="bzI">${espPic(id,1.4)}<b style="color:${EGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(espGr(id)))} · ${c?'na cintura':'guardada'}${e.fl?' · '+[...e.fl].map(x=>EFL[x][0]+' '+EFL[x][1]).join(' · '):''}</small></div>`}).join('')}</div>`}
 // o que se diz da espada de uma figura do mar
 function espFigHTML(x,viu){if(!x||!x.esp||!x.esp.length)return'';const k=espKitL(x.esp,clamp(Math.floor(x.lvl/6),0,10),null,x.f.q);const gk=k.big?'g':k.n;
  const nm_=x.esp.map(id=>`<b style="color:${EGR[ES[id].g].c}">${esc(ES[id].n)}</b>${ES[id].g!=='c'?` <small class="mut">(${esc(EGR[ES[id].g].n)})</small>`:''}`).join(', ');
  return`<div class="rum"><small>ESPADAS</small><p>${viu?`⚔️ Luta com ${nm_}, no estilo ${esc(ESTN[gk].toLowerCase())}. <span class="mut">Você viu de perto.</span>`:`⚔️ Dizem que luta com ${nm_}, no estilo ${esc(ESTN[gk].toLowerCase())}.`}</p></div>`}
+/* ---------- modelo de cada espada em pixel art ----------
+ Nenhuma é igual: comprimento, curva, linha de têmpera, sulco, gravura, guarda, gola, cabo, enfeite do cabo, pomo,
+ fitinha e as marcas da lâmina (negra, brasa, gelo, trovão, veneno, mar, sangue, força) mudam de espada pra espada.
+ As famosas foram desenhadas uma a uma; as outras saem do tipo, do grau, das marcas e do nome. Ponta pra cima. */
+const ESPK={
+ yoru:{bl:'#1b1b26',ed:'#5a5a78',sp:'#0c0c12',hs:'none',gd:'#e0aa22',gd2:'#8a6410',gem:'#2fd07a',wr:'#3a2216',wp:'#e0aa22',pm:'#e0aa22',fu:'#2c2c3e',lf:1},
+ murakumogiri:{bl:'#e2e8f0',ed:'#ffffff',hm:'#a8b6c6',hs:'notare',pole:'#2a1d16',pr:'#c9a227',gd:'#c9a227',gd2:'#8a6a12',tas:'#f0f0f0',tv:2,cf:1.3,lf:1.12},
+ habakiri:{bl:'#e8f0f8',ed:'#ffffff',hm:'#9fd0ff',hs:'notare',wr:'#1d2f5a',wp:'#eef0f6',gd:'#c9a227',gd2:'#8a6a12',gv:2,tas:'#3a6fd0',dec:'gota',cf:.9},
+ ace:{bl:'#dde3ea',ed:'#ffffff',gd:'#e8b430',gd2:'#9a6a10',gem:'#e03a3a',wr:'#5a2a1a',wp:'#e8b430',pm:'#e8b430',wg:'concha',wpm:'bola',cf:.8},
+ gryphon:{bl:'#d2d8df',ed:'#f6f8fa',gd:'#a87c34',gd2:'#5a3a10',wr:'#2a1a12',wp:'#a87c34',pm:'#a87c34',wg:'arco',wpm:'garra',cf:1.4,lf:1.05},
+ kagutsuchi:{bl:'#f2dcc8',ed:'#fff4e0',hm:'#ff6a1a',hs:'chama',wr:'#2a0e0a',wp:'#ff7a2a',gd:'#3a2a24',gd2:'#ff7a2a',gv:3,tas:'#ff7a2a'},
+ raijinmaru:{bl:'#eef0f6',ed:'#ffffff',hm:'#ffe14a',hs:'raio',wr:'#1a1a2a',wp:'#ffe14a',gd:'#d9b020',gd2:'#7a5a10',gv:6,tas:'#ffe14a'},
+ watatsumi:{bl:'#d6ecf6',ed:'#ffffff',hm:'#2aa8ff',hs:'notare',pole:'#0e2a4a',pr:'#7fd6ff',gd:'#5ab8e0',gd2:'#1e6a8e',tas:'#2aa8ff',cf:1.5},
+ hakuryu:{bl:'#f4f6f8',ed:'#ffffff',hm:'#dfe8f0',hs:'gunome',wr:'#f2f2f2',wp:'#7a9ab8',gd:'#e8e8f0',gd2:'#7a8a9a',gv:2,tas:'#ffffff',dec:'dragao',lf:1.08},
+ yamikiri:{bl:'#141418',ed:'#3a3a4a',sp:'#08080c',hm:'#5a5a78',hs:'suguha',wr:'#101014',wp:'#3a3a4a',gd:'#1e1e26',gd2:'#5a5a70',gv:5,cf:.6},
+ tenro:{bl:'#e4eaf0',ed:'#ffffff',gd:'#c0c8d4',gd2:'#5a6474',wr:'#3a4a6a',wp:'#c0c8d4',pm:'#c0c8d4',tas:'#9ab0d0',wg:'s',wpm:'anel'},
+ shiranui:{bl:'#e0ecf4',ed:'#ffffff',hm:'#7ae0ff',hs:'chama',wr:'#1a2a3a',wp:'#7ae0ff',gd:'#4a6a8a',gd2:'#1a2a3a',gv:2,tas:'#7ae0ff'},
+ shusui:{bl:'#16131c',ed:'#6a5a70',sp:'#0a080e',hm:'#c0303a',hs:'notare',wr:'#151515',wp:'#b02030',gd:'#262626',gd2:'#7a7a7a',gv:1,lf:1.04},
+ enma:{bl:'#e6eaf2',ed:'#ffffff',hm:'#b48cff',hs:'chama',wr:'#2a1844',wp:'#d6a52a',gd:'#d6a52a',gd2:'#7a5410',gv:2,tas:'#8a4fd0'},
+ wado:{bl:'#eef2f6',ed:'#ffffff',hm:'#ffffff',hs:'suguha',wr:'#f4f4f4',wp:'#c4c4c4',gd:'#e0b030',gd2:'#906a10',gv:0,pm:'#e0b030',hb:'#e0b030',cf:.8},
+ shodai:{bl:'#e2e2ea',ed:'#ffffff',hm:'#d03040',hs:'gunome',wr:'#3a0a14',wp:'#c9a227',gd:'#1a1a1a',gd2:'#c9a227',gv:2,tas:'#8a1020'},
+ kogarasumaru:{bl:'#dde2ea',ed:'#ffffff',hm:'#b8c4d0',hs:'suguha',wr:'#121212',wp:'#5a5a6a',gd:'#2a2a2a',gd2:'#6a6a7a',gv:1,dbl:1},
+ oto:{bl:'#ecf0f4',ed:'#ffffff',hm:'#ffb0c8',hs:'choji',wr:'#5a1a2a',wp:'#ffb0c8',gd:'#c9a227',gd2:'#8a6a12',gv:2,dec:'flor'},
+ kikoku:{bl:'#eceff3',ed:'#ffffff',hm:'#f6f6f6',hs:'suguha',wr:'#161616',wp:'#e8e8e8',gd:'#d8d8d8',gd2:'#7a7a7a',gv:4,tas:'#ffffff',lf:1.1},
+ yubashiri:{bl:'#e6ebf0',ed:'#ffffff',hm:'#c8d2dc',hs:'suguha',wr:'#2a2a2a',wp:'#9a9a9a',gd:'#8a8a8a',gd2:'#3a3a3a',gv:1,cf:.7,lf:.95},
+ nidai:{bl:'#e2e2ea',ed:'#ffffff',hm:'#c03040',hs:'notare',wr:'#5a0e1e',wp:'#d8c890',gd:'#2a2a2a',gd2:'#8a8a8a',gv:2,tas:'#5a0e1e'},
+ sandai:{bl:'#e6e6ee',ed:'#ffffff',hm:'#e8e8f0',hs:'notare',wr:'#7a1d2a',wp:'#efe2b0',gd:'#2a2a2a',gd2:'#c9a227',gv:2,tas:'#7a1d2a'},
+ shigure:{bl:'#e8eef6',ed:'#ffffff',hm:'#c8d8ff',hs:'notare',wr:'#3a2a5a',wp:'#e0e0f0',gd:'#9a9aa8',gd2:'#4a4a58',gv:3},
+ kiribachi:{bl:'#aab4be',ed:'#eef2f6',sp:'#6a747e',wr:'#3a2a1a',wp:'#8a6a3a',gd:'#5a5a62',gd2:'#2a2a30',pm:'#5a5a62'},
+ durandal:{bl:'#eef2f6',ed:'#ffffff',gd:'#e0b030',gd2:'#906a10',wr:'#5a2a1a',wp:'#e0b030',pm:'#e0b030',gem:'#3a7aff',fu:'#c8d0da',wg:'cesta',wpm:'bola',cf:.3},
+ soulsolid:{bl:'#d8eef8',ed:'#ffffff',hm:'#9fd8ff',hs:'suguha',wr:'#3a2a20',wp:'#5a4030',pm:'#c0c0c8'},
+};
+const EMET={s:['#e6b02a','#7a5410'],o:['#d0a030','#6a4a10'],r:['#c4cad4','#5a626e'],w:['#8e939c','#40444c'],c:['#7c8088','#3a3d44']};
+const EWR=['#1d1d24','#2a3a6a','#6a1d2a','#1f4a3a','#4a2a5a','#5a3a1a','#e8e4da','#7a5a2a','#20202a','#3a5a7a','#2a4a2a','#5a1a3a','#0e2a3a','#3a1a0a'];
+const EWP=['#e8e4da','#d9a520','#c0c0c8','#a83030','#2fa0a0','#e07a30','#7ab0e0','#90c050','#f0d8a0'];
+const ETAS=['#c02a2a','#2a6ad0','#e0b030','#f0f0f0','#7a3ad0','#20a060','#e07a30','#ff7ab0'];
+const EHS=['suguha','notare','gunome','choji','suguha','notare'];
+function espSpec(id){const e=ES[id],r=mkS('espk'+id),pk=L=>L[Math.floor(r()*L.length)],fl=e.fl;const [m1,m2]=EMET[e.g];
+ const o={bl:'#dfe6ee',ed:'#ffffff',sp:null,hm:'#f4f8fc',hs:pk(EHS),wr:pk(EWR),wp:pk(EWP),gd:m1,gd2:m2,gv:Math.floor(r()*7),pm:null,hb:pk(['#d9a520','#c4cad4','#c87a3a']),
+  tas:r()<(e.g==='c'?.15:.5)?pk(ETAS):null,tv:Math.floor(r()*3),gem:e.g==='s'?pk(['#2fd07a','#e03a3a','#3a7aff','#c040ff']):e.g==='o'&&r()<.4?pk(['#e03a3a','#3a7aff','#2fd07a']):null,
+  pole:pk(['#3a2618','#1a1a1a','#5a1a1a','#1a2a3a']),pr:m1,lf:.9+r()*.2,cf:.6+r()*.8,hi:r()<.45,dec:r()<.3?pk(['linha','pontos','dragao','flor','gota']):null,
+  mn:pk(['#d9a520','#c4cad4','#e03a3a','#2fa0a0']),wg:pk(['arco','s','concha','cruz2','cesta']),wpm:pk(['bola','disco','anel','garra'])};
+ o.wd=0;o.zr=pk([1.3,1.8,1.8,2.4]);o.kis=.8+r()*.7;o.gl=Math.floor(r()*5)-2;o.pf=pk(['liso','liso','yelmen','clip']);if(o.gv<6&&r()<.25)o.gv=pk([7,8]);
+ if(e.g==='c'){o.hs=r()<.5?'none':'suguha';o.wr=pk(['#3a2a1a','#2a2a2a','#5a3a22','#1d1d24']);o.wp=pk(['#6a5a4a','#8a8a8a','#7a5a3a']);o.dec=null;o.hi=r()<.3;o.wg=e.tp==='sabre'?'arco':o.wg}
+ if(fl.includes('k')){o.bl='#1a1a22';o.ed='#3a3a4c';o.sp='#0a0a10';o.hm='#8a2030';o.hs=o.hs==='none'?'suguha':o.hs;o.hl=1}
+ if(fl.includes('q')){o.bl='#f2e0d0';o.hm='#ff7a2a';o.hs='chama';o.wp='#ff7a2a'}
+ if(fl.includes('f')){o.bl='#d6f0ff';o.hm='#7fd0ff';o.hs='suguha';o.wp='#bfe8ff'}
+ if(fl.includes('t')){o.hm='#ffe14a';o.hs='raio';o.wp='#ffe14a'}
+ if(fl.includes('a')){o.bl='#d8ecf6';o.hm='#3fb8ff';o.hs='notare';o.pole='#123a5a';o.pr='#7fd6ff'}
+ if(fl.includes('v')){o.bl='#d4ecc4';o.hm='#5ac040';o.hs='notare';o.wr='#1f3a1a'}
+ if(fl.includes('m')){o.wr='#5a0e1e';o.hm='#d03040';o.tas='#8a1020'}
+ if(fl.includes('d')){o.wr='#2a1844';o.hm='#b48cff';o.hs='chama'}
+ if(fl.includes('h')){o.wr='#f0f0f0';o.wp='#c9a227';o.gd='#e8e8f0';o.gd2='#7a8a9a'}
+ return Object.assign(o,ESPK[id]||{},ESPX[id]||{})}
+// medidas por tipo (cabo, lâmina, largura, curva)
+// a marca própria de cada espada: o desenho na lâmina e o formato vêm do nome dela
+const ESPX={
+ ace:{pf:'yelmen',wd:1,mot:'runas',mc:'#e8b430',wg:'arco'},gryphon:{pf:'liso',zr:1.2,lf:1.12,wg:'concha',wr:'#1a1410',wp:'#5a3a1a',gd:'#c9a227',gd2:'#6a4a10',pm:'#c9a227',tas:'#c02a2a',tv:0},tenro:{pf:'clip',mot:'presas',lf:.95},
+ shodai:{gv:4,mot:'sangue'},nidai:{gv:5,wd:-1},sandai:{gv:8,mc:'#efe2b0'},kikoku:{mot:'kanji',mc:'#2a2a30'},yubashiri:{wd:-1,zr:2.6,mot:'vento'},
+ shigure:{mot:'gotas'},gekko:{gv:7,mot:'lua',bl:'#e8eeff',hm:'#b8c8ff'},kurenai:{hm:'#e0203a',wp:'#c01a2a',bl:'#f2e2e2',mot:'faiscas',mc:'#ff5a5a'},
+ hoko:{mot:'runas',mc:'#e0b030'},kazekiri:{pf:'yelmen',mot:'vento'},mizuchi:{mot:'escamas'},hotarubi:{mot:'vagalume',wr:'#14201a'},
+ kurogane:{mot:'rebites'},akatsuki:{mot:'aurora',hm:'#ffb070',gv:3},isanatori:{mot:'ondas',dec:'gota'},tsumuji:{mot:'vento',wr:'#123a3a',wp:'#7ae0c0',gv:6},
+ onikiri:{mot:'kanji',mc:'#c02030',gv:4},hizame:{pf:'clip',mot:'faiscas'},viuva:{mot:'espinha',mc:'#1a1a1a',gem:'#c02030'},rainhamares:{pf:'yelmen',mot:'ondas',wg:'cesta',gem:'#3fb8ff'},
+ kagero:{mot:'nevoa',zr:2.6,hm:'#ffd0a0'},suzaku:{mot:'penas',mc:'#ff5a2a'},genbu:{mot:'casco'},byakko:{mot:'listras',bl:'#f6f8fa',wr:'#f2f2f2',wp:'#2a2a30',gd:'#e8e8f0',gd2:'#5a5a68',mc:'#3a3a44'},
+ seiryu:{mot:'escamas',dec:'dragao',mn:'#3fd0a0'},tsurara:{mot:'gotas',mc:'#e8f8ff',zr:1.2},hayate:{pf:'clip',wd:-1,mot:'vento'},kuchinawa:{mot:'escamas',zr:2.6},
+ inazuma:{gv:6},oboro:{mot:'nevoa',bl:'#d6dae2',hm:'#eef0f8',hs:'notare'},kotodama:{mot:'kanji'},hagane:{bl:'#a8b2bc',ed:'#e4eaf0',mot:'rebites'},
+ karasu:{mot:'penas',mc:'#4a4a5a',gv:4,tas:'#1a1a1a',tv:1},sakuramaru:{mot:'petalas',gv:8,hm:'#ffc8dc',wp:'#ffb0c8',wr:'#2a1a1a',gd:'#e0a0b8',gd2:'#8a4a5a'},
+ namikiri:{mot:'ondas'},tetsugyu:{bl:'#b0b8c2',mot:'rebites',mc:'#5a3a20'},hibana:{mot:'faiscas'},mikazuki:{gv:7,mot:'lua',gd:'#d8d8e8',gd2:'#6a6a80'},
+ shiokaze:{pf:'liso',zr:1.3,mot:'ondas'},yasha:{mot:'kanji',mc:'#9a1424',gv:4},kirisame:{mot:'gotas',wd:-1,hm:'#a8c8ff'},
+ tsubame:{mot:'penas',mc:'#2a3a6a',tas:'#2a3a6a',tv:1,wr:'#1a2a4a',wp:'#e8e8f0'},hokuto:{mot:'estrelas',hm:'#cfd8ff',gd:'#c4cad4',gd2:'#4a4a60',wr:'#0e1a3a',wp:'#c4cad4'},
+ ryujin:{mot:'escamas',dec:'dragao',mn:'#ffd040'},kokuyo:{mot:'brilho'},benizakura:{mot:'petalas',mc:'#ff3a5a',gv:8},yukikaze:{pf:'yelmen',mot:'gotas',mc:'#ffffff'},
+ matadora:{mot:'espinha',mc:'#c02030',gem:'#c02030'},corsaria:{pf:'yelmen',wd:1,wg:'cesta',gem:'#e03a3a',mot:'runas',mc:'#d9a520'},cutelorei:{mot:'coroa',gem:'#e03a3a'},
+ tempestade:{mot:'raios'},dentetubarao:{bl:'#c8d0d8',mot:'rebites'},lagrima:{mot:'gotas',gem:'#3fb8ff'},esmeralda:{mot:'escamas',bl:'#bfe8c0',hm:'#2fc060'},
+ crepusculo:{pf:'clip',mot:'aurora',mc:'#8a4fd0'},juramento:{mot:'kanji',mc:'#c9a227'},meialua:{mot:'lua',wg:'cruz2'},ossobaleia:{bl:'#efe6d0',ed:'#fffaf0',sp:'#b8a888',mot:'pedra',mc:'#c8b898'},
+ carmim:{mot:'sangue',bl:'#f0d8dc'},ventania:{mot:'vento'},farol:{mot:'farol',gem:'#ffe060'},kitsunebi:{mot:'fogofatuo',hm:'#5ef0e0',wp:'#5ef0e0',bl:'#e8f4f2'},
+ kozakura:{mot:'petalas',gv:8,wr:'#f4f0ea',wp:'#ff9ec4'},kanemitsu:{bl:'#efe8cc',hm:'#ffe8a0',hb:'#e0b030',gd:'#e0b030',gd2:'#8a6410',hi:1},
+ kamome:{mot:'penas',mc:'#8a96a4',wp:'#f4f4f4'},hanabi:{mot:'fogos'},iwakiri:{mot:'pedra'},kaze:{pf:'liso',wd:-1,mot:'vento'},tora:{mot:'listras',hm:'#ffb050',wr:'#e07a20',wp:'#1a1a1a',mc:'#1a1a1a'},
+ umihebi:{mot:'escamas'},kanna:{cf:.1,zr:1.2,wr:'#c8a070',wp:'#8a6a40',hs:'none'},shimo:{wd:-1,mot:'gotas',mc:'#ffffff'},nagare:{mot:'ondas'},
+ ishikari:{bl:'#b8bcc0',hs:'none',mot:'pedra'},albatroz:{pf:'yelmen',mot:'penas',mc:'#f8f8f8'},espinha:{mot:'espinha'},cortacabos:{mot:'ondas'},
+ lamparina:{mot:'faiscas'},ferroada:{mot:'espinha',mc:'#5ac040'},fumaca:{mot:'nevoa',mc:'#8a8a98'},trovaozinho:{mot:'raios'},agulha:{mot:'gotas',mc:'#ffffff'},
+ rochedo:{mot:'pedra',bl:'#c4c8cc'},sabresul:{pf:'clip'},sabre:{pf:'liso'},cimitarra:{pf:'liso'}};
+const ESHP={katana:{g:14,b:42,w:4,c:4,jp:1},tachi:{g:14,b:45,w:4,c:6,jp:1},waki:{g:10,b:26,w:4,c:2,jp:1},nodachi:{g:18,b:62,w:5,c:6,jp:1},
+ sabre:{g:11,b:40,w:4,c:5},cimit:{g:11,b:36,w:5,c:8,wid:3},florete:{g:10,b:48,w:2,c:0,sym:1},bengala:{g:14,b:42,w:3,c:0,sym:1},
+ cutelo:{g:10,b:24,w:8,c:0,sq:1},espadao:{g:16,b:52,w:7,c:0,sym:1},naginata:{g:48,b:30,w:5,c:5,jp:1},serra:{g:15,b:48,w:8,c:0,sq:1},cruz:{g:16,b:56,w:9,c:0,sym:1}};
+const ESPR=new Map();
+function espSprite(id){let c=ESPR.get(id);if(c)return c;const e=ES[id],S=espSpec(id),T=ESHP[e.tp],W=27,X=13;const r=mkS('espd'+id);
+ const B=Math.round(T.b*S.lf),CV=T.c*S.cf,G=e.tp==='naginata'?T.g:Math.max(7,T.g+(S.gl||0)),ZR=S.zr||1.8,WB=Math.max(2,T.w+(e.tp==='florete'?0:S.wd||0)),tasH=S.tas?(S.tv===2?8:5):0;
+ const H=3+G+3+B+3+tasH;c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const px=(x,y,col)=>{if(!col)return;g.fillStyle=col;g.fillRect(x,y,1,1)};const dk=(h,k)=>dkn(h,k||.6);
+ const row=(y,a,b,col,c2)=>{for(let x=a;x<=b;x++)px(x,y,(x===a||x===b)&&c2?c2:col)};
+ const yP=H-2-tasH;// pomo
+ const yC=yP-1-G;// gola do cabo, logo abaixo da guarda
+ // ----- cabo -----
+ if(e.tp==='naginata'){for(let k=0;k<G;k++){const y=yP-k;const ring=k<4||k%12===6||k%12===7;const col=ring?S.pr:S.pole;px(X-1,y,dk(col,.8));px(X,y,col);px(X+1,y,col);px(X+2,y,dk(col))}row(yP+1,X-1,X+2,dk(S.pr))}
+ else if(e.tp==='bengala'){for(let k=0;k<G;k++){const y=yP-k;px(X-1,y,S.wr);px(X,y,S.wr);px(X+1,y,dk(S.wr))}
+  // a curva da bengala
+  for(const [dx,dy] of [[-2,0],[-3,0],[-4,-1],[-5,-2],[-5,-3],[-4,-4]])px(X+dx,yP+dy,S.wr);px(X-1,yP+1,dk(S.wr));px(X,yP+1,dk(S.wr));row(yC+1,X-1,X+1,S.pm||'#c0c0c8')}
+ else if(T.jp){for(let k=0;k<G;k++){const y=yP-k,q=k%4;const L=q===0||q===3?[S.wr,S.wp,S.wp,S.wr]:[S.wp,S.wr,S.wr,S.wp];L.forEach((col,j)=>px(X-1+j,y,j===3?dk(col,.75):col))}
+  // enfeite no meio do cabo e as pontas de metal
+  const ym=yP-Math.floor(G/2);px(X-2,ym,S.mn);px(X-2,ym-1,dk(S.mn,.7));row(yP+1,X-1,X+2,S.pm||S.gd2);row(yP+2,X,X+1,S.pm||S.gd2);if(S.gem){px(X,yP+1,S.gem);px(X+1,yP+1,S.gem)}row(yC,X-1,X+2,S.gd2)}
+ else{for(let k=0;k<G;k++){const y=yP-k;const col=(k%2===0)?S.wp:S.wr;px(X-1,y,col);px(X,y,col);px(X+1,y,dk(col,.75))}
+  const pm=S.pm||S.gd,pv=S.wpm;
+  if(pv==='bola'){row(yP+1,X-1,X+1,pm);row(yP+2,X-1,X+1,dk(pm));row(yP+3,X,X,dk(pm,.5))}
+  else if(pv==='disco'){row(yP+1,X-2,X+2,pm,dk(pm));row(yP+2,X-1,X+1,dk(pm))}
+  else if(pv==='anel'){row(yP+1,X-1,X+1,pm);px(X-2,yP+2,pm);px(X+2,yP+2,pm);row(yP+3,X-1,X+1,dk(pm))}
+  else{row(yP+1,X-1,X+1,pm);px(X-2,yP+2,pm);px(X+2,yP+2,pm);px(X-2,yP+3,dk(pm));px(X+2,yP+3,dk(pm))}
+  if(S.gem)px(X,yP+1,S.gem)}
+ // ----- fitinha -----
+ if(S.tas){const t=S.tas,b=yP+2;if(S.tv===0){px(X+2,b,t);px(X+3,b+1,t);px(X+3,b+2,dk(t));px(X+4,b+3,t);px(X+4,b+4,dk(t))}
+  else if(S.tv===1){px(X+2,b,t);px(X+3,b+1,t);px(X+2,b+2,dk(t));px(X+4,b+2,dk(t));px(X+2,b+3,t);px(X+4,b+3,t);px(X+3,b+4,dk(t))}
+  else{for(let k=0;k<7;k++){px(X+2+(k%2),b+k,k%3===2?dk(t):t)}px(X+4,b+6,t);px(X+1,b+6,dk(t))}}
+ // ----- guarda -----
+ const gd=S.gd,g2=S.gd2,yG=yC-1;
+ if(T.jp||e.tp==='naginata'){const v=e.tp==='naginata'?0:S.gv,tw=e.tp==='naginata'?3:e.tp==='nodachi'?5:4;
+  if(v===0){row(yG,X-tw+1,X+tw,gd,g2);row(yG-1,X-tw+2,X+tw-1,g2);row(yG+1,X-tw+2,X+tw-1,dk(gd,.5))}// redonda
+  else if(v===1){row(yG,X-tw+1,X+tw,gd,g2);row(yG-1,X-tw+1,X+tw,g2)}// quadrada
+  else if(v===2){row(yG,X-tw,X+tw+1,gd,g2);row(yG-1,X-tw+1,X+tw,g2);px(X-tw+1,yG-2,gd);px(X+tw,yG-2,gd);px(X-tw+1,yG+1,dk(gd,.5));px(X+tw,yG+1,dk(gd,.5))}// quatro pétalas
+  else if(v===3){row(yG,X-tw,X+tw+1,gd,g2);row(yG-1,X-1,X+2,g2);px(X-tw+1,yG-1,gd);px(X+tw,yG-1,gd);px(X-tw+2,yG+1,gd);px(X+tw-1,yG+1,gd)}// estrela
+  else if(v===4){row(yG,X-tw-1,X+tw+2,gd,g2);px(X-tw-1,yG-1,gd);px(X+tw+2,yG-1,gd);px(X-tw-1,yG-2,g2);px(X+tw+2,yG-2,g2);row(yG-1,X,X+1,g2)}// cruz de pontas
+  else if(v===5){row(yG,X-tw+1,X+tw,gd,g2);row(yG-1,X-tw+1,X+tw,g2);px(X-tw+3,yG,'#000');px(X+tw-2,yG,'#000')}// furada
+  else if(v===7){row(yG,X-tw,X+tw+1,gd,g2);row(yG+1,X-tw+1,X-1,dk(gd,.6));px(X-tw-1,yG-1,gd);px(X-tw-1,yG-2,g2);px(X+tw+2,yG-1,gd);px(X+tw+2,yG-2,g2)}// lua crescente
+  else if(v===8){row(yG,X-tw,X+tw+1,gd,g2);for(const x of [X-tw+1,X,X+1,X+tw]){px(x,yG-1,gd);px(x,yG+1,dk(gd,.6))}px(X-tw-1,yG,g2);px(X+tw+2,yG,g2)}// flor
+  else{row(yG,X-tw,X+tw+1,gd);for(let x=X-tw;x<=X+tw+1;x+=2)px(x,yG-1,g2);row(yG+1,X-tw+1,X+tw,dk(gd,.5))}// dentada
+  if(S.gem&&!(T.jp))px(X,yG,S.gem)}
+ else if(e.tp==='cruz'){row(yG,X-9,X+10,gd,g2);row(yG+1,X-8,X+9,g2);for(const s of [-1,1]){const ex=s<0?X-9:X+10;px(ex,yG-1,gd);px(ex,yG-2,gd);px(ex-s,yG-3,gd);px(ex,yG-3,g2);px(ex+s*0,yG-4,g2)}
+  row(yG-1,X-1,X+2,gd);row(yG-2,X,X+1,g2);if(S.gem){px(X,yG,S.gem);px(X+1,yG,S.gem);px(X,yG-1,S.gem);px(X+1,yG-1,S.gem)}}
+ else if(e.tp==='espadao'||e.tp==='serra'){const hw=e.tp==='serra'?5:7;row(yG,X-hw,X+hw+1,gd,g2);row(yG+1,X-1,X+2,g2);px(X-hw,yG-1,g2);px(X+hw+1,yG-1,g2);if(S.gem)px(X,yG,S.gem)}
+ else if(e.tp==='florete'){row(yG,X-3,X+3,gd,g2);row(yG+1,X-3,X+3,g2);row(yG+2,X-2,X+2,dk(gd,.5));px(X-5,yG-1,gd);px(X-4,yG,gd);px(X+5,yG+1,gd);px(X+4,yG,gd)}
+ else if(e.tp==='cutelo'){row(yG,X-1,X+2,g2);row(yG-1,X-1,X+2,gd)}
+ else if(e.tp==='bengala'){}
+ else{// sabre e cimitarra: guarda de quem luta no convés
+  const v=e.tp==='cimit'?'cruz2':S.wg;
+  if(v==='arco'){row(yG,X-3,X+3,gd,g2);for(let y=yG+1;y<=yP;y++)px(X+3,y,y%2?gd:g2);px(X+2,yP+1,gd)}
+  else if(v==='s'){row(yG,X-3,X+3,gd,g2);px(X-4,yG-1,gd);px(X-4,yG-2,g2);px(X+4,yG+1,gd);px(X+4,yG+2,g2)}
+  else if(v==='concha'){row(yG,X-4,X+4,gd,g2);row(yG+1,X-3,X+3,dk(gd,.75));row(yG+2,X-2,X+2,dk(gd,.5));for(let y=yG+1;y<=yP;y++)px(X+3,y,g2)}
+  else if(v==='cesta'){row(yG,X-4,X+4,gd,g2);for(let y=yG+1;y<=yP;y++){px(X-3,y,y%3?g2:gd);px(X+3,y,y%3?gd:g2)}row(yP+1,X-2,X+2,gd)}
+  else{row(yG,X-4,X+4,gd,g2);px(X-4,yG-1,gd);px(X+4,yG-1,gd)}
+  if(S.gem)px(X,yG,S.gem)}
+ // ----- gola de metal na base da lâmina -----
+ const yB0=yG-(T.jp||e.tp==='naginata'?2:e.tp==='cruz'?3:1);if(T.jp||e.tp==='naginata'){row(yG-1,X-1,X+2,S.hb);row(yG-2,X-1,X+2,dk(S.hb,.75))}
+ // ----- lâmina -----
+ const sp=S.sp||dk(S.bl,.55),bodyD=dk(S.bl,.82),hs=S.hs;
+ const hbF=(i,w)=>{const m=Math.max(1,w-2);if(hs==='none')return 0;if(hs==='suguha')return 1;if(hs==='notare')return 1+Math.round((m-1)*(.5+.5*Math.sin(i*.33)));if(hs==='gunome')return 1+Math.round((m-1)*Math.abs(Math.sin(i*.55)));
+  if(hs==='choji')return 1+((i%5===0||i%5===1)?m-1:Math.round((m-1)*.35));if(hs==='chama')return 1+Math.round((m-1)*(.5+.5*Math.sin(i*.7)))*(i%4===0?1:1);if(hs==='raio')return 1+((Math.floor(i/3)%2)?m-1:0);return 1};
+ const tipN=T.sq?0:Math.max(3,Math.round(T.w*1.3*(S.kis||1)));const wst=!T.jp&&!T.sym&&!T.sq&&e.tp!=='naginata';
+ for(let i=0;i<B;i++){const t=i/(B-1),y=yB0-i,off=CV*Math.pow(t,ZR);const ti=B-1-i;let w=WB+(wst&&S.pf==='yelmen'&&t>.58&&ti>=2?1:0)+(T.wid?Math.round(T.wid*Math.sin(t*Math.PI*.85)):0);
+  let x0=Math.round(X-Math.floor((T.w-1)/2)+off),x1=x0+w-1;
+  if(ti<tipN){const k=(tipN-ti)/(tipN+1);if(T.sym||S.dbl){const cut=Math.round(k*w/2);x0+=cut;x1-=cut;if(x1<x0)x1=x0}else if(wst&&S.pf==='clip'){x1-=Math.round(k*w);if(x1<x0)x1=x0}else{x0+=Math.round(k*w);if(x0>x1)x0=x1}}
+  if(T.sq&&ti===0){x1-=1}
+  const hb=hbF(i,w);
+  for(let x=x0;x<=x1;x++){const j=x-x0;let col;
+   if(j===0)col=S.ed;else if(x===x1&&x1>x0)col=sp;else if(S.hl&&j<hb)col=S.ed;else if((S.hl?j===hb:j<=hb)&&ti>=Math.min(2,tipN))col=S.hm;else col=S.bl;
+   if(T.sym&&x1-x0>=3&&x===Math.round((x0+x1)/2)&&i>2&&i<B*.75)col=S.fu||bodyD;// sulco central
+   if(!T.sym&&S.hi&&w>=4&&x===x1-1&&i>3&&i<B*.62)col=bodyD;// sulco nas costas
+   if(T.sym&&j===w-1&&x1>x0)col=S.ed;
+   px(x,y,col)}
+  if(e.tp==='serra'&&i>2&&i<B-3&&i%3===0){px(x0-1,y,S.ed);px(x0-2,y,dk(S.ed,.8))}
+  if(e.tp==='serra'&&i>2&&i<B-3&&i%3===1)px(x0-1,y,dk(S.ed,.8))}
+ // ----- marcas da lâmina -----
+ const at=(i,j)=>{const t=i/(B-1),off=CV*Math.pow(t,ZR);return[Math.round(X-Math.floor((T.w-1)/2)+off)+j,yB0-i]};
+ const fl=e.fl;
+ for(let i=2;i<B-tipN;i++){const h=r();
+  if(fl.includes('q')&&h<.12){const [x,y]=at(i,1+Math.floor(r()*Math.max(1,T.w-2)));px(x,y,'#ffc070')}
+  if(fl.includes('f')&&h<.1){const [x,y]=at(i,1+Math.floor(r()*Math.max(1,T.w-2)));px(x,y,'#ffffff')}
+  if(fl.includes('d')&&h<.08){const [x,y]=at(i,1+Math.floor(r()*Math.max(1,T.w-2)));px(x,y,'#d0b0ff')}
+  if(fl.includes('v')&&i%9===4){const [x,y]=at(i,0);px(x-1,y,'#5ac040');px(x-1,y+1,'#2a7a20')}
+  if(fl.includes('m')&&i>B*.62&&h<.25){const [x,y]=at(i,Math.floor(r()*2));px(x,y,'#9a1424')}
+  if(fl.includes('t')&&i===Math.floor(B*.3)){for(let k=0;k<4;k++){const [x,y]=at(i+k,Math.min(T.w-2,1+(k%2)));px(x,y,'#fff6a0')}}
+  if(fl.includes('a')&&i%8===0&&T.w>=4){const [x,y]=at(i,T.w-2);px(x,y,'#9fe0ff')}}
+ // gravura perto da base
+ if(S.dec&&T.w>=4&&!T.sym){const j=T.w-2;for(let i=3;i<Math.min(13,B*.3);i++){const [x,y]=at(i,j);const d=S.dec;
+   if(d==='linha')px(x,y,S.hm);else if(d==='pontos'&&i%3===0)px(x,y,S.hm);else if(d==='dragao'&&(i%4!==1))px(x-(i%4===2?1:0),y,i%4===0?S.mn:S.hm);
+   else if(d==='flor'&&(i===5||i===9)){px(x,y,'#ffb0c8');px(x-1,y,'#ff7ab0')}else if(d==='gota'&&i===7){px(x,y,'#7fd6ff');px(x,y-1,'#ffffff')}}}
+
+ // ----- a marca própria, desenhada por cima da lâmina -----
+ if(S.mot){const mt=S.mot,J=Math.max(1,WB-2),lo=3,hi=B-tipN-1,n=Math.max(1,hi-lo),mr=mkS('espm'+id);
+  const MP=(i,j,c)=>{if(i<1||i>=B-tipN||!c)return;const [x,y]=at(i,Math.max(0,Math.min(WB-1,j)));px(x,y,c)};
+  const spots=(k,f)=>{for(let q=0;q<k;q++){const i=Math.round(lo+n*(q+.3+mr()*.4)/k);f(i,1+Math.floor(mr()*J),q)}};
+  if(mt==='estrelas')spots(7,(i,j,q)=>{MP(i,1+(q%2)*(J>1?1:0),q===3?'#fff2a0':'#ffffff');if(q%2===0)MP(i+1,1+(q%2),'#e8eeff')});
+  else if(mt==='petalas')spots(6,(i,j)=>{MP(i,j,S.mc||'#ff8ab8');MP(i+1,j,'#ffd6e6')});
+  else if(mt==='listras')for(let i=lo;i<hi;i+=4){MP(i,WB-1,S.mc);MP(i,WB-2,S.mc);MP(i+1,WB-3,S.mc);if(WB>=5)MP(i+2,WB-4,S.mc)}
+  else if(mt==='gotas')spots(6,(i,j)=>{MP(i,j,S.mc||'#8ec8ff');MP(i-1,j,'#e8f6ff')});
+  else if(mt==='lua'){const i=lo+2,c=S.mc||'#ffd860';MP(i,1,c);MP(i+1,2,c);MP(i+2,2,c);MP(i+3,2,c);MP(i+4,1,c)}
+  else if(mt==='penas')for(let i=lo+1;i<hi-2;i+=5){const c=S.mc||'#3a3a48';MP(i,1,c);MP(i+1,Math.min(2,J),c);MP(i+2,1,c)}
+  else if(mt==='kanji'){const c=S.mc||'#1a1a22',P=[[1,1],[0,1],[1,0],[1,1],[0,0],[1,1],[0,1],[1,1],[1,0]];P.forEach(([a,b],k)=>{if(a)MP(lo+1+k,J,c);if(b&&J>1)MP(lo+1+k,J-1,c)})}
+  else if(mt==='escamas'){const c=S.mc||dk(S.bl,.7);for(let i=lo;i<lo+n*.8;i++)for(let j=1;j<=J;j++)if((i+j)%3===0)MP(i,j,c)}
+  else if(mt==='ondas'){for(let i=lo;i<hi;i++){MP(i,1+Math.round((J-1)*(.5+.5*Math.sin(i*.6))),S.mc||'#8fdcff')}}
+  else if(mt==='nevoa'){g.globalAlpha=.55;for(let i=lo;i<hi;i++)for(let j=1;j<WB-1;j++)if(mr()<.3)MP(i,j,S.mc||'#ffffff');g.globalAlpha=1}
+  else if(mt==='vento')for(let i=lo;i<hi-3;i+=6){const c=S.mc||'#bfe8ff';MP(i,1,c);MP(i+1,Math.min(2,J),c);if(J>2)MP(i+2,3,c)}
+  else if(mt==='vagalume')spots(5,(i,j)=>{MP(i,j,'#e0ff60');MP(i+1,j,'#8acc30')});
+  else if(mt==='faiscas')spots(7,(i,j,q)=>MP(i,j,q%2?'#fff6c0':(S.mc||'#ffb040')));
+  else if(mt==='fogofatuo')spots(6,(i,j,q)=>{MP(i,j,'#5ef0e0');if(q%2)MP(i+1,j,'#d0fff8')});
+  else if(mt==='fogos'){const C=['#ff5a5a','#5ab8ff','#ffd84a','#7aff8a','#ff7ae0'];spots(8,(i,j,q)=>MP(i,j,C[q%5]))}
+  else if(mt==='pedra'){const c=S.mc||dk(S.bl,.62);for(let i=lo;i<hi;i++)for(let j=1;j<WB-1;j++)if(mr()<.22)MP(i,j,c)}
+  else if(mt==='rebites'){const c=S.mc||'#4a525c';for(let i=lo+1;i<hi;i+=5){const j=Math.floor(WB/2);MP(i,j,c);MP(i-1,j,'#ffffff')}}
+  else if(mt==='espinha'){const c=S.mc||'#e8eef4';for(let i=lo+2;i<hi;i+=3){const [x,y]=at(i,0);px(x-1,y,c);const [x2]=at(i,WB-1);px(x2+1,y,c)}}
+  else if(mt==='brilho')for(let i=lo+2;i<hi;i+=9){MP(i,1,'#ffffff');MP(i+1,Math.min(2,J),'#b8b8d8')}
+  else if(mt==='runas'){const c=S.mc||S.hm;for(let i=lo+1;i<hi;i+=3){MP(i,J,c);if(i%2)MP(i+1,J,dk(c,.7))}}
+  else if(mt==='aurora'){for(let i=lo;i<hi;i++){const t=(i-lo)/n;MP(i,1,t<.5?'#ffb060':(S.mc||'#ff7aa8'));if(J>1&&i%3===0)MP(i,2,t<.5?'#ffd8a0':'#ffc0e0')}}
+  else if(mt==='presas'){for(let i=lo+2;i<hi;i+=6){const [x,y]=at(i,WB-1);g.clearRect(x,y,1,1);const [x2,y2]=at(i+1,WB-1);g.clearRect(x2,y2,1,1)}}
+  else if(mt==='casco'){const c=dk(S.bl,.62);for(let i=lo;i<hi;i++){if(i%5===0)for(let j=1;j<WB-1;j++)MP(i,j,c);else MP(i,((Math.floor(i/5)%2)?2:WB-3),c)}}
+  else if(mt==='sangue')spots(5,(i,j)=>{MP(i,0,'#b01020');MP(i+1,1,'#7a0a14')});
+  else if(mt==='raios')for(let i=lo;i<hi-4;i+=8){const c='#fff080';MP(i,1,c);MP(i+1,2,c);MP(i+2,1,c);MP(i+3,2,c)}
+  else if(mt==='farol'){for(let j=0;j<WB;j++){MP(lo+2,j,'#e0b030');MP(lo+3,j,'#ffe060')}}
+  else if(mt==='coroa'){const c='#e0b030';for(let j=1;j<WB-1;j++)MP(lo+2,j,c);[1,3,5].forEach(j=>{if(j<WB-1)MP(lo+3,j,c)});MP(lo+2,Math.floor(WB/2),S.gem)}}
+ // ----- contorno escuro: legível em qualquer fundo -----
+ const im=g.getImageData(0,0,W,H),d=im.data,o=new Uint8ClampedArray(d);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=(y*W+x)*4;if(d[k+3])continue;let n=0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X2=x+dx,Y2=y+dy;if(X2>=0&&Y2>=0&&X2<W&&Y2<H&&d[(Y2*W+X2)*4+3])n++}
+  if(n){o[k]=10;o[k+1]=10;o[k+2]=18;o[k+3]=220}}
+ g.putImageData(new ImageData(o,W,H),0,0);c.gy=yP-Math.round(G*.45);c.tip=yB0-B+1;ESPR.set(id,c);return c}
+// deitada (ponta pra direita), pra lista, fichas, baú e loja
+const ESPI=new Map();
+function espImg(id){let u=ESPI.get(id);if(u)return u;const s=espSprite(id),c=document.createElement('canvas');c.width=s.height;c.height=s.width;const g=c.getContext('2d');g.translate(s.height,s.width);g.scale(1,-1);g.rotate(Math.PI/2);g.drawImage(s,0,0);
+ u={src:c.toDataURL(),w:s.height,h:s.width};ESPI.set(id,u);return u}
+const espPic=(id,k)=>{const u=espImg(id);k=k||2;return`<img class="espPic" src="${u.src}" width="${Math.round(u.w*k)}" height="${Math.round(u.h*k)}" alt="">`};
+// desenha a espada no mundo: (x,y) é a mão; a ponta vai na direção (dx,dy); len é o tamanho da espada inteira
+function espDraw(g,id,x,y,dx,dy,len){const s=espSprite(id),sc=len/s.height;const th=Math.atan2(dx,-dy);g.save();g.translate(x,y);g.rotate(th);g.imageSmoothingEnabled=false;
+ g.drawImage(s,-s.width*sc/2,-s.gy*sc,s.width*sc,s.height*sc);g.restore()}
 // as espadas do mundo: quem tem, quem dizem que tem, e as perdidas
 let espF='s';
 function openEspadas(){const own=espOwners();const L=figsNow(gnow());const fh={};for(const x of L)for(const id of x.esp||[])if(espUni(id))fh[id]=x;
@@ -2069,7 +2283,7 @@ function openEspadas(){const own=espOwners();const L=figsNow(gnow());const fh={}
  <p class="mut" style="margin-top:0;font-size:14px">As espadas famosas têm grau. Cada uma com grau é única no mar: ou está na mão de alguém, ou à venda numa loja, ou perdida por aí. ${esc(P?P.n:'O pirata')} decide sozinh${P?G(P,'o','a'):'o'} como lutar: com uma, duas ou três espadas. Espada grande só se usa sozinha.</p>
  <div class="filters">${['s','o','r','w','c'].map(g=>`<button data-esf="${g}" class="${espF===g?'on':''}" style="--ec:${EGR[g].c}">${esc(EGR[g].p)}${g!=='c'?` <small>${donos(g)}/${cnt(g)}</small>`:''}</button>`).join('')}</div>
  <p style="margin:10px 0 8px"><b style="color:${EGR[espF].c}">${esc(EGR[espF].n)}</b> · <span class="mut">${esc(EGR[espF].d)}</span></p>
- ${ls.map(e=>{const id=e[0],o=own[id],x=fh[id],E=ES[id];return`<div class="enc" style="--rc:${EGR[E.g].c}"><b>${esc(E.n)}</b> <span class="rar">${esc(cap1(ETP[E.tp].n))}${espSz(id)===2?' · só sozinha':''}</span>${E.fl?`<div class="frtags">${[...E.fl].map(c=>`<span>${EFL[c][0]} ${esc(EFL[c][1])}</span>`).join('')}</div>`:''}<small>${esc(E.d)}</small>
+ ${ls.map(e=>{const id=e[0],o=own[id],x=fh[id],E=ES[id];return`<div class="enc" style="--rc:${EGR[E.g].c}"><div class="espPv">${espPic(id,espSz(id)===2?2:2.4)}</div><b>${esc(E.n)}</b> <span class="rar">${esc(cap1(ETP[E.tp].n))}${espSz(id)===2?' · só sozinha':''}</span>${E.fl?`<div class="frtags">${[...E.fl].map(c=>`<span>${EFL[c][0]} ${esc(EFL[c][1])}</span>`).join('')}</div>`:''}<small>${esc(E.d)}</small>
   <div class="own">${E.g==='c'?`Qualquer ferreiro vende · ${fmt(E.p)} dobrões`:o?`Dono: <button class="lnk" data-a="${esc(o.uid)}">${esc(nm(o))}</button>`:x?`Dizem que está com <button class="lnk" data-figx="${esc(x.f.id)}">${esc(x.f.n)}</button>`:'Perdida em algum lugar do mar'}</div></div>`}).join('')}
  <div class="nav"><span></span><button class="btn gold" id="esOk">Fechar</button></div>`,'wide');
  $('#mbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='esX'||b.id==='esOk'){closeModal();return}
@@ -4729,7 +4943,7 @@ function openIsle(id){const box=$('#isle');if(id==='me'&&(!P||P.mar!==MAR||P.st=
  if(html!==isleHtml||box.hidden){if(PCSDRAG)return;const st=box.scrollTop,pc=box.querySelector('.pcs'),sl=pc?pc.scrollLeft:0;box.innerHTML=html;isleHtml=html;box.scrollTop=st;const pc2=box.querySelector('.pcs');if(pc2&&sl)pc2.scrollLeft=sl}
  box.hidden=false}
 function openLoja(id){const i=I[id];if(!i||!i.npc)return;let h;
- if(i.npc.k==='loja')h=`<h2>🛒 ${esc(i.npc.n)}</h2><div class="list">${Object.values(ITENS).filter(it=>!it.venda&&(!it.ab||i.z==='ab')).map(it=>`<div class="it" style="cursor:default"><span class="nm"><b>${esc(it.n)}</b><small>${esc(it.d)}</small></span><span class="r">${it.p} dob.</span></div>`).join('')}</div>${(()=>{const L=espLoja(i);return L.length?`<h3 class="sec">⚔️ Espadas</h3><div class="list">${L.map(id=>{const e=ES[id];return`<div class="it" style="cursor:default;border-left:3px solid ${EGR[e.g].c}"><span class="nm"><b style="color:${EGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(espGr(id)))}${e.fl?' · '+[...e.fl].map(c=>EFL[c][1]).join(', '):''}. ${esc(e.d)}</small></span><span class="r">${fmt(espPreco(id))} dob.</span></div>`}).join('')}</div><p class="mut" style="font-size:13px">As espadas comuns o ferreiro sempre tem. As de grau aparecem às vezes e mudam toda semana. Quem decide se compra é o pirata.</p>`:''})()}<p class="mut" style="font-size:13px">Quem compra é o seu pirata, quando passar por aqui e tiver dobrões. Peça “ir às compras”.</p>`;
+ if(i.npc.k==='loja')h=`<h2>🛒 ${esc(i.npc.n)}</h2><div class="list">${Object.values(ITENS).filter(it=>!it.venda&&(!it.ab||i.z==='ab')).map(it=>`<div class="it" style="cursor:default"><span class="nm"><b>${esc(it.n)}</b><small>${esc(it.d)}</small></span><span class="r">${it.p} dob.</span></div>`).join('')}</div>${(()=>{const L=espLoja(i);return L.length?`<h3 class="sec">⚔️ Espadas</h3><div class="list">${L.map(id=>{const e=ES[id];return`<div class="it" style="cursor:default;border-left:3px solid ${EGR[e.g].c}"><span class="nm">${espPic(id,1.4)}<b style="color:${EGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(espGr(id)))}${e.fl?' · '+[...e.fl].map(c=>EFL[c][1]).join(', '):''}. ${esc(e.d)}</small></span><span class="r">${fmt(espPreco(id))} dob.</span></div>`}).join('')}</div><p class="mut" style="font-size:13px">As espadas comuns o ferreiro sempre tem. As de grau aparecem às vezes e mudam toda semana. Quem decide se compra é o pirata.</p>`:''})()}<p class="mut" style="font-size:13px">Quem compra é o seu pirata, quando passar por aqui e tiver dobrões. Peça “ir às compras”.</p>`;
  else h=`<h2>📜 Serviços de ${esc(i.npc.n)}</h2><div class="list">${missionsAt(id).map(m=>`<div class="it" style="cursor:default"><span class="nm"><b>${esc(m.txt)}</b><small>${m.lado==='lei'?'só para a lei · ':m.lado==='fora'?'só para fora-da-lei · ':''}${m.xp} de experiência</small></span><span class="r">${m.g} dob.</span></div>`).join('')}</div><p class="mut" style="font-size:13px">A lista muda a cada hora. Peça “pegar um serviço” quando seu pirata estiver aqui.</p>`;
  modal(h+`<div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div>`);$('#okc').onclick=closeModal}
 // conquistas e título, iguais pra jogador de qualquer lado
