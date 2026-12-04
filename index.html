@@ -5245,6 +5245,11 @@ const EMO=[[/FRUTA MALDITA|DESPERTAR/,'sparkle'],[/NAUFRÁGIO|maremoto/,'wave'],
 const emoOf=txt=>{for(const [re,e] of EMO)if(re.test(txt))return e;return'chat'};
 // balão só fica o tempo de ler: 5 a 12 s reais (1 s real = 2 min de jogo)
 const bubT=t=>2*clamp(4+String(t||'').length/14,5,12);
+// balão do meu pirata: conta em tempo real a partir de quando aparece (4 a 8 s) e não repete o mesmo texto em seguida
+const BUBS=new Map();let BUBL={txt:'',at:0};
+function myBub(e){const k=e.t+'|'+e.txt,n=Date.now();let f=BUBS.get(k);
+ if(f==null){if(BUBL.txt===e.txt&&n-BUBL.at<180000){BUBS.set(k,-1);return false}f=n;BUBS.set(k,f);BUBL={txt:e.txt,at:n};if(BUBS.size>60)BUBS.delete(BUBS.keys().next().value)}
+ return f>0&&n-f<1000*clamp(3+String(e.txt).length/20,4,8)}
 function bubble(x,y,txt,big){if(big){talkBubble(x,y+4,'',icStrip(txt),true);return}const w=28,h=24;
  cx.fillStyle='rgba(255,252,240,.95)';cx.beginPath();cx.roundRect(x-w/2,y-h-6,w,h,8);cx.fill();cx.beginPath();cx.moveTo(x-4,y-7);cx.lineTo(x,y-1);cx.lineTo(x+4,y-7);cx.fill();
  icDraw(cx,txt,x-8,y-h-2,16)}
@@ -5455,7 +5460,7 @@ function draw(){
  if(P&&P.mar===MAR){const me=dots.find(o=>o.d.uid===P.uid);const p=posOf(P);if(p){let x,y;if(me){x=me.x;y=me.y}else[x,y]=w2s(p.x,p.y);
   const pul=(Math.sin(frame/12)+1)/2;if(!DET||p.sea){cx.strokeStyle='#ffcf3a';cx.lineWidth=2.5;cx.beginPath();cx.arc(x,me&&!me.dot?y+(p.sea?20:z*1.1):y,7+pul*5,0,7);cx.stroke()}
   const det=me&&!me.dot;nameTag(x,y-(det?6:16),P.n,true);if(z>=2.2){const a=acNow(P,gt);actChip(x,det?y-26:y+18,a.t,a.e)}
-  const e=P.dia&&P.dia[0];if(e&&z>=8&&!cbOn(P,gt)&&!(DET&&cvWith(P,gt))&&gt>=e.t&&gt-e.t<bubT(e.txt)){bubble(x,y-(det?48:30),e.txt,true)}}}
+  const e=P.dia&&P.dia[0];if(e&&z>=8&&!cbOn(P,gt)&&!(DET&&cvWith(P,gt))&&gt>=e.t&&gt-e.t<60&&myBub(e)){bubble(x,y-(det?48:30),e.txt,true)}}}
  if(DET)drawTalks(dots,gt);
  if(gq)drawPlanet(gq,now);
 }
