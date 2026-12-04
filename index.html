@@ -1375,6 +1375,17 @@ const MOR=[
  {k:'tav',m:'o taverneiro',f:'a taverneira'},{k:'pesc',m:'o pescador',f:'a pescadora'},{k:'velh',m:'o velho marinheiro',f:'a velha marinheira'},
  {k:'merc',m:'o mercador',f:'a mercadora'},{k:'cri',m:'o menino do cais',f:'a menina do cais'},{k:'ferr',m:'o ferreiro',f:'a ferreira'},
  {k:'vid',m:'o vidente',f:'a cartomante'},{k:'faro',m:'o faroleiro',f:'a faroleira'},{k:'guar',m:'o guarda do porto',f:'a guarda do porto'},{k:'cont',m:'o contrabandista',f:'a contrabandista'}];
+// moradores a mais: cada ilha ganha gente de outros ofícios, conforme o tamanho da vila (os 4 primeiros continuam os mesmos)
+const MOR2=[
+ {k:'cost',m:'o alfaiate',f:'a costureira'},{k:'pad',m:'o padeiro',f:'a padeira'},{k:'carp',m:'o carpinteiro naval',f:'a carpinteira naval'},
+ {k:'cur',m:'o curandeiro',f:'a curandeira'},{k:'mus',m:'o músico do cais',f:'a cantora do cais'},{k:'coz',m:'o cozinheiro',f:'a cozinheira'},
+ {k:'lav',m:'o lavadeiro',f:'a lavadeira'},{k:'mend',m:'o andarilho',f:'a andarilha'},{k:'apos',m:'o apostador',f:'a apostadora'},
+ {k:'carto',m:'o cartógrafo',f:'a cartógrafa'},{k:'peix',m:'o peixeiro',f:'a peixeira'},{k:'sin',m:'o sineiro',f:'a sineira'},
+ {k:'jard',m:'o jardineiro',f:'a jardineira'},{k:'pint',m:'o pintor',f:'a pintora'},{k:'hist',m:'o contador de histórias',f:'a contadora de histórias'},
+ {k:'frut',m:'o vendedor de frutas',f:'a vendedora de frutas'},{k:'papa',m:'o domador de papagaios',f:'a domadora de papagaios'},
+ {k:'cov',m:'o coveiro',f:'a coveira'},{k:'prof',m:'o professor',f:'a professora'},{k:'barb',m:'o barbeiro',f:'a barbeira'}];
+const NMX=['Abel','Bartô','Caetano','Damião','Elói','Fausto','Gaspar','Heitor','Ícaro','Jonas','Lauro','Mauro','Nestor','Orlando','Pedro','Raul','Silvano','Tobias','Valter','Zeca','Anselmo','Benedito','Custódio','Dimas','Estêvão','Firmino','Gervásio','Horácio','Inácio','Jairo'];
+const NFX=['Alba','Bela','Cândida','Dalva','Eunice','Flora','Glória','Helena','Irene','Joana','Luzia','Marta','Neusa','Odete','Penha','Rosa','Selma','Tereza','Úrsula','Vilma','Amélia','Benta','Celeste','Dulce','Estela','Filomena','Graça','Hilda','Isaura','Jandira'];
 const MORC=new Map();
 function moradores(i){const key=MAR+':'+i.id;let L=MORC.get(key);if(L)return L;const r=mkS('mor'+key);
  const lei=!!(i.base||(i.npc&&i.npc.lado==='lei'));
@@ -1386,6 +1397,17 @@ function moradores(i){const key=MAR+':'+i.id;let L=MORC.get(key);if(L)return L;c
    hatC:['#2a2a30','#8b5a2b','#c0392b','#4a4a52','#2f6fd0','#e8e3da'][Math.floor(r()*6)],top:['#6b4a2b','#3a3a44','#7a2020','#2f4f2f','#e8e3da','#2f6fd0','#c9a640'][Math.floor(r()*7)],
    mark:k==='velh'?'barba':['nada','bigode','brinco','nada','cicatriz'][Math.floor(r()*5)],hs:g==='f'?1:0};
   return{id:i.id+'-'+ix,ix,isl:i.id,k,g,n:tit+nome,role:g==='f'?M.f:M.m,h:r(),lk}});
+
+ // gente a mais: de 2 a 8, conforme a vila
+ if(!i.prisao){const r2=mkS('morX'+key),t=TH[i.th]||{houses:.1};const nX=clamp(Math.round(1+t.houses*8+(i.hub?3:0)+(i.base?1:0)+r2()*2),2,8);
+  const pool2=MOR2.slice(),usados=new Set(L.map(m=>m.n));
+  for(let j=0;j<nX&&pool2.length;j++){const M=pool2.splice(Math.floor(r2()*pool2.length),1)[0],k=M.k,g=r2()<.5?'f':'m',NS=g==='f'?NF.concat(NFX):NM.concat(NMX);
+   let nome=NS[Math.floor(r2()*NS.length)];for(let z=0;z<6&&[...usados].some(u=>u.endsWith(nome));z++)nome=NS[Math.floor(r2()*NS.length)];
+   const tit=['mend','apos'].includes(k)?'':['hist','cov'].includes(k)&&r2()<.6?(g==='f'?'Vó ':'Vô '):r2()<.5?(g==='f'?'Dona ':'Seu '):'';
+   const hat=['pad','coz'].includes(k)?'gorromed':k==='cur'?'turbante':k==='jard'||k==='frut'?'jangadeiro':k==='mus'?'tricorne':['bandana','nada','couro','jangadeiro','turbante','tricorne'][Math.floor(r2()*6)];
+   const lk={g,skin:Math.floor(r2()*6),hair:Math.floor(r2()*8),hat,hatC:['pad','coz'].includes(k)?'#f4f1ea':CLR[Math.floor(r2()*CLR.length)],top:CLR[Math.floor(r2()*CLR.length)],
+    mark:['hist','cov'].includes(k)?'barba':['nada','bigode','brinco','nada','cicatriz','nada'][Math.floor(r2()*6)],hs:g==='f'?1:0};
+   const ix=L.length;usados.add(tit+nome);L.push({id:i.id+'-'+ix,ix,isl:i.id,k,g,n:tit+nome,role:g==='f'?M.f:M.m,h:r2(),lk})}}
  MORC.set(key,L);return L}
 const cvNpcOf=c=>{if(!c||c.u)return null;if(c.fg){const f=figById(c.fg);return f?{lk:f.lk,k:f.k==='mar'?'guar':''}:null}if(c.q)return{lk:lookOf(c.q),k:''};return c.k>=0&&I[c.w]?moradores(I[c.w])[c.k]:null};
 // quem está conversando, num formato só (jogador ou morador)
@@ -1430,7 +1452,27 @@ const NPCOI={
  vid:A=>['As cartas falaram de você antes de você chegar.','Senta. O mar quer te dizer uma coisa.','Mão aberta, por favor. Hmm… interessante.'],
  faro:A=>['Lá de cima eu vejo tudo que entra e sai desse porto.','Ontem passou um navio sem bandeira. Sem bandeira!','Subir aquela escada todo dia, ninguém merece.'],
  guar:A=>['Documentos, cidadão.',`Tô de olho em você, ${A.n}.`,'Nada de confusão no meu porto.'],
- cont:A=>[`Psiu. Interessad${oa(A)} em algo… especial?`,'Não me viu. Não te vi.','Tá com cara de quem precisa de um favor.']};
+ cont:A=>[`Psiu. Interessad${oa(A)} em algo… especial?`,'Não me viu. Não te vi.','Tá com cara de quem precisa de um favor.'],
+ cost:A=>['Esse casaco tá pedindo um remendo.',`Fica parad${oa(A)} que eu tiro a medida.`,'Linha boa, agulha afiada e paciência. É só isso.'],
+ pad:A=>['Pão saindo agora! Sente o cheiro?','Acordei antes do galo pra fazer essa fornada.',`Leva um pãozinho, ${A.n}. Por conta da casa.`],
+ carp:A=>['Casco bom é casco calafetado.','Esse seu barco range mais que porta velha.','Me traz madeira de lei que eu faço milagre.'],
+ cur:A=>['Mostra esse machucado aqui.','Chá de casca de árvore. Amargo, mas cura.',`Você anda se cuidando, ${A.n}? Não parece.`],
+ mus:A=>['Quer ouvir a canção do navio que sumiu?','Uma moeda e eu toco a sua música favorita.','Essa aqui eu fiz pro mar. Ele nunca respondeu.'],
+ coz:A=>['Peixe frito com farinha. Senta aí.','O segredo é o tempero. E não conto pra ninguém.','Barriga vazia não navega.'],
+ lav:A=>['Sangue de briga não sai nem com reza.','Lavo tudo, menos consciência.',`Tira essa camisa, ${G(A,'moço','moça')}. Tá pedindo socorro.`],
+ mend:A=>['Já andei por todas as ilhas desse mar.','Uma moeda pra quem já viu de tudo?','Durmo onde o vento deixa.'],
+ apos:A=>['Dados ou cartas? Escolhe.','Aposto que você não ganha de mim.','Sorte é coisa que se treina.'],
+ carto:A=>['Esse mar ainda tem pedaço sem nome no mapa.','Me conta por onde você passou. Eu desenho.','Mapa errado já afundou mais navio que canhão.'],
+ peix:A=>['Peixe fresquinho! Pescado hoje!','Esse aqui é bom de assar.','Cheiro de peixe é cheiro de dinheiro.'],
+ sin:A=>['Quando o sino toca três vezes, é navio da Marinha.','Daqui de cima eu vejo a ilha inteira.','O sino avisa tempestade antes do céu.'],
+ jard:A=>['Cuidado com as flores!','Essa árvore foi plantada pelo meu avô.','Terra boa, mão calejada.'],
+ pint:A=>[`Fica parad${oa(A)}. Quero pintar esse rosto.`,'O mar muda de cor toda hora. Nunca acerto.','Pintei o seu cartaz uma vez. Ficou melhor que o original.'],
+ hist:A=>['Senta que lá vem história.','Já te contei do navio que navegava no céu?','Toda lenda tem um pedaço de verdade.'],
+ frut:A=>['Fruta boa, fruta doce! Mas não aquelas esquisitas.','Manga, caju, coco… o que vai ser?','Já me ofereceram uma fruta em espiral. Não comprei.'],
+ papa:A=>['Esse aqui fala três línguas e xinga em todas.','Papagaio bom é papagaio que guarda segredo.',`Ele gostou de você, ${A.n}. Ou de seu chapéu.`],
+ cov:A=>['Trabalho nunca falta.','Por aqui todo mundo descansa em paz. Quase todo mundo.','Cava fundo, fala pouco.'],
+ prof:A=>[`Sabe ler, ${A.n}? Posso ensinar.`,'As crianças só querem saber de pirata.','Conhecimento não afunda.'],
+ barb:A=>['Senta. Barba, cabelo e as notícias do dia.','Tem gente que entra aqui e sai irreconhecível.','Navalha afiada, mão firme.']};
 function cvResp(A,B,r){
  if(B.npc){if(B.h<.25&&!(r&&r.a>=30))return pick(['Hmpf. Fala logo.','Hoje não tô pra conversa.','O que é que você quer?']);return pick(NPCOI[B.k](A))}
  if(r&&r.a>=40)return pick(['Quem é vivo sempre aparece!',`${A.n}! Senta, que hoje eu pago.`,'Saudade de você, sabia?']);
@@ -1542,7 +1584,7 @@ function cvBando(X){const {A,B}=X;const L=[];const capA=P.crew?capOf(P):null;
  return null}
 function cvDica(X){const {A,B,t,isl}=X;if(!B.npc)return null;const L=[];
  const xm=[...xMarks().keys()].filter(id=>I[id]&&id!==isl.id&&tripDg(isl.id,id)<=P.lvl+dangerTol()+1);
- if(['velh','pesc','faro','cont'].includes(B.k)&&xm.length&&chance(.7)){const j=I[pick(xm)];
+ if(['velh','pesc','faro','cont','carto','hist','mend'].includes(B.k)&&xm.length&&chance(.7)){const j=I[pick(xm)];
   L.push([1,pick([`Vou te contar um segredo: tem um X marcado em ${j.n}. Eu vi com esses olhos.`,`Um pescador bêbado jurou que enterrou um baú em ${j.n}.`,`Lá do alto eu vi gente cavando em ${j.n}. Coisa boa não era.`])]);
   L.push([0,pick(['E por que você não foi buscar?','Sério? E o que você quer em troca?'])]);
   L.push([1,pick(['Minhas costas não aguentam mais pá.','Me traz uma moeda de lá e estamos quites.','Eu? Tenho medo de mar aberto.'])]);
@@ -1569,10 +1611,11 @@ function cvTroca(X){const {A,B}=X;if(!B.npc)return null;const L=[];
   return{tp:'troca',L,da:fiado?3:2,s:`${A.n} tomou um rum com ${B.n}`,fx:()=>{P.hp=Math.min(100,P.hp+4);if(!fiado)P.gold=Math.max(0,P.gold-3)}}}
  return null}
 function cvAjuda(X){const {A,B}=X;if(!B.npc)return null;const P_={pesc:['Me ajuda a puxar essa rede? Tá pesada demais.','Meu barco furou. Você entende de casco?'],velh:['Me ajuda a subir essa ladeira? Os joelhos não são mais os mesmos.','Lê essa carta pra mim? Minha vista já foi.'],
-  cri:['Meu gato subiu no mastro e não desce!','Uns moleques roubaram minha bola. Me ajuda?'],faro:['A lâmpada do farol queimou. Me ajuda a carregar óleo lá pra cima?'],tav:['Me ajuda a pôr um bêbado pra fora? Ele é do tamanho de uma porta.']}[B.k];
+  cri:['Meu gato subiu no mastro e não desce!','Uns moleques roubaram minha bola. Me ajuda?'],faro:['A lâmpada do farol queimou. Me ajuda a carregar óleo lá pra cima?'],tav:['Me ajuda a pôr um bêbado pra fora? Ele é do tamanho de uma porta.'],
+  carp:['Segura essa tábua enquanto eu prego?'],pad:['Me ajuda a carregar os sacos de farinha?'],lav:['O vento levou meus lençóis pro telhado!'],sin:['A corda do sino arrebentou. Me ajuda a subir?'],jard:['Me ajuda a tirar essa pedra do canteiro?'],peix:['Me ajuda a descarregar o barco?'],papa:['Meu papagaio fugiu pro coqueiro!']}[B.k];
  if(!P_)return null;const L=[[1,pick(P_)]];
  if(A.tr[4]<=5||A.tr[2]>=6||SOC(A)>=7){L.push([0,pick(['Claro. Deixa comigo.','Bora. Rapidinho.','Só porque você pediu com jeitinho.'])]);L.push([1,pick([`Obrigad${oa(B)}! Fico te devendo essa.`,'Você é gente boa. Vou lembrar.','Se precisar de qualquer coisa nessa ilha, me procura.'])]);
-  return{tp:'ajuda',L,da:14,s:`${A.n} ajudou ${B.full}`,m:{pesc:'a rede pesada no cais',velh:'a ajuda na ladeira',cri:'o gato no mastro',faro:'o óleo do farol',tav:'o bêbado do tamanho de uma porta'}[B.k],
+  return{tp:'ajuda',L,da:14,s:`${A.n} ajudou ${B.full}`,m:{pesc:'a rede pesada no cais',velh:'a ajuda na ladeira',cri:'o gato no mastro',faro:'o óleo do farol',tav:'o bêbado do tamanho de uma porta',carp:'a tábua do casco',pad:'os sacos de farinha',lav:'os lençóis no telhado',sin:'a corda do sino',jard:'a pedra do canteiro',peix:'o barco descarregado',papa:'o papagaio no coqueiro'}[B.k],
    fx:()=>{P.xp+=4;treino(B.k==='tav'?'luta':'sobrev',1);if(chance(.3))P.fame+=1}}}
  L.push([0,pick(['Quanto você paga?',`Tô ocupad${oa(A)}.`,'Pede pra outro.'])]);L.push([1,pick(['Ninguém ajuda ninguém nesse cais.','Hmpf. Vou lembrar disso.','Tá bom, tá bom.'])]);return{tp:'ajuda',L,da:-8,s:`${A.n} negou ajuda a ${B.full}`}}
 function cvBriga(X){const {A,B,isl,r}=X;const L=[];
@@ -1657,7 +1700,7 @@ const LENDAS=[i=>`Contam que um capitão sem nome enterrou o ouro de três navio
  i=>`Dizem que quem bebe da fonte velha de ${i.n} nunca mais se perde no mar.`,
  i=>`Teve um tempo em que ${i.n} era base de pirata. Os túneis ainda estão aí, debaixo das casas.`,
  i=>`Uma vez por ano o mar recua e aparece uma escada de pedra que desce pro fundo. Ninguém desce.`];
-function cvLenda(X){const {A,B,isl}=X;if(!B.npc||!['velh','faro','vid','tav','pesc'].includes(B.k))return null;const L=[];
+function cvLenda(X){const {A,B,isl}=X;if(!B.npc||!['velh','faro','vid','tav','pesc','hist','mus','sin','carto','mend'].includes(B.k))return null;const L=[];
  L.push([0,pick(['Essa ilha tem alguma história?','Me conta alguma coisa daqui que ninguém conta.','O que os velhos falam dessa ilha?'])]);
  L.push([1,pick(LENDAS)(isl)]);
  const sab=['saber','explorar','hybrasil'].includes(A.dr);
@@ -1673,7 +1716,7 @@ function cvTry(t,o,mor){
  const A=cvP(P);const X={A,B,isl,t,r,ra:r?r.a:0};const ev=seaEvent(t);
  const w={papo:2,situ:B.npc&&situ(isl,t).k!=='paz'?2.5:0,evento:ev?3:0,noticia:1.3,cartaz:A.b>0||(!B.npc&&B.b>0&&legal(A))?4:0,fruta:A.fr||B.fr?1.6:.5,bando:B.npc?(P.crew?0:.4):1.6,dica:B.npc?1.5:0,
   troca:B.npc&&['merc','cont','ferr','tav'].includes(B.k)?1.3:0,ajuda:B.npc?.7:0,briga:r&&r.lf?2:VAL(A)>=7&&REB(A)>=5?1.2:0,
-  imperio:1,rumor:1.2,fossa:.7,achado:B.npc&&ACHK.some(k=>P.it[k]>0)?2.5:0,lenda:B.npc&&['velh','faro','vid','tav','pesc'].includes(B.k)?1.5:0};
+  imperio:1,rumor:1.2,fossa:.7,achado:B.npc&&ACHK.some(k=>P.it[k]>0)?2.5:0,lenda:B.npc&&['velh','faro','vid','tav','pesc','hist','mus','sin','carto','mend'].includes(B.k)?1.5:0};
  let res=null;for(let k=0;k<6&&!res;k++){const tp=pickW(w);w[tp]=0;res=CVT[tp](X)}if(!res)res=cvPapo(X);
  const tense=res.tp==='cartaz'||res.tp==='briga';
  const L=[[0,cvAbre(A,B,r,isl)]];if(!tense||B.npc&&res.L[0][0]===0)L.push([1,cvResp(A,B,r)]);L.push(...res.L);
@@ -3899,13 +3942,18 @@ function buildIsle(i){
  const road=(x,y)=>{if(!mine(x,y))return;const q=T[y*W+x];if(q===2||q===3||q===4||(q===5&&i.sh==='penhasco')||(q===9&&i.sh==='canais'))T[y*W+x]=6};
  const near=(x0,y0,ok)=>{for(let rr=0;rr<16;rr++)for(let yy=y0-rr;yy<=y0+rr;yy++)for(let xx=x0-rr;xx<=x0+rr;xx++){if(Math.max(Math.abs(xx-x0),Math.abs(yy-y0))!==rr)continue;if(ok(xx,yy))return[xx,yy]}return null};
  // vila
- const isTown=t.houses>=.1||i.hub||i.base||i.prisao||i.npc||i.lenda;
+ const isTown=t.houses>=.04||i.hub||i.base||i.prisao||i.npc||i.lenda;
  if(isTown){const {cx:dcx,cy:dcy}=i.dock;const c=near(Math.round(i.x+(dcx-i.x)*.35),Math.round(i.y+(dcy-i.y)*.35),grass);
   if(c){const [px,py]=c;i.plaza=[px,py];
    for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++)road(px+xx,py+yy);
    line(px,py,dcx,dcy,road);
    const want=[];if(i.prisao)want.push({k:'presidio',w:7,h:5});if(i.base)want.push({k:'forte',w:6,h:4});if(i.lenda)want.push({k:'templo',w:4,h:4});if(i.hub)want.push({k:'mercado',w:5,h:3});if(i.npc&&i.npc.k==='loja')want.push({k:'loja',w:3,h:2});
-   const nH=clamp(Math.round(r*r*t.houses*.04)+(i.hub?12:0),2,38);for(let k=0;k<nH;k++)want.push({k:'casa',w:h2(i.id,k,9)<.45?3:2,h:2});
+   if(!i.prisao){want.push({k:'taverna',w:3,h:2});want.push({k:'poco',w:1,h:1});
+    const hv=t.houses;if(i.hub||hv>=.2||h2(i.id,71,3)<.35)want.push({k:'capela',w:3,h:2});
+    if(['pampa','trigo','lavanda','salina','colorido','savana','sertao','frio'].includes(i.th)||h2(i.id,72,3)<.15)want.push({k:'moinho',w:2,h:2});
+    if(i.hub||hv>=.3||h2(i.id,73,3)<.2)want.push({k:'armazem',w:4,h:2});
+    const nB=(i.hub?3:0)+(hv>=.2?2:1)+(h2(i.id,74,3)<.5?1:0);for(let k=0;k<nB;k++)want.push({k:'barraca',w:2,h:1})}
+   const nH=clamp(Math.round(r*r*t.houses*.06)+(i.hub?16:0)+3,4,48);for(let k=0;k<nH;k++)want.push({k:'casa',w:h2(i.id,k,9)<.45?3:2,h:2});
    const free=(x,y,w,h)=>{for(let yy=y-1;yy<=y+h;yy++)for(let xx=x-1;xx<=x+w;xx++){if(!mine(xx,yy))return false;const tt=T[yy*W+xx];const inner_=xx>=x&&xx<x+w&&yy>=y&&yy<y+h;if(inner_?tt!==3:![2,3,4,6].includes(tt))return false}return true};
    const walls=['#efe6d2','#f3dcc0','#e0e6ea','#f0d9a8','#e9d8c8'];const roofs=t.roofs||['#b5563c','#d68b4a','#8a5a3a'];
    for(const b of want){let placed=false;
@@ -3913,7 +3961,7 @@ function buildIsle(i){
      if(!free(x,y,b.w,b.h))continue;
      const o={k:b.k,x,y,w:b.w,h:b.h,roof:pick2(roofs,h2(x,y,s)),wall:pick2(walls,h2(y,x,s))};
      if(b.k==='forte')o.roof='#3d5f9a';if(b.k==='presidio')o.roof='#2a2b31';
-     for(let yy=y;yy<y+b.h;yy++)for(let xx=x;xx<x+b.w;xx++){T[yy*W+xx]=7;ROOF.set(yy*W+xx,b.k==='presidio'?'#55575f':b.k==='forte'?'#9a9ea6':b.k==='templo'?'#e8c25a':o.roof)}
+     for(let yy=y;yy<y+b.h;yy++)for(let xx=x;xx<x+b.w;xx++){T[yy*W+xx]=7;ROOF.set(yy*W+xx,b.k==='presidio'?'#55575f':b.k==='forte'?'#9a9ea6':b.k==='templo'?'#e8c25a':b.k==='poco'?'#8a8a90':b.k==='barraca'?pick2(['#e5534b','#2f6fd0','#1fae63','#f2c230'],h2(x,y,7)):b.k==='capela'?'#e9e3d3':b.k==='moinho'?'#c9a05a':o.roof)}
      line(x+(b.w>>1),y+b.h,px,py,road);
      i.objs.push(o);if(b.k==='presidio')i.prison=o;if(b.k==='loja')i.shop=o;placed=true}}}
    if(i.npc){if(i.shop)i.npcAt=[i.shop.x+i.shop.w/2,i.shop.y+i.shop.h+.9];else{i.npcAt=[px+1.6,py+.9];if(i.npc.k==='mis')i.objs.push({k:'quadro',x:px+2,y:py,w:1,h:1})}}
@@ -4070,6 +4118,27 @@ function temploSpr(o){return mkSpr('te'+o.w,o.w*8,o.h*8+10,(p,rc)=>{const pw=o.w
   rc(1,9,pw-2,2,'#c99a2e');for(let x=3;x<pw-3;x+=5){rc(x,11,3,ph-15,'#fff1b8');rc(x+2,11,1,ph-15,'#e6d28a')}rc(0,ph-4,pw,2,'#e8c25a');rc(0,ph-2,pw,2,'#c99a2e');rc((pw>>1)-2,ph-12,4,8,'#5a3a1e')})}
 function mercadoSpr(o){return mkSpr('me'+o.w,o.w*8,o.h*8+4,(p,rc)=>{const pw=o.w*8;const cols=[['#e5534b','#fff'],['#2f6fd0','#fff'],['#1fae63','#fff']];
   for(let k=0;k<3;k++){const x=1+k*13;const [a,b]=cols[k];for(let s=0;s<12;s++)rc(x+s,2,1,6,s%4<2?a:b);rc(x,8,12,1,'#3d2412');rc(x,9,1,10,'#5a3a1e');rc(x+11,9,1,10,'#5a3a1e');rc(x+1,14,10,4,'#a8743c');rc(x+2,13,3,1,'#ffd23a');rc(x+6,13,3,1,'#ff7a3a')}})}
+// construções novas: taverna (placa com caneca), capela com sino, moinho que gira, armazém, barraca de feira e poço
+function tavernaSpr(o,night){const b=houseSpr(Object.assign({},o,{k:'casa'}),night);return mkSpr('tv'+o.w+o.roof+o.wall+(night?1:0),b.width+4,b.height,(p,rc,g)=>{g.drawImage(b,0,0);const y=b.height-12;
+  rc(b.width-1,y-1,4,1,'#3d2412');rc(b.width,y,1,2,'#3d2412');rc(b.width+2,y,1,2,'#3d2412');rc(b.width-1,y+2,5,5,'#8a5a2b');rc(b.width,y+3,2,3,'#ffcf3a');rc(b.width+2,y+4,1,1,'#ffcf3a');rc(b.width,y+3,2,1,'#fff6d8');
+  for(let x=2;x<b.width-2;x+=5)p(x,b.height-1,'#6b4a2b')})}
+function capelaSpr(o,night){const pw=o.w*8,ph=o.h*8+18;return mkSpr('cp'+o.w+(night?1:0),pw,ph,(p,rc)=>{const wall='#efe9dc',roof='#a8443c';const top=12;
+  rc(0,top+6,pw,ph-top-6,wall);rc(0,ph-1,pw,1,'#cfc6b2');for(let y=0;y<7;y++)rc(y,top+y,pw-y*2,1,y%2?roof:'#c0564a');
+  const tx=(pw>>1)-3;rc(tx,2,6,top+4,wall);rc(tx-1,1,8,2,roof);rc(tx+2,-1,2,2,roof);rc(tx+1,5,4,4,'#3a2a1a');rc(tx+2,6,2,3,'#d9a640');
+  rc(tx+2,top+11,2,ph-top-11,'#5a3a1e');p(tx+3,top+14,'#e0b050');rc(tx+2,top+7,2,3,night?'#ffd76a':'#8ec9e8');for(const wx of [3,pw-6])rc(wx,top+9,3,4,night?'#ffd76a':'#8ec9e8')})}
+function moinhoSpr(o,night){const f=Math.floor(performance.now()/450)%2;const pw=o.w*8+12,ph=o.h*8+16;return mkSpr('mo'+f+(night?1:0),pw,ph,(p,rc)=>{const cx_=pw>>1;
+  for(let y=14;y<ph;y++){const ww=Math.round(5+(y-14)*.35);rc(cx_-ww,y,ww*2,1,y%3?'#e8dcc0':'#d9caa6')}rc(cx_-4,12,8,3,'#8a5a3a');rc(cx_-2,ph-6,4,6,'#5a3a1e');rc(cx_-1,22,2,2,night?'#ffd76a':'#3a2a1a');
+  const bl=(a)=>{for(let k=1;k<12;k++){const x=Math.round(cx_+Math.cos(a)*k),y=Math.round(13+Math.sin(a)*k);p(x,y,'#6b4a2b');if(k>3){p(x+Math.round(Math.cos(a+1.57)),y+Math.round(Math.sin(a+1.57)),'#f4f1ea')}}};
+  for(let j=0;j<4;j++)bl(j*Math.PI/2+(f?Math.PI/4:0));rc(cx_-1,12,2,2,'#3d2412')})}
+function armazemSpr(o,night){const pw=o.w*8,ph=o.h*8+6;return mkSpr('am'+o.w+o.roof+(night?1:0),pw,ph,(p,rc)=>{const wall='#9a6a42';
+  rc(0,6,pw,ph-6,wall);for(let x=0;x<pw;x+=4)rc(x,6,1,ph-6,'#86583a');for(let y=0;y<6;y++)rc(5-y,y,pw-(5-y)*2,1,y%2?'#6a6a72':'#7a7a84');
+  const dx=(pw>>1)-5;rc(dx,ph-10,10,10,'#5a3a1e');rc(dx+4,ph-10,1,10,'#3d2412');for(let k=0;k<3;k++){rc(dx+1,ph-9+k*3,3,1,'#3d2412');rc(dx+6,ph-9+k*3,3,1,'#3d2412')}
+  rc(2,ph-5,4,5,'#b8864a');rc(2,ph-5,4,1,'#8a5a2b');rc(pw-6,ph-4,4,4,'#b8864a');rc(pw-6,ph-4,4,1,'#8a5a2b');rc(3,10,4,2,night?'#ffd76a':'#2a2a30')})}
+function barracaSpr(o){const pw=16,ph=14;const c=pick2(['#e5534b','#2f6fd0','#1fae63','#f2c230','#e8457a'],h2(o.x,o.y,5));return mkSpr('br'+c,pw,ph,(p,rc)=>{
+  for(let x=0;x<pw;x++)rc(x,1,1,4,(x>>1)%2?c:'#fff6e8');rc(0,5,pw,1,'#3d2412');rc(1,6,1,8,'#5a3a1e');rc(pw-2,6,1,8,'#5a3a1e');
+  rc(2,9,pw-4,4,'#a8743c');rc(2,9,pw-4,1,'#c99a5a');const it=['#ff7a3a','#ffd23a','#7fd36a','#e5534b','#b06ad6'];for(let k=0;k<5;k++)rc(3+k*2,8,2,1,it[(k+o.x)%5])})}
+function pocoSpr(){return mkSpr('pc',10,14,(p,rc)=>{rc(0,1,10,2,'#8a5a2b');rc(1,0,8,1,'#a8743c');rc(1,3,1,5,'#5a3a1e');rc(8,3,1,5,'#5a3a1e');rc(4,3,1,3,'#c9b48a');rc(3,6,3,2,'#6b4a2b');
+  rc(0,8,10,6,'#8a8a90');for(let x=0;x<10;x+=3)rc(x,9+(x%2),2,1,'#a8a8ae');rc(1,8,8,1,'#2a3a4a')})}
 function quadroSpr(){return mkSpr('qd',8,12,(p,rc)=>{rc(1,6,1,6,'#5a3a1e');rc(6,6,1,6,'#5a3a1e');rc(0,0,8,7,'#8a5a2b');rc(1,1,6,5,'#a8743c');rc(2,2,2,2,'#f6efe0');rc(5,1,1,3,'#f6efe0');rc(4,4,2,1,'#f6efe0')})}
 function boatSpr(){return mkSpr('bt',14,6,(p,rc)=>{rc(1,1,12,1,'#8a5a2b');rc(2,2,10,2,'#6b3f1f');rc(3,4,8,1,'#4a2a14');rc(6,0,1,1,'#3d2412')})}
 const HCOL={couro:1};
@@ -4674,7 +4743,7 @@ function fightSlot(d,t){
  const c=cbOn(d,t);if(c&&(c.k==='p'||c.k==='n')&&d.st!=='mar')return{x:c.x-.75,y:c.y,f:1,c,role:'atk',win:!!c.w};
  const v=CBV.get(d.uid);if(v&&d.st!=='mar')return{x:v.c.x+.75,y:v.c.y,f:-1,c:v.c,role:'def',win:!v.c.w};
  return null}
-const HOUSEK=o=>o.w&&o.h&&o.k!=='forte'&&o.k!=='presidio'&&o.k!=='quadro'&&o.k!=='templo';
+const HOUSEK=o=>o.w&&o.h&&!['forte','presidio','quadro','templo','poco','barraca','moinho'].includes(o.k);
 function actSpot(d,i,t){const a=acNow(d,t);const h=strH(d.uid);const j=(h%7-3)*.35,jy=((h>>>3)%5-2)*.3;
  switch(a.k){
   case 'pescar':{if(!i.pier.length)return null;const ti=i.pier[Math.max(0,i.pier.length-1-(h%Math.min(3,i.pier.length)))];const n=i.pier[Math.max(0,i.pier.length-4)];return{x:ti%W+.5,y:((ti/W)|0)+.6,f:(ti%W)>=(n%W)?1:-1,k:'pescar'}}
@@ -5023,7 +5092,9 @@ function drawObj(o,i,night){
  if(o.k==='flor')return sprAt(flowerSpr(o.v),o.x+.5,o.y+.8);
  if(o.k==='pedra')return sprAt(rockSpr(),o.x+.5,o.y+1);
  if(o.k==='quadro')return sprAt(quadroSpr(),o.x+.5,o.y+1);
- const spr=o.k==='forte'?forteSpr(o,night):o.k==='presidio'?presidioSpr(o):o.k==='templo'?temploSpr(o):o.k==='mercado'?mercadoSpr(o):houseSpr(o,night);
+ if(o.k==='poco')return sprAt(pocoSpr(),o.x+.5,o.y+1);
+ if(o.k==='moinho'){const sp=moinhoSpr(o,night);const [x,y]=w2s(o.x+o.w/2,o.y+o.h);const w=sp.width*z/8,h=sp.height*z/8;cx.drawImage(sp,Math.round(x-w/2),Math.round(y-h),Math.round(w),Math.round(h));return}
+ const spr=o.k==='forte'?forteSpr(o,night):o.k==='presidio'?presidioSpr(o):o.k==='templo'?temploSpr(o):o.k==='mercado'?mercadoSpr(o):o.k==='taverna'?tavernaSpr(o,night):o.k==='capela'?capelaSpr(o,night):o.k==='armazem'?armazemSpr(o,night):o.k==='barraca'?barracaSpr(o):houseSpr(o,night);
  const [x,y]=w2s(o.x,o.y+o.h);const w=spr.width*z/8,h=spr.height*z/8;cx.drawImage(spr,Math.round(x),Math.round(y-h),Math.round(w),Math.round(h));
 }
 function drawPerson(look,wx,wy,mv,f,uni,seed){
@@ -5414,7 +5485,7 @@ function draw(){
     for(const c of crewAt(m,i,pool)){if(!inV(c.x,c.y,2))continue;const h=strH(c.key);const lk={skin:h%6,hair:(h>>>3)%5,hat:nav?'bone':pir?'bandana':HATS[(h>>>6)%HATS.length],hatC:pir?'#7a1f1f':CLR[(h>>>9)%CLR.length],top:CLR[(h>>>13)%CLR.length],mark:pir&&(h>>>17)%2?'tapaolho':'nada'};
      push(c.y,()=>drawPerson(lk,c.x,c.y,c.mv,c.f,nav?'mar':'',c.j+m.k))}}
    const ms=i.prisao?[]:moradores(i);const mbusy=new Set();for(const d of ev){const c=d.cv&&d.cv[0];if(c&&c.k>=0&&c.w===i.id&&!c.u&&cvOn(d,gt0))mbusy.add(c.k)}
-   for(let k=0;k<i.vil;k++){const key='v'+MAR+':'+i.id+':'+k;const q=vilPos(i,key,pool,night);if(!q||!inV(q.x,q.y,2))continue;const m=k<ms.length?ms[k]:null;if(m&&mbusy.has(k))continue;
+   for(let k=0,nv=Math.max(i.vil,ms.length);k<nv;k++){const key='v'+MAR+':'+i.id+':'+k;const q=vilPos(i,key,pool,night);if(!q||!inV(q.x,q.y,2))continue;const m=k<ms.length?ms[k]:null;if(m&&mbusy.has(k))continue;
     const h=strH(key);const lk=m?m.lk:{skin:h%6,hair:(h>>>3)%5,hat:HATS[(h>>>6)%HATS.length],hatC:CLR[(h>>>9)%CLR.length],top:CLR[(h>>>13)%CLR.length],mark:'nada'};
     push(q.y,()=>{drawPerson(lk,q.x,q.y,q.mv,q.f,i.base||i.prisao||m&&m.k==='guar'?'mar':'',k);if(m){const [X,Y]=w2s(q.x,q.y);HIT.push({x:X,y:Y-z*.75,r:Math.max(9,z*.7),mor:[i.id,k]})}})}
    {const busy=new Set();for(const d of ev){if(d.cv&&d.cv[0]&&d.cv[0].fg&&cvOn(d,gt0))busy.add(d.cv[0].fg);const c=cbOn(d,gt0);if(c&&c.fg)busy.add(c.fg)}
