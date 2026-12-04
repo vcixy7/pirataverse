@@ -6745,12 +6745,12 @@ function alvoAqui(al){if(!P||P.st!=='terra')return false;const t=gnow();
  if(al.t==='m')return al.isl===P.isl;return false}
 const giftList=()=>P?[...Object.keys(ITENS).filter(k=>k!=='saveiro'&&(P.it[k]||0)>0),...new Set((P.vsB||[]).map(e=>'v:'+e.id))]:[];
 const gName=k=>k&&k.startsWith('v:')?(VS[k.slice(2)]||{n:'uma peça'}).n:ITENS[k]?ITENS[k].n:'um item';
-function pfActs(al,nome){if(!P||readOnly)return'';const aqui=alvoAqui(al),bloq=P.st==='preso'||P.st==='morto';const why=bloq?`${P.n} não pode agora.`:!aqui?`${P.n} não está na mesma ilha.`:'';
+function pfActs(al,nome){if(!P)return'';if(readOnly)return roBox();const aqui=alvoAqui(al),bloq=P.st==='preso'||P.st==='morto';const why=bloq?`${P.n} não pode agora.`:!aqui?`${P.n} não está na mesma ilha.`:'';
  const gl=giftList();
  return actBtns([['falar',ic('chat')+' Falar','',bloq||!aqui,why],['brigar',ic('swords')+' Brigar','red',bloq||!aqui,why],['presente',ic('gift')+' Dar item','',bloq||!aqui||!gl.length,why||(!gl.length?'Nada no baú pra dar.':'')],
   al.t==='p'&&amOK()?(()=>{const st=amSt(al.uid);return st==='ok'?['x',ic('heart_green')+' Amigos','',1]:st==='enviado'?['x','Pedido enviado','',1]:st==='recebido'?['amok',ic('check')+' Aceitar amizade','gold']:['amigo',ic('plus')+' Adicionar amigo','']})():null,
-  !aqui&&!bloq&&al.t!=='p'&&(al.isl!=null)?['ir',ic('ship')+' Ir até lá','']:null,al.t==='p'&&al.uid!==P.uid&&P.st!=='morto'?['trocar',ic('handshake')+' Trocar','gold']:null])+(aqui||bloq?'':`<p class="mut" style="font-size:13px;margin:6px 0 0">Pra falar, brigar ou dar um item, ${esc(P.n)} precisa estar na mesma ilha que ${esc(nome)}.</p>`)}
-function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{const fgc=e.target.closest('[data-fgc]');if(fgc&&P){const nm_=nome;const r=fgChamar(fgc.dataset.fgc);if(r){PBACK=null;closeModal();toast(r.ok?`${nm_} aceitou!`:`${nm_} recusou: “${r.fala}”`);renderDrawer()}return}
+  !aqui&&!bloq&&al.t!=='p'&&(al.isl!=null)?['ir',ic('ship')+' Ir até lá','']:null,al.t==='p'&&al.uid!==P.uid&&P.st!=='morto'?['trocar',ic('handshake')+' Trocar','gold']:null])+(bloq?`<p class="mut" style="font-size:13px;margin:6px 0 0">${esc(P.n)} está ${P.st==='preso'?G(P,'preso','presa'):G(P,'morto','morta')}: não dá pra falar, brigar nem dar item agora.</p>`:aqui?'':`<p class="mut" style="font-size:13px;margin:6px 0 0">Pra falar, brigar ou dar um item, ${esc(P.n)} precisa estar na mesma ilha que ${esc(nome)}.</p>`)}
+function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{if(e.target.closest('[data-take]')){PBACK=null;closeModal();takeOver();return}const fgc=e.target.closest('[data-fgc]');if(fgc&&P){const nm_=nome;const r=fgChamar(fgc.dataset.fgc);if(r){PBACK=null;closeModal();toast(r.ok?`${nm_} aceitou!`:`${nm_} recusou: “${r.fala}”`);renderDrawer()}return}
  const fx=e.target.closest('[data-figx]');if(fx){const bk=PBACK;openFig(fx.dataset.figx,()=>al.t==='f'?openFig(al.id,bk):null);return}
  const cvb=e.target.closest('[data-conv]');if(cvb&&P){const o=byUid(cvb.dataset.conv);if(o){convidar(o);persist();flush(true);toast(`Convite enviado pra ${o.n}. Agora é com ${G(o,'ele','ela')}.`);openPerfil(o.uid,PBACK)}return}
  const imb=e.target.closest('[data-imd]');if(imb&&P&&!readOnly){const o=byUid(imb.dataset.imd);if(o){nomearImd(o);flush(true);toast(`${o.n} agora é ${G(o,'imediato','imediata')}.`);openPerfil(o.uid,PBACK)}return}
@@ -6880,17 +6880,18 @@ function meCard(){const el=$('#me');if(!P||P.mar!==MAR){if(!el.hidden){el.hidden
   <small>${esc(meLoc(a))}</small></div>
  <button class="meDia" id="meDia" title="Diário e o que acontece na ilha" aria-label="Diário">${ic('scroll')}</button>
  <div class="meL"><span>Nível ${a.lvl}</span><span class="bar"><i style="width:${pc}%"></i></span><span>${pc}%</span></div>
- <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${readOnly||a.st==='morto'?'disabled':''}>${ic('sparkle')} Sussurrar</button><button class="btn" id="meE" ${readOnly?'disabled':''}>${ic('quill')} Editar</button></div>`;
+ <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button><button class="btn" id="meE">${ic('quill')} Editar</button></div>`;
  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}if(el.hidden){el.hidden=false}meH()}
 function meH(){const el=$('#me');const hh=el.hidden?0:el.getBoundingClientRect().height;document.documentElement.style.setProperty('--meh',Math.round(hh)+'px')}
 $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!P)return;
  if(x.id==='meAv'){openPerfil(P.uid);return}
  if(x.id==='meDia'){const isl=$('#isle');if(!isl.hidden&&sel==='me'){isl.hidden=true;sel=null}else{sel='me';openIsle('me')}return}
  if(x.id==='meF'){if(follow){follow=false}else{if(GL.M){glOff();fit()}follow=true;const p=posOf(P);if(p)animZoom(p.x,p.y,Math.max(cam.z,14))}meCard();return}
+ if(readOnly&&(x.id==='meW'||x.id==='meE')){roModal();return}
  if(x.id==='meW'){whPop();return}
  if(x.id==='meE'){openEdit('look');return}});
 // menu de sussurro em cima do cartão
-function whPop(force){const el=$('#whPop');if(!force&&!el.hidden){el.hidden=true;return}if(!P)return;
+function whPop(force){const el=$('#whPop');if(!force&&!el.hidden){el.hidden=true;return}if(!P)return;if(readOnly){el.hidden=true;roModal();return}
  const wh=P.wh&&gnow()<P.wh.until?`<p class="mut" style="margin:0 0 8px;font-size:13px">${P.wh.ok?'Focado em':'Você pediu'} <b style="color:var(--ink)">${esc((WHIS.find(x=>x.k===P.wh.k)||{n:'navegar'}).n.toLowerCase())}</b> até ${hhmm(P.wh.until)}${P.wh.ok?'.':' — e não quis saber.'}</p>`:'';
  el.innerHTML=`<button class="x" id="whX" aria-label="Fechar"><i class="ic ic-close"></i></button><b class="slab" style="font-size:16px">Sussurrar</b><p class="mut" style="margin:4px 0 8px;font-size:13px">${esc(P.n)} pode topar… ou não, depende do jeito d${G(P,'ele','ela')}.${P.st==='preso'?' Na cadeia não adianta.':''}</p>${wh}
  <div class="wh">${WHIS.filter(w=>!w.hide&&(w.k!=='bau'||P.bau&&P.bau.length)).map(w=>`<button data-wh="${w.k}" title="${esc(w.d||'')}" ${P.st==='preso'||readOnly?'disabled':''}><b>${esc(w.n)}</b>${whTag(w.k)}${w.d?`<small>${esc(w.d)}</small>`:''}</button>`).join('')}</div>`;el.hidden=false}
@@ -7254,7 +7255,7 @@ $('#dbody').addEventListener('click',e=>{
  if(e.target.closest('#sairCrew')){sairCrew();return}
  if(e.target.closest('#sairFb')){sairFb();return}
  if(e.target.closest('#sairAli')){sairAlianca();persist();flush(true);renderDrawer();return}
- if(e.target.closest('#takeBtn')){takeOver();return}
+ if(e.target.closest('#takeBtn,[data-take]')){takeOver();return}
  const ilb=e.target.closest('[data-isl]');if(ilb){const i=I[+ilb.dataset.isl];openIsle(i.id);animZoom(i.x,i.y,2.4)}
 });
 function showAgent(uid){if(P&&uid===P.uid){view=null;tab='meu'}else view=uid;$('#drawer').classList.remove('shut');renderDrawer();$('#dbody').scrollTop=0}
@@ -7685,7 +7686,15 @@ function confirmRetire(){
  modal(`<h2>Aposentar ${esc(P.n)}?</h2><p>${G(P,'Ele','Ela')} vai pendurar o sabre e viver numa rede. Some do mar e não tem volta${P.fruta?'; a fruta '+esc(FR[P.fruta.id].n)+' volta para o mar':''}. Você pode criar outro pirata depois.</p><div class="nav"><button class="btn" id="noR">Deixa quieto</button><button class="btn gold" id="yesR">Aposentar</button></div>`);
  $('#noR').onclick=closeModal;$('#yesR').onclick=async()=>{closeModal();const mar=P.mar;P=null;wDirty=false;updFollow();renderDrawer();for(let k=0;k<60&&writing;k++)await new Promise(r=>setTimeout(r,50));try{await store.del(mar)}catch(e){}updFollow();renderDrawer()};
 }
-async function takeOver(){if(!P)return;readOnly=false;P.sess=SESS;persist();await flush(true);toast('Agora seu pirata vive nesta aba.');renderDrawer()}
+async function takeOver(quiet){if(!P||store.canWrite===false)return;readOnly=false;P.sess=SESS;persist();await flush(true);if(!quiet)toast('Agora seu pirata vive nesta aba.');renderDrawer();dirty=true}
+// só um lugar comanda o pirata por vez: as outras abas e aparelhos ficam só assistindo
+const roMsg=()=>store.canWrite===false?'Entre na sua conta pra comandar o pirata.':`${P?esc(P.n):'Seu pirata'} está aberto em outra aba ou aparelho. Só um lugar comanda o pirata por vez; aqui fica só pra assistir.`;
+const roBox=()=>`<div class="reply" style="font-style:normal;margin:8px 0">${roMsg()}${store.canWrite===false?'':' <button class="btn gold" data-take="1">Jogar aqui</button>'}</div>`;
+function roModal(){modal(`<button class="x" id="rox" aria-label="Fechar"><i class="ic ic-close"></i></button><h2>${ic('lock',24)} Só assistindo</h2>${roBox()}<div class="nav"><span></span><button class="btn" id="rook">Fechar</button></div>`);
+ $('#rox').onclick=closeModal;$('#rook').onclick=closeModal;const tb=$('#mbox [data-take]');if(tb)tb.onclick=async()=>{closeModal();await takeOver()}}
+// a outra aba fechou ou o aparelho dormiu: depois de um tempo sem sinal dela, o pirata volta a viver aqui
+function roCheck(){if(!P||!readOnly||store.canWrite===false)return;const r=mineRemote||P;if(r.sess===SESS||Date.now()-(r.seen||0)>200e3){takeOver(true);toast('A outra aba parou de comandar. Seu pirata voltou a viver aqui.')}}
+setInterval(roCheck,20e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roCheck()});
 
 let cr;
 function openCreator(){
