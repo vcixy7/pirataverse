@@ -75,6 +75,11 @@ select{background:var(--pan2);border:1px solid var(--line);border-radius:8px;pad
 .figs{display:flex;flex-direction:column;gap:8px}.fig{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--fc);border-radius:10px;cursor:pointer;background:rgba(255,255,255,.02)}.fig:hover{background:rgba(255,255,255,.05)}.fig .fa{flex:none}.fig .fb{display:flex;flex-direction:column;min-width:0;flex:1}.fig .fb small{font-size:12px;color:var(--mut)}.fbn{font-weight:800;color:var(--gold,#f2c230);font-size:13px;white-space:nowrap}.fhead{display:flex;gap:14px;align-items:center;margin-bottom:8px}.rip{text-align:center;padding:10px 4px}.rip-s{line-height:0;margin:4px 0 8px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}.golpes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.golpes span{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}.golpes span.on{color:var(--ink);border-color:var(--rc)}.frtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.frtags span{font-size:11.5px;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.06);color:#d9e6f5}.espL{display:flex;flex-direction:column;gap:5px;margin:7px 0 2px}.espPic{image-rendering:pixelated;display:block;max-width:100%;height:auto;margin:2px 0 3px}.espPv{margin:2px 0 4px}.espI{border-left:3px solid var(--ec);padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.03);opacity:.7}.espI.on{opacity:1;background:rgba(255,255,255,.06)}.espI b{color:var(--ec);font-size:14px}.espI small{margin:0}[data-esf] small{opacity:.7;font-size:11px}.nika{margin-top:6px;font-weight:800;color:#fff3c4;text-shadow:0 0 8px #ffd24a}.situ{margin:10px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--sc);background:rgba(255,255,255,.03)}.situ small{color:var(--mut)}
 .lacos small{display:block;margin-top:3px}.lacos .lcR{margin-top:7px}.lacos .pcs{flex-wrap:wrap;overflow:visible;margin-top:4px}
 .eqPref{margin:10px 0}.eqPref .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.eqPref small{display:block}
+.ljTabs{display:flex;gap:6px;margin:10px 0 4px}.ljTabs button{flex:1;padding:9px 6px;border-radius:10px;background:var(--pan2);border:1px solid var(--line);font-weight:800;color:var(--mut)}.ljTabs button.on{color:var(--ink);border-color:var(--gold);background:rgba(255,200,61,.12)}
+.vdN{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.vdN small{width:100%;padding-left:30px;margin-top:-2px}.vdN .espPic{max-width:64px;height:auto}
+.tcRes{display:grid;gap:4px;padding:10px;border-radius:10px;background:rgba(255,200,61,.07);border:1px solid rgba(255,200,61,.35);margin:8px 0}.tcRes .tcD{color:var(--gold)}.tcRes .btn{justify-self:end}
+.tcCols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.tcCol{padding:10px;border-radius:10px;background:var(--pan2);border:1px solid var(--line);min-width:0}.tcCol.ok{border-color:var(--green)}.tcChips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.tcChip{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:8px;background:rgba(255,255,255,.05);border-left:3px solid var(--lc);font-size:13px}.tcChip .espPic{max-width:48px;height:auto}.tcChip button{background:none;border:0;padding:0 2px;cursor:pointer}.tcSt{font-size:12.5px;color:var(--mut)}.tcCol.ok .tcSt{color:var(--green)}
+@media(max-width:560px){.tcCols{grid-template-columns:1fr}}
 .vdL{display:flex;flex-direction:column;gap:4px}.vdR{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.04);border-left:3px solid var(--lc)}.vdR>span:first-child{flex:1;min-width:0}.vdR small{color:var(--lc)}
 .pcs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.pcs .pc{flex:none}.pc{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;border-radius:99px;border:1px solid var(--line);border-left:3px solid var(--pc,var(--line));background:rgba(255,255,255,.03);color:var(--ink);font:600 12px Nunito,sans-serif;cursor:pointer}.pc:hover{background:rgba(255,255,255,.08)}.pc.loja{border-color:#1fae63;padding-left:9px}.pc canvas,.pc img{border-radius:50%}.isfeed .news{font-size:13.5px;padding:7px 10px}.isfeed .news.amb{opacity:.85;border-left-color:rgba(255,255,255,.18)}
 .posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1080,7 +1085,8 @@ function clean(uid,d){
  const o={uid,mar:num(d.mar,1,5,1),n:str(d.n,16)||'?',ep:str(d.ep,22)||null,fk:d.fk?1:0,g:d.g==='f'?'f':'m',fac:FAC[d.fac]?d.fac:'pov',
   lvl:num(d.lvl,1,99,1),hp:num(d.hp,0,100,100),gold:num(d.gold,0,1e9,0),fame:num(d.fame,0,1e6,0),bounty:num(d.bounty,0,1e12,0),bday:num(d.bday,0,1e7,0),crimes:num(d.crimes,0,1e6,0),
   tr:Array.isArray(d.tr)&&d.tr.length===8?d.tr.map(v=>num(v,0,10,5)):[5,5,5,5,5,5,5,5],of:str(d.of,8),dr:str(d.dr,12),
-  st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),perp:num(d.perp,0,1,0),cor:num(d.cor,0,1e9,0),prefA:['esp','fog','mao'].includes(d.prefA)?d.prefA:'auto',corC:d.corC&&typeof d.corC==='object'?{t:num(d.corC.t,0,1e9,0),ate:num(d.corC.ate,0,1e9,0)}:null,cr:Array.isArray(d.cr)?d.cr.slice(0,30).filter(c=>c&&typeof c==='object').map(c=>({t:num(c.t,0,1e9,0),tx:str(c.tx,200),i:num(c.i,0,3,0)})):[],
+  st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),perp:num(d.perp,0,1,0),cor:num(d.cor,0,1e9,0),prefA:['esp','fog','mao'].includes(d.prefA)?d.prefA:'auto',px:d.px&&typeof d.px==='object'?Object.fromEntries(Object.entries(d.px).filter(([k])=>PXV[k]).map(([k,v])=>[k,num(v,0,PXMAX,0)])):{},
+  tq:d.tq&&typeof d.tq==='object'&&typeof d.tq.u==='string'?{id:str(d.tq.id,16),u:str(d.tq.u,64),ok:str(d.tq.ok,24),done:str(d.tq.done,24),t:num(d.tq.t,0,1e15,0),o:{g:num(d.tq.o&&d.tq.o.g,0,1e9,0),L:(Array.isArray(d.tq.o&&d.tq.o.L)?d.tq.o.L:[]).slice(0,16).filter(x=>Array.isArray(x)&&typeof x[0]==='string').map(x=>[str(x[0],40),num(x[1],1,99,1)])}}:null,corC:d.corC&&typeof d.corC==='object'?{t:num(d.corC.t,0,1e9,0),ate:num(d.corC.ate,0,1e9,0)}:null,cr:Array.isArray(d.cr)?d.cr.slice(0,30).filter(c=>c&&typeof c==='object').map(c=>({t:num(c.t,0,1e9,0),tx:str(c.tx,200),i:num(c.i,0,3,0)})):[],
   via:d.via&&typeof d.via==='object'?{from:num(d.via.from,0,500,0),to:num(d.via.to,0,500,0),t0:num(d.via.t0,0,1e9,0),t1:num(d.via.t1,0,1e9,0)}:null,
   crew:typeof d.crew==='string'?d.crew.slice(0,128):null,imd:typeof d.imd==='string'?d.imd.slice(0,128):null,cap:d.cap&&typeof d.cap==='object'?{n:str(d.cap.n,40),col:/^#[0-9a-f]{6}$/i.test(d.cap.col)?d.cap.col:'#888888',al:alC(d.cap.al)}:null,
   hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1e7,0)])):{},naufr:num(d.naufr,0,1e5,0),
@@ -3533,7 +3539,7 @@ function hour(t){
  if(P.cor>0&&P.fac!=='cor'){P.cor=0;P.corX=t;pub(`${nm(P)} mudou de lado e devolveu a carta de corso ao Governo Central.`,2)}
  if(h===6)dawn(t);
  exPlayer(t);
- P.prefA=prefOf(P);
+ P.prefA=prefOf(P);clandHora(t);trCheck();
  if(W8('descansar')&&P.st!=='mar')P.hp=Math.min(100,P.hp+6);if(W8('diversao')){P.hp=Math.min(100,P.hp+2);if(chance(.15))P.fame+=1}
  if(!P.fk&&(P.bounty>0||P.fame>=20)){P.fk=1;diary(`Agora o mar conhece o nome de ${P.n}. ${P.ep?'E o apelido “'+P.ep+'” pegou.':'Já dá pra ganhar um apelido.'}`);if(!P.ep)P.epAsk=1;dirty=true}
  if(live)applyIncoming();
@@ -3772,6 +3778,7 @@ function fofoca(t){const isl=I[P.isl];const ps=here();if(ps.length&&chance(.5)){
  const q=R(),xm=[...xMarks().keys()].filter(id=>!I[id].prisao);
  if(q<.35&&xm.length){const j=pick(xm);if(j===P.isl){P.dica={k:'x',isl:j,until:t+12*60,why:''};diary(`O pessoal do cais garante: o X de hoje é aqui mesmo, em ${isl.n}.`)}else{P.dica={k:'x',isl:j,until:t+12*60,why:`Ouviu no cais que tem um X marcado em ${I[j].n}.`};diary(`Fofoca do cais: tem um X de tesouro marcado em ${I[j].n}.`)}}
  else if(q<.6){const L=figsNow(t).filter(x=>x.st==='ok'&&x.f.k==='pir'&&x.b>0&&x.isl!=null&&I[x.isl]&&I[x.isl].z===isl.z);if(L.length){const x=pick(L);diary(`Contaram que ${x.f.n} (cartaz de ${money(x.b)}) foi ${G(x.f,'visto','vista')} em ${I[x.isl].n}.`)}else diary('Ninguém viu pirata famoso por essas bandas.')}
+ else if(q<.8&&clandAt(gnow())&&chance(.5)){const c=clandAt(gnow());diary(`Cochicharam no cais: tem mercado clandestino de frutas em ${I[c.isl].n}, mas só até ${hhmm(c.t1)}.`)}
  else if(q<.8){const b=bandos().L,w=bndWarsAt(t).find(w=>w.k==='guerra');if(w)diary(`O assunto do cais é a guerra entre ${b[w.a].n} e ${b[w.b].n}.`);else diary(`O assunto do cais hoje: ${pick(['o preço do peixe subiu','um navio estranho no horizonte','as pedras negras que ninguém sabe ler (e que a Marinha não quer que ninguém leia)','um tesouro que ninguém achou','uma página do diário de Teodora Sal que apareceu numa garrafa','o Século Calado, que os velhos só comentam baixinho'])}.`)}
  else{const S=situ(isl,t);diary(S.k!=='paz'?`Todo mundo falando da ${SITU[S.k].n.toLowerCase()} em ${isl.n}.`:`Conversa à toa no cais de ${isl.n}. Nada de mais.`)}
  treino('labia',1);P.xp+=2}
@@ -5970,7 +5977,7 @@ function draw(){
  if(z>=4){cx.fillStyle='rgba(40,20,8,.45)';for(const i of vis)for(const ti of i.pier){const x=ti%W,y=(ti/W)|0;const [X,Y]=w2s(x,y);const hz=i.dock.ux!==0;for(let k=1;k<4;k++){if(hz)cx.fillRect(Math.round(X+k*z/4),Math.round(Y),Math.max(1,Math.round(z/16)),Math.ceil(z));else cx.fillRect(Math.round(X),Math.round(Y+k*z/4),Math.ceil(z),Math.max(1,Math.round(z/16)))}}}
  // lista ordenada por altura (quem está mais embaixo aparece na frente)
  const L=[];const push=(y,fn)=>L.push([y,fn]);
- const ev=everyone();const MD=merchants();const b=bossNow();const bossOn=b.active&&!b.dead?b:null;const gt0=gnow();
+ const ev=everyone();const MD=merchants();const b=bossNow();const bossOn=b.active&&!b.dead?b:null;const gt0=gnow();const CLN=clandC(gt0);
  for(const i of vis)for(const m of i.lm)push(m.y,()=>drawLandmark(m,now));
  if(DET){for(const i of vis){
    const xmk=xMarks().get(i.id);if(xmk!=null){const xx=xmk%W,yy=(xmk/W)|0;if(inV(xx,yy,2))push(yy+.1,()=>{drawX(xx,yy,dugToday(i.id));const [X,Y]=w2s(xx+.5,yy+.5);HIT.push({x:X,y:Y,r:Math.max(10,z*.6),xm:i.id})})}
@@ -5990,6 +5997,10 @@ function draw(){
     for(const x of figsAt(i.id,gt0)){if(busy.has(x.f.id))continue;const q=wander(i,'fig'+MAR+':'+x.f.id,pool);if(!inV(q.x,q.y,2))continue;
      push(q.y,()=>{drawPerson(x.f.lk,q.x,q.y,q.mv,q.f,x.f.k==='mar'?'mar':'',x.f.g==='f'?5:4);const [X,Y]=w2s(q.x,q.y);HIT.push({x:X,y:Y-z*.75,r:Math.max(10,z*.8),fig:x.f.id});
       if(z>=10&&lblFree(tsec,X,Y-z*2.25,Math.max(x.f.n.length*Math.max(10,z*.36)*.55+34,x.f.bnd!=null&&z>=14?bndF(x.f).n.length*Math.max(9,z*.28)*.55+8:0),Math.max(14,z*.5)+(x.f.bnd!=null&&z>=14?Math.max(9,z*.28)+4:0))){cx.font=`800 ${Math.max(10,z*.36)|0}px Nunito`;cx.textAlign='center';cx.fillStyle='rgba(8,24,44,.75)';const BB=bndF(x.f);const tk=BB?bndIco(BB):fkO(x.f).i,tx=x.f.n;if(BB&&z>=14){cx.font=`700 ${Math.max(9,z*.28)|0}px Nunito`;cx.fillStyle=BB.cor;cx.fillText(BB.n,X,Y-z*2.25-Math.max(10,z*.36)-4);cx.font=`800 ${Math.max(10,z*.36)|0}px Nunito`}const th=Math.max(14,z*.5),is=th>=20?16:Math.round(th),tw=cx.measureText(tx).width+14+is;cx.fillRect(X-tw/2,Y-z*2.25-Math.max(10,z*.36),tw,th);icDraw(cx,tk,X-tw/2+3,Y-z*2.25-Math.max(10,z*.36)+(th-is)/2,is);cx.fillStyle=fkO(x.f).c;cx.fillText(tx,X+(is+2)/2,Y-z*2.25)}})}}
+   if(CLN&&CLN.isl===i.id){const pz=clandPos(i);if(pz){const nx=pz[0],ny=pz[1];const lk={skin:(strH('cl'+CLN.p)%6),hair:4,hat:'couro',hatC:'#241a33',top:'#3a2850',mark:'nada'};
+    push(ny-.6,()=>{const [RX,RY]=w2s(nx,ny);cx.fillStyle='#2a1640';cx.beginPath();cx.ellipse(RX,RY+z*.05,z*1.05,z*.42,0,0,7);cx.fill();cx.fillStyle='#5b2d86';cx.beginPath();cx.ellipse(RX,RY+z*.05,z*.85,z*.3,0,0,7);cx.fill();for(let k=0;k<3;k++){cx.fillStyle=['#ff6158','#ffc83d','#b67cff'][k];cx.beginPath();cx.arc(RX+(k-1)*z*.42,RY+z*.12,Math.max(2,z*.13),0,7);cx.fill()}});
+    push(ny,()=>{drawPerson(lk,nx,ny,0,-1,'',0);const [HX,HY]=w2s(nx,ny);HIT.push({x:HX,y:HY-z*.75,r:Math.max(12,z*.9),cland:i.id});const [X,Y]=w2s(nx+.55,ny-1.1);const fl=.75+.25*Math.sin(now/260);cx.fillStyle=`rgba(170,110,255,${.25*fl})`;cx.beginPath();cx.arc(X,Y,Math.max(6,z*.55),0,7);cx.fill();cx.fillStyle='#c79bff';cx.beginPath();cx.arc(X,Y,Math.max(2.5,z*.16),0,7);cx.fill();
+     if(z>=8){cx.font=`800 ${Math.max(10,z*.34)|0}px Nunito`;cx.textAlign='center';cx.fillStyle='rgba(20,8,36,.8)';const tx='Mercado clandestino',tw=cx.measureText(tx).width+12;cx.fillRect(HX-tw/2,HY-z*2.2-Math.max(10,z*.34),tw,Math.max(14,z*.48));cx.fillStyle='#d9b8ff';cx.fillText(tx,HX,HY-z*2.2)}})}}
    if(i.npcAt){const [nx,ny]=i.npcAt;const h=strH('npc'+i.id);const lk={skin:h%6,hair:(h>>>3)%5,hat:i.npc.k==='loja'?'bandana':'couro',hatC:i.npc.k==='loja'?'#1fae63':'#ffcf3a',top:i.npc.k==='loja'?'#e8e3da':'#8b5a2b',mark:(h>>>7)%2?'barba':'nada'};
     push(ny,()=>{drawPerson(lk,nx,ny,0,1,i.npc.lado==='lei'?'mar':'',0);{const [HX,HY]=w2s(nx,ny);HIT.push({x:HX,y:HY-z*.75,r:Math.max(12,z*.9),loja:i.id})}const [X,Y]=w2s(nx,ny-1.6);cx.fillStyle=i.npc.k==='loja'?'#1fae63':'#ffcf3a';cx.beginPath();cx.arc(X,Y-z*.3,Math.max(7,z*.32),0,7);cx.fill();cx.fillStyle='#08182c';cx.font=`800 ${Math.max(10,z*.42)|0}px Nunito`;cx.textAlign='center';cx.fillText(i.npc.k==='loja'?'$':'!',X,Y-z*.3+Math.max(3.5,z*.15));HIT.push({x:X,y:Y,r:Math.max(14,z*.8),isle:i.id})})}}}
  // botes de pesca
@@ -6093,6 +6104,7 @@ function clickAt(sx,sy,slk){slk=slk||0;
   if(h.uid){openPerfil(h.uid);return}
   if(h.mor){openMor(h.mor[0],h.mor[1]);return}
   if(h.loja!=null){openLoja(h.loja);return}
+  if(h.cland!=null){openCland(h.cland);return}
   if(h.fig){openFig(h.fig);return}
   if(h.fera){openFera(h.fera);return}
   if(h.xm!=null){toast(dugToday(h.xm)?'Seu pirata já cavou este X hoje.':'Um X de tesouro! Quem cavar aqui hoje pode achar um baú. Sussurre “cavar” com seu pirata nesta ilha.');return}
@@ -6193,13 +6205,15 @@ function lojaCat(i){const L=[];
  for(const id of espLoja(i)){const e=ES[id];L.push({key:'e:'+id,n:e.n,p:espPreco(id),c:EGR[e.g].c,g:cap1(espGr(id)),pic:espPic(id,1.2),picG:espPic(id,2.4),d:(e.fl?[...e.fl].map(c=>EFL[c][1]).join(', ')+'. ':'')+e.d,sec:'Espadas'})}
  for(const id of fogLoja(i)){const e=AF[id];L.push({key:'f:'+id,n:e.n,p:fogPreco(id),c:AGR[e.g].c,g:cap1(fogGr(id)),pic:fogPic(id,1.2),picG:fogPic(id,2.4),d:(e.fl?[...e.fl].map(c=>AFL[c][1]).join(', ')+'. ':'')+e.d,sec:'Armas de fogo'})}
  for(const id of vsLoja(i)){const e=VS[id];L.push({key:'v:'+id,n:e.n,p:vsPreco(id),c:VGR[e.g].c,g:VGR[e.g].n+' · '+VSLOT[e.s].n,pic:vsPic(id),picG:vsPic(id),d:vsStT(e.st)+'. '+e.d,sec:'Roupas e acessórios'})}
+ {const fr=lojaFruta(i);if(fr){const f=FR[fr];L.push({key:'r:'+fr,n:f.n,p:Math.round(frPreco(fr)*1.1/1000)*1000,c:RAR[f.rar].c,g:RAR[f.rar].n+' · fruta maldita',pic:`<span class="ljIc">${ic('fruit',32)}</span>`,picG:`<span class="ljIc g">${ic('fruit',64)}</span>`,d:'Uma fruta maldita no balcão de uma loja comum. Isso quase nunca acontece: o mercador nem sabe direito o que tem na mão. O que ela faz, ninguém sabe.',sec:'Raridade'})}}
  return L}
 // pode comprar? devolve o motivo quando não pode
-function lojaPode(i,o){if(!P||readOnly)return'Só o dono do pirata compra.';if(P.st!=='terra'||P.isl!==i.id)return`${P.n} precisa estar em ${i.n} pra comprar.`;
+function lojaPode(i,o,ng){if(!P||readOnly)return'Só o dono do pirata compra.';if(P.st!=='terra'||P.isl!==i.id)return`${P.n} precisa estar em ${i.n} pra comprar.`;
  const [t,k]=o.key.split(':');
  if(t==='i'){const it=ITENS[k];if(it.stack?(P.it[k]||0)>=3:P.it[k])return it.stack?'Já leva o máximo (3).':'Já tem um desses.';if(k==='saveiro'&&(P.crew||!OUT(P.fac)))return'Chalupa é pra quem vai fundar tripulação fora da lei.'}
+ if(t==='r'){if(!frLivre(k))return'Alguém já levou.';if((P.bau||[]).length>=BAUMAX)return'O baú de frutas está cheio (3).'}
  if(t==='e'&&espTem(k))return'Já tem essa espada.';if(t==='f'&&fogTem(k))return'Já tem essa arma.';if(t==='v'&&vsTem(k))return'Já tem essa peça.';
- if(P.gold<lojaPr(o)&&!trocaPlano(i,lojaPr(o)-P.gold))return`Faltam ${fmt(lojaPr(o)-P.gold)} dobrões, e o que ${P.n} tem pra trocar não cobre.`;return''}
+ if(!ng&&P.gold<lojaPr(o)&&!trocaPlano(i,lojaPr(o)-P.gold))return`Faltam ${fmt(lojaPr(o)-P.gold)} dobrões, e o que ${P.n} tem pra trocar não cobre.`;return''}
 const lojaPr=o=>o.key[0]==='i'?Math.round(o.p*(1-hl(P,'labia')*.02-(perk('masc')?.1:0))):o.p;
 function lojaBuy(id,key){const i=I[id];const o=lojaCat(i).find(x=>x.key===key);if(!o)return;const why=lojaPode(i,o);if(why){toast(why);return}
  const [t,k]=key.split(':');const pr=lojaPr(o);let ok=true;let tz='';
@@ -6209,6 +6223,7 @@ function lojaBuy(id,key){const i=I[id];const o=lojaCat(i).find(x=>x.key===key);i
  else if(t==='e'){P.gold-=pr;ok=espGive(k);if(!ok)P.gold+=pr}
  else if(t==='f'){P.gold-=pr;ok=fogGive(k);if(!ok)P.gold+=pr}
  else if(t==='v'){P.gold-=pr;ok=vsGive(k,`comprou em ${i.npc.n}`);if(ok===false)P.gold+=pr;ok=ok!==false}
+ else if(t==='r'){P.gold-=pr;P.bau=P.bau||[];P.bau.push({id:k,t:Date.now()});P.fame+=8;pub(`${nm(P)} comprou uma fruta maldita, ${FR[k].n}, no balcão de ${i.npc.n}. Ninguém lembra de uma loja comum vendendo isso.`,2)}
  if(!ok){toast('Não deu: alguém já levou.');return}
  diary(`Comprou ${o.n} no ${i.npc.n} por ${fmt(pr)} dobrões.${tz}`);persist();flush(true);dirty=true;toast(`Comprou ${o.n}!`);openLoja(id)}
 // vender no balcão: um de cada vez ou tudo
@@ -6216,6 +6231,188 @@ function lojaVende(id,key){const i=I[id];if(!P||readOnly||P.st!=='terra'||P.isl!
  const L=vendaItens(i),sel=key==='*'?L:L.filter(x=>x.t+':'+x.k===key).map(x=>Object.assign({},x,{q:1}));if(!sel.length)return;
  const g=sel.reduce((a,x)=>a+x.p*x.q,0);for(const x of sel)vendaTira(x,x.q);P.gold+=g;P.ac={k:'vender',t:gnow(),d:30};
  diary(`Vendeu ${vendaLista(sel)} no ${i.npc.n} por ${fmt(g)} dobrões.`);persist();flush(true);dirty=true;toast(`+${fmt(g)} dobrões`);const sc=$('#mbox').scrollTop;openLoja(id,1);$('#mbox').scrollTop=sc}
+/* ---------- bens do pirata: tudo que dá pra vender ou trocar (peixe, achados, itens, espadas, armas, roupas, frutas) ---------- */
+// preço das frutas malditas: caro, muito caro. As mais famosas (a suprema da cirurgia, a do deus do sol, a das trevas…) valem uma fortuna.
+const FRBASE={rara:40000,epica:120000,lend:400000,mit:1200000};
+const FRMUL={op:4,rubber:3.5,dark:2.6,quake:2.6,flame:2.2,phoenix:2.2,soul:1.8,magma:1.7,light:1.7,thunder:1.7,ice:1.5,string:1.5,gravity:1.5,buddha:1.5,azure:1.5,fox:1.3,makami:1.3,orochi:1.3,bat:1.3,float:1.2,venom:1.3,paw:1.4,barrier:1.2,mochi:1.3,toy:1.2,sand:1.2,revive:1.3,heal:1.3,door:1.2,smoke:1.1,chop:1.1,bomb:1.1};
+const frPreco=id=>{const f=FR[id];if(!f)return 0;return Math.round(FRBASE[f.rar]*(FRMUL[id]||1)/1000)*1000};
+const frLivre=id=>!!FR[id]&&!fruitOwners()[id]&&!figFruitIds().has(id);
+const benLb=()=>P?1+(P.tr[6]-5)*.03+hl(P,'labia')*.01:1;
+// o que um pirata (eu ou outro jogador) tem: [{key,q,eq}]
+function bensDe(a){if(!a)return[];const L=[],add=(key,q,eq)=>{const x=L.find(y=>y.key===key);if(x){x.q+=q;x.eq=x.eq||eq}else L.push({key,q,eq:!!eq})};
+ for(const [n,q] of Object.entries(a.px||{}))if(q>0&&PXV[n])add('px:'+n,q);
+ for(const [k,q] of Object.entries(a.it||{}))if(q>0&&ITENS[k])add('it:'+k,q);
+ for(const e of a.esp||[])if(ES[e.id])add('e:'+e.id,1,1);for(const e of a.espB||[])if(ES[e.id])add('e:'+e.id,1);
+ for(const e of a.fog||[])if(AF[e.id])add('f:'+e.id,1,1);for(const e of a.fogB||[])if(AF[e.id])add('f:'+e.id,1);
+ for(const id of eqIds(a))add('v:'+id,1,1);for(const e of a.vsB||[])if(VS[e.id])add('v:'+e.id,1);
+ for(const b of a.bau||[])if(FR[b.id])add('fr:'+b.id,1);
+ return L}
+// nome, cor, legenda, figurinha e valor de venda (no comércio comum) de cada coisa
+function benInfo(key){const i=key.indexOf(':'),t=key.slice(0,i),k=key.slice(i+1);const lb=benLb();
+ if(t==='px'&&PXV[k]){const r=PXV[k][5];return{n:cap1(k),c:PXR[r].c,sub:PXR[r].n+' · peixe',pic:ic('fishing',24),p:Math.max(1,Math.round(PXV[k][1]*lb)),tp:'px'}}
+ if(t==='it'&&ITENS[k]){const it=ITENS[k];return{n:it.n,c:'#e8d7b0',sub:it.venda?'achado':'utilidade',pic:ic(ITI[k]||'gift',24),p:Math.max(1,Math.round(it.p*(it.venda?1:.5)*lb)),tp:'it'}}
+ if(t==='e'&&ES[k])return{n:ES[k].n,c:ES[k].g==='c'?'#c9cfd8':EGR[ES[k].g].c,sub:cap1(espGr(k)),pic:espPic(k,.7),p:Math.round(espPreco(k)*.4*lb),tp:'e'};
+ if(t==='f'&&AF[k])return{n:AF[k].n,c:AF[k].g==='c'?'#c9cfd8':AGR[AF[k].g].c,sub:cap1(fogGr(k)),pic:fogPic(k,.7),p:Math.round(fogPreco(k)*.4*lb),tp:'f'};
+ if(t==='v'&&VS[k])return{n:VS[k].n,c:VGR[VS[k].g].c,sub:VGR[VS[k].g].n+' · '+VSLOT[VS[k].s].n,pic:ic(VSLOT[VS[k].s].i,24),p:Math.round(vsPreco(k)*.4*lb),tp:'v'};
+ if(t==='fr'&&FR[k])return{n:FR[k].n,c:RAR[FR[k].rar].c,sub:RAR[FR[k].rar].n+' · fruta maldita',pic:ic('fruit',24),p:Math.round(frPreco(k)*.55),tp:'fr'};
+ return{n:'?',c:'#888',sub:'',pic:ic('gift',24),p:0,tp:t}}
+function vsTira(id){if(P.eq)for(const s of ['cab','cor','ace'])if(P.eq[s]===id){P.eq[s]=null;eqLook();return true}
+ const ix=(P.vsB||[]).findIndex(e=>e.id===id);if(ix>=0){P.vsB.splice(ix,1);return true}return false}
+function benTira(key,q){const i=key.indexOf(':'),t=key.slice(0,i),k=key.slice(i+1);q=q||1;
+ if(t==='px'){P.px[k]=(P.px[k]||0)-q;if(P.px[k]<=0)delete P.px[k]}
+ else if(t==='it')P.it[k]=Math.max(0,(P.it[k]||0)-q);
+ else if(t==='e')espTira(k);else if(t==='f')fogTira(k);else if(t==='v')vsTira(k);
+ else if(t==='fr'){const ix=(P.bau||[]).findIndex(b=>b.id===k);if(ix>=0)P.bau.splice(ix,1)}}
+function benGanha(key,q,src,ft){const i=key.indexOf(':'),t=key.slice(0,i),k=key.slice(i+1);q=q||1;
+ if(t==='px'){P.px=P.px||{};P.px[k]=(P.px[k]||0)+q}
+ else if(t==='it')P.it[k]=Math.min(9,(P.it[k]||0)+q);
+ else if(t==='e')espGive(k,Date.now());else if(t==='f')fogGive(k,Date.now());else if(t==='v')vsGive(k,src);
+ else if(t==='fr'){P.bau=P.bau||[];P.bau.push({id:k,t:ft||Date.now()})}}
+const benNome=(key,q)=>{const b=benInfo(key);return(q>1?b.n+' ×'+q:b.n)};
+// a linha de um bem, com botão
+const benRow=(x,btn)=>{const b=benInfo(x.key);return`<div class="vdR" style="--lc:${b.c}"><span class="vdN">${b.pic} <b>${esc(b.n)}</b> <small>${esc(b.sub)}${x.q>1?' · ×'+x.q:''}${x.eq?' · em uso':''}</small></span><span class="ljPr">${ic('coin')} ${fmt(b.p)}</span>${btn}</div>`};
+
+/* ---------- loja comum: Comprar / Vender / Trocar ---------- */
+let LJT='comprar',LJG=null;
+// muito, muito raramente uma loja comum aparece com uma fruta maldita no balcão: a coisa mais rara do jogo
+function lojaFruta(i){if(!i||!i.npc||i.npc.k!=='loja')return null;const wk=Math.floor(gnow()/(1440*7)),r=mkS('frloja'+MAR+':'+i.id+':'+wk);if(r()>=.006)return null;
+ const L=FRUTAS.filter(f=>f[3]==='rara'||f[3]==='epica'||r()<.15);const f=L[Math.floor(r()*L.length)];return f&&frLivre(f[0])?f[0]:null}
+function lojaVenderOk(i){if(!P||readOnly)return'Só o dono do pirata vende.';if(P.st!=='terra'||P.isl!==i.id)return`${P.n} precisa estar em ${i.n} pra vender.`;return''}
+function lojaVendeBem(id,key){const i=I[id];const why=lojaVenderOk(i);if(why){toast(why);return}const x=bensDe(P).find(y=>y.key===key);if(!x)return;const b=benInfo(key);
+ if(b.tp==='fr'){toast('Fruta maldita, mercador comum não compra. Só no mercado clandestino.');return}
+ if(['e','f','v'].includes(b.tp)&&!confirm(`Vender ${b.n} por ${fmt(b.p)} dobrões?${x.eq?' '+P.n+' está usando.':''}`))return;
+ benTira(key,1);P.gold+=b.p;P.ac={k:'vender',t:gnow(),d:30};diary(`Vendeu ${b.n} no ${i.npc.n} por ${fmt(b.p)} dobrões.`);
+ persist();flush(true);dirty=true;toast(`+${fmt(b.p)} dobrões`);const sc=$('#mbox').scrollTop;openLoja(id,1);$('#mbox').scrollTop=sc}
+// trocar com o mercador: o que você dá vale 50% do preço (um pouco mais que vender); a diferença sai em ouro (ou em peixe e achados)
+const trocaVal=key=>Math.round(benInfo(key).p*1.25);
+function lojaTrocaPlano(i,gk,tk){const o=lojaCat(i).find(x=>x.key===tk);if(!o||!gk)return null;const mine=bensDe(P).find(y=>y.key===gk);if(!mine)return null;
+ const v=trocaVal(gk),pr=lojaPr(o),d=pr-v;return{o,v,pr,d}}
+function lojaTroca(id,gk,tk){const i=I[id];const why=lojaVenderOk(i);if(why){toast(why);return}const pl=lojaTrocaPlano(i,gk,tk);if(!pl)return;const {o,v,pr,d}=pl;
+ const w2=lojaPode(i,o,1);if(w2){toast(w2);return}
+ let tz='';if(d>0&&P.gold<d){const tp=trocaPlano(i,d-P.gold);if(!tp){toast(`Faltam ${fmt(d-P.gold)} dobrões pra fechar a troca.`);return}for(const x of tp.use)vendaTira(x,x.q);tz=` e ${vendaLista(tp.use)}`;P.gold+=tp.v}
+ const dn=benInfo(gk).n;benTira(gk,1);P.gold-=d;
+ const [t,k]=tk.split(':');let ok=true;if(t==='i'){P.it[k]=(P.it[k]||0)+1;if(k==='mapa')P.mapaF=chance(.3)?1:0}else if(t==='e')ok=espGive(k);else if(t==='f')ok=fogGive(k);else if(t==='v')ok=vsGive(k,`trocou em ${i.npc.n}`)!==false;else if(t==='r'){P.bau=P.bau||[];P.bau.push({id:k,t:Date.now()});pub(`${nm(P)} trocou ${dn} por uma fruta maldita, ${FR[k].n}, no balcão de ${i.npc.n}.`,2)}
+ if(!ok){benGanha(gk,1,'voltou da troca');P.gold+=d;toast('Não deu: alguém já levou.');return}
+ diary(`Trocou ${dn} por ${o.n} no ${i.npc.n}${d>0?`, pagando mais ${fmt(d)} dobrões${tz}`:d<0?` e ainda recebeu ${fmt(-d)} dobrões de volta`:''}.`);
+ LJG=null;persist();flush(true);dirty=true;toast(`Trocou por ${o.n}!`);openLoja(id,1)}
+function lojaTabs(){return`<div class="ljTabs">${[['comprar','cart','Comprar'],['vender','coin','Vender'],['trocar','handshake','Trocar']].map(([k,i,n])=>`<button class="${LJT===k?'on':''}" data-ljt="${k}">${ic(i)} ${n}</button>`).join('')}</div>`}
+function lojaVenderHTML(i){if(!P)return'';const B=bensDe(P);const V=vendaItens(i);const tot=V.reduce((a,x)=>a+x.p*x.q,0);const dia=pxDia(i);
+ const sec=(tit,L,fn)=>L.length?`<h3 class="sec">${tit}</h3><div class="vdL">${L.map(fn).join('')}</div>`:'';
+ const pxL=V.map(x=>({key:x.t+':'+x.k,q:x.q,p:x.p}));
+ return`<p class="mut" style="font-size:13px;margin-top:0">O preço muda de ilha pra ilha e de dia pra dia (hoje aqui: ${dia>=1?'bom':'fraco'}). Peixe e achado vendem pelo preço inteiro; espada, arma e roupa, por 40% do que valem.</p>`+
+  (V.length?`<h3 class="sec">Peixe e achados</h3><div class="vdL">${V.map(x=>`<div class="vdR" style="--lc:${PXR[x.r].c}"><span class="vdN">${ic(x.t==='px'?'fishing':ITI[x.k]||'gift')} <b>${esc(cap1(x.n))}</b> <small>${x.t==='px'?PXR[x.r].n:'achado'} · ×${x.q}</small></span><span class="ljPr">${ic('coin')} ${fmt(x.p)}</span><button class="btn sm" data-ljvd="${esc(x.t+':'+x.k)}">Vender 1</button></div>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn gold" data-ljvd="*">Vender peixe e achados por ${fmt(tot)}</button></div>`:'')+
+  sec('Itens',B.filter(x=>x.key.startsWith('it:')&&!ITENS[x.key.slice(3)].venda),x=>benRow(x,`<button class="btn sm" data-ljvb="${esc(x.key)}">Vender</button>`))+
+  sec('Espadas, armas e roupas',B.filter(x=>/^(e|f|v):/.test(x.key)),x=>benRow(x,`<button class="btn sm" data-ljvb="${esc(x.key)}">Vender</button>`))+
+  (B.some(x=>x.key.startsWith('fr:'))?`<p class="mut" style="font-size:13px">${ic('fruit')} Fruta maldita, mercador comum não compra: dá azar e dá cadeia. Só no <b>mercado clandestino</b>, que aparece de vez em quando numa ilha e some.</p>`:'')+
+  (!B.length?`<p class="mut">Nada pra vender.</p>`:'')}
+function lojaTrocarHTML(i,L){if(!P)return'';const B=bensDe(P).filter(x=>!x.key.startsWith('fr:'));if(LJG&&!B.some(x=>x.key===LJG))LJG=null;
+ const pl=LJG&&LJS?lojaTrocaPlano(i,LJG,LJS):null;const o=L.find(x=>x.key===LJS);const why=o?lojaPode(i,o,1)||lojaVenderOk(i):'';
+ const falta=pl&&pl.d>0&&P.gold<pl.d&&!trocaPlano(i,pl.d-P.gold);
+ const res=pl?`<div class="tcRes"><span>Você dá <b>${esc(benInfo(LJG).n)}</b> (vale ${fmt(pl.v)})</span><span>Leva <b style="color:${o.c}">${esc(o.n)}</b> (${fmt(pl.pr)})</span><b class="tcD">${pl.d>0?`Você paga mais ${ic('coin')} ${fmt(pl.d)}`:pl.d<0?`O mercador te dá ${ic('coin')} ${fmt(-pl.d)}`:'Troca justa, sem troco'}</b><button class="btn gold" data-ljtroca="1" ${why||falta?'disabled':''}>Trocar</button>${why||falta?`<small class="ljWhy">${esc(why||'Falta dinheiro pra cobrir a diferença.')}</small>`:''}</div>`:`<p class="mut" style="font-size:13px">Escolha o que ${esc(P.n)} dá e o que quer levar. Na troca, o que você dá vale 50% do preço (mais do que vendendo). A diferença sai em dobrões, ou em peixe e achados se faltar ouro.</p>`;
+ return res+`<h3 class="sec">1. ${esc(P.n)} dá</h3>${B.length?`<div class="ljG">${B.map(x=>{const b=benInfo(x.key);return`<button class="ljC ${x.key===LJG?'on':''}" data-ljg="${esc(x.key)}" style="--lc:${b.c}"><span class="ljIc">${b.pic}</span><b>${esc(b.n)}</b><span>${ic('coin')} ${fmt(trocaVal(x.key))}</span></button>`}).join('')}</div>`:'<p class="mut">Nada pra trocar.</p>'}
+  <h3 class="sec">2. E leva</h3><div class="ljG">${L.map(x=>`<button class="ljC ${x.key===LJS?'on':''}" data-ljsel="${esc(x.key)}" style="--lc:${x.c}">${x.pic}<b>${esc(x.n)}</b><span>${ic('coin')} ${fmt(lojaPr(x))}</span></button>`).join('')}</div>`}
+
+/* ---------- mercado clandestino de frutas: aparece pouco, numa ilha, com poucas frutas, e some ---------- */
+const CLNP=6*1440,CLND=1.5*1440; // a cada 6 dias de jogo pode aparecer, e fica um dia e meio
+function clandAt(t){const p=Math.floor(t/CLNP),r=mkS('cland'+MAR+':'+p);if(r()>=.5)return null;
+ const C=I.filter(i=>!i.prisao&&!i.base&&!i.lenda&&i.pier.length&&!(i.npc&&i.npc.lado==='lei'));if(!C.length)return null;const isl=C[Math.floor(r()*C.length)];
+ const t0=p*CLNP+Math.floor(r()*(CLNP-CLND)),t1=t0+CLND;if(t<t0||t>=t1)return null;
+ const n=2+Math.floor(r()*3),pool=FRUTAS.map(f=>f[0]),st=[];
+ // só fruta que estava solta quando ele abriu: a que alguém comprou durante a visita aparece como vendida
+ const t0ms=EPOCH+t0/RATE*1000,own=fruitOwners(),fg=figFruitIds();
+ const ok=id=>{if(fg.has(id))return false;const d=own[id];if(!d)return true;const x=d.fruta&&d.fruta.id===id?d.fruta:(d.bau||[]).find(b=>b.id===id);return!!x&&x.t>=t0ms};
+ while(st.length<n&&pool.length){let s=0;for(const id of pool)s+=RAR[FR[id].rar].w;let q=r()*s,j=0;for(;j<pool.length;j++){q-=RAR[FR[pool[j]].rar].w;if(q<=0)break}const id=pool.splice(Math.min(j,pool.length-1),1)[0];if(!ok(id))continue;st.push({id,pr:Math.round(frPreco(id)*(.88+r()*.24)/1000)*1000})}
+ return{p,isl:isl.id,t0,t1,st,n:pick_(['Mão-Cinza','o Encapuzado','Dona Sombra','Velho Lanterna','a Mascarada'],r)}}
+const pick_=(L,r)=>L[Math.floor(r()*L.length)];
+// onde o encapuzado fica: numa rua livre, a umas 3 casas da praça (ou do cais)
+function clandPos(i){if(i.clPos)return i.clPos;const c=i.plaza||i.npcAt||(i.dock?[i.dock.ex,i.dock.ey]:null);if(!c)return null;const L=vilPool(i);let b=null,bd=1e9;
+ for(const ti of L){const x=ti%W+.5,y=Math.floor(ti/W)+.5;const d=Math.abs(Math.hypot(x-c[0],y-c[1])-5.5)+(strH('clp'+ti)%7)*.01;if(d<bd){bd=d;b=[x,y]}}i.clPos=b||c;return i.clPos}
+let CLNC={k:'',v:null};const clandC=t=>{const k=MAR+':'+Math.floor(t/10);if(CLNC.k!==k)CLNC={k,v:clandAt(t)};return CLNC.v};
+function clandPode(c,x){if(!P||readOnly)return'Só o dono do pirata compra.';if(P.st!=='terra'||P.isl!==c.isl)return`${P.n} precisa estar em ${I[c.isl].n} pra comprar.`;
+ if(!frLivre(x.id))return'Já foi vendida.';if((P.bau||[]).length>=BAUMAX)return'O baú de frutas está cheio (3).';
+ if(P.gold<x.pr&&!trocaPlano(I[c.isl],x.pr-P.gold))return`Faltam ${fmt(x.pr-P.gold)} dobrões.`;return''}
+function clandBuy(id,fid){const c=clandAt(gnow());if(!c||c.isl!==id){toast('O mercador já foi embora.');openCland(id);return}const x=c.st.find(y=>y.id===fid);if(!x)return;const why=clandPode(c,x);if(why){toast(why);return}
+ if(!confirm(`Comprar a fruta ${FR[fid].n} por ${fmt(x.pr)} dobrões?`))return;
+ let tz='';if(P.gold<x.pr){const pl=trocaPlano(I[id],x.pr-P.gold);for(const y of pl.use)vendaTira(y,y.q);tz=` (com ${vendaLista(pl.use)} na troca)`;P.gold+=pl.v}
+ P.gold-=x.pr;P.bau=P.bau||[];P.bau.push({id:fid,t:Date.now()});P.fame+=5;
+ diary(`Comprou a fruta ${FR[fid].n} no mercado clandestino de ${I[id].n} por ${fmt(x.pr)} dobrões${tz}. Está no baú: comer ou guardar, você decide.`);
+ pub(`Boato do cais: alguém comprou uma fruta maldita (${RAR[FR[fid].rar].n}) no mercado clandestino de ${I[id].n}.`,1);
+ persist();flush(true);dirty=true;toast(`Comprou ${FR[fid].n}!`);openCland(id)}
+function clandSell(id,fid){const c=clandAt(gnow());if(!c||c.isl!==id){toast('O mercador já foi embora.');return}if(P.st!=='terra'||P.isl!==id){toast(`${P.n} precisa estar em ${I[id].n}.`);return}
+ const ix=(P.bau||[]).findIndex(b=>b.id===fid);if(ix<0)return;const pr=Math.round(frPreco(fid)*.55*benLb()/1000)*1000;
+ if(!confirm(`Vender a fruta ${FR[fid].n} por ${fmt(pr)} dobrões? Depois que vende, não tem volta.`))return;
+ P.bau.splice(ix,1);P.gold+=pr;diary(`Vendeu a fruta ${FR[fid].n} no mercado clandestino de ${I[id].n} por ${fmt(pr)} dobrões.`);
+ persist();flush(true);dirty=true;toast(`+${fmt(pr)} dobrões`);openCland(id)}
+function openCland(id){const t=gnow(),c=clandAt(t);const i=I[id];
+ if(!c||c.isl!==id){modal(`<h2>${ic('fruit',24)} Mercado clandestino</h2><p>Aqui não tem mais ninguém. Só a marca de uma lanterna apagada no chão.</p><div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div>`);$('#okc').onclick=closeModal;return}
+ const left=Math.max(1,Math.ceil((c.t1-t)/60));const mine=(P&&P.bau||[]).filter(b=>FR[b.id]);
+ const h=`<h2>${ic('fruit',24)} Mercado clandestino</h2><div class="ljBolsa">${ic('coin')} ${P?esc(P.n)+' tem <b>'+fmt(P.gold)+'</b> dobrões':''}</div>
+ <p class="mut" style="font-size:13.5px;margin-top:6px">${esc(cap1(c.n))} abriu a capa num canto escuro de ${esc(i.n)}. Só fruta maldita, só dinheiro vivo, e ninguém viu nada. Vai embora em ${left} ${left===1?'hora':'horas'} e volta outro dia, noutra ilha, com outras frutas.</p>
+ <h3 class="sec">Comprar</h3><div class="vdL">${c.st.map(x=>{const f=FR[x.id],livre=frLivre(x.id),why=livre?clandPode(c,x):'';return`<div class="vdR clR" style="--lc:${RAR[f.rar].c}"><span class="vdN">${ic('fruit',24)} <b style="color:${RAR[f.rar].c}">${esc(f.n)}</b> <small>${esc(RAR[f.rar].n)} · ${frKnown(x.id)?esc(f.d):'o que ela faz, ninguém sabe'}</small></span><span class="ljPr">${ic('coin')} ${fmt(x.pr)}</span>${livre?`<button class="btn sm gold" data-clb="${x.id}" ${why?`disabled title="${esc(why)}"`:''}>Comprar</button>`:'<span class="mut">vendida</span>'}</div>`}).join('')}</div>
+ ${P&&!readOnly&&P.st==='terra'&&P.isl!==id?`<p class="ljWhy">${esc(P.n)} precisa estar em ${esc(i.n)} pra negociar. Dá pra mandar ${G(P,'ele','ela')} pra cá no sussurro.</p><div class="row"><button class="btn" data-clgo="1">${ic('ship')} Ir até ${esc(i.n)}</button></div>`:''}
+ <h3 class="sec">Vender</h3>${mine.length?`<div class="vdL">${mine.map(b=>{const f=FR[b.id];const pr=Math.round(frPreco(b.id)*.55*benLb()/1000)*1000;return`<div class="vdR" style="--lc:${RAR[f.rar].c}"><span class="vdN">${ic('fruit',24)} <b>${esc(f.n)}</b> <small>${esc(RAR[f.rar].n)} · do baú</small></span><span class="ljPr">${ic('coin')} ${fmt(pr)}</span><button class="btn sm" data-cls="${b.id}">Vender</button></div>`}).join('')}</div>`:`<p class="mut" style="font-size:13px">Nenhuma fruta no baú pra vender. (A fruta que ${P?esc(P.n):'o pirata'} já comeu não sai mais do corpo.)</p>`}
+ <p class="mut" style="font-size:12.5px">Preço de fruta é coisa séria: as raras partem de ${fmt(FRBASE.rara)}, as míticas de ${fmt(FRBASE.mit)}, e as mais famosas valem várias vezes isso. O mercador paga 55% do preço por uma fruta.</p>`;
+ modal(h+`<div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div>`);$('#okc').onclick=closeModal;
+ $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.clb)clandBuy(id,x.dataset.clb);if(x.dataset.cls)clandSell(id,x.dataset.cls);if(x.dataset.clgo){closeModal();whisper('rumo',id);toast(P.st==='mar'?`${P.n} levantou âncora!`:`${P.n} não quis ir agora.`);if(P.st==='mar')follow=true}}}
+// o boato corre: quem está no mesmo mar fica sabendo (às vezes)
+function clandHora(t){const c=clandAt(t);if(!c||P.clS===c.p)return;const i=I[c.isl];
+ if(P.st==='terra'&&P.isl===c.isl){P.clS=c.p;diary(`Num beco de ${i.n} tem alguém de capa vendendo fruta maldita. Mercado clandestino, até ${hhmm(c.t1)}.`);if(live)toast(`Mercado clandestino em ${i.n}!`,'fruit');return}
+ if(I[P.isl]&&(I[P.isl].z===i.z?chance(.5):chance(.12))){P.clS=c.p;diary(`Boato no cais: um mercado clandestino de frutas abriu em ${i.n}. Vai embora às ${hhmm(c.t1)}.`);if(live)toast(`Boato: mercado clandestino em ${i.n}`,'fruit')}}
+
+/* ---------- troca entre jogadores: cada um põe o que oferece; só troca se os dois concordarem com a mesma coisa ---------- */
+const TRMS=24*3600*1000;let TRO=null,TRSIG=''; // TRO = uid de quem está na tela de troca aberta
+const trOff=o=>({g:Math.max(0,Math.floor(+((o&&o.g)||0))),L:((o&&o.L)||[]).filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[1]>0)});
+function trHash(ua,oa,ub,ob){const s=[[ua,trOff(oa)],[ub,trOff(ob)]].sort((a,b)=>a[0]<b[0]?-1:1);return'h'+strH(JSON.stringify(s))}
+const trDele=d=>d&&d.tq&&d.tq.u===P.uid&&Date.now()-(d.tq.t||0)<TRMS?d.tq:null;
+function trTem(a,o){o=trOff(o);if((a.gold||0)<o.g)return false;const B=bensDe(a);return o.L.every(([k,q])=>{const x=B.find(y=>y.key===k);return x&&x.q>=q})}
+function trBauOk(a,dar,rec){const n=(a.bau||[]).length-trOff(dar).L.filter(x=>x[0].startsWith('fr:')).length+trOff(rec).L.filter(x=>x[0].startsWith('fr:')).length;return n<=BAUMAX}
+const trTxt=o=>{o=trOff(o);const L=o.L.map(([k,q])=>benNome(k,q));if(o.g)L.push(fmt(o.g)+' dobrões');return L.length?L.join(', '):'nada'};
+function trIniciar(uid){if(!P||readOnly)return;const d=byUid(uid);if(!d||d.uid===P.uid)return;
+ if(P.tq&&P.tq.u!==uid&&!P.tq.done&&Date.now()-P.tq.t<TRMS&&!confirm(`Já tem uma troca aberta com ${(byUid(P.tq.u)||{n:'outro pirata'}).n}. Cancelar e começar com ${d.n}?`))return;
+ if(!P.tq||P.tq.u!==uid||P.tq.done){const dt=trDele(d);P.tq={id:dt?dt.id:Math.random().toString(36).slice(2,10),u:uid,o:{g:0,L:[]},ok:'',done:'',t:Date.now()};persist();flush(true)}
+ openTroca(uid)}
+function trMuda(fn){if(!P||!P.tq)return;fn(P.tq.o);P.tq.o=trOff(P.tq.o);P.tq.ok='';P.tq.t=Date.now();persist();flush(true);dirty=true}
+function trCancelar(){if(!P||!P.tq)return;const d=byUid(P.tq.u);P.tq=null;TRO=null;persist();flush(true);if(d)diary(`Desistiu da troca com ${nm(d)}.`);closeModal()}
+function openTroca(uid){const d=byUid(uid);if(!P||!d){closeModal();return}TRO=uid;const my=P.tq&&P.tq.u===uid?P.tq:null;const th=trDele(d);
+ const H=my&&th?trHash(P.uid,my.o,uid,th.o):'';const eu=my&&my.ok&&my.ok===H,ele=th&&(th.ok===H||th.done===H)&&!!H;
+ const myB=bensDe(P),usados=k=>{const x=my&&trOff(my.o).L.find(y=>y[0]===k);return x?x[1]:0};
+ const chips=(o,mine)=>{o=trOff(o);const L=o.L.map(([k,q])=>{const b=benInfo(k);return`<span class="tcChip" style="--lc:${b.c}">${b.pic} ${esc(b.n)}${q>1?' ×'+q:''}${mine?`<button data-trx="${esc(k)}" aria-label="Tirar">${ic('close')}</button>`:''}</span>`});if(o.g)L.push(`<span class="tcChip" style="--lc:#ffc83d">${ic('coin')} ${fmt(o.g)} dobrões</span>`);return L.length?L.join(''):'<span class="mut">nada ainda</span>'};
+ const h=`<h2>${ic('handshake',24)} Troca com ${esc(nm(d))}</h2>
+ <p class="mut" style="font-size:13.5px;margin-top:4px">Cada um escolhe o que oferece. Só troca se <b>os dois</b> concordarem com a mesma oferta; se alguém mudar alguma coisa, os dois precisam concordar de novo. Ninguém concordou, ninguém troca.</p>
+ <div class="tcCols"><div class="tcCol ${eu?'ok':''}"><b>${esc(P.n)} oferece</b><div class="tcChips">${chips(my&&my.o,1)}</div><div class="tcSt">${eu?ic('check')+' Você concordou':'Você ainda não concordou'}</div></div>
+ <div class="tcCol ${ele?'ok':''}"><b>${esc(nm(d))} oferece</b><div class="tcChips">${th?chips(th.o):`<span class="mut">${esc(d.n)} ainda não abriu a troca. Vai ver o pedido quando entrar no jogo.</span>`}</div><div class="tcSt">${ele?ic('check')+' '+esc(d.n)+' concordou':th?esc(d.n)+' ainda não concordou':''}</div></div></div>
+ <div class="row" style="justify-content:flex-end;gap:8px;margin:8px 0"><button class="btn red" data-trc="1">Cancelar troca</button><button class="btn gold" data-trok="1" ${!th||eu?'disabled':''}>${eu?'Esperando '+esc(d.n):'Concordo com a troca'}</button></div>
+ <h3 class="sec">Pôr na oferta</h3><div class="row" style="align-items:center;gap:8px;margin-bottom:8px">${ic('coin')} <input type="number" id="trG" min="0" max="${P.gold}" step="1" value="${my?trOff(my.o).g:0}" style="width:130px"> <small class="mut">de ${fmt(P.gold)} dobrões</small> <button class="btn sm" data-trg="1">Pôr ouro</button></div>
+ ${myB.length?`<div class="ljG">${myB.map(x=>{const b=benInfo(x.key),u=usados(x.key),fim=u>=x.q;return`<button class="ljC" data-tra="${esc(x.key)}" style="--lc:${b.c}" ${fim?'disabled':''}><span class="ljIc">${b.pic}</span><b>${esc(b.n)}</b><span>${fim?'na oferta':x.q>1?(x.q-u)+' de '+x.q:x.eq?'em uso':esc(b.sub)}</span></button>`}).join('')}</div>`:'<p class="mut">O baú está vazio.</p>'}`;
+ modal(h+`<div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div>`);TRO=uid;TRSIG=JSON.stringify(d.tq||null);$('#okc').onclick=()=>{TRO=null;closeModal()};
+ $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x||!P||readOnly)return;
+  if(x.dataset.trc){trCancelar();return}
+  if(x.dataset.tra){const k=x.dataset.tra,b=myB.find(y=>y.key===k);trMuda(o=>{const y=o.L.find(z=>z[0]===k);if(y){if(y[1]<b.q)y[1]++}else o.L.push([k,1])});openTroca(uid);return}
+  if(x.dataset.trx){const k=x.dataset.trx;trMuda(o=>{const y=o.L.find(z=>z[0]===k);if(y){y[1]--;if(y[1]<=0)o.L=o.L.filter(z=>z!==y)}});openTroca(uid);return}
+  if(x.dataset.trg){const v=Math.max(0,Math.min(P.gold,Math.floor(+$('#trG').value||0)));trMuda(o=>{o.g=v});openTroca(uid);return}
+  if(x.dataset.trok){const th2=trDele(byUid(uid));if(!th2||!P.tq)return;
+   if(!trTem(P,P.tq.o)){toast('Você não tem mais tudo o que ofereceu.');return}if(!trBauOk(P,P.tq.o,th2.o)){toast('Não cabe: o baú de frutas fica com mais de 3.');return}
+   P.tq.ok=trHash(P.uid,P.tq.o,uid,th2.o);persist();flush(true);trCheck();if(TRO===uid)openTroca(uid);return}}}
+// olha se a troca fechou, se alguém pediu troca, e limpa as velhas
+function trCheck(){if(!P||readOnly)return;
+ if(P.tq){const q=P.tq,d=byUid(q.u),th=trDele(d);
+  if(!q.done&&Date.now()-q.t>TRMS){P.tq=null;persist();return}
+  if(q.done){if(!th||th.done===q.done||th.id!==q.id||Date.now()-(q.dt||0)>TRMS){P.tq=null;persist()}return}
+  if(th&&q.ok){const H=trHash(P.uid,q.o,d.uid,th.o);
+   if(q.ok===H&&(th.ok===H||th.done===H)){
+    if(!trTem(P,q.o)||!trTem(d,th.o)||!trBauOk(P,q.o,th.o)||!trBauOk(d,th.o,q.o)){q.ok='';persist();flush(true);diary(`A troca com ${nm(d)} não fechou: alguém já não tinha tudo o que ofereceu.`);if(TRO===d.uid)openTroca(d.uid);return}
+    const mo=trOff(q.o),to=trOff(th.o);for(const [k,n] of mo.L)benTira(k,n);P.gold-=mo.g;
+    for(const [k,n] of to.L){const ft=k.startsWith('fr:')?((d.bau||[]).find(b=>'fr:'+b.id===k)||{}).t:null;benGanha(k,n,`troca com ${nm(d)}`,ft)}P.gold+=to.g;
+    q.done=H;q.dt=Date.now();const rd=relGet(d.uid,nm(d),{k:'p'});rd.a=clamp(rd.a+8,-100,100);rd.m='fez uma troca';
+    diary(`Trocou com ${nm(d)}: deu ${trTxt(mo)} e recebeu ${trTxt(to)}.`);if(live)toast(`Troca feita com ${d.n}!`,'handshake');
+    persist();flush(true);dirty=true;if(TRO===d.uid)openTroca(d.uid);return}}}
+ // pedido de troca chegando
+ for(const d of OTH.values()){if(d.mar!==P.mar)continue;const th=trDele(d);if(!th||th.done||(P.tq&&P.tq.u===d.uid))continue;
+  if(P.trN!==th.id){P.trN=th.id;diary(`${nm(d)} quer fazer uma troca com ${nm(P)}. Abra a ficha de ${d.n} (ou o aviso no painel do pirata) pra ver.`);if(live)toast(`${d.n} quer trocar com você`,'handshake')}}}
+function trBox(){if(!P||readOnly)return'';const L=[];for(const d of OTH.values()){if(d.mar!==P.mar)continue;const th=trDele(d);if(!th||th.done)continue;
+  const mine=P.tq&&P.tq.u===d.uid;L.push(`<div class="inb"><b>${ic('handshake')} ${esc(nm(d))} ${mine?'está negociando uma troca com você':'quer trocar com você'}</b><small class="mut">Oferece: ${esc(trTxt(th.o))}</small><div class="row"><button class="btn gold sm" data-trab="${esc(d.uid)}">Abrir troca</button></div></div>`)}
+ if(P.tq&&!P.tq.done&&!trDele(byUid(P.tq.u))){const d=byUid(P.tq.u);if(d)L.push(`<div class="inb"><b>${ic('handshake')} Troca com ${esc(nm(d))}</b><small class="mut">Esperando ${esc(d.n)} abrir. Você oferece: ${esc(trTxt(P.tq.o))}</small><div class="row"><button class="btn sm" data-trab="${esc(d.uid)}">Abrir troca</button></div></div>`)}
+ return L.join('')}
 // serviços: escolher um e aceitar
 function misPode(i,m){if(!P||readOnly)return'Só o dono do pirata aceita serviço.';if(P.st!=='terra'||P.isl!==i.id)return`${P.n} precisa estar em ${i.n} pra aceitar.`;
  if(m.lado==='lei'&&!LAW(P.fac))return'Esse serviço é só pra Marinha e caçadores.';if(m.lado==='fora'&&!OUT(P.fac))return'Esse serviço é só pra fora-da-lei.';if(m.tp==='saque'&&corOn(P))return'Corsário não saqueia a Marinha: perderia a carta de corso.';
@@ -6228,21 +6425,24 @@ function misAceitar(id,mid){const i=I[id];const m=missionsAt(id).find(x=>x.id===
 function misLargar(id){if(!P||!P.mis)return;if(!confirm('Largar o serviço? Fica mal falado no cais.'))return;diary(`Largou o serviço de ${P.mis.npc} pela metade.`);P.mis=null;P.fame=Math.max(0,P.fame-1);persist();flush(true);dirty=true;openLoja(id)}
 function openLoja(id,keep){const i=I[id];if(!i||!i.npc)return;let h;if(!keep)LJS=null;
  const bolsa=P?`<div class="ljBolsa">${ic('coin')} ${P?esc(P.n):''} tem <b>${fmt(P.gold)}</b> dobrões</div>`:'';
- if(i.npc.k==='loja'){const L=lojaCat(i);if(!LJS||!L.some(o=>o.key===LJS))LJS=L[0]&&L[0].key;const o=L.find(x=>x.key===LJS);
+ if(i.npc.k==='loja'){const L=lojaCat(i);if(!keep)LJT='comprar';if(!LJS||!L.some(o=>o.key===LJS))LJS=L[0]&&L[0].key;const o=L.find(x=>x.key===LJS);
+  if(LJT!=='comprar'){h=`<h2>${ic('cart',24)} ${esc(i.npc.n)}</h2>${bolsa}${lojaTabs()}`+(LJT==='vender'?lojaVenderHTML(i):lojaTrocarHTML(i,L))}else{
   const why=o?lojaPode(i,o):'';const secs=[...new Set(L.map(x=>x.sec))];
-  h=`<h2>${ic('cart',24)} ${esc(i.npc.n)}</h2>${bolsa}`+(o?`<div class="ljD" style="--lc:${o.c}"><div class="ljDp">${o.picG}</div><div class="ljDt"><b style="color:${o.c}">${esc(o.n)}</b><small>${esc(o.g)}</small><p>${esc(o.d)}</p><div class="ljDb"><span class="ljPr">${ic('coin')} ${fmt(lojaPr(o))}</span><button class="btn gold" data-ljbuy="${esc(o.key)}" ${why?'disabled':''}>${P&&!why&&P.gold<lojaPr(o)?'Comprar com troca':'Comprar'}</button></div>${why?`<small class="ljWhy">${esc(why)}</small>`:''}</div></div>`:'')+
+  h=`<h2>${ic('cart',24)} ${esc(i.npc.n)}</h2>${bolsa}${lojaTabs()}`+(o?`<div class="ljD" style="--lc:${o.c}"><div class="ljDp">${o.picG}</div><div class="ljDt"><b style="color:${o.c}">${esc(o.n)}</b><small>${esc(o.g)}</small><p>${esc(o.d)}</p><div class="ljDb"><span class="ljPr">${ic('coin')} ${fmt(lojaPr(o))}</span><button class="btn gold" data-ljbuy="${esc(o.key)}" ${why?'disabled':''}>${P&&!why&&P.gold<lojaPr(o)?'Comprar com troca':'Comprar'}</button></div>${why?`<small class="ljWhy">${esc(why)}</small>`:''}</div></div>`:'')+
    secs.map(sc=>`<h3 class="sec">${esc(sc)}</h3><div class="ljG">${L.filter(x=>x.sec===sc).map(x=>`<button class="ljC ${x.key===LJS?'on':''}" data-ljsel="${esc(x.key)}" style="--lc:${x.c}">${x.pic}<b>${esc(x.n)}</b><span>${ic('coin')} ${fmt(lojaPr(x))}</span></button>`).join('')}</div>`).join('')+
-   (()=>{if(!P)return'';const V=vendaItens(i);const tot=V.reduce((a,x)=>a+x.p*x.q,0);
-    return`<h3 class="sec">Vender <small class="mut">preço de hoje</small></h3>${V.length?`<div class="vdL">${V.map(x=>`<div class="vdR" style="--lc:${PXR[x.r].c}"><span>${ic(x.t==='px'?'fishing':ITI[x.k]||'gift')} <b>${esc(cap1(x.n))}</b> <small>${x.t==='px'?PXR[x.r].n:'achado'} · ×${x.q}</small></span><span class="ljPr">${ic('coin')} ${fmt(x.p)}</span><button class="btn sm" data-ljvd="${esc(x.t+':'+x.k)}">Vender 1</button></div>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn gold" data-ljvd="*">Vender tudo por ${fmt(tot)}</button></div>`:`<p class="mut">Nada pra vender: o cesto de peixe e o baú de achados estão vazios.</p>`}
-     <p class="mut" style="font-size:13px">Sem dinheiro? Na hora de comprar, o que falta pode ser pago com peixe e achados: cada um vale o preço dele (o raro vale mais).</p>`})()+
-   `<p class="mut" style="font-size:13px">Toque num item pra ver os detalhes. As espadas, armas e roupas raras mudam toda semana. Quando você não está olhando, ${P?esc(P.n):'o pirata'} também compra sozinho.</p>`}
+   (P?`<p class="mut" style="font-size:13px">Sem dinheiro? O que falta pode ser pago com peixe e achados (cada um vale o preço dele). Pra vender ou trocar equipamento, use as abas <b>Vender</b> e <b>Trocar</b>.</p>`:'')+
+   `<p class="mut" style="font-size:13px">Toque num item pra ver os detalhes. As espadas, armas e roupas raras mudam toda semana. Quando você não está olhando, ${P?esc(P.n):'o pirata'} também compra sozinho.</p>`}}
  else{const ms=missionsAt(id);if(!LJS||!ms.some(m=>m.id===LJS))LJS=ms[0]&&ms[0].id;const m=ms.find(x=>x.id===LJS);const why=m?misPode(i,m):'';
   const cur=P&&P.mis?`<div class="ljMis">${ic('scroll')} <span><b>Serviço atual:</b> ${esc(P.mis.txt)}${P.mis.tp==='caca'||P.mis.tp==='pesca'||P.mis.tp==='obra'?` · ${P.mis.f||0}/${P.mis.n}`:''} <small>de ${esc(P.mis.npc)}</small></span><button class="btn sm" data-mislarga="1">Largar</button></div>`:'';
   h=`<h2>${ic('scroll',24)} Serviços de ${esc(i.npc.n)}</h2>${cur}`+(m?`<div class="ljD" style="--lc:#ffcf3a"><div class="ljDp"><span class="ljIc g">${ic(MISI[m.tp]||'scroll',64)}</span></div><div class="ljDt"><b>${esc(m.txt)}</b><small>${m.lado==='lei'?'Só pra lei':m.lado==='fora'?'Só pra fora-da-lei':'Pra qualquer um'} · prazo de 3 dias</small><p>${esc(misDet(m))}</p><div class="ljDb"><span class="ljPr">${ic('coin')} ${fmt(m.g)} · ${m.xp} xp</span><button class="btn gold" data-misok="${esc(m.id)}" ${why?'disabled':''}>Aceitar</button></div>${why?`<small class="ljWhy">${esc(why)}</small>`:''}</div></div>`:'')+
    `<div class="ljG">${ms.map(x=>`<button class="ljC ${x.id===LJS?'on':''}" data-ljsel="${esc(x.id)}" style="--lc:#ffcf3a"><span class="ljIc">${ic(MISI[x.tp]||'scroll',32)}</span><b>${esc(x.txt)}</b><span>${ic('coin')} ${fmt(x.g)}</span></button>`).join('')}</div><p class="mut" style="font-size:13px">A lista muda a cada hora. Escolha um serviço e aceite; ${P?esc(P.n):'o pirata'} cuida do resto. Sem você escolher, às vezes pega um sozinho.</p>`}
  modal(h+`<div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div>`);$('#okc').onclick=closeModal;
  $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x)return;
-  if(x.dataset.ljsel){LJS=x.dataset.ljsel;const sc=$('#mbox').scrollTop;openLoja(id,1);$('#mbox').scrollTop=0;return}
+  if(x.dataset.ljsel){LJS=x.dataset.ljsel;const sc=$('#mbox').scrollTop;openLoja(id,1);$('#mbox').scrollTop=LJT==='trocar'?sc:0;return}
+  if(x.dataset.ljt){LJT=x.dataset.ljt;openLoja(id,1);return}
+  if(x.dataset.ljvb){lojaVendeBem(id,x.dataset.ljvb);return}
+  if(x.dataset.ljg){LJG=x.dataset.ljg;const sc=$('#mbox').scrollTop;openLoja(id,1);$('#mbox').scrollTop=sc;return}
+  if(x.dataset.ljtroca){lojaTroca(id,LJG,LJS);return}
   if(x.dataset.ljvd){lojaVende(id,x.dataset.ljvd);return}  if(x.dataset.ljbuy){lojaBuy(id,x.dataset.ljbuy);return}if(x.dataset.misok){misAceitar(id,x.dataset.misok);return}if(x.dataset.mislarga){misLargar(id);return}}}
 // conquistas e título, iguais pra jogador de qualquer lado
 function conquistas(a){const L=[];const fr=a.fruta&&FR[a.fruta.id];
@@ -6284,7 +6484,7 @@ function pfActs(al,nome){if(!P||readOnly)return'';const aqui=alvoAqui(al),bloq=P
  const gl=giftList();
  return actBtns([['falar',ic('chat')+' Falar','',bloq||!aqui,why],['brigar',ic('swords')+' Brigar','red',bloq||!aqui,why],['presente',ic('gift')+' Dar item','',bloq||!aqui||!gl.length,why||(!gl.length?'Nada no baú pra dar.':'')],
   al.t==='p'&&amOK()?(()=>{const st=amSt(al.uid);return st==='ok'?['x',ic('heart_green')+' Amigos','',1]:st==='enviado'?['x','Pedido enviado','',1]:st==='recebido'?['amok',ic('check')+' Aceitar amizade','gold']:['amigo',ic('plus')+' Adicionar amigo','']})():null,
-  !aqui&&!bloq&&al.t!=='p'&&(al.isl!=null)?['ir',ic('ship')+' Ir até lá','']:null])+(aqui||bloq?'':`<p class="mut" style="font-size:13px;margin:6px 0 0">Pra falar, brigar ou dar um item, ${esc(P.n)} precisa estar na mesma ilha que ${esc(nome)}.</p>`)}
+  !aqui&&!bloq&&al.t!=='p'&&(al.isl!=null)?['ir',ic('ship')+' Ir até lá','']:null,al.t==='p'&&al.uid!==P.uid&&P.st!=='morto'?['trocar',ic('handshake')+' Trocar','gold']:null])+(aqui||bloq?'':`<p class="mut" style="font-size:13px;margin:6px 0 0">Pra falar, brigar ou dar um item, ${esc(P.n)} precisa estar na mesma ilha que ${esc(nome)}.</p>`)}
 function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{const fx=e.target.closest('[data-figx]');if(fx){const bk=PBACK;openFig(fx.dataset.figx,()=>al.t==='f'?openFig(al.id,bk):null);return}
  const cvb=e.target.closest('[data-conv]');if(cvb&&P){const o=byUid(cvb.dataset.conv);if(o){convidar(o);persist();flush(true);toast(`Convite enviado pra ${o.n}. Agora é com ${G(o,'ele','ela')}.`);openPerfil(o.uid,PBACK)}return}
  const imb=e.target.closest('[data-imd]');if(imb&&P&&!readOnly){const o=byUid(imb.dataset.imd);if(o){nomearImd(o);flush(true);toast(`${o.n} agora é ${G(o,'imediato','imediata')}.`);openPerfil(o.uid,PBACK)}return}
@@ -6300,6 +6500,7 @@ function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{const fx=e.target.clos
  if(k==='amigo'){store.amPedir(al.uid);x.disabled=true;x.textContent='Pedido enviado';return}
  if(k==='amok'){store.amAceitar(al.uid);x.disabled=true;x.innerHTML=ic('heart_green')+' Amigos';return}
  if(k==='ir'){PBACK=null;closeModal();whisper('rumo',al.isl);toast(P.st==='mar'?`${P.n} levantou âncora!`:`${P.n} não quis ir agora.`);if(P.st==='mar')follow=true;return}
+ if(k==='trocar'){PBACK=null;trIniciar(al.uid);return}
  if(k==='falar'||k==='brigar')acao(k,al,nome)}}
 function verNoMapa(al){let p=null;if(al.t==='p'){const d=byUid(al.uid);if(d)p=posOf(d)}else if(al.t==='f'){const x=figsNow(gnow()).find(y=>y.f.id===al.id);if(x&&I[x.isl])p={x:I[x.isl].x,y:I[x.isl].y}}else if(al.t==='m'&&I[al.isl])p={x:I[al.isl].x,y:I[al.isl].y};
  if(!p)return;if(GL.M){glOff();fit()}follow=false;animZoom(p.x,p.y,Math.max(cam.z,14))}
@@ -6777,6 +6978,7 @@ $('#dbody').addEventListener('click',e=>{
  if(e.target.closest('#retireBtn')){confirmRetire();return}
  {const x=e.target.closest('[data-fig]');if(x){openFig(x.dataset.fig);return}}
  if(e.target.closest('#ripNew2')){openCreator();return}
+ const trb=e.target.closest('[data-trab]');if(trb&&P){trIniciar(trb.dataset.trab);return}
  const ib=e.target.closest('[data-inb]');if(ib&&P){const [k,u]=ib.dataset.inb.split('|');const ix=(P.inbox||[]).findIndex(x=>x.k===k&&x.u===u);if(ix>=0){const y=ib.dataset.yes==='1';resolveInbox(ix,y,true);flush(true);toast(y?'Feito!':'Recusado.')}renderDrawer();return}
  const cvb=e.target.closest('[data-conv]');if(cvb&&P){const o=byUid(cvb.dataset.conv);if(o){convidar(o);persist();flush(true);toast(`Convite enviado pra ${o.n}. Agora é com ${G(o,'ele','ela')}.`)}renderDrawer();return}
  const imb=e.target.closest('[data-imd]');if(imb&&P&&!readOnly){const o=byUid(imb.dataset.imd);if(o){nomearImd(o);flush(true);toast(`${o.n} agora é ${G(o,'imediato','imediata')}.`)}renderDrawer();return}
@@ -7043,7 +7245,7 @@ function renderDrawer(){
   else if(P.st==='morto'&&P.dead){h=banner+deadSec()+`<h3 class="sec">Diário</h3>${P.dia.slice(0,40).map(diaItem).join('')}`}
   else{const wl=whLeft();
    const wh=P.wh&&gnow()<P.wh.until?`<div class="reply">${P.wh.ok?'Focado em':'Você pediu foco em'} <b>${esc((WHIS.find(x=>x.k===P.wh.k)||{n:'navegar'}).n.toLowerCase())}</b> até ${hhmm(P.wh.until)}${P.wh.ok?' — e topou.':' — mas não quis saber.'}</div>`:'';
-   h=banner+(readOnly&&P?`<div class="reply" style="font-style:normal;margin:0 0 12px">Seu pirata está aberto em outra aba ou aparelho. <button class="btn gold" id="takeBtn">Jogar aqui</button></div>`:'')+inboxBox()+ficha(P,true)+`<h3 class="sec">Sussurrar</h3>
+   h=banner+(readOnly&&P?`<div class="reply" style="font-style:normal;margin:0 0 12px">Seu pirata está aberto em outra aba ou aparelho. <button class="btn gold" id="takeBtn">Jogar aqui</button></div>`:'')+inboxBox()+trBox()+ficha(P,true)+`<h3 class="sec">Sussurrar</h3>
    <p class="mut" style="margin-top:0;font-size:14px">${G(P,'Ele','Ela')} tem vida própria e nunca fica parad${G(P,'o','a')}. Diga o que você quer que ${G(P,'ele','ela')} faça: pode topar… ou não, depende do jeito d${G(P,'ele','ela')}.${P.st==='preso'?' Na cadeia não adianta.':''}</p>
    <div class="wh">${WHIS.filter(w=>!w.hide&&(w.k!=='bau'||P.bau&&P.bau.length)).map(w=>`<button data-wh="${w.k}" title="${esc(w.d||'')}" ${wl<=0||P.st==='preso'||readOnly?'disabled':''}><b>${esc(w.n)}</b>${w.d?`<small>${esc(w.d)}</small>`:''}</button>`).join('')}</div>${wh}
    ${bauSec()}
@@ -7082,6 +7284,7 @@ function renderDrawer(){
   <details><summary>Diário, perfis e lojas</summary><p>O <b>diário</b> do seu pirata fica no canto de baixo do mapa (botão ${ic('scroll')}), junto com o que acontece na ilha: moradores conversando, brigando, fazendo as pazes, a situação da ilha, NPCs se estranhando. Toque em outra ilha pra ver o que acontece lá.</p><p>Toque em qualquer pessoa (no mapa ou em “Aqui agora”) pra abrir o <b>perfil</b>: lado, posto, título, bando, recompensa, jeito, fruta e conquistas. A <b>loja</b> e o quadro de serviços só abrem quando você toca no lojista. Ninguém avisa onde é perigoso: o pirata descobre navegando.</p></details>
   <details><summary>Conversas: ninguém controla ninguém</summary><p>Seu pirata puxa conversa sozinho com quem estiver por perto: outros jogadores e os <b>moradores</b> de cada ilha (taverneira, pescador, velho marinheiro, mercadora, menina do cais, ferreiro, cartomante, faroleiro, guarda, contrabandista). Cada ilha tem os seus, com nome e humor, e todo mundo do mesmo mar vê os mesmos.</p><p>O assunto sai do que está acontecendo de verdade: o evento do mar, as notícias do jornal, o cartaz de recompensa, a fruta maldita, a tripulação, um tesouro, uma briga antiga. Cada um responde do seu jeito: o valente provoca, o sociável faz amizade, o ganancioso pechincha, a Marinha desconfia de fora-da-lei.</p><p>E a conversa muda as coisas: vira amizade ou rixa, o guarda reconhece o cartaz e dá briga (ou aceita um suborno), o velho conta onde tem um X marcado e o pirata vai atrás, o mercador vende barato, o capitão chama pra tripulação. Quando o seu pirata conversa com o de outro jogador, o outro lado recebe a conversa, lembra dela e responde do mesmo jeito na próxima vez que se cruzarem.</p><p>No mapa, chegue perto pra ver os balões de fala. A conversa inteira fica no <b>Diário</b> (toque pra abrir), quem ele conhece aparece em <b>Conhecidos</b>, e o Jornal mostra o <b>Papo no cais</b> de todo o mar.</p></details>
   <details><summary>NPCs: lojas, serviços e monstros</summary><p>Além dos moradores, tem os comerciantes e quem oferece serviço no cais. Nas ilhas com <b style="color:var(--green)">$</b> tem loja (remédio, mapa, sabre, bússola, chalupa, amuleto, espadas, armas de fogo e, no Novo Mundo, a Pedra Abissal). Nas ilhas com <b style="color:var(--gold)">!</b> tem gente que paga por serviço: entrega, caçar bandido, achar relíquia, prender fora-da-lei ou saquear a Marinha. De duas em duas horas aparece um monstro do mar perto de uma ilha e fica 75 minutos: Caranguejo Colossal, Serpente das Profundezas, Navio Fantasma, Tubarão-Fantasma, Hidra de Coral, Kraken Ancião, Leviatã. Todo mundo que bate ganha um pedaço do prêmio.</p></details>
+  <details><summary>Comércio, mercado clandestino e trocas</summary><p>A loja tem três abas: <b>Comprar</b>, <b>Vender</b> (peixe, achados, itens, espadas, armas e roupas) e <b>Trocar</b> (você dá uma coisa sua e leva outra da loja; a diferença sai em dobrões). Fruta maldita, mercador comum não compra nem vende, só muito raramente.</p><p>De vez em quando um <b>mercado clandestino</b> abre numa ilha (o encapuzado do tapete roxo) com poucas frutas malditas, bem caras, e some em um dia e meio. Ele também compra a fruta do baú.</p><p>Com outro jogador, toque em <b>Trocar</b> na ficha da pessoa: cada um põe o que oferece e só troca se os dois concordarem com a mesma oferta.</p></details>
   <details><summary>O dia a dia do pirata</summary><p>Seu pirata nunca fica parado. Entre uma aventura e outra ele pesca no cais, joga dados, dança na festa do porto, nada, conserta o barco, cozinha, afia a lâmina, estuda cartas ou puxa conversa com quem estiver por perto, e de noite dorme. Tudo aparece no mapa, e o que ele está fazendo agora aparece no perfil.</p><p>Um sussurro pode pedir que ele <b>foque</b> em algo (treinar, explorar, se divertir, conversar…) por meio dia de jogo. Ele pode topar ou não, conforme o jeito dele.</p><p>As <b>brigas</b> aparecem no mapa: os dois se aproximam, sobe o símbolo de espadas, voam golpes e faíscas, e quem perde fica estirado no chão. No mar, o barco troca tiros de canhão com a fera.</p></details>
 <details><summary>Cartazes de PROCURA-SE</summary><p>O cartaz só sobe por <b>façanha</b>: derrubar alguém famoso (pirata, oficial da Marinha, caçador), enfrentar a Marinha, ficar do lado do povo contra o governador, saquear palácio ou navio, fugir da cadeia… O novo valor sai no amanhecer seguinte, com o motivo. Se passar três dias sem dar o que falar, a Marinha vai baixando o valor.</p><p>Ninguém nasce com apelido. No primeiro cartaz, quando o pirata fica conhecido, você escolhe o apelido dele; se não pensar em nada, escolhe depois na aba Meu pirata.</p></details>
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, de qualquer tipo: mata, mangue, sertão, vila colorida, dunas, serra fria… Começa fraco, com 60 dobrões, e cresce aos poucos.</p><p>Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo, e <b>ninguém avisa</b>: o pirata descobre na pele (ou pelo jornal, quando outro volta sem metade da tripulação). Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos. A Rota Dourada, na faixa do equador, é brava. Do outro lado da Muralha Carmesim fica o Novo Mundo, onde quase tudo é mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35, ou 25 pra quem sonha com ela.</p></details>
@@ -7153,8 +7356,8 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');con
  if(!t)return;
  tab=t.dataset.t;view=null;renderDrawer();$('#dbody').scrollTop=0});
 
-function modal(html,cls){const b=$('#mbox');b.onclick=null;b.className='box'+(cls?' '+cls:'');b.innerHTML=html;b.scrollTop=0;$('#modal').hidden=false}
-function closeModal(){$('#modal').hidden=true}
+function modal(html,cls){TRO=null;const b=$('#mbox');b.onclick=null;b.className='box'+(cls?' '+cls:'');b.innerHTML=html;b.scrollTop=0;$('#modal').hidden=false}
+function closeModal(){TRO=null;$('#modal').hidden=true}
 // o apelido só chega quando o pirata fica conhecido (primeiro cartaz de PROCURA-SE ou fama)
 // prévia do poder de uma fruta (aba Frutas)
 let FPV=null;
@@ -7376,7 +7579,8 @@ function onRows(rows){
  else if(P&&readOnly&&mineRemote&&!mineRemote.gone){const keep=P.dia;P=normalize(JSON.parse(JSON.stringify(mineRemote)));if(!P.dia.length)P.dia=keep}
  if(P&&!mineRemote&&store.shared&&!writing&&Date.now()-lastW>15000&&lastW){} // sem doc remoto: será recriado no próximo flush
  // convites, propostas e brigas chegam na hora (se o pirata já está em dia com o relógio)
- if(P&&!readOnly&&P.mar===MAR&&P.tk!=null&&P.tk>=Math.floor(gnow()/60)-1){applyIncoming();if(wDirty)flush()}
+ if(P&&!readOnly&&P.mar===MAR&&P.tk!=null&&P.tk>=Math.floor(gnow()/60)-1){applyIncoming();trCheck();if(wDirty)flush()}
+ if(TRO&&P&&!$('#modal').hidden){const d=byUid(TRO);const sg=JSON.stringify(d&&d.tq||null);if(sg!==TRSIG){const sc=$('#mbox').scrollTop;openTroca(TRO);$('#mbox').scrollTop=sc}}
  if(AM.length)amPresence();
  dirty=true;
 }
