@@ -837,7 +837,6 @@ const ITENS={
  bussola:{n:'Bússola encantada',p:180,d:'Viagens 25% mais rápidas.'},
  saveiro:{n:'Chalupa',p:200,d:'Barco próprio: dá para fundar uma tripulação.'},
  patua:{n:'Amuleto de proteção',p:220,d:'Recebe 20% menos dano.'},
- bacamarte:{n:'Mosquete',p:300,d:'+15% de força, mais ainda no mar.'},
  pedra:{n:'Pedra Abissal',p:900,d:'Anula a fruta maldita do adversário na luta.',ab:1},
  // coisas que saem da terra: não se compram, só se vendem
  ferrugem:{n:'Espada enferrujada',p:8,d:'Não corta nem manteiga. Algum ferreiro compra pelo ferro.',lixo:1,venda:1},
@@ -922,7 +921,7 @@ function clean(uid,d){
   hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1500,0)])):{},naufr:num(d.naufr,0,1e5,0),
   it:d.it&&typeof d.it==='object'?Object.fromEntries(Object.keys(ITENS).map(k=>[k,num(d.it[k],0,99,0)])):{},
   fruta:d.fruta&&FR[FR[d.fruta.id]?d.fruta.id:FRMIG[d.fruta.id]]?{id:FR[d.fruta.id]?d.fruta.id:FRMIG[d.fruta.id],t:num(d.fruta.t,0,1e15,0),aw:!!d.fruta.aw,rv:d.fruta.rv?1:0,m:num(d.fruta.m,0,1e6,0)}:null,
-  bau:Array.isArray(d.bau)?d.bau.slice(0,3).filter(b=>b&&FR[b.id]).map(b=>({id:b.id,t:num(b.t,0,1e15,0)})):[],nk:num(d.nk,0,1e9,0),exec:num(d.exec,0,1e9,0),nkC:num(d.nkC,0,1e4,0),arrests:num(d.arrests,0,1e6,0),bwl:str(d.bwl,80),ttl:str(d.ttl,24),ofV:d.ofV?1:0,fb:d.fb&&Number.isFinite(+d.fb.id)?{id:+d.fb.id,n:str(d.fb.n,60)}:null,arma:d.arma&&ARMM[d.arma.ar]?{n:str(d.arma.n,40),ar:d.arma.ar}:null,esp:Array.isArray(d.esp)?d.esp.slice(0,3).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],espB:Array.isArray(d.espB)?d.espB.slice(0,6).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],pby:str(d.pby,40),b1:num(d.b1,0,1e7,0),prim:num(d.prim,0,1e4,0),hunt:num(d.hunt,0,1e14,0),capMax:num(d.capMax,0,1e12,0),capMaxN:str(d.capMaxN,40),
+  bau:Array.isArray(d.bau)?d.bau.slice(0,3).filter(b=>b&&FR[b.id]).map(b=>({id:b.id,t:num(b.t,0,1e15,0)})):[],nk:num(d.nk,0,1e9,0),exec:num(d.exec,0,1e9,0),nkC:num(d.nkC,0,1e4,0),arrests:num(d.arrests,0,1e6,0),bwl:str(d.bwl,80),ttl:str(d.ttl,24),ofV:d.ofV?1:0,fb:d.fb&&Number.isFinite(+d.fb.id)?{id:+d.fb.id,n:str(d.fb.n,60)}:null,arma:d.arma&&ARMM[d.arma.ar]?{n:str(d.arma.n,40),ar:d.arma.ar}:null,esp:Array.isArray(d.esp)?d.esp.slice(0,3).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],espB:Array.isArray(d.espB)?d.espB.slice(0,6).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fog:Array.isArray(d.fog)?d.fog.slice(0,2).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fogB:Array.isArray(d.fogB)?d.fogB.slice(0,6).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],pby:str(d.pby,40),b1:num(d.b1,0,1e7,0),prim:num(d.prim,0,1e4,0),hunt:num(d.hunt,0,1e14,0),capMax:num(d.capMax,0,1e12,0),capMaxN:str(d.capMaxN,40),
   caps:Array.isArray(d.caps)?d.caps.slice(0,6).filter(c=>c&&typeof c==='object').map(c=>({n:str(c.n,40),b:num(c.b,0,1e12,0),lk:c.lk&&typeof c.lk==='object'?lkClean(c.lk):null})):[],
   arW:d.arW&&typeof d.arW==='object'?{w:num(d.arW.w,0,1e6,0),n:num(d.arW.n,0,1e5,0),b:num(d.arW.b,0,1e12,0),bn:str(d.arW.bn,40)}:null,
   vis:Array.isArray(d.vis)?d.vis.slice(0,300).map(v=>num(v,0,500,0)):[],
@@ -934,7 +933,7 @@ function clean(uid,d){
   boss:d.boss&&typeof d.boss==='object'?{id:num(d.boss.id,0,1e9,-1),dmg:num(d.boss.dmg,0,1e9,0)}:null,
   cv:Array.isArray(d.cv)?d.cv.slice(0,3).filter(c=>c&&typeof c==='object'&&Array.isArray(c.L)).map(c=>({i:str(c.i,24),t:num(c.t,0,1e9,0),w:num(c.w,0,500,0),a:str(c.a,16),b:str(c.b,40),u:typeof c.u==='string'?c.u.slice(0,64):null,k:num(c.k,-1,20,-1),tp:str(c.tp,10),fg:str(c.fg,16)||null,q:num(c.q,0,4294967296,0),s:str(c.s,140),m:str(c.m,80),da:num(c.da,-60,60,0),L:c.L.slice(0,8).filter(l=>Array.isArray(l)).map(l=>[l[0]?1:0,str(l[1],160)])})):[],
   seen:num(d.seen,0,1e15,0),born:num(d.born,0,1e15,0),fr:Array.isArray(d.fr)?d.fr.filter(x=>typeof x==='string').slice(0,60):[],
-  news:Array.isArray(d.news)?d.news.slice(0,30).filter(e=>e&&typeof e==='object').map(e=>({t:num(e.t,0,1e9,0),txt:str(e.txt,260),imp:num(e.imp,0,3,0),to:typeof e.to==='string'?e.to:null,k:str(e.k,10),w:!!e.w,d:num(e.d,0,100,0),r:num(e.r,0,1e6,0),p:!!e.p,j:num(e.j,0,1e5,0),c:typeof e.c==='string'?e.c:null,al:alC(e.al),a:typeof e.a==='string'?e.a.slice(0,40):null,m:e.m?1:0,es:typeof e.es==='string'&&ES[e.es]?e.es:null})):[]};
+  news:Array.isArray(d.news)?d.news.slice(0,30).filter(e=>e&&typeof e==='object').map(e=>({t:num(e.t,0,1e9,0),txt:str(e.txt,260),imp:num(e.imp,0,3,0),to:typeof e.to==='string'?e.to:null,k:str(e.k,10),w:!!e.w,d:num(e.d,0,100,0),r:num(e.r,0,1e6,0),p:!!e.p,j:num(e.j,0,1e5,0),c:typeof e.c==='string'?e.c:null,al:alC(e.al),a:typeof e.a==='string'?e.a.slice(0,40):null,m:e.m?1:0,es:typeof e.es==='string'&&ES[e.es]?e.es:null,fg:typeof e.fg==='string'&&AF[e.fg]?e.fg:null})):[]};
  o.look=lkClean(L,o.g);
  return o;
 }
@@ -1145,12 +1144,12 @@ function fruitOwners(){return fruitOwnersP()}
 const fMult=a=>a.fruta&&FR[a.fruta.id]?RAR[FR[a.fruta.id].rar].m+(a.fruta.aw?.3:0)+msLv(a)*.025+(a.nk&&a.nk>gnow()?.8:0):1;
 // habilidade: 0 a 10, cresce devagar com a prática (nível 10 pede 1.200 pontos)
 const hl=(a,k)=>{const v=a&&a.hab?a.hab[k]||0:0;return Math.min(10,Math.floor(Math.sqrt(v/12)))};
-const estilo=a=>({capo:'luta',peix:'lamina',atir:'mira'})[a.of]||(a.esp&&a.esp.length?'lamina':a.tr[0]>=6?'luta':a.tr[3]>=6?'mira':'lamina');
+const estilo=a=>({capo:'luta',peix:'lamina',atir:'mira'})[a.of]||(a.esp&&a.esp.length?'lamina':a.fog&&a.fog.length?'mira':a.tr[0]>=6?'luta':a.tr[3]>=6?'mira':'lamina');
 function power(a,ctx){
  let f=fMult(a);if(ctx&&ctx.mar&&f>1)f=1+(f-1)*.7;if(ctx&&(ctx.pedra||ctx.nul))f=1;else f*=LGv(a,'pw',1)*(ctx&&ctx.mar?LGv(a,'sea',1):1);
  const it=a.it||{};const melee=Math.max(hl(a,'luta'),hl(a,'lamina')),com=ctx&&ctx.mar?Math.max(hl(a,'mira'),melee*.8):Math.max(melee,hl(a,'mira')*.8);
  let c=ctx&&ctx.crew&&a.fb&&!a.crew?1.12:1;if(ctx&&ctx.crew&&a.crew){const ci=crewInfo(a.crew);if(ci)c=ci.mult*(1+.05*['capo','peix','atir'].filter(k=>ci.has[k]).length)}
- return(8+a.lvl*6)*(1+((a.tr||[5])[0]-5)*.04)*f*(1+com*.03)*c*(['capo','peix','atir'].includes(a.of)?1.15:1)*(it.peixeira?1.1:1)*(it.bacamarte?(ctx&&ctx.mar?1.25:1.15):1)*armM(a,ctx)*tmPow(a)*(.45+.55*a.hp/100);
+ return(8+a.lvl*6)*(1+((a.tr||[5])[0]-5)*.04)*f*(1+com*.03)*c*(['capo','peix','atir'].includes(a.of)?1.15:1)*(it.peixeira?1.1:1)*armM(a,ctx)*tmPow(a)*(.45+.55*a.hp/100);
 }
 const roll=()=>1+(R()*.8-.4);
 
@@ -1766,9 +1765,9 @@ const JEITO={bondoso:{c:2,d:'tem bom coração'},honrado:{c:1,d:'luta limpo e cu
  fanatico:{c:-1,d:'acha que justiça é esmagar pirata'},cruel:{c:-2,d:'gosta de ver sofrer. Já matou gente'}};
 const JW={mar:{justo:3,honrado:2,bondoso:1.5,preguicoso:1,fanatico:1.5,frio:1,cruel:.4},cac:{frio:2,ganancioso:2.5,honrado:1,brincalhao:1,covarde:.6,cruel:.8},
  pir:{brincalhao:1.5,ganancioso:2,honrado:1,bondoso:.7,covarde:.8,frio:1,cruel:1.2,preguicoso:.6}};
-const ARMAS={comum:['Pistola velha','Porrete de pau-ferro','Arpão de baleeiro','Mosquete','Par de facas'],
- rara:['Par de pistolas de prata','Bastão de jitte','Lança de três pontas','Canhão de mão'],
- lend:['Bacamarte “Trovão do Rei”','Machado “Quebra-Mar”','Arco “Último Suspiro”','Lança “Maré Alta”']};
+const ARMAS={comum:['Porrete de pau-ferro','Arpão de baleeiro','Par de facas','Machadinha de abordagem','Gancho de ferro'],
+ rara:['Bastão de jitte','Lança de três pontas','Corrente com âncora','Tridente de coral'],
+ lend:['Machado “Quebra-Mar”','Arco “Último Suspiro”','Lança “Maré Alta”','Clava “Dente de Rei-do-Mar”']};
 // as espadas que eram armas antes do sistema de espadas: quem tinha uma, fica com a espada equivalente
 const ARMOLD={'Sabre de ferro':'sabre','Sabre de aço do sul':'sabresul','Espada negra “Noite Eterna”':'r','Katana “Lua Partida”':'r','Lâmina “Céu Aberto”':'r'};
 const ARMC={comum:'#b9c4d0',rara:'#4aa3ff',lend:'#ffc83d'},ARMM={comum:1,rara:1.15,lend:1.4};
@@ -1928,10 +1927,12 @@ function espKitL(ids,sk,tr,seed){ids=(ids||[]).filter(id=>ES[id]);if(!ids.length
 const espIds=a=>(a&&a.esp||[]).map(e=>e.id);
 const espKit=a=>espKitL(espIds(a),hl(a,'lamina'),a.tr,strH(a.uid||a.n||''));
 const espFl=(k,c)=>!!k&&k.ids.some(id=>ES[id].fl.includes(c));
-const espDf=a=>{const k=espKit(a);if(!k)return 0;let d=0;for(const id of k.ids){const e=ES[id];if(e.fl.includes('r')||e.tp==='florete')d+=.05;if(e.fl.includes('h'))d+=.1}return Math.min(.18,d)};
-const espWk=a=>{const k=espKit(a);if(!k)return 0;let w=0;for(const id of k.ids){if(ES[id].fl.includes('f'))w+=.08;if(ES[id].fl.includes('v'))w+=.06}return Math.min(.14,w)};
+const espDf=a=>{const k=espKit(a);if(!k)return fogDf(a);let d=0;for(const id of k.ids){const e=ES[id];if(e.fl.includes('r')||e.tp==='florete')d+=.05;if(e.fl.includes('h'))d+=.1}return Math.min(.18,d)+fogDf(a)};
+const espWk=a=>{const k=espKit(a);if(!k)return fogWk(a);let w=0;for(const id of k.ids){if(ES[id].fl.includes('f'))w+=.08;if(ES[id].fl.includes('v'))w+=.06}return Math.min(.14,w)+fogWk(a)};
 // força que a arma dá: a melhor entre a arma de fogo/porrete e as espadas, com um pouquinho a mais pra quem tem as duas
-function armM(a,ctx){const g=a.arma&&ARMM[a.arma.ar]?ARMM[a.arma.ar]:1;const k=espKit(a);if(!k)return g;const m=k.m*(ctx&&ctx.mar?k.sea:1);return Math.max(g,m)+(g>1&&m>1?.03:0)}
+function armM(a,ctx){const g=a.arma&&ARMM[a.arma.ar]?ARMM[a.arma.ar]:1;const k=espKit(a),q=fogKit(a);const m=k?k.m*(ctx&&ctx.mar?k.sea:1):1,f=q?q.m*(ctx&&ctx.mar?q.sea:1):1;
+ // espada numa mão e pistola na outra: o jeito mais velho de ser pirata
+ return Math.max(g,m,f)+((g>1)+(m>1)+(f>1)>=2?.03:0)+(k&&q&&!k.big&&k.n===1&&q.st==='p1'?.03:0)}
 const figEspM=x=>{const k=x.esp&&x.esp.length?espKitL(x.esp,clamp(Math.floor(x.lvl/6),0,10),null,x.f.q):null;return k?k.m:1};
 // dono de cada espada única: o primeiro a pegar entre quem não está sumido
 let EOWc=null,EOWt=0;
@@ -2289,6 +2290,423 @@ function openEspadas(){const own=espOwners();const L=figsNow(gnow());const fh={}
  <div class="nav"><span></span><button class="btn gold" id="esOk">Fechar</button></div>`,'wide');
  $('#mbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='esX'||b.id==='esOk'){closeModal();return}
   if(b.dataset.esf){espF=b.dataset.esf;openEspadas();return}if(b.dataset.a){openPerfil(b.dataset.a,()=>openEspadas());return}if(b.dataset.figx){openFig(b.dataset.figx,()=>openEspadas());return}}}
+/* ---------------- ARMAS DE FOGO ----------------
+ Pistolas, mosquetes, rifles, bacamartes, canhões de mão, bazucas e metralhadoras. As de nome (lendárias, famosas e de mestre)
+ são únicas no mar, como as espadas: ou estão com alguém, ou numa loja, ou perdidas. As comuns qualquer armeiro vende.
+ O pirata leva até duas no corpo e escolhe sozinho como atirar: uma pistola, duas pistolas, arma longa ou arma pesada. */
+const AGR={l:{n:'Lendária',p:'Lendárias',d:'Armas que viraram história. Cada uma tem dono famoso, ou já teve.',m:1.5,c:'#ffc83d'},
+ f:{n:'Famosa',p:'Famosas',d:'Armas que todo atirador conhece de nome, mesmo sem nunca ter visto.',m:1.33,c:'#b98cff'},
+ b:{n:'De mestre',p:'De mestre',d:'Obras de mestres armeiros. Uma de cada, espalhadas pelo mar.',m:1.19,c:'#4aa3ff'},
+ c:{n:'Comum',p:'Comuns',d:'Armas sem nome, de qualquer armeiro de porto.',m:1.05,c:'#b9c4d0'}};
+// sz 1 = de uma mão (dá pra levar duas), 2 = longa (só ela), 3 = pesada (só ela, no ombro)
+const AFT={pistola:{n:'pistola de pederneira',sz:1},par:{n:'par de pistolas',sz:1,par:1},garrucha:{n:'garrucha',sz:1},tambor:{n:'pistola de tambor',sz:1},pisab:{n:'pistola-sabre',sz:1},patop:{n:'pistola pé-de-pato',sz:1},
+ mosquete:{n:'mosquete',sz:2},arcabuz:{n:'arcabuz de mecha',sz:2},rifle:{n:'rifle de cano longo',sz:2},bacamarte:{n:'bacamarte',sz:2},espingarda:{n:'espingarda de dois canos',sz:2},arpao:{n:'arpão a pólvora',sz:2},estil:{n:'estilingue de batalha',sz:2},
+ canhao:{n:'canhão de mão',sz:3},bazuca:{n:'bazuca',sz:3},metralha:{n:'metralhadora de tambor',sz:3},gatling:{n:'metralhadora giratória',sz:3}};
+const AFL={p:['🪨','bala de pedra abissal'],l:['🔭','acerta de longe'],k:['🎯','nunca erra'],i:['😨','só de apontar, o inimigo para'],r:['🔁','atira em rajada'],x:['💥','bala explosiva'],q:['🔥','tiro em brasa'],
+ f:['❄️','tiro que congela'],t:['⚡','tiro elétrico'],v:['☠️','gás venenoso'],d:['🐚','funciona com dial'],a:['🌊','forte no mar'],j:['🧨','às vezes falha']};
+const AFPL=[
+ // Lendárias (8)
+ ['senriku','Senriku','l','rifle','lk','O rifle de cano mais longo do mar, com luneta de bronze. O dono acerta um alvo a quilômetros, antes de o alvo ouvir o tiro.'],
+ ['bracodireito','Braço Direito','l','mosquete','il','Mosquete comprido de coronha escura, do imediato de um imperador ruivo. Quase nunca atira: só aponta, e até almirante para de andar.'],
+ ['olhodedeus','Olho de Deus','l','rifle','k','Rifle de um atirador que, dizem, acerta uma formiga no olho a cem passos. O filho dele puxou o pai e anda por aí de estilingue.'],
+ ['hanabi','Hanabi','l','par','rq','Par de pistolas laqueadas de vermelho, com flores de ouro na coronha. Do 16º comandante de uma frota lendária, que dança enquanto atira com as duas.'],
+ ['burnbazooka','Burn Bazooka','l','bazuca','dq','Bazuca das ilhas do céu, com uma concha de dial de fogo na cauda. Quem dispara é empurrado pra trás. Quem leva, não levanta.'],
+ ['famiglia','Famiglia','l','metralha','r','Metralhadora de tambor do chefe de uma família de gângsteres do mar. Ele limpa todo dia, como cuida dos filhos, e nunca empresta.'],
+ ['juizofinal','Juízo Final','l','pistola','pk','Pistola de prata de um vice-almirante, carregada com balas de pedra abissal. Um tiro de raspão e a fruta do inimigo dorme.'],
+ ['trovaodorei','Trovão do Rei','l','bacamarte','ta','Bacamarte de boca de bronze de um rei pirata de antigamente. O estrondo é tão alto que trovão de verdade parece eco.'],
+ // Famosas (12)
+ ['lassoo','Lassoo','f','canhao','x','Um canhão que comeu a fruta do cachorro. Late, abana o rabo, espirra bala de canhão e às vezes morde o dono.'],
+ ['kabuto','Kabuto','f','estil','qr','Estilingue de batalha de um atirador de nariz comprido. Atira pimenta, ovo podre, fogo, estrela de pólvora e, quando ninguém espera, a pura verdade.'],
+ ['coolshooter','Cool Shooter','f','pistola','f','Invenção de um revolucionário de cartola: um tanque de gelo em cima da pistola e um tiro que congela o que toca.'],
+ ['banquete','Pistola do Banquete','f','pistola','k','Pistola de um cozinheiro de uma tripulação ruiva. Ele atira sem largar o pedaço de carne, e não erra.'],
+ ['pardeprata','Par de Prata','f','par','','Duas pistolas de prata gravadas, sempre carregadas. Andam juntas desde que saíram da forja.'],
+ ['gatlingfort','Gatling da Fortaleza','f','gatling','ra','Metralhadora de seis canos que guardava a muralha de uma base da Marinha. Gira, ruge e não deixa barco nenhum chegar.'],
+ ['couracado','Bacamarte do Couraçado','f','bacamarte','v','De um almirante pirata do Leste que carregava armas no corpo inteiro. A bala é uma bomba de gás venenoso, e o dono usava máscara.'],
+ ['bocadedragao','Boca de Dragão','f','bacamarte','q','Bacamarte de um país fechado de samurais. A boca é a cabeça de um dragão de bronze, e o tiro sai em labareda.'],
+ ['tanegashima','Tanegashima Laqueado','f','arcabuz','l','Arcabuz de mecha laqueado de preto, com um brasão de ouro. Lento pra carregar, certeiro quando dispara.'],
+ ['pedepato','Pé-de-Pato do Motim','f','patop','r','Pistola de quatro canos abertos em leque, de um capitão que sobreviveu a três motins. Feita pra quando a tripulação inteira vem de uma vez.'],
+ ['arpaotonante','Arpão Tonante','f','arpao','a','Arpão a pólvora de um caçador de reis-do-mar. Atravessa casco, escama e paciência.'],
+ ['mandibula','Mandíbula','f','canhao','a','Canhão de ombro em forma de tubarão, de um homem-peixe que odiava humanos. A boca do cano tem dentes de verdade.'],
+ // De mestre (14)
+ ['pedraabissal','Pistola de Pedra Abissal','b','pistola','p','Pistola de serviço dos caçadores de usuários de fruta. A bala é cinzenta, pesada, e tira o poder de quem leva.'],
+ ['ventania','Ventania','b','rifle','l','Rifle leve de cano estriado. O vento nunca desviou uma bala dela.'],
+ ['dialimpacto','Pistola de Dial','b','pistola','d','Das ilhas do céu: no cabo vai uma concha de dial de impacto. O tiro sai com o coice de três.'],
+ ['conchadamare','Concha da Maré','b','pistola','a','Pistola de coral e madrepérola, feita no fundo do mar. Atira debaixo d’água como se fosse no seco.'],
+ ['rugido','Rugido do Leão','b','espingarda','','Espingarda de dois canos com uma cabeça de leão de latão. Os dois canos disparam juntos, e o coice também ruge.'],
+ ['garruchataverna','Garrucha da Taverna','b','garrucha','r','Garrucha de dois canos que cabe na bota. Já acabou com mais briga de taverna do que qualquer taberneiro.'],
+ ['pistolasabre','Pistola-Sabre','b','pisab','','Pistola com uma lâmina curva embaixo do cano. Atira primeiro, corta depois.'],
+ ['bambu','Mosquete de Bambu','b','mosquete','r','Cano de bambu com anéis de cobre, de uma vila de ferreiros num país fechado. Leve como graveto, ligeiro pra recarregar.'],
+ ['serpente6','Serpente de Seis','b','tambor','r','Pistola de tambor com seis canos que giram, gravada com uma serpente. Seis tiros antes de recarregar.'],
+ ['foguete','Lança-Foguete do Sul','b','bazuca','x','Tubo de ferro pintado que atira foguetes de festa. Na festa, é festa. Na briga, também.'],
+ ['trovoada','Trovoada','b','mosquete','t','Mosquete com um para-raios na ponta do cano. Em dia de tempestade, o tiro sai elétrico.'],
+ ['corvo','Rifle Corvo','b','rifle','l','Rifle de coronha preta, de um caçador de recompensas que nunca precisou cobrar duas vezes.'],
+ ['canhaodeouro','Canhão de Ouro','b','canhao','x','Canhão de mão folheado a ouro, de um dono de cassino flutuante. Brilha tanto que o inimigo olha pra arma em vez de fugir.'],
+ ['moedor','Moedor','b','metralha','r','Metralhadora de manivela montada numa coronha. Faz barulho de moedor de café, só que de bala.'],
+ // Comuns (10): preço e força fixos
+ ['pistolavelha','Pistola velha','c','pistola','j','De pederneira, já passou por muita mão. Às vezes a pólvora não pega.',60,1.03],
+ ['garrucha','Garrucha de bolso','c','garrucha','','Pequena, de dois canos. Cabe no bolso do colete.',80,1.04],
+ ['arcabuz','Arcabuz de mecha','c','arcabuz','j','Velho e lento: a mecha acesa às vezes apaga no vento.',100,1.05],
+ ['pistolamar','Pistola de marinheiro','c','pistola','','A pistola de pederneira que todo marinheiro leva na cinta.',130,1.06],
+ ['mosquete','Mosquete','c','mosquete','','O mosquete de sempre da infantaria da Marinha.',160,1.08],
+ ['bacamarte','Bacamarte','c','bacamarte','','Boca de sino. Espalha chumbo em tudo que estiver na frente.',170,1.08],
+ ['pimenteira','Pistola pimenteira','c','tambor','r','Cinco canos que giram na mão. Barulhenta e ligeira.',200,1.08],
+ ['espingarda','Espingarda de dois canos','c','espingarda','','Dois canos, dois tiros. Boa pra caça e pra briga.',220,1.1],
+ ['rifle','Rifle de caça','c','rifle','l','Cano estriado e mira de ferro. Acerta de longe.',250,1.1],
+ ['canhaomao','Canhão de mão','c','canhao','x','Um canhão pequeno o bastante pra carregar no ombro. Pesa, mas resolve.',320,1.12],
+];
+const AF={};for(const e of AFPL)AF[e[0]]={id:e[0],n:e[1],g:e[2],tp:e[3],fl:e[4],d:e[5],p:e[6]||0,m:e[7]||AGR[e[2]].m};
+const AFGEN=AFPL.filter(e=>e[2]==='c').map(e=>e[0]),AFG1=AFGEN.filter(id=>AFT[AF[id].tp].sz===1);
+// as armas de fogo que existiam antes deste sistema: quem tinha uma, fica com a equivalente
+const FOGOLD={'Pistola velha':'pistolavelha','Mosquete':'mosquete','Par de pistolas de prata':'pardeprata','Canhão de mão':'canhaomao','Bacamarte “Trovão do Rei”':'trovaodorei'};
+const fogUni=id=>!!AF[id]&&AF[id].g!=='c';
+const fogSz=id=>AFT[AF[id].tp].sz;
+const fogPar=id=>!!AFT[AF[id].tp].par;
+const fogPreco=id=>{const e=AF[id];return e.g==='c'?e.p:e.g==='b'?2400+strH(id)%2400:e.g==='f'?30000+strH(id)%30000:260000+strH(id)%140000};
+// golpes com nome: saem com a pontaria (3, 6 e 9)
+const FGOL={p1:['Tiro Certeiro','Bala Ricochete','Tiro Entre os Olhos'],p2:['Fogo Cruzado','Chuva de Pólvora','Dança das Duas Bocas'],lg:['Tiro de Longe','Bala que Faz a Curva','Tiro dos Mil Passos'],pz:['Estouro','Parede de Chumbo','Bombardeio do Fim do Mundo']};
+const FMAE=[3,6,9];
+const FSTN={p1:'Uma Pistola',p2:'Duas Pistolas',lg:'Arma Longa',pz:'Arma Pesada'};
+const fogVal=(id,sk)=>{const e=AF[id];if(!e)return 1;let v=1+(e.m-1)*(.5+.05*sk);const f=e.fl;if(f.includes('k'))v+=.05;if(f.includes('p'))v+=.04;if(f.includes('r')||f.includes('d'))v+=.03;
+ if(f.includes('q')||f.includes('t')||f.includes('x'))v+=.02;if(f.includes('j'))v-=.03;return v};
+// como o pirata atira: pelo que leva e pela pontaria
+function fogKitL(ids,sk,tr,seed){ids=(ids||[]).filter(id=>AF[id]);if(!ids.length)return null;
+ const v=id=>fogVal(id,sk),srt=ids.slice().sort((a,b)=>v(b)-v(a)),L=srt.filter(id=>fogSz(id)===1&&!fogPar(id));const hs=((seed||0)%7-3)*.004;
+ const b=srt[0],sz=fogSz(b),O=[];
+ O.push({st:sz===3?'pz':sz===2?'lg':fogPar(b)?'p2':'p1',ids:[b],m:v(b)*(sz===3?1.06:sz===2?1.03:fogPar(b)?1.03+.005*sk:1),s:hs});
+ if(L.length>=2&&sk>=2)O.push({st:'p2',ids:L.slice(0,2),m:(v(L[0])+v(L[1]))/2*(1.06+.006*sk),s:-hs});
+ const k=O.reduce((a,o)=>o.m+o.s>a.m+a.s?o:a);k.n=k.st==='p2'?2:1;k.sea=k.ids.some(id=>/[ax]/.test(AF[id].fl)||fogSz(id)===3)?1.1:1;return k}
+const fogIds=a=>(a&&a.fog||[]).map(e=>e.id);
+const fogKit=a=>fogKitL(fogIds(a),hl(a,'mira'),a.tr,strH(a.uid||a.n||''));
+const fogFl=(k,c)=>!!k&&k.ids.some(id=>AF[id].fl.includes(c));
+const fogDf=a=>{const k=fogKit(a);if(!k)return 0;let d=0;if(fogFl(k,'l'))d+=.07;if(fogFl(k,'i'))d+=.1;if(fogFl(k,'k'))d+=.03;return Math.min(.15,d)};
+const fogWk=a=>{const k=fogKit(a);if(!k)return 0;let w=0;if(fogFl(k,'v'))w+=.08;if(fogFl(k,'f'))w+=.08;return Math.min(.12,w)};
+const fogPedra=a=>fogFl(fogKit(a),'p');
+const figFogM=x=>{const k=x.fog&&x.fog.length?fogKitL(x.fog,clamp(Math.floor(x.lvl/6),0,10),null,x.f.q):null;return k?k.m:1};
+// dono de cada arma única: o primeiro a pegar entre quem não está sumido
+let FOWc=null,FOWt=0;
+function fogOwners(){const now=Date.now();if(FOWc&&now-FOWt<700)return FOWc;const o={};
+ for(const d of everyone()){if(d.st==='morto')continue;if(now-d.seen>FRUTA_MS&&d!==P)continue;for(const e of [...(d.fog||[]),...(d.fogB||[])]){if(!fogUni(e.id))continue;const c=o[e.id];if(!c||e.t<c.t)o[e.id]={d,t:e.t}}}
+ FOWc=Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v.d]));FOWt=now;return FOWc}
+// as figuras do mar com arma de fogo: atiradores sempre; a Marinha e os caçadores com frequência; piratas às vezes
+function fogAssign(L){const own=fogOwners();const used=new Set(Object.keys(own));const by={l:[],f:[],b:[]};for(const e of AFPL)if(e[2]!=='c')by[e[2]].push(e[0]);
+ const S=L.filter(x=>x.st==='ok').sort((a,b)=>b.lvl-a.lvl||(a.f.q>>>0)-(b.f.q>>>0));
+ for(const x of S){const f=x.f,h=((f.q>>>0)^0x5bd1e995)>>>0;x.fog=null;
+  if(!(f.of==='atir'||h%100<(f.k==='mar'?50:f.k==='cac'?40:20)+Math.min(15,x.lvl/4)))continue;
+  const n=f.of==='atir'&&x.lvl>=15&&(h>>>7)%3===0?2:1,out=[];
+  for(let j=0;j<n;j++){let g=x.lvl>=52||f.imp&&f.of==='atir'?'l':x.lvl>=32?'f':x.lvl>=14?'b':null,got=null;
+   while(g&&!got){const P0=by[g].filter(id=>!used.has(id)&&(j===0||fogSz(id)===1&&!fogPar(id)));if(P0.length&&((h>>>(9+j*3))%100)<(g==='l'?30:g==='f'?38:40))got=P0[(h>>>(3+j*4))%P0.length];g=g==='l'?'f':g==='f'?'b':null}
+   if(!got){const C=j?AFG1:f.k==='mar'?['mosquete','pistolamar','rifle','mosquete','espingarda']:AFGEN;got=C[(h>>>(11+j))%C.length]}
+   if(fogUni(got))used.add(got);out.push(got);if(j===0&&(fogSz(got)>1||fogPar(got)))break}
+  x.fog=out}}
+function fogLivres(g){const t=gnow();const L=figsNow(t);const used=new Set(Object.keys(fogOwners()));for(const x of L)for(const id of x.fog||[])used.add(id);return AFPL.filter(e=>e[2]===g&&!used.has(e[0])).map(e=>e[0])}
+// loja: comuns sempre; uma de mestre quase toda semana; nos grandes portos, às vezes uma famosa
+function fogLoja(isl){if(!isl||!isl.npc||isl.npc.k!=='loja')return[];const wk=Math.floor(gnow()/(1440*7)),r=mkS('floja'+MAR+':'+isl.id+':'+wk);
+ const L=AFGEN.filter(()=>r()<.4).slice(0,4);if(!L.length)L.push(AFGEN[isl.id%AFGEN.length]);
+ if(r()<.6){const F=fogLivres('b');if(F.length)L.push(F[Math.floor(r()*F.length)])}
+ if((isl.hub||isl.z==='ne'||isl.z==='se')&&r()<.25){const F=fogLivres('f');if(F.length)L.push(F[Math.floor(r()*F.length)])}
+ return L}
+const fogTag=id=>{const e=AF[id];return`<b style="color:${AGR[e.g].c}">${esc(e.n)}</b>`};
+const fogGr=id=>{const e=AF[id];return e.g==='c'?AFT[e.tp].n:AGR[e.g].n+' · '+AFT[e.tp].n};
+const fogFlT=e=>e.fl?' · '+[...e.fl].map(c=>AFL[c][0]+' '+AFL[c][1]).join(' · '):'';
+// o pirata arruma sozinho: as duas que mais servem vão no corpo (só uma longa ou pesada), o resto no baú (até 6); o que sobra vende
+function fogArruma(){P.fog=P.fog||[];P.fogB=P.fogB||[];const sk=hl(P,'mira');const all=[...P.fog,...P.fogB].filter(e=>AF[e.id]);
+ const seen=new Set(),U=[];for(const e of all){if(fogUni(e.id)&&seen.has(e.id))continue;seen.add(e.id);U.push(e)}
+ const v=e=>fogVal(e.id,sk);U.sort((a,b)=>v(b)-v(a));
+ const car=[];for(const e of U){if(car.length>=2)break;if(fogSz(e.id)>1&&car.some(c=>fogSz(c.id)>1))continue;car.push(e)}
+ const rest=U.filter(e=>!car.includes(e));P.fog=car;P.fogB=rest.slice(0,6);
+ for(const e of rest.slice(6)){const g=Math.round(fogPreco(e.id)*.35);P.gold+=g;diary(`Vendeu ${AF[e.id].n} por ${fmt(g)} dobrões. Não cabia mais nada no baú.`)}}
+function fogTem(id){return[...(P.fog||[]),...(P.fogB||[])].some(e=>e.id===id)}
+function fogGive(id,tt){if(!AF[id]||!P)return false;if(fogUni(id)){if(fogTem(id))return false;const o=fogOwners()[id];if(o&&o.uid!==P.uid&&tt==null)return false}
+ P.fog=P.fog||[];P.fog.push({id,t:tt!=null?tt:Date.now()});FOWc=null;FIGNC=null;fogArruma();if(AF[id].g==='l'||AF[id].g==='f'){P.fame+=AF[id].g==='l'?15:6;marco(gnow(),`${nm(P)} agora carrega ${AF[id].n}, arma ${AGR[AF[id].g].n.toLowerCase()}.`,AF[id].g==='l'?3:2)}return true}
+function fogTira(id){const n=(P.fog||[]).length+(P.fogB||[]).length;P.fog=(P.fog||[]).filter(e=>e.id!==id);P.fogB=(P.fogB||[]).filter(e=>e.id!==id);FOWc=null;FIGNC=null;if(n!==P.fog.length+P.fogB.length)fogArruma()}
+const fogMelhor=ids=>{ids=(ids||[]).filter(id=>AF[id]);if(!ids.length)return null;return ids.slice().sort((a,b)=>AF[b].m-AF[a].m)[0]};
+// falas da arma: algumas armas têm a sua
+const FOGFALA={lassoo:n=>`${n} latiu, abanou o rabo e espirrou uma bala de canhão.`,kabuto:n=>`${n} atirou uma bola de pimenta bem no olho do inimigo.`,bracodireito:n=>`${nm(P)} só apontou ${n}. Ninguém mais se mexeu.`,
+ famiglia:n=>`${n} cantou em rajada, e a briga acabou antes do refrão.`,burnbazooka:n=>`O dial de ${n} rugiu e ${nm(P)} foi empurrad${G(P,'o','a')} dois passos pra trás pelo coice.`,senriku:n=>`${nm(P)} atirou com ${n} de tão longe que o inimigo caiu antes de ouvir o estampido.`};
+function fogTec(a,k){const sk=hl(a,'mira');return FGOL[k.st].filter((x,i)=>sk>=FMAE[i])}
+function fogLine(a,k,won){const N=k.ids.map(id=>AF[id].n),id0=k.ids[0],F=AF[id0].fl,T=fogTec(a,k);
+ const L=k.st==='pz'?[`${N[0]} rugiu e o chão tremeu.`,`Apontou ${N[0]} e o inimigo sumiu na fumaça.`,`O coice de ${N[0]} empurrou ${nm(a)} dois passos pra trás. O inimigo foi mais longe.`]
+  :k.st==='lg'?[`Deitou atrás de um barril, mirou com ${N[0]} e esperou. Um tiro só.`,`${N[0]} acertou de tão longe que o inimigo nem viu de onde veio.`,`Apoiou ${N[0]} no ombro, prendeu a respiração e atirou.`]
+  :k.st==='p2'?(k.ids.length>1?[`${N[0]} numa mão, ${N[1]} na outra. Atirou com as duas ao mesmo tempo.`,`Girou as duas pistolas e não sobrou canto pra se esconder.`]:[`As duas pistolas de ${N[0]} cuspiram fogo juntas.`,`Uma pistola de ${N[0]} em cada mão, e o inimigo não soube pra onde pular.`])
+  :[`Sacou ${N[0]} e atirou uma vez só. Bastou.`,`Um tiro de ${N[0]}, e o chapéu do inimigo voou longe.`,`${N[0]} cuspiu fogo antes do inimigo terminar de xingar.`];
+ if(!won)L.push(`A pólvora molhou na hora errada. ${N[0]} só fez fumaça.`,`${N[0]} errou por um palmo. O inimigo não errou.`);
+ if(F.includes('p'))L.push(`A bala de pedra abissal de ${N[0]} apagou o poder do inimigo.`);if(F.includes('x'))L.push(`O tiro de ${N[0]} explodiu bem no meio da confusão.`);
+ if(F.includes('q'))L.push(`${N[0]} deixou um rastro de fogo no ar.`);if(F.includes('f'))L.push(`O tiro de ${N[0]} deixou o inimigo duro de gelo.`);if(F.includes('t'))L.push(`${N[0]} trovejou e o tiro saiu em faísca.`);
+ if(F.includes('v'))L.push(`${N[0]} soltou uma nuvem verde. O inimigo saiu tossindo.`);if(F.includes('d'))L.push(`A concha de ${N[0]} estalou e o tiro saiu com força de três.`);if(F.includes('a'))L.push(`O tiro de ${N[0]} furou o casco e a água entrou.`);
+ if(FOGFALA[id0]&&won)L.push(FOGFALA[id0](N[0]),FOGFALA[id0](N[0]));
+ let s=pick(L);if(T.length&&won&&chance(.6))s=`“${pick(T)}!” `+s;return s}
+function fogFx(won){if(!P)return;const k=fogKit(P);if(!k)return;treino('mira',k.n);const sk=hl(P,'mira');
+ for(const id of k.ids){const e=AF[id];if(e.fl.includes('j')&&chance(.18*(1-sk/12))){diary(pick([`${e.n} engasgou na hora H: a pólvora não pegou.`,`A mecha de ${e.n} apagou bem quando ${nm(P)} ia atirar.`,`${e.n} falhou duas vezes seguidas. ${nm(P)} jogou a arma no inimigo.`]));return}
+  if(id==='lassoo'&&chance(.06)){P.hp=Math.max(1,P.hp-ri(3,8));diary(`${e.n} mordeu a mão de ${nm(P)} no meio da briga. Depois lambeu.`);return}}
+ if(chance(.45))diary(fogLine(P,k,won))}
+const FDIA=[n=>`Limpou o cano de ${n} com uma vareta e um trapo.`,n=>`Treinou pontaria com ${n} em garrafas vazias na praia.`,n=>`Contou a pólvora que sobrou pra ${n}. Dá pra mais umas brigas.`,n=>`Passou óleo no cão de ${n} até ele estalar macio.`,n=>`Mostrou ${n} na taverna. Ninguém pediu pra ver de perto.`];
+function fogDia(){const k=fogKit(P);if(!k)return;const id=k.ids[0],n=AF[id].n;
+ if(id==='lassoo'&&chance(.5)){diary(pick([`${n} latiu a noite inteira pra lua. Ninguém dormiu.`,`${n} enterrou uma bala de canhão no quintal da taverna.`,`Deu um osso pra ${n}. Ele cuspiu de volta em forma de bala.`]));return}
+ if(id==='kabuto'&&chance(.4)){diary(`Juntou pimenta, ovo e pólvora pra ${n}. Contou pra todo mundo que já derrubou um gigante com ela.`);return}
+ if(k.st==='p2'&&chance(.3)){diary('Treinou girar duas pistolas na mão. Deixou cair uma no pé.');return}diary(pick(FDIA)(n))}
+// loja: o pirata compra se a arma melhora o que ele leva e se o dinheiro dá
+function fogCompra(isl){const L=fogLoja(isl);if(!L.length)return false;const sk=hl(P,'mira'),mir=estilo(P)==='mira';const car=(P.fog||[]).map(e=>e.id);
+ const pior=car.length?Math.min(...car.map(id=>fogVal(id,sk))):0;
+ const ok=L.filter(id=>!fogTem(id)&&(!fogUni(id)||!fogOwners()[id])&&P.gold>=fogPreco(id)*(P.tr[4]>=7?1.6:1.15)).filter(id=>!car.length?(mir||chance(.2)):fogVal(id,sk)>pior+.01||(car.length<2&&fogSz(id)===1&&sk>=2&&mir));
+ if(!ok.length)return false;const id=ok.sort((a,b)=>fogVal(b,sk)-fogVal(a,sk))[0];const pr=Math.round(fogPreco(id)*(1-hl(P,'labia')*.02-(perk('masc')?.1:0)));
+ P.gold-=pr;fogGive(id);treino('labia',1);const e=AF[id];
+ if(e.g==='c')diary(`Comprou ${e.n} no ${isl.npc.n} por ${fmt(pr)} dobrões. E pólvora pra um mês.`);else pub(`${nm(P)} comprou ${e.n}, arma ${AGR[e.g].n.toLowerCase()}, no ${isl.npc.n} de ${isl.n} por ${fmt(pr)} dobrões.`,e.g==='b'?1:2);return true}
+// achar arma perdida: quanto mais perigosa a ilha, melhor
+function fogAchar(onde,imp){const isl=I[P.isl];const dg=isl?isl.dg:5;const r=R();
+ let g=isl&&isl.lenda&&r<.05?'l':r<.03+dg*.004?'f':r<.3+dg*.01?'b':'c';let F=g==='c'?AFGEN.slice():fogLivres(g);while(!F.length&&g!=='c'){g=g==='l'?'f':g==='f'?'b':'c';F=g==='c'?AFGEN.slice():fogLivres(g)}
+ const id=F[Math.floor(R()*F.length)];if(!id||!fogGive(id))return false;const e=AF[id];
+ if(e.g==='c'){diary(`${nm(P)} achou ${e.n} ${onde}. Enferrujada, mas ainda atira.`);return true}
+ pub(`${nm(P)} achou ${e.n} ${onde}. ${e.g==='l'?'Uma arma lendária, sumida há anos.':e.g==='f'?'Uma arma famosa, que todo atirador conhece de nome.':'Obra de mestre armeiro, ainda carregada.'}`,e.g==='l'?3:e.g==='f'?2:imp||1);return true}
+// no amanhecer: se alguém pegou a mesma arma antes, a de cá era cópia
+function fogDawn(){if(!P)return;const own=fogOwners();for(const e of [...(P.fog||[]),...(P.fogB||[])]){if(!fogUni(e.id))continue;const o=own[e.id];if(o&&o.uid!==P.uid){fogTira(e.id);diary(`Um armeiro desmontou ${AF[e.id].n} e riu: era cópia. A verdadeira está com ${nm(o)}.`)}}}
+
+/* ---------- modelo de cada arma em pixel art ----------
+ Nenhuma é igual: tipo, comprimento e grossura do cano, madeira, metal, enfeites, boca (sino, dragão, tubarão), fecho de pederneira
+ ou de mecha, luneta, tambor, canos em leque, lâmina, concha de dial, tanque de gelo… As famosas foram desenhadas uma a uma.
+ Boca do cano pra direita; (gx,gy) é onde a mão segura, (mx,my) a boca do cano. */
+const FW={nog:'#7a4a24',esc:'#4e2e16',cla:'#a8703c',eba:'#2e1e14',pre:'#1d1b24',ver:'#a3202a',bam:'#9ab04e',cor:'#e08a8a'};
+const FM={fer:'#5c6470',aco:'#9aa4b0',pra:'#d4dbe4',lat:'#c8a040',our:'#e8c048',bro:'#b0703a',neg:'#34363c',pab:'#8a8f96'};
+const fsh=(c,k)=>{const n=parseInt(c.slice(1),16);const f=v=>clamp(Math.round(v*k+(k>1?(k-1)*40:0)),0,255);return'#'+[n>>16&255,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
+const FTD={pistola:{bl:12,fore:.5},garrucha:{bl:7,dbl:1},tambor:{bl:9,cyl:1},pisab:{bl:12,lam:1,fore:.4},patop:{bl:12,leq:1},par:{bl:11,fore:.5,dupla:1},
+ mosquete:{bl:30,fore:.85,nb:3},arcabuz:{bl:26,fore:.8,nb:2,lk:'mecha'},rifle:{bl:32,fore:.75,nb:2},bacamarte:{bl:19,fore:.6,nb:2,mz:'sino'},espingarda:{bl:23,fore:.6,nb:1,dbl:1},arpao:{bl:17,fore:.7,nb:2,mz:'arpao'},estil:{},
+ canhao:{bl:22,bt:5},bazuca:{bl:30,bt:4},metralha:{bl:14},gatling:{bl:18}};
+const FOGX={
+ senriku:{bl:44,sc:1,bip:1,wd:FW.eba,mt:FM.neg,tr:FM.bro,nb:3,mot:'aneis'},
+ bracodireito:{bl:36,wd:FW.eba,mt:FM.neg,tr:FM.aco,nb:2,longa:1},
+ olhodedeus:{bl:34,sc:1,wd:FW.cla,mt:FM.aco,tr:FM.lat,mot:'olho'},
+ hanabi:{wd:FW.ver,mt:FM.neg,tr:FM.our,mot:'flores'},
+ burnbazooka:{dial:1,mt:'#d9c7a0',tr:'#c0703a',mot:'chamas'},
+ famiglia:{wd:FW.esc,mt:FM.neg,tr:FM.aco},
+ juizofinal:{wd:FW.pre,mt:FM.pra,tr:FM.pra,mot:'gravura',bal:'#8a8f96'},
+ trovaodorei:{bl:22,wd:FW.esc,mt:FM.bro,tr:FM.our,mot:'raio',coroa:1},
+ lassoo:{cao:1},
+ kabuto:{},
+ coolshooter:{tank:1,mt:'#9fd8f0',tr:FM.pra,wd:'#3a5a7a',bt:3},
+ banquete:{wd:FW.cla,mt:FM.fer,tr:FM.lat,bl:13},
+ pardeprata:{wd:FW.esc,mt:FM.pra,tr:FM.pra,mot:'gravura'},
+ gatlingfort:{mt:FM.neg,tr:FM.lat},
+ couracado:{wd:FW.eba,mt:FM.our,tr:FM.our,mot:'caveira'},
+ bocadedragao:{mz:'dragao',wd:FW.pre,mt:'#5a8a6a',tr:FM.our},
+ tanegashima:{wd:FW.pre,mt:FM.neg,tr:FM.our,mot:'brasao',bl:30},
+ pedepato:{wd:FW.esc,mt:FM.fer,tr:FM.lat},
+ arpaotonante:{wd:FW.cla,mt:FM.fer,tr:FM.bro,corda:1},
+ mandibula:{tub:1},
+ pedraabissal:{wd:FW.esc,mt:'#6e7480',tr:FM.pab,bal:'#8a8f96'},
+ ventania:{wd:'#c89a5a',mt:FM.aco,tr:FM.pra,mot:'vento',bl:30},
+ dialimpacto:{dial:1,wd:'#e9d8b4',mt:FM.aco,tr:FM.lat},
+ conchadamare:{wd:FW.cor,mt:'#7ab0c8',tr:'#f4eadc',mot:'perolas'},
+ rugido:{leao:1,wd:FW.nog,mt:FM.fer,tr:FM.lat},
+ garruchataverna:{wd:FW.cla,mt:FM.lat,tr:FM.lat},
+ pistolasabre:{wd:FW.esc,mt:FM.aco,tr:FM.lat},
+ bambu:{bam:1,wd:FW.cla,tr:'#c87a3a'},
+ serpente6:{wd:FW.eba,mt:FM.aco,tr:'#3aa060',mot:'serpente'},
+ foguete:{mt:'#c03a3a',tr:'#ffd24a',mot:'listras',ogiva:1},
+ trovoada:{raio:1,wd:FW.nog,mt:FM.fer,tr:FM.lat,mot:'raio'},
+ corvo:{wd:FW.pre,mt:'#55596a',tr:'#2a2c32',sc:1,mot:'aneis'},
+ pistolavelha:{mt:'#806452',wd:FW.esc,tr:'#7a5a3a',bl:10},garrucha:{mt:FM.aco,wd:FW.cla,tr:FM.pra,bl:6},pistolamar:{mt:FM.fer,wd:FW.nog,tr:FM.lat,bl:14},
+ mosquete:{bl:31,wd:FW.nog,mt:FM.fer,tr:FM.lat},espingarda:{wd:FW.cla,mt:FM.neg,tr:FM.aco},rifle:{wd:FW.esc,mt:FM.aco,tr:FM.aco,bl:33},arcabuz:{wd:FW.cla,mt:FM.fer,tr:FM.bro},bacamarte:{wd:FW.nog,mt:FM.lat,tr:FM.bro},pimenteira:{mt:FM.aco,tr:FM.lat},canhaomao:{mt:FM.neg,tr:FM.bro},
+ canhaodeouro:{mt:FM.our,tr:'#ff4a6a',mot:'joias'},
+ moedor:{manivela:1,wd:FW.nog,mt:FM.fer,tr:FM.lat},
+};
+function fogSpec(id){const e=AF[id],r=mkS('fogk'+id),pk=a=>a[Math.floor(r()*a.length)];
+ const o=Object.assign({bt:2,lk:'ped',fore:0,nb:0,mz:'reto',bl:12},FTD[e.tp]);
+ if(e.g==='c'||!FOGX[id])o.bl+=Math.floor(r()*5)-2;
+ o.wd=pk([FW.nog,FW.nog,FW.esc,FW.cla]);o.mt=pk([FM.fer,FM.fer,FM.aco,FM.neg]);o.tr=pk([FM.lat,FM.lat,FM.bro,FM.aco]);o.gc=pk([.8,1,1.2]);
+ if(o.nb)o.nb=Math.max(1,o.nb+Math.floor(r()*3)-1);
+ if(e.g==='l')o.tr=FM.our;if(e.fl.includes('p'))o.bal='#8a8f96';
+ return Object.assign(o,FOGX[id]||{})}
+const FOGR=new Map();
+function fogSprite(id,one){const key=id+(one?':1':'');let cv=FOGR.get(key);if(cv)return cv;const e=AF[id],S=fogSpec(id),tp=e.tp,sz=fogSz(id);
+ const BW=80,BH=34,c0=document.createElement('canvas');c0.width=BW;c0.height=BH;const g=c0.getContext('2d');const OX=8,by=14;
+ const px=(x,y,c)=>{if(!c)return;g.fillStyle=c;g.fillRect(Math.round(x)+OX,Math.round(y),1,1)},rc=(x,y,w,h,c)=>{if(!c||w<=0||h<=0)return;g.fillStyle=c;g.fillRect(Math.round(x)+OX,Math.round(y),Math.round(w),Math.round(h))};
+ const wd=S.wd,wd1=fsh(wd,1.25),wd0=fsh(wd,.7),mt=S.mt,mt1=fsh(mt,1.35),mt0=fsh(mt,.65),tr=S.tr,tr0=fsh(tr,.7);
+ const ST=[],BA=[];let gx=0,gy=0,mx=0,my=by;
+ // cano: linha de cima clara, de baixo escura
+ const cano=(x0,y0,len,bt,cor)=>{const c=cor||mt;for(let x=x0;x<x0+len;x++){rc(x,y0,1,bt,c);px(x,y0,fsh(c,1.35));if(bt>1)px(x,y0+bt-1,fsh(c,.65));BA.push([x,y0+(bt>>1)])}};
+ const madeira=(x,y,w,h)=>{rc(x,y,w,h,wd);for(let i=0;i<w;i++){px(x+i,y,wd1);ST.push([x+i,y+(h>>1)])}if(h>1)for(let i=0;i<w;i++)px(x+i,y+h-1,wd0)};
+ const guarda=(x,y)=>{px(x,y+1,tr);px(x,y+2,tr);px(x+1,y+3,tr);px(x+2,y+3,tr);px(x+3,y+2,tr);px(x+1,y+1,mt0)};
+ const cao=(x,y)=>{px(x,y,mt0);px(x,y-1,mt0);px(x+1,y-2,mt);px(x-1,y-2,mt0);px(x+2,y-1,mt)};
+ const concha=(x,y,w,h,c1,c2)=>{rc(x,y,w,h,c1);rc(x+1,y-1,w-2,1,c1);rc(x+1,y+h,w-2,1,c1);for(let i=0;i<Math.min(w,h);i++)px(x+1+(i%2?w-3:i>>1),y+i,c2);px(x+(w>>1),y+(h>>1),c2);px(x+(w>>1)-1,y+(h>>1),c2)};
+ const pistola=(dx,dy,dim)=>{const k=dim||1,M=k<1?fsh(mt,k):mt,W=k<1?fsh(wd,k):wd,T=k<1?fsh(tr,k):tr;const x0=dx+10,y0=by+dy,bt=S.bt;
+  // cabo inclinado pra trás, com pomo
+  for(let i=0;i<6;i++){const xs=Math.round(x0-1-i*S.gc*.8),yy=y0+bt+i;rc(xs,yy,4,1,W);px(xs,yy,fsh(W,1.25));px(xs+3,yy,fsh(W,.7));ST.push([xs+1,yy])}
+  const pxs=Math.round(x0-1-6*S.gc*.8);
+  if(S.dial){concha(pxs-1,y0+bt+6,5,4,'#f0e0c0','#e08aa0')}else{rc(pxs-1,y0+bt+6,5,2,T);px(pxs-1,y0+bt+6,fsh(T,1.3))}
+  // fecho e cão
+  rc(x0-2,y0-1,4,bt+2,M);px(x0-2,y0-1,fsh(M,1.3));if(S.cyl){rc(x0-2,y0-2,6,bt+4,M);for(let i=0;i<bt+4;i+=2)rc(x0-2,y0-2+i,6,1,fsh(M,.7));px(x0-3,y0-3,fsh(M,.6));px(x0-2,y0-3,fsh(M,.6))}else cao(x0-3,y0-2);
+  guarda(x0,y0+bt);
+  const cx0=x0+(S.cyl?4:2),bl=S.bl;
+  if(S.leq){for(let q=0;q<4;q++){const a=(q-1.5)*.2;for(let t=0;t<bl;t++){const yy=y0+.5+Math.tan(a)*t;px(cx0+t,yy,t%3?M:fsh(M,1.3));BA.push([cx0+t,yy])}px(cx0+bl,y0+.5+Math.tan(a)*bl,T)}rc(cx0-1,y0-1,3,4,T);return{x:x0,y:y0+bt+2,mx:cx0+bl+1,my:y0+1}}
+  if(S.dbl){cano(cx0,y0-1,bl,2,M);cano(cx0,y0+1,bl,2,fsh(M,.85));rc(cx0+bl-1,y0-1,1,4,T);px(cx0+bl-2,y0-2,T)}
+  else if(S.cyl){for(let r_=0;r_<4;r_++)cano(cx0,y0-2+r_*1.2,bl,1,r_%2?fsh(M,.8):M);rc(cx0+bl-1,y0-2,1,5,T)}
+  else{cano(cx0,y0,bl,bt,M);rc(cx0+bl-1,y0,1,bt,T);px(cx0+bl-2,y0-1,T);if(S.fore)madeira(cx0,y0+bt,Math.round(bl*S.fore),1)}
+  if(S.lam){for(let t=0;t<bl+6;t++){const yy=y0+bt+1+(t>bl?-(t-bl)*.6:t>bl*.4?0:1);px(cx0+t,yy,t%2?'#e6edf4':'#ffffff');px(cx0+t,yy+1,'#9aa4b0')}}
+  if(S.tank){rc(x0-3,y0-6,9,4,'#cdeefc');rc(x0-3,y0-6,9,1,'#ffffff');rc(x0-3,y0-3,9,1,'#7ab8d8');px(x0+6,y0-5,M);px(x0+7,y0-4,M);px(x0-4,y0-5,T);px(cx0+bl,y0,'#e8faff');px(cx0+bl,y0+bt-1,'#e8faff')}
+  return{x:x0,y:y0+bt+2,mx:cx0+bl+(S.lam?6:1),my:y0+(S.dbl?0:bt>>1)}};
+ const longa=()=>{const sl=11,x0=sl,bt=S.bt,bl=S.bl;
+  // coronha: grossa atrás, afina no punho
+  for(let x=0;x<sl;x++){const top=by-1+(x>=5?1:0),bot=by+bt+4-Math.round(x*3/(sl-1));rc(x,top,1,bot-top+1,wd);px(x,top,wd1);px(x,bot,wd0);ST.push([x,(top+bot)>>1])}
+  rc(0,by-1,1,bt+6,tr);
+  rc(x0,by-1,4,bt+2,mt);px(x0,by-1,mt1);
+  if(S.lk==='mecha'){px(x0-1,by-1,tr);px(x0-1,by-2,tr);px(x0,by-3,tr);px(x0+1,by-3,'#ff6a2a');px(x0+1,by-4,'#ffd08a');for(let x=2;x<x0-1;x+=2)px(x,by-2,'#8a6a3a')}else cao(x0,by-2);
+  guarda(x0+1,by+bt);
+  const fl=Math.round(bl*S.fore);madeira(x0+3,by+bt,fl,S.longa?2:1);if(fl>4)rc(x0+3+fl-1,by+bt,1,1,tr);
+  if(fl>6)for(let x=x0+5;x<x0+3+fl-1;x++)px(x,by+bt+(S.longa?2:1),'#b8c0c8');
+  if(S.bam){for(let x=x0+1;x<x0+1+bl;x++){rc(x,by,1,bt,(x-x0)%5===0?'#6a7a2a':S.wd===FW.cla?'#a8c060':'#9ab04e');px(x,by,(x-x0)%5===0?'#5a6a22':'#c8dc80');BA.push([x,by])}}
+  else if(S.dbl){cano(x0+1,by-1,bl,2,mt);cano(x0+1,by+1,bl,2,mt0)}
+  else cano(x0+1,by,bl,bt,mt);
+  const mxx=x0+bl;
+  if(S.nb)for(let q=1;q<=S.nb;q++){const xb=x0+3+Math.round(fl*q/(S.nb+1));rc(xb,by-(S.dbl?1:0),1,bt+(S.dbl?2:0)+1,S.bam?'#c87a3a':tr)}
+  px(mxx-1,by-1,tr);
+  if(S.mz==='sino'){for(let t=0;t<6;t++){const ext=Math.round(t*t/10);rc(mxx-5+t,by-ext,1,bt+ext*2,t===5?tr:mt);px(mxx-5+t,by-ext,mt1)}}
+  else if(S.mz==='dragao'){const hx=mxx-1;rc(hx,by-3,6,3,tr);rc(hx,by+bt,6,3,tr);rc(hx+1,by,5,bt,'#1a0a06');px(hx+5,by-1,'#ffffff');px(hx+5,by+bt,'#ffffff');px(hx+3,by-2,'#ff3a2a');px(hx,by-4,tr0);px(hx-1,by-5,tr0);px(hx+6,by-3,tr0);px(hx+6,by+bt+2,tr0);rc(hx-2,by-2,2,bt+4,S.mt);return{x:x0+2,y:by+bt+2,mx:hx+6,my:by+(bt>>1)}}
+  else if(S.mz==='arpao'){for(let x=mxx;x<mxx+11;x++)px(x,by+(bt>>1),'#c0c8d0');px(mxx+11,by+(bt>>1),'#e6edf4');px(mxx+10,by-1,'#e6edf4');px(mxx+10,by+bt,'#e6edf4');px(mxx+9,by-2,'#c0c8d0');px(mxx+9,by+bt+1,'#c0c8d0');px(mxx+6,by-1,'#c0c8d0');
+   if(S.corda||1){for(let a=0;a<10;a++){const an=a/10*6.283;px(x0+6+Math.round(Math.cos(an)*2.5),by+bt+4+Math.round(Math.sin(an)*2),'#d8c08a')}}return{x:x0+2,y:by+bt+2,mx:mxx+12,my:by+(bt>>1)}}
+  else rc(mxx,by-(S.dbl?1:0),1,bt+(S.dbl?2:0),tr0);
+  if(S.sc){rc(x0+3,by-4,12,2,S.tr===FM.neg?'#2a2c32':FM.bro);px(x0+3,by-4,'#9fe0ff');px(x0+14,by-4,'#9fe0ff');px(x0+2,by-4,fsh(FM.bro,.7));px(x0+15,by-4,fsh(FM.bro,.7));px(x0+5,by-2,mt0);px(x0+12,by-2,mt0);px(x0+5,by-3,mt0);px(x0+12,by-3,mt0)}
+  if(S.bip){const bx=x0+Math.round(bl*.78);for(let i=1;i<6;i++){px(bx-i*.5,by+bt+i,mt0);px(bx+i*.6,by+bt+i,mt0)}}
+  if(S.leao){rc(x0-1,by-4,4,3,FM.lat);px(x0-2,by-3,'#a8702a');px(x0+3,by-3,'#a8702a');px(x0-1,by-5,'#a8702a');px(x0+2,by-5,'#a8702a');px(x0,by-3,'#1a0a06');px(x0+2,by-3,'#1a0a06')}
+  if(S.raio){for(let i=1;i<6;i++)px(mxx-2,by-i,'#c8a040');px(mxx-3,by-6,'#fff27a');px(mxx-1,by-6,'#fff27a');px(mxx-2,by-7,'#fff27a')}
+  if(S.coroa){px(mxx-3,by-3,FM.our);px(mxx-1,by-3,FM.our);px(mxx+1,by-3,FM.our);rc(mxx-3,by-2,5,1,FM.our)}
+  return{x:x0+2,y:by+bt+2,mx:mxx+1+(S.mz==='sino'?0:0),my:by+(bt>>1)}};
+ const estil=()=>{// estilingue de batalha: cabo, forquilha, elástico puxado e a bala de pimenta
+  const y0=by;madeira(0,y0,12,3);rc(0,y0,1,3,'#2a3a1a');rc(3,y0,1,3,'#e8c048');rc(8,y0,1,3,'#e8c048');
+  for(let i=0;i<10;i++){const u=y0-i*.85,d_=y0+2+i*.85;rc(12+i,u,1,2,'#2c6a2c');px(12+i,u,'#4a9a4a');rc(12+i,d_,1,2,'#2c6a2c');px(12+i,d_+1,'#1c4a1c')}
+  rc(12,y0-1,3,5,'#2c6a2c');for(const yy of [y0-9,y0+10]){px(21,yy,'#e8c048');px(22,yy+(yy<y0?-1:1),'#e8c048');px(20,yy+(yy<y0?-1:1),'#e8c048')}
+  for(let i=0;i<6;i++)px(14+i*.8,y0+1-i*.6,'#e8c048');px(19,y0-3,'#ffe48a');px(19,y0-4,'#ffe48a');
+  for(let i=0;i<=10;i++){px(21-i*.8,y0-8+i*.85,'#d03a3a');px(21-i*.8,y0+10-i*.85,'#d03a3a')}
+  rc(11,y0,3,3,'#6a4a2a');rc(12,y0,2,2,'#ff5a2a');px(12,y0,'#ffb08a');
+  return{x:5,y:y0+1,mx:23,my:y0+1}};
+ const pesada=()=>{const x0=6,bt=S.bt||4,bl=S.bl;
+  if(S.cao){// o canhão que comeu a fruta do cachorro
+   const B='#a0602c',B1='#c07a3a',B0='#6a3a18';const hx=x0+bl-6;rc(x0,by-1,bl-6,5,B);rc(x0,by-1,bl-6,1,B1);rc(x0,by+3,bl-6,1,B0);rc(x0+2,by+2,bl-10,1,'#d8a070');
+   rc(hx,by-3,6,6,B);rc(hx,by-3,6,1,B1);rc(hx+5,by,5,2,FM.neg);px(hx+5,by,'#5a5c64');px(hx+9,by,'#1a1a1a');px(hx+9,by+1,'#1a1a1a');
+   rc(hx+1,by-2,2,6,B0);px(hx+2,by+4,B0);px(hx+4,by-2,'#111');px(hx+4,by-3,'#fff');rc(hx-1,by-1,1,5,'#d02a2a');px(hx-1,by+2,'#ffd24a');
+   for(const lx of [x0+1,x0+3,hx-5,hx-3]){rc(lx,by+4,1,3,B0);px(lx,by+6,'#3a2010')}px(x0-1,by-1,B);px(x0-2,by-2,B);px(x0-3,by-3,B1);
+   for(let i=0;i<bl-6;i++)ST.push([x0+i,by+1]);return{x:x0+Math.round(bl*.45),y:by+4,mx:hx+10,my:by+1}}
+  if(S.tub){// canhão-tubarão: barriga branca, barbatana, dentes na boca
+   const T1='#5a7a96',T0='#3a5470';rc(x0,by-2,bl,6,T1);rc(x0,by-2,bl,1,'#7a9ab6');rc(x0,by+2,bl,2,'#d8e4ee');for(let i=0;i<4;i++)rc(x0+bl*.45-i,by-3-i,3+i*0,1,T0);
+   rc(x0+bl,by-2,3,2,T1);rc(x0+bl,by+2,3,2,'#d8e4ee');rc(x0+bl,by,3,2,'#1a0a14');for(let i=0;i<3;i++){px(x0+bl+i,by,'#ffffff');px(x0+bl+i,by+1,i%2?'#ffffff':'#1a0a14')}
+   px(x0+bl-2,by-1,'#111');for(let i=0;i<3;i++)px(x0+bl-6-i*2,by+0,T0);px(x0-1,by-4,T0);px(x0-2,by-5,T0);px(x0-1,by+4,T0);px(x0-2,by+5,T0);rc(x0-1,by-1,1,4,T0);
+   rc(x0+Math.round(bl*.4),by+4,2,4,'#7a4a24');for(let i=0;i<bl;i++)ST.push([x0+i,by+1]);return{x:x0+Math.round(bl*.4),y:by+5,mx:x0+bl+3,my:by+1}}
+  if(tp==='canhao'){cano(x0,by-2,bl,bt,mt);for(const q of [2,Math.round(bl*.5),bl-3])rc(x0+q,by-3,1,bt+2,tr);rc(x0+bl-2,by-3,2,bt+2,mt);rc(x0+bl,by-2,1,bt,tr0);
+   rc(x0-3,by-1,3,3,mt0);px(x0-4,by,mt0);px(x0+3,by-4,'#d8c08a');px(x0+3,by-5,'#ffb030');madeira(x0-2,by+bt-2,6,2);rc(x0+Math.round(bl*.42),by+bt-2,2,4,wd);px(x0+Math.round(bl*.42)+2,by+bt-1,tr);
+   return{x:x0+Math.round(bl*.42),y:by+bt,mx:x0+bl+1,my:by-2+(bt>>1)}}
+  if(tp==='bazuca'){const bc=S.mt;for(let x=x0;x<x0+bl;x++){rc(x,by-1,1,bt,bc);px(x,by-1,fsh(bc,1.35));px(x,by+bt-2,fsh(bc,.65))}
+   if(S.dial){concha(x0-6,by-2,6,6,'#f0e0c0','#e08aa0')}else{rc(x0-3,by-2,3,bt+2,fsh(bc,.7));px(x0-4,by-2,fsh(bc,.6));px(x0-4,by+bt-1,fsh(bc,.6))}
+   rc(x0+bl-1,by-2,2,bt+2,tr);px(x0+bl-6,by-2,tr);px(x0+6,by-2,tr);
+   rc(x0+Math.round(bl*.42),by+bt-1,2,4,FW.esc);guarda(x0+Math.round(bl*.42)+1,by+bt-2);rc(x0+Math.round(bl*.68),by+bt-1,2,3,FW.esc);rc(x0+2,by+bt-1,5,1,FW.esc);
+   if(S.ogiva){rc(x0+bl+1,by-1,2,bt-1+1,'#e8e8e8');px(x0+bl+3,by,'#e83a3a');px(x0+bl+3,by+1,'#e83a3a');px(x0+bl+4,by+(bt>>1)-1,'#e83a3a')}
+   for(let i=0;i<bl;i++)BA.push([x0+i,by+(bt>>1)-1]);return{x:x0+Math.round(bl*.42),y:by+bt,mx:x0+bl+(S.ogiva?5:1),my:by+(bt>>1)-1}}
+  if(tp==='metralha'){for(let x=0;x<8;x++){const top=by+(x>=4?0:-1),bot=by+4-Math.round(x/3);rc(x,top,1,bot-top+1,wd);px(x,top,wd1);ST.push([x,top+1])}
+   rc(8,by-1,9,4,mt);px(8,by-1,mt1);rc(8,by-1,9,1,mt1);cano(17,by,bl,2,mt);for(let x=17;x<17+bl-3;x+=2)px(x,by-1,mt0);rc(17+bl,by-1,2,4,tr);
+   if(S.manivela){rc(10,by-6,1,5,mt0);rc(10,by-6,4,1,mt0);rc(14,by-7,2,2,wd);rc(12,by-4,4,3,tr);px(12,by-5,tr)}else{const cx_=14,cy_=by+5;for(let a=0;a<18;a++){const an=a/18*6.283;px(cx_+Math.cos(an)*3,cy_+Math.sin(an)*3,mt0)}rc(cx_-2,cy_-2,5,5,mt);px(cx_,cy_,mt1);px(cx_-1,cy_-1,mt1)}
+   rc(9,by+3,2,4,wd);guarda(10,by+2);if(!S.manivela)rc(21,by+2,2,4,wd);return{x:10,y:by+4,mx:17+bl+2,my:by+1}}
+  if(tp==='gatling'){rc(x0-4,by-2,6,7,mt);px(x0-4,by-2,mt1);for(let r_=0;r_<5;r_++){cano(x0+2,by-2+r_,bl,1,r_%2?fsh(mt,.55):mt)}rc(x0+Math.round(bl*.7),by-3,1,7,tr);rc(x0+2,by-3,1,7,tr);rc(x0+bl+1,by-2,1,5,tr0);
+   rc(x0-2,by-5,5,3,tr);px(x0-2,by-5,fsh(tr,1.3));for(let a=0;a<12;a++){const an=a/12*6.283;px(x0-7+Math.cos(an)*2,by+1+Math.sin(an)*2,mt0)}rc(x0-7,by+1,3,1,mt0);rc(x0-9,by+1,2,3,wd);
+   rc(x0+3,by+5,2,4,wd);return{x:x0+3,y:by+6,mx:x0+bl+2,my:by}}
+  return{x:x0,y:by,mx:x0+bl,my:by}};
+ let H_;if(tp==='estil')H_=estil();else if(sz===3)H_=pesada();else if(sz===2)H_=longa();
+ else if(S.dupla&&!one){pistola(6,-7,.75);H_=pistola(0,0)}else H_=pistola(0,0);
+ gx=H_.x;gy=H_.y;mx=H_.mx;my=H_.my;
+ // enfeites e marcas (sobre coronha ou cano)
+ const rs=mkS('fogm'+id),sp=(L,n,f)=>{if(!L.length)return;for(let i=0;i<n;i++){const p=L[Math.floor(rs()*L.length)];f(p[0],p[1],i)}};
+ switch(S.mot){
+  case 'flores':sp(ST,5,(x,y)=>{px(x,y,'#ffd24a');px(x+1,y,'#ffd24a');px(x,y-1,'#ffe9a0')});break;
+  case 'brasao':{const p=ST[Math.floor(ST.length*.3)]||[3,by+2];px(p[0],p[1],'#e8c048');px(p[0]+1,p[1],'#e8c048');px(p[0],p[1]-1,'#e8c048');px(p[0]+1,p[1]-1,'#e8c048');px(p[0]-1,p[1],'#a88028');px(p[0]+2,p[1]-1,'#a88028');break}
+  case 'serpente':BA.forEach(([x,y],i)=>{if(i%2===0)px(x,y+(Math.sin(i*.9)>0?0:1)-1,S.tr)});break;
+  case 'raio':{const p=ST[Math.floor(ST.length*.4)]||[3,by+2];for(let i=0;i<4;i++)px(p[0]+i,p[1]-1+(i%2),'#fff27a');break}
+  case 'gravura':sp(BA,Math.ceil(BA.length/3),(x,y)=>px(x,y,'#ffffff'));sp(ST,3,(x,y)=>px(x,y,'#c0c8d0'));break;
+  case 'caveira':{const p=ST[Math.floor(ST.length*.35)]||[3,by+2];rc(p[0]-1,p[1]-1,3,2,'#f0ece0');px(p[0]-1,p[1]-1,'#111');px(p[0]+1,p[1]-1,'#111');px(p[0],p[1]+1,'#f0ece0');break}
+  case 'perolas':sp(ST,4,(x,y)=>px(x,y,'#fff4f0'));sp(BA,3,(x,y)=>px(x,y-1,'#fff4f0'));break;
+  case 'vento':sp(ST,3,(x,y)=>{px(x,y,'#eef4fa');px(x+1,y-1,'#eef4fa')});break;
+  case 'olho':{const p=ST[Math.floor(ST.length*.35)]||[3,by+2];px(p[0]-1,p[1],'#ffffff');px(p[0],p[1],'#3a8ae0');px(p[0]+1,p[1],'#ffffff');px(p[0],p[1]-1,'#ffffff');px(p[0],p[1]+1,'#ffffff');break}
+  case 'chamas':BA.forEach(([x,y],i)=>{if(i>BA.length*.25&&i%3===0){px(x,y+1,'#ff7a2a');px(x,y,'#ffc24a')}});break;
+  case 'listras':BA.forEach(([x,y],i)=>{if(i%5<2){px(x,y,'#ffd24a');px(x,y+1,'#ffd24a')}});break;
+  case 'joias':sp(BA,4,(x,y)=>px(x,y,'#ff4a6a'));sp(BA,2,(x,y)=>px(x,y,'#4ad0ff'));break;
+  case 'aneis':sp(BA,3,(x,y)=>px(x,y-1,S.tr));break}
+ // contorno escuro e recorte
+ const im=g.getImageData(0,0,BW,BH),d=im.data,A=(x,y)=>x>=0&&y>=0&&x<BW&&y<BH&&d[(y*BW+x)*4+3]>0;const out=[];
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++)if(!A(x,y)&&(A(x-1,y)||A(x+1,y)||A(x,y-1)||A(x,y+1)))out.push([x,y]);
+ g.fillStyle='#120c08';for(const [x,y] of out)g.fillRect(x,y,1,1);
+ const im2=g.getImageData(0,0,BW,BH).data;let x0=BW,y0=BH,x1=0,y1=0;for(let y=0;y<BH;y++)for(let x=0;x<BW;x++)if(im2[(y*BW+x)*4+3]>0){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ cv=document.createElement('canvas');cv.width=x1-x0+1;cv.height=y1-y0+1;cv.getContext('2d').drawImage(c0,-x0,-y0);
+ cv.gx=gx+OX-x0;cv.gy=gy-y0;cv.mx=mx+OX-x0;cv.my=my-y0;FOGR.set(key,cv);return cv}
+const FOGI=new Map();
+function fogImg(id){let u=FOGI.get(id);if(u)return u;const s=fogSprite(id);u={src:s.toDataURL(),w:s.width,h:s.height};FOGI.set(id,u);return u}
+const fogPic=(id,k)=>{const u=fogImg(id);k=k||2;return`<img class="espPic" src="${u.src}" width="${Math.round(u.w*k)}" height="${Math.round(u.h*k)}" alt="">`};
+// desenha a arma no mundo: (x,y) é a mão; a boca vai na direção (dx,dy); len é o tamanho da arma inteira. Devolve onde fica a boca.
+function fogDraw(g,id,x,y,dx,dy,len,one){const s=fogSprite(id,one),sc=len/s.width,th=Math.atan2(dy,dx),fl=dx<0?-1:1;g.save();g.translate(x,y);g.rotate(th);g.scale(1,fl);g.imageSmoothingEnabled=false;
+ g.drawImage(s,-s.gx*sc,-s.gy*sc,s.width*sc,s.height*sc);g.restore();const u=(s.mx-s.gx)*sc,v=(s.my-s.gy)*sc*fl;return[x+u*Math.cos(th)-v*Math.sin(th),y+u*Math.sin(th)+v*Math.cos(th)]}
+// na cintura (pistola) ou nas costas (arma longa ou pesada), só de perto
+function fogHip(ids,wx,wy,f){const z=cam.z;if(z<3||!ids||!ids.length)return;const [x,y]=w2s(wx,wy);
+ ids.slice(0,2).forEach((id,k)=>{if(!AF[id])return;const sz=fogSz(id);
+  if(sz>1)fogDraw(cx,id,x-f*z*.22,y-z*.5,-f*.42,-1,z*(sz===3?1.15:1.35),1);
+  else fogDraw(cx,id,x-f*z*(.08+k*.14),y-z*.62,f*.25,1,z*.5,1)})}
+const FTRC={p:['#b8c0c8','#e0e6ee'],f:['#bfefff','#e8faff'],q:['#ff8a30','#ffd08a'],t:['#fff27a','#ffffff'],v:['#7ad04a','#c8f0a0'],d:['#ff9a3a','#ffe0a0'],x:['#ffb040','#fff0c0']};
+const fogCor=k=>{for(const c of 'pftvdqx')if(fogFl(k,c))return FTRC[c];return['#ffe08a','#ffffff']};
+// o tiro na luta: mira, clarão na boca, fumaça, bala riscando até o inimigo; as pesadas explodem; as de rajada disparam várias
+function fogAttack(g,k,AX,AY,BX,BY,s,ph,t,sd){if(!k)return;const f=BX>=AX?1:-1,seg=(a,b)=>clamp((ph-a)/(b-a),0,1),id0=k.ids[0],sz=fogSz(id0),[tc,tg]=fogCor(k);
+ const tx=BX,ty=BY-s*.75,two=k.st==='p2',n=two?2:1;
+ for(let j=0;j<n;j++){const id=k.ids[Math.min(j,k.ids.length-1)],one=fogPar(id)||two,d0=j*.18;
+  const hx=AX+f*s*(sz>1?.2:.32),hy=AY-s*(sz>1?.92:.78)-j*s*.14;
+  const aim=seg(0,.25),rk=seg(.3+d0,.36+d0)*(1-seg(.36+d0,.55+d0));const ang0=sz>1?0:1.1,ang=ang0*(1-aim);let dx=tx-hx,dy=ty-hy;const L0=Math.hypot(dx,dy)||1;dx/=L0;dy/=L0;
+  const ca=Math.cos(ang*f),sa=Math.sin(ang*f);let ux=dx*ca-dy*sa,uy=dx*sa+dy*ca;ux-=f*rk*.0;uy-=rk*.35;
+  const len=s*(AF[id].tp==='estil'?.95:sz===3?1.5:sz===2?1.7:.75);const [MX,MY]=fogDraw(g,id,hx-f*rk*s*.12,hy,ux,uy,len,one);
+  if(fogFl(k,'l')&&ph<.3){const gl=.5+.5*Math.sin(t*20);g.globalCompositeOperation='lighter';glow_(g,MX-ux*len*.55,MY-uy*len*.55-s*.08,s*.12,'#bfe8ff',.6*gl);g.globalCompositeOperation='source-over'}
+  const many=/[r]/.test(AF[id].fl)&&(AF[id].tp==='metralha'||AF[id].tp==='gatling'||AF[id].tp==='tambor'),nsh=many?6:AF[id].tp==='patop'?4:1;
+  for(let q=0;q<nsh;q++){const t0=.3+d0+q*(many?.07:0),fl_=seg(t0,t0+.06);
+   // clarão na boca
+   if(fl_>0&&fl_<1){const a=1-fl_;g.globalCompositeOperation='lighter';glow_(g,MX,MY,s*(sz===3?.7:.4)*(1+fl_),tg,a);g.globalCompositeOperation='source-over';
+    for(let m=0;m<5;m++){const an=Math.atan2(uy,ux)+(m-2)*.35;px_(g,MX+Math.cos(an)*s*.25*fl_*(m===2?2:1),MY+Math.sin(an)*s*.25*fl_*(m===2?2:1),Math.max(2,s*.1),m%2?tc:'#ffffff',a)}}
+   // a bala ou a bomba
+   const heavy=sz===3&&!many,slow=heavy||AF[id].tp==='estil',fly=seg(t0,t0+(slow?.25:.08));
+   if(fly>0&&fly<1){const bx=MX+(tx-MX)*fly,arc=slow?-Math.sin(fly*Math.PI)*s*.5:0,byy=MY+(ty-MY)*fly+arc;const sp_=AF[id].tp==='patop'?(q-1.5)*s*.18*fly:0;
+    if(slow){g.fillStyle=id0==='kabuto'?'#ff4a2a':AF[id].tp==='bazuca'?'#e8e8e8':'#1a1a1e';g.beginPath();g.arc(bx,byy+sp_,s*(id0==='kabuto'?.09:.14),0,7);g.fill();if(AF[id].tp==='bazuca'){g.globalCompositeOperation='lighter';glow_(g,bx-f*s*.2,byy,s*.25,tc,.8);g.globalCompositeOperation='source-over'}
+     for(let m=1;m<4;m++)px_(g,bx-(tx-MX)*.04*m,byy-arc*0+m,Math.max(2,s*.08),'#c8c0b0',.5-m*.12)}
+    else{g.strokeStyle=tc;g.lineWidth=Math.max(1.5,s*.06);g.globalAlpha=.9;g.beginPath();const bk=s*.5;g.moveTo(bx-ux*bk,byy-uy*bk+sp_);
+     if(fogFl(k,'t')){g.lineTo(bx-ux*bk*.5+s*.06,byy-uy*bk*.5-s*.08+sp_)}g.lineTo(bx,byy+sp_);g.stroke();g.strokeStyle='#ffffff';g.lineWidth=Math.max(1,s*.025);g.stroke();g.globalAlpha=1}}
+   // o impacto
+   const hit=seg(t0+(slow?.25:.08),t0+(slow?.5:.3));if(hit>0&&hit<1){const a=1-hit;
+    if(heavy||fogFl(k,'x')&&q===0){g.globalCompositeOperation='lighter';glow_(g,tx,ty,s*(.4+hit*.9)*(heavy?1.3:.8),'#ffb040',a);glow_(g,tx,ty,s*(.2+hit*.4),'#fff0c0',a);g.globalCompositeOperation='source-over';
+     for(let m=0;m<8;m++){const an=m/8*6.283+h2(m,7,sd),rr=s*(.3+hit*1.1);px_(g,tx+Math.cos(an)*rr,ty+Math.sin(an)*rr*.7,Math.max(2,s*.14),m%2?'#ff7a2a':'#5a4a3a',a)}}
+    else for(let m=0;m<5;m++){const an=m/5*6.283+h2(m,q,sd),rr=s*(.15+hit*.45);px_(g,tx+Math.cos(an)*rr,ty+Math.sin(an)*rr*.7,Math.max(2,s*.09),m%2?tc:'#ffffff',a)}
+    if(fogFl(k,'v')&&q===0){g.fillStyle=`rgba(122,208,74,${.35*a})`;for(let m=0;m<4;m++){g.beginPath();g.arc(tx+(h2(m,11,sd)-.5)*s*1.2,ty-hit*s*.4+(h2(m,12,sd)-.5)*s*.5,s*(.25+hit*.4),0,7);g.fill()}}
+    if(fogFl(k,'f')&&q===0)for(let m=0;m<6;m++)px_(g,tx+(h2(m,13,sd)-.5)*s*.8,ty+(h2(m,14,sd)-.5)*s*.8,Math.max(2,s*.1),'#e8faff',a)
+    if(id0==='kabuto'&&q===0){g.fillStyle=`rgba(255,80,40,${.4*a})`;g.beginPath();g.arc(tx,ty,s*(.2+hit*.5),0,7);g.fill()}}
+   // fumaça que sobe da boca
+   const sm=seg(t0+.02,t0+.5);if(sm>0&&sm<1&&q%2===0)for(let m=0;m<3;m++){const v=(sm+m*.2)%1;g.fillStyle=`rgba(210,205,195,${.35*(1-v)*(1-sm*.5)})`;g.beginPath();g.arc(MX+f*s*.05*m,MY-v*s*.6,s*(.1+v*.22)*(sz===3?1.6:1),0,7);g.fill()}
+   // cápsulas caindo nas de rajada
+   if(many&&fl_>0&&fl_<1)px_(g,hx+f*s*.1-f*fl_*s*.2,hy+fl_*s*.4,Math.max(2,s*.06),'#e8c048',1-fl_)}}
+ // coice das pesadas: poeira no pé
+ if(sz===3){const e=seg(.3,.6);if(e>0&&e<1)for(let m=0;m<4;m++){g.fillStyle=`rgba(190,160,120,${.4*(1-e)})`;g.beginPath();g.arc(AX-f*s*(.2+e*.5)+m*s*.1,AY-e*s*.15,s*(.12+e*.2),0,7);g.fill()}}}
+// a ficha: o que leva, como atira e os golpes que já sabe
+function fogBox(a,me){const k=fogKit(a);if(!k)return me?`<p class="mut" style="margin:6px 0;font-size:13px">🔫 Nenhuma arma de fogo. Ainda.</p>`:'';const sk=hl(a,'mira');
+ const car=fogIds(a),bau=me?(a.fogB||[]).map(e=>e.id):[];
+ return`<div class="enc esp" style="--rc:${AGR[AF[k.ids[0]].g].c}"><b>🔫 ${esc(FSTN[k.st])}</b> <span class="rar">pontaria ${sk}/10</span>
+  <div class="espL">${car.map(id=>{const e=AF[id];return`<div class="espI${k.ids.includes(id)?' on':''}" style="--ec:${AGR[e.g].c}">${fogPic(id,1.6)}<b>${esc(e.n)}</b><small>${esc(fogGr(id))}${esc(fogFlT(e))}</small></div>`}).join('')}</div>
+  <div class="golpes">${FGOL[k.st].map((x,i)=>`<span class="${sk>=FMAE[i]?'on':''}">${sk>=FMAE[i]?'🎯':'🔒'} ${esc(x)}${sk>=FMAE[i]?'':' · pontaria '+FMAE[i]}</span>`).join('')}</div>
+  ${bau.length?`<small>No baú: ${bau.map(id=>esc(AF[id].n)).join(', ')}</small>`:''}</div>`}
+function fogPfLine(a){const k=fogKit(a);if(!k)return'';return`<p style="margin:6px 0"><b>Armas de fogo:</b> ${fogIds(a).map(fogTag).join(', ')} <span class="mut">· atira com ${esc(FSTN[k.st].toLowerCase())}</span></p>`}
+function fogBauHTML(){const L=[...(P.fog||[]).map(e=>[e.id,1]),...(P.fogB||[]).map(e=>[e.id,0])];if(!L.length)return`<p class="mut">Nenhuma arma de fogo. ${esc(P.n)} compra no armeiro, acha por aí ou toma de quem derrubar.</p>`;
+ return`<div class="bzG">${L.map(([id,c])=>{const e=AF[id];return`<div class="bzI">${fogPic(id,1.5)}<b style="color:${AGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(fogGr(id)))} · ${c?(fogSz(id)>1?'nas costas':'na cintura'):'guardada'}${esc(fogFlT(e))}</small></div>`}).join('')}</div>`}
+function fogFigHTML(x,viu){if(!x||!x.fog||!x.fog.length)return'';const k=fogKitL(x.fog,clamp(Math.floor(x.lvl/6),0,10),null,x.f.q);
+ const nm_=x.fog.map(id=>`<b style="color:${AGR[AF[id].g].c}">${esc(AF[id].n)}</b>${AF[id].g!=='c'?` <small class="mut">(${esc(AGR[AF[id].g].n.toLowerCase())})</small>`:''}`).join(', ');
+ return`<div class="rum"><small>ARMAS DE FOGO</small><p>${viu?`🔫 Atira com ${nm_}, de ${esc(FSTN[k.st].toLowerCase())}. <span class="mut">Você viu de perto.</span>`:`🔫 Dizem que anda com ${nm_}.`}</p></div>`}
+function fogLojaHTML(i){const L=fogLoja(i);return L.length?`<h3 class="sec">🔫 Armas de fogo</h3><div class="list">${L.map(id=>{const e=AF[id];return`<div class="it" style="cursor:default;border-left:3px solid ${AGR[e.g].c}"><span class="nm">${fogPic(id,1.5)}<b style="color:${AGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(fogGr(id)))}${e.fl?' · '+[...e.fl].map(c=>AFL[c][1]).join(', '):''}. ${esc(e.d)}</small></span><span class="r">${fmt(fogPreco(id))} dob.</span></div>`}).join('')}</div><p class="mut" style="font-size:13px">As comuns o armeiro sempre tem. As de mestre aparecem uma por semana, e as famosas só nos grandes portos. O pirata compra sozinho, se o dinheiro der e a arma servir.</p>`:''}
+// as armas de fogo do mundo: quem tem, quem dizem que tem, e as perdidas
+let fogF='l';
+function openFogo(){const own=fogOwners();const L=figsNow(gnow());const fh={};for(const x of L)for(const id of x.fog||[])if(fogUni(id))fh[id]=x;
+ const cnt=g=>AFPL.filter(e=>e[2]===g).length,donos=g=>AFPL.filter(e=>e[2]===g&&(own[e[0]]||fh[e[0]])).length;const ls=AFPL.filter(e=>e[2]===fogF);
+ modal(`<button class="x" id="fgX" aria-label="Fechar">×</button><div class="crTop"><small>ENCICLOPÉDIA</small><h2>🔫 Armas de fogo do mundo</h2></div>
+ <p class="mut" style="margin-top:0;font-size:14px">As armas com nome são únicas no mar: ou estão na mão de alguém, ou à venda num armeiro, ou perdidas por aí. ${esc(P?P.n:'O pirata')} leva até duas no corpo e decide sozinh${P?G(P,'o','a'):'o'} como atirar: uma pistola, duas pistolas, arma longa ou arma pesada.</p>
+ <div class="filters">${['l','f','b','c'].map(g=>`<button data-fgf="${g}" class="${fogF===g?'on':''}" style="--ec:${AGR[g].c}">${esc(AGR[g].p)}${g!=='c'?` <small>${donos(g)}/${cnt(g)}</small>`:''}</button>`).join('')}</div>
+ <p style="margin:10px 0 8px"><b style="color:${AGR[fogF].c}">${esc(AGR[fogF].p)}</b> · <span class="mut">${esc(AGR[fogF].d)}</span></p>
+ ${ls.map(e=>{const id=e[0],o=own[id],x=fh[id],E=AF[id];return`<div class="enc" style="--rc:${AGR[E.g].c}"><div class="espPv">${fogPic(id,fogSz(id)===1?3:2.2)}</div><b>${esc(E.n)}</b> <span class="rar">${esc(cap1(AFT[E.tp].n))}${fogSz(id)>1?' · só ela':''}</span>${E.fl?`<div class="frtags">${[...E.fl].map(c=>`<span>${AFL[c][0]} ${esc(AFL[c][1])}</span>`).join('')}</div>`:''}<small>${esc(E.d)}</small>
+  <div class="own">${E.g==='c'?`Qualquer armeiro vende · ${fmt(E.p)} dobrões`:o?`Dono: <button class="lnk" data-a="${esc(o.uid)}">${esc(nm(o))}</button>`:x?`Dizem que está com <button class="lnk" data-figx="${esc(x.f.id)}">${esc(x.f.n)}</button>`:'Perdida em algum lugar do mar'}</div></div>`}).join('')}
+ <div class="nav"><span></span><button class="btn gold" id="fgOk">Fechar</button></div>`,'wide');
+ $('#mbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='fgX'||b.id==='fgOk'){closeModal();return}
+  if(b.dataset.fgf){fogF=b.dataset.fgf;openFogo();return}if(b.dataset.a){openPerfil(b.dataset.a,()=>openFogo());return}if(b.dataset.figx){openFig(b.dataset.figx,()=>openFogo());return}}}
 // o que se fala por aí da arma e da fruta de alguém: quase sempre é verdade, às vezes não. O boato muda de semana em semana.
 const rumW=()=>Math.floor(gnow()/(1440*7));
 function rumArma(id,arma,ar){if(!arma)return null;const h=strH('ra'+MAR+id+':'+rumW());
@@ -2355,10 +2773,10 @@ let FIGNC=null;
 function figsNow(t){t=Math.floor(t);if(FIGNC&&FIGNC.t===Math.floor(t/10)&&FIGNC.mar===MAR)return FIGNC.L;const mk=figMarks(),own=fruitOwnersP();
  const L=[];const seen=new Set();for(let k=0;k<FIGN;k++){const f=figGen(k,figG(k,t));const st=figSt(f,t,mk);if(st==='morto')continue;
   const fr=figFr(f,own);const fr2=fr&&!seen.has(fr)?fr:null;if(fr2)seen.add(fr2);L.push({f,isl:figIsl(f,t),st,fr:fr2,b:figB(f,t),lvl:figLvl(f,t)})}
- espAssign(L);FIGNC={t:Math.floor(t/10),mar:MAR,L};return L}
+ espAssign(L);fogAssign(L);FIGNC={t:Math.floor(t/10),mar:MAR,L};return L}
 const figsAt=(isl,t)=>figsNow(t).filter(x=>x.isl===isl&&x.st==='ok');
 function figById(id){const [k,g]=String(id).split('.').map(Number);return k>=0&&k<FIGN&&Number.isFinite(g)?figGen(k,g):null}
-const figPow=x=>(8+x.lvl*6)*Math.max(ARMM[x.f.ar],figEspM(x))*(x.fr?RAR[FR[x.fr].rar].m:1)*(x.f.jeito==='covarde'?.85:1);
+const figPow=(x,pd)=>(8+x.lvl*6)*Math.max(ARMM[x.f.ar],figEspM(x),figFogM(x))*(x.fr&&!pd?RAR[FR[x.fr].rar].m:1)*(x.f.jeito==='covarde'?.85:1);
 function figMark(f,st,t){P.npx=[{id:f.id,st,t},...(P.npx||[]).filter(x=>x.id!==f.id)].slice(0,20);FIGNC=null}
 // conversa curta com figura/companheiro: vira balão no mapa e fica no diário
 function cvFig(t,B,L,s,da,tp){const isl=I[P.isl];
@@ -2402,10 +2820,12 @@ function noChao(t,x){const f=x.f,isl=I[P.isl];const tr=P.tr;
  if(chance(pMata)){figMark(f,'morto',t);P.crimes+=3;P.fame+=Math.max(2,Math.round(x.lvl/3));feito(x.lvl*x.lvl*1.2e5+(x.b||0)*.3+(f.imp?5e8:0),`matar ${f.n}`);
   let extra='';if(f.ar!=='comum'&&(!P.arma||ARMM[f.ar]>ARMM[P.arma.ar])){P.arma={n:f.arma,ar:f.ar};extra+=` Ficou com ${f.arma}.`}
   {const eb=espMelhor(x.esp);if(eb&&espGive(eb))extra+=` Pegou ${ES[eb].n} do chão.`}
+  {const fb=fogMelhor(x.fog);if(fb&&fogGive(fb))extra+=` Ficou com ${AF[fb].n}.`}
   pub(`${nm(P)} derrubou ${f.n} em ${isl.n} e não deixou levantar. ${f.g==='f'?'Ela':'Ele'} não volta mais.${extra}`,f.imp||x.lvl>=40?3:2);
   if(x.fr){giveFruit(x.fr,t,'caiu do corpo de '+f.n)}return true}
  if(chance(clamp(.45+(tr[4]-5)*.06+(tr[3]-5)*.03,.15,.9))){let what='';
-  const eb=espMelhor(x.esp);if(eb&&chance({s:.22,o:.3,r:.45,w:.55,c:.35}[ES[eb].g])&&!espTem(eb)&&espGive(eb)){what=ES[eb].n;if(espUni(eb))pub(`${nm(P)} tomou ${ES[eb].n}, ${EGR[ES[eb].g].n}, de ${f.n} em ${isl.n}.`,ES[eb].g==='s'||ES[eb].g==='o'?3:2)}
+  const eb=espMelhor(x.esp),fb=fogMelhor(x.fog);if(eb&&chance({s:.22,o:.3,r:.45,w:.55,c:.35}[ES[eb].g])&&!espTem(eb)&&espGive(eb)){what=ES[eb].n;if(espUni(eb))pub(`${nm(P)} tomou ${ES[eb].n}, ${EGR[ES[eb].g].n}, de ${f.n} em ${isl.n}.`,ES[eb].g==='s'||ES[eb].g==='o'?3:2)}
+  else if(fb&&chance({l:.22,f:.32,b:.45,c:.4}[AF[fb].g])&&!fogTem(fb)&&fogGive(fb)){what=AF[fb].n;if(fogUni(fb))pub(`${nm(P)} tomou ${AF[fb].n}, arma ${AGR[AF[fb].g].n.toLowerCase()}, de ${f.n} em ${isl.n}.`,AF[fb].g==='l'?3:2)}
   else if(f.ar!=='comum'&&chance(f.ar==='lend'?.35:.55)&&(!P.arma||ARMM[f.ar]>=ARMM[P.arma.ar])){P.arma={n:f.arma,ar:f.ar};what=f.arma}
   else{const g=ri(15,40)+x.lvl*ri(3,8);P.gold+=g;what=fmt(g)+' dobrões'}
   diary(`${f.n} ficou no chão, tont${f.g==='f'?'a':'o'}. ${nm(P)} revirou os bolsos e levou ${what}.`);if(f.ar!=='comum'&&what===f.arma)pub(`${nm(P)} tomou ${f.arma} de ${f.n} em ${isl.n}.`,1)}
@@ -2415,15 +2835,16 @@ function maoLeve(t){if(P.st!=='terra'||LAW(P.fac))return;const L=figsAt(P.isl,t)
  if(!chance(.004*(1+Math.max(0,P.tr[3]-4)*.5+Math.max(0,P.tr[4]-5)*.4)))return;const x=L[Math.floor(R()*L.length)],f=x.f;
  const ok=chance(clamp(.08+(P.tr[3]-5)*.05+(P.of==='masc'?.06:0)-(x.lvl-P.lvl)*.01,.02,.4));
  if(ok){const el=(x.esp||[]).filter(id=>espSz(id)===1&&!espTem(id));if(el.length&&chance(.25)){const id=el[Math.floor(R()*el.length)];if(espGive(id)){P.crimes++;pub(`Ninguém viu nada: ${ES[id].n} sumiu da bainha de ${f.n} em ${I[P.isl].n}. Dizem que foi ${nm(P)}.`,espUni(id)?2:1);return}}
+  {const fl_=(x.fog||[]).filter(id=>fogSz(id)===1&&!fogTem(id));if(fl_.length&&chance(.25)){const id=fl_[Math.floor(R()*fl_.length)];if(fogGive(id)){P.crimes++;pub(`Ninguém viu nada: ${AF[id].n} sumiu da cintura de ${f.n} em ${I[P.isl].n}. Dizem que foi ${nm(P)}.`,fogUni(id)?2:1);return}}}
   if(f.ar!=='comum'&&chance(.3)&&(!P.arma||ARMM[f.ar]>=ARMM[P.arma.ar])){P.arma={n:f.arma,ar:f.ar};pub(`Ninguém viu nada: ${f.arma} sumiu da cintura de ${f.n} em ${I[P.isl].n}. Dizem que foi ${nm(P)}.`,1)}
   else{const g=ri(8,30)+x.lvl*2;P.gold+=g;diary(`${nm(P)} esbarrou em ${f.n} no cais e saiu com ${fmt(g)} dobrões a mais. Nem percebeu.`)}P.crimes++;return}
  diary(`${nm(P)} tentou meter a mão no bolso de ${f.n}. Foi pego no flagra.`);figLuta(t,x,'briga')}
 function figLuta(t,x,ctx){const f=x.f,J=JEITO[f.jeito],isl=I[P.isl];
- const pp=power(P,{crew:1,pedra:false,nul:x.fr&&LG[x.fr]&&LG[x.fr].nul})*roll(),fp=figPow(x)*roll()*(1-espWk(P));const won=pp>=fp;treino(estilo(P),3);maestria(2);lutaFx(won);espFx(won);
+ const pp=power(P,{crew:1,pedra:false,nul:x.fr&&LG[x.fr]&&LG[x.fr].nul})*roll(),fp=figPow(x,fogPedra(P))*roll()*(1-espWk(P));const won=pp>=fp;treino(estilo(P),3);maestria(2);lutaFx(won);espFx(won);fogFx(won);
  const q=live?posOf(P):null;P.cb={t,k:'n',vs:null,n:f.n,w:won?1:0,x:q?q.x:isl.x,y:q?q.y:isl.y,lv:x.lvl,g:f.k==='mar'?1:0,fg:f.id};P.ac={k:'briga',t,d:CBD};
  const r=relGet('f'+f.id,f.n,{k:'f'});r.lf=won?1:-1;r.lw=isl.n;
  const fl=frLine(P);if(fl&&chance(.6))diary(fl);
- const arm=f.ar!=='comum'?` com ${f.arma.toLowerCase().startsWith('par')?'o '+f.arma.toLowerCase():(/^(Pistola|Lança)/.test(f.arma)?'a ':'o ')+f.arma}`:'',armd=f.ar!=='comum'?` (armad${f.g==='f'?'a':'o'} com ${f.arma})`:'';const frt=x.fr?` e o poder da ${FR[x.fr].n}`:'';
+ const arm=f.ar!=='comum'?` com ${f.arma.toLowerCase().startsWith('par')?'o '+f.arma.toLowerCase():(/^(Pistola|Lança|Machadinha|Corrente|Clava)/.test(f.arma)?'a ':'o ')+f.arma}`:'',armd=f.ar!=='comum'?` (armad${f.g==='f'?'a':'o'} com ${f.arma})`:'';const frt=x.fr?` e o poder da ${FR[x.fr].n}`:'';
  if(won){P.xp+=10+x.lvl*2;P.fame+=Math.max(1,Math.round(x.lvl/5));P.hp=Math.max(5,P.hp-ri(8,25));P.last=t;tmLuta(true);
   if(ctx!=='captura'&&noChao(t,x))return;
   if(ctx==='captura'){figMark(f,'preso',t);capRec(f.n+(f.ep?' “'+f.ep+'”':''),x.b,f.lk);const g=P.fac==='cac'?Math.round(x.b/5000):Math.round(x.b/20000);P.gold+=g;P.arrests=(P.arrests||0)+1;
@@ -2437,7 +2858,7 @@ function figLuta(t,x,ctx){const f=x.f,J=JEITO[f.jeito],isl=I[P.isl];
   if(quaseMorte(t,f.n,como,cruel?.3:.1))return;
   if(nikaOn(P)){figMark(f,f.k==='pir'?'preso':'preso',t);pub(`${nm(P)}, desperto, mandou ${f.n} pelos ares.`,2);return}}
  if(f.k==='mar'||f.k==='cac'){pub(`${f.n}${arm}${frt} derrotou ${nm(P)} em ${isl.n}${f.k==='cac'?' e entregou pra Marinha':''}.`,1);arrest(t,ri(2,4)*1440,f.n);return}
- const g=Math.min(P.gold,Math.round(P.gold*.2+x.lvl*3));P.gold-=g;const la=P.arma&&chance(.4)?P.arma:null;if(la)P.arma=null;const le=!la&&chance(.3)?espMelhor(espIds(P)):null;if(le)espTira(le);pub(`O pirata ${f.n}${arm} derrotou ${nm(P)} em ${isl.n} e levou ${fmt(g)} dobrões${la?' e '+la.n:le?' e '+ES[le].n:''}.`,le&&espUni(le)?2:1)}
+ const g=Math.min(P.gold,Math.round(P.gold*.2+x.lvl*3));P.gold-=g;const la=P.arma&&chance(.4)?P.arma:null;if(la)P.arma=null;const le=!la&&chance(.3)?espMelhor(espIds(P)):null;if(le)espTira(le);const lf=!la&&!le&&chance(.3)?fogMelhor(fogIds(P)):null;if(lf)fogTira(lf);pub(`O pirata ${f.n}${arm} derrotou ${nm(P)} em ${isl.n} e levou ${fmt(g)} dobrões${la?' e '+la.n:le?' e '+ES[le].n:lf?' e '+AF[lf].n:''}.`,le&&espUni(le)||lf&&fogUni(lf)?2:1)}
 // o jornal também fala das figuras: cartazes novos, duelos, quem sumiu e quem chegou
 const FNS=90;
 function figNews(now){const out=[];const s1=Math.floor(now/FNS);
@@ -2612,7 +3033,7 @@ function hour(t){
  if(P.st==='mar'){seaHour(t);return}
  if(P.hp<30&&LGv(P,'regen',0)&&P.rgD!==dayOf(t)){P.rgD=dayOf(t);P.hp=Math.min(100,P.hp+60);diary(ZO[zoOf(P)].f==='bird'?`As chamas azuis da fênix fecharam todas as feridas de ${nm(P)}.`:ZO[zoOf(P)].f==='oro'?`${nm(P)} perdeu uma cabeça… e outra nasceu no lugar.`:`${nm(P)} caiu, riu e levantou de novo como se nada fosse.`)}
  P.hp=Math.min(100,P.hp+(P.of==='rez'?4:2)+(P.of!=='rez'&&perk('rez')?1:0)+(perk('coz')?1:0)+LGv(P,'heal',0));
- if(P.st==='terra'&&P.esp&&P.esp.length&&chance(.012))espDia();if(P.st==='terra'&&P.fruta&&PA[P.fruta.id]&&PA[P.fruta.id].v&&chance(.02)){diary(pick(PA[P.fruta.id].v));maestria(1)}
+ if(P.st==='terra'&&P.esp&&P.esp.length&&chance(.012))espDia();if(P.st==='terra'&&P.fog&&P.fog.length&&chance(.01))fogDia();if(P.st==='terra'&&P.fruta&&PA[P.fruta.id]&&PA[P.fruta.id].v&&chance(.02)){diary(pick(PA[P.fruta.id].v));maestria(1)}
  if(P.hp<40&&P.it.remedio>0){P.it.remedio--;P.hp=Math.min(100,P.hp+50);diary('Tomou o remédio do médico e melhorou na hora.')}
  if(live)bossHour(t);
  if(P.st!=='terra')return;
@@ -2682,6 +3103,7 @@ function tesouro(t){
  if(P.it.mapa){P.it.mapa=0;treino('escav',3);if(P.mapaF){P.mapaF=0;diary('Cavou a noite inteira. O mapa era falso.');P.xp+=4;return}
   if(chance(DROP.tesouro)){findFruit(t,'num baú enterrado em '+isl.n);return}
   if(chance(.08)&&espAchar(`num baú enterrado em ${isl.n}`,2))return;
+  if(chance(.06)&&fogAchar(`num baú enterrado em ${isl.n}`,2))return;
   const g=Math.round(ri(150,900)*(1+isl.dg/4)*(1+hl(P,'escav')*.04));P.gold+=g;P.fame+=2;P.xp+=20;P.last=t;pub(`${nm(P)} desenterrou um baú com ${fmt(g)} dobrões em ${isl.n}.`,g>1500?2:1);return}
  if(chance(.15)){const g=ri(10,60);P.gold+=g;diary(`Mergulhou num naufrágio perto de ${isl.n} e voltou com ${g} dobrões.`)}
  else if(chance(.5))diary('Procurou tesouro, mas sem mapa é procurar agulha no palheiro.');
@@ -2709,6 +3131,7 @@ function cavar(t){
  else if(r<.975){if(chance(.5)){guarda('joia');diary(`A pá bateu em algo que brilhou: um anel de ouro antigo, em ${isl.n}!`)}else{const g=Math.round(ri(40,160)*dz*(1+e*.06));P.gold+=g;P.xp+=8;diary(`A pá bateu em madeira: um baú pequeno com ${g} dobrões em ${isl.n}!`)}}
  else if(r<.992){if(!P.it.mapa&&chance(.4)){P.it.mapa=1;P.mapaF=chance(.25)?1:0;diary(`Cavando em ${isl.n}, achou um mapa enrolado num cano de couro.`)}else{guarda('idolo');P.xp+=12;diary(`Desenterrou um ídolo de pedra antigo em ${isl.n}. Alguém vai pagar caro por isso.`)}}
  else if(chance(.6)&&espAchar(`enterrada em ${isl.n}`)){P.xp+=15}
+ else if(chance(.45)&&fogAchar(`debaixo da terra em ${isl.n}`)){P.xp+=15}
  else{const ar=chance(.15)?'lend':'rara';const L=ARMAS[ar];const n=L[Math.floor(R()*L.length)];if(!P.arma||ARMM[ar]>ARMM[P.arma.ar]){P.arma={n,ar};pub(`${nm(P)} desenterrou ${n} em ${isl.n}. Ainda corta.`,ar==='lend'?2:1)}else{guarda('joia');diary(`Achou uma arma velha em ${isl.n}, pior que a ${G(P,'dele','dela')}. Ficou com o cabo de ouro pra vender.`)}}
 }
 function findFruit(t,onde){
@@ -2768,8 +3191,8 @@ function briga(t){
 }
 // luta contra outro jogador: eu calculo, aplico o meu lado e publico o resultado para o outro aplicar o dele
 function fightP(o,t,ctx){
- const pd=P.it.pedra>0,od=o.it&&o.it.pedra>0;
- const pa=power(P,{pedra:od,nul:LGv(o,'nul',0)})*roll()*(1-(pd?0:LGv(o,'weak',0)))*(1-espWk(o)),pb=power(o,{pedra:pd,nul:LGv(P,'nul',0)})*roll()*(1-(od?0:LGv(P,'weak',0)))*(1-espWk(P));const won=pa>=pb;treino(estilo(P),3);espFx(won);
+ const pd=P.it.pedra>0||fogPedra(P),od=o.it&&o.it.pedra>0||fogPedra(o);
+ const pa=power(P,{pedra:od,nul:LGv(o,'nul',0)})*roll()*(1-(pd?0:LGv(o,'weak',0)))*(1-espWk(o)),pb=power(o,{pedra:pd,nul:LGv(P,'nul',0)})*roll()*(1-(od?0:LGv(P,'weak',0)))*(1-espWk(P));const won=pa>=pb;treino(estilo(P),3);espFx(won);fogFx(won);
  const dodge=Math.min(.8,(od||LGv(o,'nul',0)?0:LGv(P,'dodge',0))+espDf(P)),odg=Math.min(.8,(pd||LGv(P,'nul',0)?0:LGv(o,'dodge',0))+espDf(o));
  const where=isleName(P.isl);const dTo=Math.round((won?ri(30,65):ri(5,25))*(1-odg*.7)),dMe=Math.round((won?ri(5,25):ri(30,65))*(1-dodge*.7));
  P.hp=Math.max(1,P.hp-dMe);P.last=t;
@@ -2786,10 +3209,11 @@ function fightP(o,t,ctx){
  else{if(won&&OUT(P.fac)){P.crimes+=2;if(LAW(o.fac))feito(2e6+o.lvl*o.lvl*4e4,`derrotar ${FAC[o.fac].n==='Marinha'?'o marinheiro':'o caçador'} ${nm(o)}`)}txt=`${nm(w)} deu uma surra em ${nm(l)} em ${where}.`}
  const big=w.lvl>=15||l.lvl>=15||l.bounty>5e7;maestria(2);if(P.fruta&&(won||dodge)&&chance(.6)){const l=frLine(P);if(l)diary(l)}
  relFight(o,won,where);
- let ga=null,km=0,es=null;if(won&&OUT(P.fac)&&!p){if(o.arma&&ARMM[o.arma.ar]&&chance(.3)&&(!P.arma||ARMM[o.arma.ar]>=ARMM[P.arma.ar])){P.arma={n:cut(o.arma.n,40),ar:o.arma.ar};ga=P.arma.n;txt+=` Ficou com ${ga}.`}
+ let ga=null,km=0,es=null,fg=null;if(won&&OUT(P.fac)&&!p){if(o.arma&&ARMM[o.arma.ar]&&chance(.3)&&(!P.arma||ARMM[o.arma.ar]>=ARMM[P.arma.ar])){P.arma={n:cut(o.arma.n,40),ar:o.arma.ar};ga=P.arma.n;txt+=` Ficou com ${ga}.`}
   {const ob=espMelhor(espIds(o));const oe=ob&&(o.esp||[]).find(x=>x.id===ob);if(ob&&chance(ES[ob].g==='c'?.35:.22)&&!espTem(ob)&&espGive(ob,espUni(ob)?Math.max(0,(oe.t||Date.now())-1):null)){es=ob;txt+=` E tomou ${ES[ob].n} da mão ${G(o,'dele','dela')}.`}}
+  if(!es){const fb=fogMelhor(fogIds(o));const fe=fb&&(o.fog||[]).find(x=>x.id===fb);if(fb&&chance(AF[fb].g==='c'?.35:.22)&&!fogTem(fb)&&fogGive(fb,fogUni(fb)?Math.max(0,(fe.t||Date.now())-1):null)){fg=fb;txt+=` E tomou ${AF[fb].n} ${G(o,'dele','dela')}.`}}
   if((o.hp||100)-dTo<=12&&chance(clamp(.01+(P.tr[0]-5)*.012+(P.tr[1]-5)*.006-(P.tr[2]-5)*.01,0,.08))){km=1;P.crimes+=3;feito(2e7+(o.bounty||0)*.3,`acabar com ${nm(o)}`);txt+=` E não deixou ${G(o,'ele','ela')} levantar.`}}
- pub(txt,p?2:big||km||es&&espUni(es)?2:1,{to:o.uid,k:'luta',w:won,d:dTo,r,p,j:jail,a:ga,m:km,es});
+ pub(txt,p?2:big||km||es&&espUni(es)||fg&&fogUni(fg)?2:1,{to:o.uid,k:'luta',w:won,d:dTo,r,p,j:jail,a:ga,m:km,es,fg});
 }
 const NPCF={gua:['um marinheiro','uma patrulha da Marinha','um sargento da Marinha'],bad:['um bandido do porto','um valentão de taverna','um contrabandista','um pirata sem nome','uma bandida da estrada']};
 // os bandidos e guardas de cada ilha têm o nível do perigo dela
@@ -2798,7 +3222,7 @@ function fightNPC(t){
  if((zoOf(P)||paOf(P))&&chance(LGv(P,'fear',0))){const z=ZO[zoOf(P)],q=pick(['bandido','valentão','arruaceiro','pirata sem nome']);P.xp+=4;P.ac={k:'briga',t,d:30};maestria(1);diary(z?`Virou ${z.t} só de aviso e o ${q} de ${isl.n} saiu correndo sem nem tentar.`:`Mostrou só um pouquinho do poder da ${FR[P.fruta.id].n} e o ${q} de ${isl.n} desistiu da briga na hora.`);return}const lawHere=isl.base||(isl.npc&&isl.npc.lado==='lei');
  const vsGuard=OUT(P.fac)&&(lawHere||EVG?chance(.75):chance(.3));
  const foe=vsGuard?pick(NPCF.gua):pick(NPCF.bad);const fl=clamp(Math.round(isl.dg+ri(-2,2)+(lawHere?2:0)),1,80);
- const fp=(8+fl*6)*roll()*(1-LGv(P,'weak',0))*(1-espWk(P)),pp=power(P)*roll();const won=pp>=fp;treino(estilo(P),ri(1,3));lutaFx(won);espFx(won);const dodge=Math.min(.8,LGv(P,'dodge',0)+espDf(P));if(P.fruta){maestria(1);if(chance(.5)){const l=frLine(P);if(l)diary(l)}}
+ const fp=(8+fl*6)*roll()*(1-LGv(P,'weak',0))*(1-espWk(P)),pp=power(P)*roll();const won=pp>=fp;treino(estilo(P),ri(1,3));lutaFx(won);espFx(won);fogFx(won);const dodge=Math.min(.8,LGv(P,'dodge',0)+espDf(P));if(P.fruta){maestria(1);if(chance(.5)){const l=frLine(P);if(l)diary(l)}}
  {const q=live?posOf(P):null;P.cb={t,k:'n',vs:null,n:foe,w:won?1:0,x:q?q.x:isl.x,y:q?q.y:isl.y,lv:fl,g:vsGuard?1:0};P.ac={k:'briga',t,d:CBD}}
  if(won){P.xp+=Math.round((10+fl*2)*(fl<P.lvl-4?.5:1));P.fame+=chance(.3)?1:0;P.hp=Math.max(5,P.hp-Math.round(ri(5,20)*(1-dodge*.7)));const g=ri(5,30)*(1+isl.dg/5)*LGv(P,'loot',1)|0;P.gold+=g;
   if(vsGuard){P.crimes+=2;P.last=t;if(fl>=8)feito(fl*fl*1.5e4,`enfrentar a Marinha em ${isl.n}`)}else if(OUT(P.fac)){P.crimes++;P.last=t}
@@ -2856,6 +3280,7 @@ function arrest(t,dur,por){P.pby=cut(por||'a Marinha',40);
 function comprar(){
  const isl=I[P.isl];if(!isl.npc||isl.npc.k!=='loja')return;
  if(chance(.55)&&espCompra(isl))return;
+ if(chance(.5)&&fogCompra(isl))return;
  const opts=Object.entries(ITENS).filter(([k,it])=>!it.venda&&(!it.ab||isl.z==='ab')&&(it.stack?P.it[k]<3:!P.it[k])&&P.gold>=it.p*(P.tr[4]>=7?2:1.3)&&!(k==='saveiro'&&(P.crew||!OUT(P.fac))));
  if(!opts.length){if(chance(.4))diary(`Olhou as prateleiras de ${isl.npc.n} e saiu sem nada.`);return}
  const [k,it]=W8('comprar')?opts.sort((a,b)=>b[1].p-a[1].p)[0]:pick(opts);
@@ -3005,7 +3430,7 @@ function claimBoss(b){
  if(!P.boss||P.boss.id!==b.inst||P.boss.got)return;P.boss.got=1;
  const share=P.boss.dmg/Math.max(1,b.dmg);const g=Math.round(b.b.hp*.4*share)+20;feito(2e7*share,`ajudar a derrubar ${b.b.n}`);P.gold+=g;P.xp+=Math.round(b.b.hp*.3*share);P.fame+=3;
  pub(`${b.b.n} caiu em ${isleName(b.isl)}! ${nm(P)} ajudou e ganhou ${g} dobrões.`,2);
- if(chance(.12*share+(b.top===P.uid?.08:0)))espAchar(`presa nos ossos de ${b.b.n}`,2);
+ if(chance(.12*share+(b.top===P.uid?.08:0)))espAchar(`presa nos ossos de ${b.b.n}`,2);else if(chance(.1*share+(b.top===P.uid?.06:0)))fogAchar(`na barriga de ${b.b.n}`,2);
  if(b.top===P.uid&&chance(DROP.chefe)){const own=fruitOwners();const id=!own[b.b.fr]?b.b.fr:null;if(id)giveFruit(id,gnow(),`tirado de dentro de ${b.b.n}`);else findFruit(gnow(),`no rastro de ${b.b.n}`)}
 }
 function maybeFound(t){
@@ -3036,14 +3461,14 @@ function dawn(t){
  if(P.st!=='preso'&&chance(.25))diary(`Dia ${d}. ${pick(['O galo cantou cedo.','Acordou com cheiro de café e maresia.','O dia nasceu nublado.','Sol forte desde cedo.','Acordou com o barulho das gaivotas.'])}`);
  checkMis(t);
  tmDia(t);if(P.st!=='preso')bauDia();
- espDawn();
+ espDawn();fogDawn();
  const own=fruitOwners();if(P.fruta&&own[P.fruta.id]&&own[P.fruta.id].uid!==P.uid){diary(`Descobriu que ${nm(own[P.fruta.id])} comeu a fruta ${FR[P.fruta.id].n} antes. O que ${nm(P)} comeu era só uma fruta qualquer.`);P.fruta=null}
 }
 // o que os outros jogadores fizeram comigo
 function applyIncoming(){
  let mx=P.apl||0;const t0=P.apl||0;
  for(const d of OTH.values()){if(d.mar!==P.mar)continue;for(const e of d.news){if(e.to!==P.uid||e.t<=t0)continue;mx=Math.max(mx,e.t);
-  if(e.k==='luta'){P.hp=Math.max(1,P.hp-e.d);relFight(d,!e.w,isleName(P.isl));if(e.w&&e.a&&P.arma&&P.arma.n===e.a){P.arma=null;diary(`${nm(d)} levou ${e.a} enquanto ${nm(P)} estava no chão.`)}if(e.w&&e.es&&ES[e.es]&&espTem(e.es)){espTira(e.es);diary(`${nm(d)} arrancou ${ES[e.es].n} da mão de ${nm(P)}.`)}if(e.w&&e.m&&P.st!=='morto'&&quaseMorte(e.t,nm(d),`Foi ${G(P,'morto','morta')} por ${nm(d)} em ${isleName(P.isl)}. Ficou no chão e não levantou mais.`,.6)){P.apl=Math.max(P.apl||0,e.t);return}if(e.w){if(e.r)P.gold=Math.max(0,P.gold-e.r);if(e.p&&P.st!=='preso'){arrest(e.t,e.j||2880,nm(d));diary(`${nm(d)} derrotou ${nm(P)} e levou pro Presídio da Fossa Negra.`)}else diary(`Apanhou de ${nm(d)}${e.r?' e perdeu '+fmt(e.r)+' dobrões':''}.`)}
+  if(e.k==='luta'){P.hp=Math.max(1,P.hp-e.d);relFight(d,!e.w,isleName(P.isl));if(e.w&&e.a&&P.arma&&P.arma.n===e.a){P.arma=null;diary(`${nm(d)} levou ${e.a} enquanto ${nm(P)} estava no chão.`)}if(e.w&&e.es&&ES[e.es]&&espTem(e.es)){espTira(e.es);diary(`${nm(d)} arrancou ${ES[e.es].n} da mão de ${nm(P)}.`)}if(e.w&&e.fg&&AF[e.fg]&&fogTem(e.fg)){fogTira(e.fg);diary(`${nm(d)} levou ${AF[e.fg].n} de ${nm(P)}.`)}if(e.w&&e.m&&P.st!=='morto'&&quaseMorte(e.t,nm(d),`Foi ${G(P,'morto','morta')} por ${nm(d)} em ${isleName(P.isl)}. Ficou no chão e não levantou mais.`,.6)){P.apl=Math.max(P.apl||0,e.t);return}if(e.w){if(e.r)P.gold=Math.max(0,P.gold-e.r);if(e.p&&P.st!=='preso'){arrest(e.t,e.j||2880,nm(d));diary(`${nm(d)} derrotou ${nm(P)} e levou pro Presídio da Fossa Negra.`)}else diary(`Apanhou de ${nm(d)}${e.r?' e perdeu '+fmt(e.r)+' dobrões':''}.`)}
    else{P.xp+=10+d.lvl*2;P.fame+=Math.max(1,Math.round(d.lvl/4));if(e.r)P.gold+=e.r;if(e.p){P.fame+=2}diary(`${nm(d)} veio pra cima e levou a pior.`)}}
   else if(e.k==='presente'&&ITENS[e.c]&&e.c!=='saveiro'){P.it[e.c]=Math.min(9,(P.it[e.c]||0)+1);const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+12,-100,100);r.m='deu '+ITENS[e.c].n.toLowerCase()+' de presente';diary(`${nm(d)} deu ${ITENS[e.c].n.toLowerCase()} de presente pra ${nm(P)}.`);if(live)toast(`🎁 ${nm(d)} mandou um presente!`)}
   else if(e.k==='amigo'){if(!P.fr.includes(d.uid)){P.fr.push(d.uid);if(P.fr.length>60)P.fr.shift()}}
@@ -4777,7 +5202,7 @@ function draw(){
   if(p.sea)push(p.y,()=>{const s=drawShipW(p.x,p.y,p.f,d.fac==='gua'?'g':'p',FAC[d.fac].c,flag,strH(d.uid)%7,true);const lg=lgOf(d),zk=zoOf(d),fe0=fc&&fc.k==='f'?gt0-fc.t:-1,zsea=zk&&(fe0>=2&&fe0<18||ZO[zk].fly&&ZO[zk].big);if(z>=DETZ){if(zsea){const zy=p.y-.75-(ZO[zk].fly?1.2:0);drawZoan(zk,p.x+p.f*.3,zy,p.f,now,1);const [ZX,ZY]=w2s(p.x+p.f*.3,zy);zoAura(cx,zk,ZX,ZY,z,now/1000);if(fe0>=2&&fe0<3.2)zoPuff(cx,ZX,ZY,z*1.4,(fe0-2)/1.2)}else drawPerson(d.look,p.x+p.f*.3,p.y-.75,0,p.f,'',0);if(lg){const [AX,AY]=w2s(p.x+p.f*.3,p.y-.75);lgAura(cx,lg,AX,AY,z,now/1000,strH(d.uid)%97)}}else if((lg||zk)&&z>=1.2)lgDot(cx,lg||zk,s.sx,s.sy-s.h*.5,Math.max(4,s.w*.18),now/1000);HIT.push({x:s.sx,y:s.sy-s.h*.4,r:Math.max(12,s.w*.45),uid:d.uid});dots.push({d,x:s.sx,y:s.sy-s.h*.75,sea:1});
    if(fc&&fc.k==='f'&&gt0-fc.t<18){const mx=p.x+p.f*5,my=p.y+.8;if(z>=1.2)drawMonster({k:FERK[fc.n]||'serpente',n:fc.n,fe:1},mx,my,now,.75,-p.f);const [MX,MY]=w2s(mx,my);FXL.push(()=>{seaFx(s.sx,s.sy,MX,MY,z,gt0-fc.t,now,strH(d.uid));const e=gt0-fc.t;if(zk&&e>=2&&e<18&&z>=DETZ){const [AX,AY]=w2s(p.x+p.f*.3,p.y-.75-(ZO[zk].fly?1.2:0));zoAttack(cx,zk,AX,AY,MX,MY+z*.4,z,((now/1300)+strH(d.uid)%7/7)%1,now/1000)}if(lg&&e>=2&&e<18){const [AX,AY]=w2s(p.x+p.f*.3,p.y-.75);lgAttack(cx,lg,AX,AY,MX,MY+Math.max(z,4)*.4,Math.max(z,4)*1.2,((now/1300)+strH(d.uid)%7/7)%1,now/1000,strH(d.uid)%97)}const pk=!zk&&paOf(d);if(pk&&e>=2&&e<18){const [AX,AY]=w2s(p.x+p.f*.3,p.y-.75);paAttack(cx,pk,AX,AY,MX,MY+Math.max(z,4)*.4,Math.max(z,4)*1.2,((now/1300)+strH(d.uid)%7/7)%1,now/1000,strH(d.uid)%97,d.fruta.aw)}})}});
   else if(DET)push(p.y,()=>{const sd=strH(d.uid)%5;const zk=zoOf(d),ze=p.fight?gt0-p.fight.c.t:-1,zf=zk&&!p.ko&&p.act!=='dormir'&&ze>=2&&ze<18;
-   if(p.ko||p.act==='dormir')drawLying(d.look,p.x,p.y,'');else if(p.act==='nadar')drawSwim(d.look,p.x,p.y,p.f,now,sd);else if(zf){const lu=Math.max(0,Math.sin(now/650*Math.PI*2))*.5;drawZoan(zk,p.x-p.f*(zoSize(zk)*1.1-lu),p.y,p.f,now,1);const [PX,PY]=w2s(p.x-p.f*zoSize(zk)*.9,p.y);zoAura(cx,zk,PX,PY,z,now/1000);if(ze<3.2)zoPuff(cx,PX,PY,z*1.4,(ze-2)/1.2)}else{drawPerson(d.look,p.x,p.y-(p.act==='festa'?Math.abs(Math.sin(now/160+sd))*.18:0),p.mv,p.f,'',sd);if(d.esp&&d.esp.length&&!(p.fight&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18))espHip(espIds(d),p.x,p.y,p.f)}
+   if(p.ko||p.act==='dormir')drawLying(d.look,p.x,p.y,'');else if(p.act==='nadar')drawSwim(d.look,p.x,p.y,p.f,now,sd);else if(zf){const lu=Math.max(0,Math.sin(now/650*Math.PI*2))*.5;drawZoan(zk,p.x-p.f*(zoSize(zk)*1.1-lu),p.y,p.f,now,1);const [PX,PY]=w2s(p.x-p.f*zoSize(zk)*.9,p.y);zoAura(cx,zk,PX,PY,z,now/1000);if(ze<3.2)zoPuff(cx,PX,PY,z*1.4,(ze-2)/1.2)}else{drawPerson(d.look,p.x,p.y-(p.act==='festa'?Math.abs(Math.sin(now/160+sd))*.18:0),p.mv,p.f,'',sd);if(!(p.fight&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18)){if(d.fog&&d.fog.length)fogHip(fogIds(d),p.x,p.y,p.f);if(d.esp&&d.esp.length)espHip(espIds(d),p.x,p.y,p.f)}}
    const lg=lgOf(d);if(lg&&!p.ko&&p.act!=='dormir'){const [AX,AY]=w2s(p.x,p.y);lgAura(cx,lg,AX,AY,z,now/1000,strH(d.uid)%97)}
    if(d.tm&&d.tm.length&&!p.ko&&p.act!=='nadar')d.tm.slice(0,3).forEach((m,k)=>{const lk=lookOf(m.q||strH(m.n));drawPerson(lk,p.x-p.f*(.85+k*.7),p.y+(k%2?.35:-.2),p.mv,p.f,'',6+k)});
    if(p.talk&&p.talk.role===0){const m=cvNpcOf(p.talk.c);if(m){const sp=cvSpot(p.talk.c);drawPerson(m.lk,sp.x+.6,sp.y,0,-1,m.k==='guar'?'mar':'',2)}}
@@ -4788,7 +5213,9 @@ function draw(){
    if(p.fight&&lgOf(d)&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);const lg=lgOf(d);FXL.push(()=>lgAttack(cx,lg,AX,AY,BX,BY,Math.max(z,5)*1.25,((now/1300)+(p.fight.role==='def'?.5:0))%1,now/1000,strH(d.uid)%97))}
    if(p.fight&&!zf&&paOf(d)&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);const pk=paOf(d);FXL.push(()=>paAttack(cx,pk,AX,AY,BX,BY,Math.max(z,5)*1.25,((now/1300)+(p.fight.role==='def'?.5:0))%1,now/1000,strH(d.uid)%97,d.fruta.aw))}
    if(p.fight&&!zf&&d.fruta&&d.fruta.id==='rubber'&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y-.8),[BX,BY]=w2s(ox,c.y-.8);FXL.push(()=>rubberArm(cx,AX,AY,BX,BY,z,((now/900)+(p.fight.role==='def'?.5:0))%1,d.look.skin))}
-   if(p.fight&&!zf&&!lgOf(d)&&!paOf(d)&&!(d.fruta&&d.fruta.id==='rubber')&&d.esp&&d.esp.length&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);const ek=espKit(d);FXL.push(()=>espAttack(cx,ek,AX,AY,BX,BY,Math.max(z,5)*1.1,((now/1200)+(p.fight.role==='def'?.5:0))%1,now/1000,strH(d.uid)%97))}
+   if(p.fight&&!zf&&!lgOf(d)&&!paOf(d)&&!(d.fruta&&d.fruta.id==='rubber')&&(d.esp&&d.esp.length||d.fog&&d.fog.length)&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);const ek=espKit(d),fk=fogKit(d),cy_=Math.floor((now/1200)+(p.fight.role==='def'?.5:0)),useF=fk&&(!ek||cy_%2===1);
+    // quem tem espada e arma de fogo alterna: um golpe, um tiro
+    if(useF)FXL.push(()=>fogAttack(cx,fk,AX,AY,BX,BY,Math.max(z,5)*1.1,((now/1200)+(p.fight.role==='def'?.5:0))%1,now/1000,strH(d.uid)%97));else FXL.push(()=>espAttack(cx,ek,AX,AY,BX,BY,Math.max(z,5)*1.1,((now/1200)+(p.fight.role==='def'?.5:0))%1,now/1000,strH(d.uid)%97))}
    if(zf){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);FXL.push(()=>zoAttack(cx,zk,AX,AY,BX,BY,z,((now/1300)+(p.fight.role==='def'?.5:0))%1,now/1000))}
    const [X,Y]=w2s(p.x,p.y);HIT.push({x:X,y:Y-z*.75,r:Math.max(10,z*.8),uid:d.uid});dots.push({d,x:X,y:Y-(zf?z*2.6*zoSize(zk):z*1.55)})});
   else{const [X,Y]=w2s(p.x,p.y);dots.push({d,x:X,y:Y,dot:1})}}
@@ -4944,7 +5371,7 @@ function openIsle(id){const box=$('#isle');if(id==='me'&&(!P||P.mar!==MAR||P.st=
  if(html!==isleHtml||box.hidden){if(PCSDRAG)return;const st=box.scrollTop,pc=box.querySelector('.pcs'),sl=pc?pc.scrollLeft:0;box.innerHTML=html;isleHtml=html;box.scrollTop=st;const pc2=box.querySelector('.pcs');if(pc2&&sl)pc2.scrollLeft=sl}
  box.hidden=false}
 function openLoja(id){const i=I[id];if(!i||!i.npc)return;let h;
- if(i.npc.k==='loja')h=`<h2>🛒 ${esc(i.npc.n)}</h2><div class="list">${Object.values(ITENS).filter(it=>!it.venda&&(!it.ab||i.z==='ab')).map(it=>`<div class="it" style="cursor:default"><span class="nm"><b>${esc(it.n)}</b><small>${esc(it.d)}</small></span><span class="r">${it.p} dob.</span></div>`).join('')}</div>${(()=>{const L=espLoja(i);return L.length?`<h3 class="sec">⚔️ Espadas</h3><div class="list">${L.map(id=>{const e=ES[id];return`<div class="it" style="cursor:default;border-left:3px solid ${EGR[e.g].c}"><span class="nm">${espPic(id,1.4)}<b style="color:${EGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(espGr(id)))}${e.fl?' · '+[...e.fl].map(c=>EFL[c][1]).join(', '):''}. ${esc(e.d)}</small></span><span class="r">${fmt(espPreco(id))} dob.</span></div>`}).join('')}</div><p class="mut" style="font-size:13px">As espadas comuns o ferreiro sempre tem. As de grau aparecem às vezes e mudam toda semana. Quem decide se compra é o pirata.</p>`:''})()}<p class="mut" style="font-size:13px">Quem compra é o seu pirata, quando passar por aqui e tiver dobrões. Peça “ir às compras”.</p>`;
+ if(i.npc.k==='loja')h=`<h2>🛒 ${esc(i.npc.n)}</h2><div class="list">${Object.values(ITENS).filter(it=>!it.venda&&(!it.ab||i.z==='ab')).map(it=>`<div class="it" style="cursor:default"><span class="nm"><b>${esc(it.n)}</b><small>${esc(it.d)}</small></span><span class="r">${it.p} dob.</span></div>`).join('')}</div>${(()=>{const L=espLoja(i);return L.length?`<h3 class="sec">⚔️ Espadas</h3><div class="list">${L.map(id=>{const e=ES[id];return`<div class="it" style="cursor:default;border-left:3px solid ${EGR[e.g].c}"><span class="nm">${espPic(id,1.4)}<b style="color:${EGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(espGr(id)))}${e.fl?' · '+[...e.fl].map(c=>EFL[c][1]).join(', '):''}. ${esc(e.d)}</small></span><span class="r">${fmt(espPreco(id))} dob.</span></div>`}).join('')}</div><p class="mut" style="font-size:13px">As espadas comuns o ferreiro sempre tem. As de grau aparecem às vezes e mudam toda semana. Quem decide se compra é o pirata.</p>`:''})()}${fogLojaHTML(i)}<p class="mut" style="font-size:13px">Quem compra é o seu pirata, quando passar por aqui e tiver dobrões. Peça “ir às compras”.</p>`;
  else h=`<h2>📜 Serviços de ${esc(i.npc.n)}</h2><div class="list">${missionsAt(id).map(m=>`<div class="it" style="cursor:default"><span class="nm"><b>${esc(m.txt)}</b><small>${m.lado==='lei'?'só para a lei · ':m.lado==='fora'?'só para fora-da-lei · ':''}${m.xp} de experiência</small></span><span class="r">${m.g} dob.</span></div>`).join('')}</div><p class="mut" style="font-size:13px">A lista muda a cada hora. Peça “pegar um serviço” quando seu pirata estiver aqui.</p>`;
  modal(h+`<div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div>`);$('#okc').onclick=closeModal}
 // conquistas e título, iguais pra jogador de qualquer lado
@@ -5023,9 +5450,9 @@ function acao(op,al,nome,item){if(!P||readOnly||P.st==='preso'||P.st==='morto')r
   else{const m=moradores(isl)[al.ix];if(m){const r=relGet('m'+m.id,m.n,{k:'m',isl:isl.id,role:m.role});const v=itRel(item,m.k);r.a=clamp(r.a+v,-100,100);r.m='ganhou '+nn;if(r.lf&&v>0)r.lf=0;diary(`Deu ${nn} pra ${m.n}, ${m.role} de ${isl.n}. ${itReac(v,m.g==='f'?'a':'o')}`)}}}
  PBACK=null;closeModal();persist();flush(true);dirty=true;follow=true;toast(`${P.n} topou!`)}
 // quanto o item agrada quem recebe: o mesmo objeto alegra uns e ofende outros
-const GOSTO={mar:{remedio:8,bussola:6,pedra:10,mapa:-6,bacamarte:3},cac:{bacamarte:10,peixeira:8,pedra:8,mapa:3},pir:{mapa:10,bacamarte:6,peixeira:5,patua:4,remedio:-3},
+const GOSTO={mar:{remedio:8,bussola:6,pedra:10,mapa:-6},cac:{peixeira:8,pedra:8,mapa:3},pir:{mapa:10,peixeira:5,patua:4,remedio:-3},
  tav:{rede:4,joia:8,mapa:2},pesc:{rede:14,bussola:4},velh:{bussola:10,mapa:8,remedio:6},merc:{joia:12,idolo:12,bussola:4},cri:{mapa:14,bussola:10,ferrugem:4},
- ferr:{peixeira:8,bacamarte:8,ferrugem:6,quebrada:6},vid:{patua:14,pedra:12,idolo:14},faro:{bussola:12,remedio:4},guar:{remedio:8,patua:5,bacamarte:-6},cont:{mapa:10,pedra:10,joia:8,bacamarte:6}};
+ ferr:{peixeira:8,ferrugem:6,quebrada:6},vid:{patua:14,pedra:12,idolo:14},faro:{bussola:12,remedio:4},guar:{remedio:8,patua:5},cont:{mapa:10,pedra:10,joia:8}};
 function itRel(item,who){const it=ITENS[item];if(!it)return 0;let v=it.lixo?-2:Math.round(4+Math.min(22,Math.sqrt(it.p)*1.1));
  const g=GOSTO[who]||{};if(g[item]!=null)v+=g[item];return clamp(v,-12,40)}
 const itReac=(v,g)=>v>=26?pick(['Ficou encantad'+g+'. Nem sabia o que dizer.','“Isso aqui vale ouro pra mim.”','Abraçou o objeto como se fosse um tesouro.']):v>=12?pick(['Agradeceu de verdade.','Abriu um sorriso que ninguém esperava.','Guardou com cuidado.']):v>0?pick(['Aceitou, meio sem jeito.','Guardou sem dizer nada.','“Hm. Obrigad'+g+', acho.”']):pick(['Torceu o nariz. “Isso é piada?”','Pegou só por educação.','“Lixo eu acho na praia.”']);
@@ -5046,7 +5473,7 @@ function openPerfil(uid,back){PBACK=back||null;const me=P&&P.uid===uid;const a=m
  <div class="seals">${so?`<span>${SOI[so.k]||''} ${esc(so.n)}</span>`:''}${sealsOf(a).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
  ${a.bounty?`<div class="pfBox"><small>RECOMPENSA</small><b class="slab" style="font-size:20px">${fmt(a.bounty)} 🪙</b>${a.bwl?`<small>Último cartaz: por ${esc(a.bwl)}.</small>`:''}</div>`:''}
  ${a.arrests?`<p class="mut" style="margin:6px 0;font-size:14px">⛓ ${a.arrests} pris${a.arrests>1?'ões':'ão'}${a.capMax?` · maior captura: ${esc(a.capMaxN||'?')} (${money(a.capMax)})`:''}</p>`:''}
- ${me?(fr?`<p style="margin:6px 0"><b>Fruta:</b> <span style="color:${RAR[fr.rar].c}">${esc(fr.n)}</span>${!frKnown(a.fruta.id)?' · poder ainda desconhecido':' · maestria '+msLv(a)+'/10'}${golpesDe(a).length?' · '+esc(golpesDe(a).join(', ')):''}</p>`:''):rumHTML(a.uid,a.arma?a.arma.n:(a.it&&(a.it.bacamarte?ITENS.bacamarte.n:a.it.peixeira?ITENS.peixeira.n:''))||'',a.arma?a.arma.ar:(a.it&&a.it.bacamarte)?'rara':'comum',a.fruta&&a.fruta.id,!!(r&&r.lf))}${espPfLine(a)}
+ ${me?(fr?`<p style="margin:6px 0"><b>Fruta:</b> <span style="color:${RAR[fr.rar].c}">${esc(fr.n)}</span>${!frKnown(a.fruta.id)?' · poder ainda desconhecido':' · maestria '+msLv(a)+'/10'}${golpesDe(a).length?' · '+esc(golpesDe(a).join(', ')):''}</p>`:''):rumHTML(a.uid,a.arma?a.arma.n:fogIds(a).length?AF[fogIds(a)[0]].n:(a.it&&a.it.peixeira?ITENS.peixeira.n:'')||'',a.arma?a.arma.ar:fogIds(a).length?({l:'lend',f:'rara',b:'rara',c:'comum'})[AF[fogIds(a)[0]].g]:'comum',a.fruta&&a.fruta.id,!!(r&&r.lf))}${espPfLine(a)}${fogPfLine(a)}
  ${r?`<p class="mut" style="margin:6px 0">Com ${esc(P.n)}: <b style="color:var(--ink)">${esc(relTxt(r.a))}</b>${r.m?' · '+esc(r.m):''}.</p>`:''}
  ${crHTML(a)}
  <h3 class="sec">Conquistas</h3>${cq.length?`<div class="seals">${cq.map(([i,n])=>`<span>${i} ${esc(n)}</span>`).join('')}</div>`:'<p class="mut">Nada ainda. O mar é grande.</p>'}
@@ -5063,7 +5490,7 @@ function openFig(id,back){PBACK=back||null;const t=gnow();const x=figsNow(t).fin
  modal(`<div class="pf dos" style="--fc:${B?B.cor:FK[f.k].c}"><div class="fhead"><div class="pfAv">${avatar(f.lk,88)}</div><div><h2>${esc(f.n)}</h2><div class="tag"><span class="dot" style="background:${FK[f.k].c}"></span> ${esc(f.rev?'Revolucionário':FK[f.k].n)} · ${esc(posto)}</div><div class="mut" style="font-size:13px">${B?bndIco(B)+' '+esc(B.n):f.k==='mar'?'Governo Central':f.k==='cac'?'Trabalha sozinho':'Sem bando'}</div><div class="dosOn">${onde}</div></div></div>
  <div class="dosStrip">${x.b?`<div><small>RECOMPENSA</small><b>${fmt(x.b)} 🪙</b></div>`:`<div><small>RECOMPENSA</small><b class="mut">nenhuma</b></div>`}<div title="O que se comenta sobre a força dessa figura"><small>PERIGO</small><b><span class="cav">${'☠'.repeat(pg.n)}<i>${'☠'.repeat(5-pg.n)}</i></span> ${pg.t}</b></div></div>
  <div class="pfBox dosJ"><span class="seals" style="margin:0"><span>${esc(cap1(f.jeito))}</span></span> <span>${esc(cap1(J.d))}.</span>${f.k!=='pir'?`<small>⛓ ${ar} prisões na carreira.</small>`:''}</div>
- ${bBox}${rumHTML(f.id,f.arma,f.ar,x.fr,!!(r&&r.lf))}${espFigHTML(x,!!(r&&r.lf))}
+ ${bBox}${rumHTML(f.id,f.arma,f.ar,x.fr,!!(r&&r.lf))}${espFigHTML(x,!!(r&&r.lf))}${fogFigHTML(x,!!(r&&r.lf))}
  ${r?`<p class="mut" style="margin:6px 0">Com ${esc(P.n)}: <b style="color:var(--ink)">${esc(relTxt(r.a))}</b>${r.m?' · lembra que '+esc(r.m):''}.</p>`:P?`<p class="mut" style="margin:6px 0">Ainda não conhece ${esc(P.n)}.</p>`:''}
  <div class="pfFoot">${pfActs({t:'f',id,isl:x.st==='ok'?x.isl:null},f.n)}<div class="nav"><button class="btn" id="pfMap">📍 Ver no mapa</button><button class="btn gold" id="okc">${PBACK?'← Voltar':'Fechar'}</button></div></div></div>`);
  pfWire({t:'f',id,isl:x.st==='ok'?x.isl:null},f.n)}
@@ -5188,12 +5615,13 @@ function acctPop(){const el=$('#acct');if(!el.hidden){el.hidden=true;return}cons
  <button class="acI" data-ac="bau"><span>🧰</span><span><b>Seu baú</b><small>${nBau} objeto${nBau===1?'':'s'}</small></span></button>`:''}
  ${!P?`<button class="acI" data-ac="novo"><span>🏴‍☠️</span><span><b>Criar meu pirata</b><small>cinco passos e ele zarpa</small></span></button>${!store.real&&store.mode!=='solo'?`<button class="acI" data-ac="entrar"><span>🔑</span><span><b>Já tenho conta</b><small>entrar e trazer meu pirata</small></span></button>`:''}`:''}
  <button class="acI" data-ac="espadas"><span>⚔️</span><span><b>Espadas do mundo</b><small>quem tem cada uma</small></span></button>
+ <button class="acI" data-ac="fogo"><span>🔫</span><span><b>Armas de fogo do mundo</b><small>pistolas, rifles, canhões</small></span></button>
  <button class="acI" data-ac="guia"><span>❔</span><span><b>Como funciona</b><small>o guia do jogo</small></span></button>
  ${P?`<button class="acI" data-ac="tour"><span>🧭</span><span><b>Primeiros passos</b><small>ver o tour de novo</small></span></button>`:''}
  ${store.user&&store.user.is_anonymous&&P?`<button class="acI" data-ac="salvar"><span>🔒</span><span><b>Não perca seu pirata</b><small>salvar numa conta</small></span></button>`:''}
  ${store.real?`<button class="btn acOut" data-ac="sair">Sair da conta</button>`:''}`;el.hidden=false;const hb=$('header.top').getBoundingClientRect().bottom;el.style.top=Math.round(hb+6)+'px';el.style.maxHeight=Math.round(innerHeight-hb-16)+'px'}
 $('#acct').addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b)return;const k=b.dataset.ac;$('#acct').hidden=true;
- if(k==='pf')openPerfil(P.uid);if(k==='fora')awayAgain();if(k==='amigos')openDrawer('amigos');if(k==='bau')openBau();if(k==='espadas')openEspadas();if(k==='guia')openDrawer('guia');if(k==='tour')tour(true);
+ if(k==='pf')openPerfil(P.uid);if(k==='fora')awayAgain();if(k==='amigos')openDrawer('amigos');if(k==='bau')openBau();if(k==='espadas')openEspadas();if(k==='fogo')openFogo();if(k==='guia')openDrawer('guia');if(k==='tour')tour(true);
  if(k==='salvar')openDrawer('meu');if(k==='novo')$('#newBtn').click();if(k==='entrar')openAuth('entrar');
  if(k==='sair'&&confirm('Sair da conta neste aparelho? O pirata continua salvo e vivendo no mar.'))store.logout()});
 function awayAgain(){let h=null;try{h=localStorage.getItem('eraPiratas-fora')}catch(e){}
@@ -5206,6 +5634,7 @@ function openBau(back){if(!P)return;PBACK=null;const its=Object.keys(ITENS).filt
  <div class="stats"><div><small>Dobrões</small><b>🪙 ${fmt(P.gold)}</b></div><div><small>Objetos</small><b>${its.reduce((s,k)=>s+P.it[k],0)}</b></div><div><small>Frutas guardadas</small><b>${(P.bau||[]).length}/${BAUMAX}</b></div></div>
  <h3 class="sec">Armas e objetos</h3>${P.arma?`<div class="bzI wide"><span>⚔️</span><b style="color:${ARMC[P.arma.ar]}">${esc(P.arma.n)}</b><small>Arma ${P.arma.ar==='lend'?'lendária':P.arma.ar==='rara'?'rara':'comum'} na cintura · +${Math.round((ARMM[P.arma.ar]-1)*100)}% de força</small></div>`:''}${its.length?`<div class="bzG">${its.map(k=>`<div class="bzI"><span>${ITI[k]||'🎁'}</span><b>${esc(ITENS[k].n)}${P.it[k]>1?' ×'+P.it[k]:''}</b><small>${esc(ITENS[k].d)}</small></div>`).join('')}</div>`:`<p class="mut">Nada ainda. ${esc(P.n)} compra nas lojas, acha explorando ou ganha de presente.</p>`}
  <h3 class="sec">Espadas</h3>${espBauHTML()}
+ <h3 class="sec">Armas de fogo</h3>${fogBauHTML()}
  <h3 class="sec">Fruta no corpo</h3>${P.fruta&&FR[P.fruta.id]?`<div class="bzI wide"><span>🍈</span><b style="color:${RAR[FR[P.fruta.id].rar].c}">${esc(FR[P.fruta.id].n)}</b><small>${frKnown(P.fruta.id)?esc(FR[P.fruta.id].d)+' · maestria '+msLv(P)+'/10':'Ainda não sabe o que ela faz. Só numa briga pra descobrir.'}</small></div>`:'<p class="mut">Nenhuma. Ainda.</p>'}
  <h3 class="sec">Frutas guardadas</h3>${(P.bau||[]).length?`<div class="bzG">${P.bau.map((b,k)=>{const f=FR[b.id];return`<div class="bzI"><span>🍈</span><b style="color:${RAR[f.rar].c}">${esc(f.n)}</b><small>${esc(RAR[f.rar].n)} · ${frKnown(b.id)?esc(f.d):'o que ela faz, ninguém sabe'}</small><div class="row" style="margin-top:6px"><button class="btn" data-bz="comer" data-i="${k}" ${readOnly?'disabled':''}>😋 Sugerir comer</button><button class="btn" data-bz="largar" data-i="${k}" ${readOnly?'disabled':''}>🌊 Largar</button></div></div>`}).join('')}</div>`:'<p class="mut">O baú de frutas está vazio.</p>'}
  <div class="nav"><span></span><button class="btn gold" id="bzOk">Fechar</button></div>`,'wide');
@@ -5377,6 +5806,7 @@ function ficha(a,full){
  ${!full&&c&&c.cap?crewBox(c):''}
  ${fr?`<div class="enc" style="--rc:${RAR[fr.rar].c}"><b>${esc(fr.n)}</b> <span class="rar">${RAR[fr.rar].n}${a.fruta.aw?' · despertado':''} · maestria ${msLv(a)}/10</span><br><small>${esc(fr.d)}</small>${(()=>{const g=golpes(a.fruta.id),m=msLv(a);return`<div class="golpes">${g.map((x,k)=>`<span class="${m>=MAEST[k]?'on':''}">${m>=MAEST[k]?'⚔':'🔒'} ${esc(x)}${m>=MAEST[k]?'':' · maestria '+MAEST[k]}</span>`).join('')}</div>`})()}${frTags(a.fruta)}${a.nk&&a.nk>gnow()?'<div class="nika">🥁 O tambor da libertação está tocando: Deus do Sol desperto!</div>':''}</div>`:''}
  ${espBox(a,a===P)}
+ ${fogBox(a,a===P)}
  ${!full?tmSec(a):''}
  <p class="mut" style="margin:6px 0">Sonho: <b style="color:var(--ink)">${esc(so?so.n:'')}</b>${full&&so?` — “${esc(so.say)}”`:''}</p>
  ${full&&P.mis?`<p class="mut" style="margin:6px 0">Serviço: <b style="color:var(--ink)">${esc(P.mis.txt)}</b> (${esc(P.mis.npc)})${P.mis.tp==='caca'?` · ${P.mis.f||0}/${P.mis.n}`:''}</p>`:''}
@@ -5638,7 +6068,7 @@ function renderDrawer(){
   <p>Você pode <b>sussurrar</b> quanto quiser, mas quem decide é o pirata: quem é leal e disciplinado escuta mais; cabeça-dura escuta menos.</p>
   <details><summary>Diário, perfis e lojas</summary><p>O <b>diário</b> do seu pirata fica no canto de baixo do mapa (botão 📜), junto com o que acontece na ilha: moradores conversando, brigando, fazendo as pazes, a situação da ilha, NPCs se estranhando. Toque em outra ilha pra ver o que acontece lá.</p><p>Toque em qualquer pessoa (no mapa ou em “Aqui agora”) pra abrir o <b>perfil</b>: lado, posto, título, bando, recompensa, jeito, fruta e conquistas. A <b>loja</b> e o quadro de serviços só abrem quando você toca no lojista. Ninguém avisa onde é perigoso: o pirata descobre navegando.</p></details>
   <details><summary>Conversas: ninguém controla ninguém</summary><p>Seu pirata puxa conversa sozinho com quem estiver por perto: outros jogadores e os <b>moradores</b> de cada ilha (taverneira, pescador, velho marinheiro, mercadora, menina do cais, ferreiro, cartomante, faroleiro, guarda, contrabandista). Cada ilha tem os seus, com nome e humor, e todo mundo do mesmo mar vê os mesmos.</p><p>O assunto sai do que está acontecendo de verdade: o evento do mar, as notícias do jornal, o cartaz de recompensa, a fruta maldita, a tripulação, um tesouro, uma briga antiga. Cada um responde do seu jeito: o valente provoca, o sociável faz amizade, o ganancioso pechincha, a Marinha desconfia de fora-da-lei.</p><p>E a conversa muda as coisas: vira amizade ou rixa, o guarda reconhece o cartaz e dá briga (ou aceita um suborno), o velho conta onde tem um X marcado e o pirata vai atrás, o mercador vende barato, o capitão chama pra tripulação. Quando o seu pirata conversa com o de outro jogador, o outro lado recebe a conversa, lembra dela e responde do mesmo jeito na próxima vez que se cruzarem.</p><p>No mapa, chegue perto pra ver os balões de fala. A conversa inteira fica no <b>Diário</b> (toque pra abrir), quem ele conhece aparece em <b>Conhecidos</b>, e o Jornal mostra o <b>Papo no cais</b> de todo o mar.</p></details>
-  <details><summary>NPCs: lojas, serviços e monstros</summary><p>Além dos moradores, tem os comerciantes e quem oferece serviço no cais. Nas ilhas com <b style="color:var(--green)">$</b> tem loja (remédio, mapa, sabre, bússola, chalupa, amuleto, mosquete e, no Novo Mundo, a Pedra Abissal). Nas ilhas com <b style="color:var(--gold)">!</b> tem gente que paga por serviço: entrega, caçar bandido, achar relíquia, prender fora-da-lei ou saquear a Marinha. De duas em duas horas aparece um monstro do mar perto de uma ilha e fica 75 minutos: Caranguejo Colossal, Serpente das Profundezas, Navio Fantasma, Tubarão-Fantasma, Hidra de Coral, Kraken Ancião, Leviatã. Todo mundo que bate ganha um pedaço do prêmio.</p></details>
+  <details><summary>NPCs: lojas, serviços e monstros</summary><p>Além dos moradores, tem os comerciantes e quem oferece serviço no cais. Nas ilhas com <b style="color:var(--green)">$</b> tem loja (remédio, mapa, sabre, bússola, chalupa, amuleto, espadas, armas de fogo e, no Novo Mundo, a Pedra Abissal). Nas ilhas com <b style="color:var(--gold)">!</b> tem gente que paga por serviço: entrega, caçar bandido, achar relíquia, prender fora-da-lei ou saquear a Marinha. De duas em duas horas aparece um monstro do mar perto de uma ilha e fica 75 minutos: Caranguejo Colossal, Serpente das Profundezas, Navio Fantasma, Tubarão-Fantasma, Hidra de Coral, Kraken Ancião, Leviatã. Todo mundo que bate ganha um pedaço do prêmio.</p></details>
   <details><summary>O dia a dia do pirata</summary><p>Seu pirata nunca fica parado. Entre uma aventura e outra ele pesca no cais, joga dados, dança na festa do porto, nada, conserta o barco, cozinha, afia a lâmina, estuda cartas ou puxa conversa com quem estiver por perto, e de noite dorme. Tudo aparece no mapa, e o que ele está fazendo agora aparece no perfil.</p><p>Um sussurro pode pedir que ele <b>foque</b> em algo (treinar, explorar, se divertir, conversar…) por meio dia de jogo. Ele pode topar ou não, conforme o jeito dele.</p><p>As <b>brigas</b> aparecem no mapa: os dois se aproximam, sobe o símbolo de espadas, voam golpes e faíscas, e quem perde fica estirado no chão. No mar, o barco troca tiros de canhão com a fera.</p></details>
 <details><summary>Cartazes de PROCURA-SE</summary><p>O cartaz só sobe por <b>façanha</b>: derrubar alguém famoso (pirata, oficial da Marinha, caçador), enfrentar a Marinha, ficar do lado do povo contra o governador, saquear palácio ou navio, fugir da cadeia… O novo valor sai no amanhecer seguinte, com o motivo. Se passar três dias sem dar o que falar, a Marinha vai baixando o valor.</p><p>Ninguém nasce com apelido. No primeiro cartaz, quando o pirata fica conhecido, você escolhe o apelido dele; se não pensar em nada, escolhe depois na aba Meu pirata.</p></details>
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, de qualquer tipo: mata, mangue, sertão, vila colorida, dunas, serra fria… Começa fraco, com 60 dobrões, e cresce aos poucos.</p><p>Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo, e <b>ninguém avisa</b>: o pirata descobre na pele (ou pelo jornal, quando outro volta sem metade da tripulação). Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos. A Rota Dourada, na faixa do equador, é brava. Do outro lado da Muralha Carmesim fica o Novo Mundo, onde quase tudo é mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35, ou 25 pra quem sonha com ela.</p></details>
@@ -5646,6 +6076,7 @@ function renderDrawer(){
   <details><summary>Cavar</summary><p>Seu pirata cava sozinho de vez em quando, ou quando você sussurra “cavar”. Quase sempre sai só terra. Às vezes saem moedas, relíquias, um mapa ou um baú pequeno. Todo dia de jogo aparecem uns <b style="color:#ff6b6b">X</b> vermelhos em algumas ilhas: quem cavar no X naquele dia tem boa chance de achar um baú de verdade.</p></details>
   <details><summary>Habilidades</summary><p>São sete: luta, espada, pontaria, navegação, sobrevivência, escavação e lábia. Vão de 0 a 10 e só sobem com a prática: brigar treina luta, atravessar tempestade treina navegação, cavar treina escavação, conversar na taverna treina lábia. O ofício dá um empurrão no começo. Chegar no 10 leva muito tempo.</p></details>
   <details><summary>Espadas</summary><p>As espadas famosas têm grau: <b>12 de Grau Supremo</b> (Saijō Ō Wazamono), <b>21 de Grande Grau</b> (Ō Wazamono), <b>50 de Bom Grau</b> (Ryō Wazamono) e as <b>de Grau</b> (Wazamono). Cada uma com grau é única no mar. O pirata consegue espada comprando no ferreiro (as comuns sempre, as de grau só às vezes), cavando, achando em baú de tesouro, no que sobra de um monstro marinho ou tomando de quem derrubar: figura do mar ou outro pirata. Quem decide como lutar é o pirata: <b>uma espada</b>, <b>duas</b> (com espada 2) ou <b>três, uma na boca</b> (com espada 5). Espada grande (nodachi, espadão, naginata, espada-serra, a grande cruz) só se usa sozinha. Espada boa na mão de novato rende pouco: quanto mais habilidade de espada, mais ela corta. Cada estilo tem três golpes com nome, que liberam com espada 3, 6 e 9. Algumas lâminas são negras, frias, envenenadas, em brasa ou trovejantes. Outras são malditas e às vezes cortam o próprio dono, e uma delas devora a força de quem não está pronto. Veja todas em “Espadas do mundo”, no menu do seu perfil.</p></details>
+<details><summary>Armas de fogo</summary><p>Pistolas, mosquetes, rifles, bacamartes, canhões de mão, bazucas e metralhadoras. As com nome (lendárias, famosas e de mestre) são únicas no mar, como as espadas: estão com alguém, num armeiro ou perdidas. O pirata leva até duas no corpo e decide sozinho como atirar: com uma pistola, com duas, com uma arma longa ou com uma pesada no ombro. Quanto mais pontaria, mais a arma rende, e cada jeito tem três golpes com nome (pontaria 3, 6 e 9). Tem bala de pedra abissal, que apaga a fruta do inimigo, tiro que congela, gás venenoso, tiro em brasa, rajada e até um canhão que late. Quem tem espada e pistola luta com as duas. Veja todas em “Armas de fogo do mundo”, no menu do seu perfil.</p></details>
   <details><summary>Frutas Malditas</summary><p>São ${FRUTAS.length} frutas malditas, em três famílias: <b>Logia</b> (vira um elemento), <b>Paramecia</b> (poder estranho no corpo) e <b>Zoan</b> (vira bicho). Quem come ganha um poder, mas nunca mais consegue nadar. Cada uma tem um dono só por mar e elas são raríssimas.</p><p>As Logias já funcionam de verdade: o golpe comum atravessa o corpo (menos contra Pedra Abissal e Dark-Dark), cada uma tem seu jeito (Light-Light viaja mais rápido, Thunder-Thunder não sente tempestade, Sand-Sand e Swamp-Swamp levam mais ouro, Smoke-Smoke e Gas-Gas fogem da cadeia, Forest-Forest se cura sozinha…) e o poder aparece no mapa e nas brigas. Na aba Frutas, toque em “Ver o poder” pra assistir.</p><p>As Zoans também já funcionam: nas brigas o pirata se transforma de verdade no mapa. Bicho simples não vira bicho de quatro patas: vira homem-fera, a forma híbrida de briga, de pé e de garra (homem-lobo, homem-leopardo, homem-bisão, homem-falcão com asas, homem-besouro, homem-vespa e o vampiro). As cobras viram serpente gigante. As antigas (mamute, dinossauros, dentes-de-sabre, aranha ancestral) são força bruta. As míticas são as mais raras: a fênix se cura e renasce, o dragão azul voa e sopra fogo, o Grande Buda solta onda de choque, a serpente de oito cabeças não morre fácil. Toque em “Ver a transformação” na aba Frutas.</p><p><b>Maestria:</b> quanto mais usa a fruta, mais ela rende. Nas maestrias 3, 6 e 9 o pirata aprende golpes novos.</p><p><b>Baú:</b> quem tem sorte acha outra fruta e guarda no baú (até 3). Comer outra troca o poder, e o antigo volta pro mar. A fruta só se perde de vez quando o pirata <b>morre</b>; perder uma briga não tira nada.</p><p><b>Rubber-Rubber</b>, a mais rara de todas, estica o corpo de borracha. Dizem que, à beira da morte, um tambor pode tocar no peito de quem comeu e ele levanta como o <b>Deus do Sol</b>. É raro e não se escolhe; a maestria aumenta um pouco a chance.</p></details>
   <details><summary>Marinha, caçadores e piratas NPC</summary><p>Cada mar tem dezenas de figuras com nome, nível, arma (comum, rara ou <b>lendária</b>) e jeito próprio: tem oficial bondoso que deixa passar e oficial fanático que não perdoa, caçador que só vai atrás de cartaz gordo, pirata brincalhão que paga rum e pirata cruel que saqueia. Algumas, raras, comeram fruta. Os piratas NPC têm cartaz, e ele cresce com o tempo. Elas andam pelas ilhas: toque nelas no mapa ou veja a lista na aba Procura-se.</p><p>Inimigo <b>cruel</b> ou <b>frio</b> pode matar quem já está caído. A Marinha pode <b>executar</b> quem tem cartaz acima de 100 milhões: anuncia com 5 dias de antecedência, e dá tempo de fugir ou de alguém resgatar. Morreu, acabou: a fruta e o baú voltam pro mar e você cria outro pirata.</p></details>
   <details><summary>Ilhas, problemas e gente boa e ruim</summary><p>Cada ilha passa por fases: seca, praga, peixe sumido, governador tirano, revolta, eleição, crise no comércio, febre, onda de crimes, festa ou comércio em alta. Isso muda o que o pirata faz lá e vira assunto na conversa; a fase aparece quando você toca na ilha. A maioria dos moradores é gente boa, mas tem quem bata carteira ou dede pirata pra Marinha.</p></details>
@@ -5891,12 +6322,18 @@ $('#zIn').onclick=()=>{if(GL.M){exitGlobe();return}follow=false;zoomAt(vw/2,vh/2
 
 function normalize(p){
  if(p.fk==null)p.fk=(p.bounty>0||(p.fame||0)>=20)?1:0;
+ if(p.it&&p.it.bacamarte>0){p.fog=Array.isArray(p.fog)?p.fog:[];if(!p.fog.some(e=>e.id==='mosquete'))p.fog.push({id:'mosquete',t:Date.now()})}if(p.it)delete p.it.bacamarte;
  p.it=Object.assign(Object.fromEntries(Object.keys(ITENS).map(k=>[k,0])),p.it||{});
  for(const k of['fr','news','dia','vis','bau','tm','npx','lost'])if(!Array.isArray(p[k]))p[k]=[];
  if(!p.tr||p.tr.length!==8)p.tr=[5,5,5,5,5,5,5,5];
  if(!Array.isArray(p.esp))p.esp=[];if(!Array.isArray(p.espB))p.espB=[];p.esp=p.esp.filter(e=>e&&ES[e.id]);p.espB=p.espB.filter(e=>e&&ES[e.id]);
  if(p.arma&&ARMOLD[p.arma.n]){let id=ARMOLD[p.arma.n];if(id==='r'){const L=ESPL.filter(e=>e[2]==='r'&&!['yubashiri','nidai','shigure','durandal','soulsolid','kiribachi'].includes(e[0]));id=L[strH((p.uid||store.uid||'')+p.arma.n)%L.length][0]}if(!p.esp.some(e=>e.id===id))p.esp.push({id,t:Date.now()});p.arma=null}
  if(!p.eI){p.eI=1;if(p.of==='peix'&&!p.esp.length)p.esp.push({id:'katana',t:Date.now()})}
+ if(!Array.isArray(p.fog))p.fog=[];if(!Array.isArray(p.fogB))p.fogB=[];p.fog=p.fog.filter(e=>e&&AF[e.id]);p.fogB=p.fogB.filter(e=>e&&AF[e.id]);
+ if(p.arma&&FOGOLD[p.arma.n]){const id=FOGOLD[p.arma.n];if(![...p.fog,...p.fogB].some(e=>e.id===id))p.fog.push({id,t:Date.now()});p.arma=null}
+ if(p.it&&p.it.bacamarte>0){if(![...p.fog,...p.fogB].some(e=>e.id==='mosquete'))p.fog.push({id:'mosquete',t:Date.now()});delete p.it.bacamarte}
+ if(p.fog.length>2){p.fogB=[...p.fog.slice(2),...p.fogB].slice(0,6);p.fog=p.fog.slice(0,2)}
+ if(!p.fI){p.fI=1;if(p.of==='atir'&&!p.fog.length)p.fog.push({id:'pistolamar',t:Date.now()})}
  if(!FAC[p.fac])p.fac='pov';
  if(p.fruta&&!FR[p.fruta.id]&&FRMIG[p.fruta.id])p.fruta.id=FRMIG[p.fruta.id];if(p.fruta&&!FR[p.fruta.id])p.fruta=null;
  if(!p.hab||typeof p.hab!=='object'){p.hab={};const k0=OF_HAB[p.of];if(k0)p.hab[k0]=50}
