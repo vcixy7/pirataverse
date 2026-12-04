@@ -74,6 +74,8 @@ select{background:var(--pan2);border:1px solid var(--line);border-radius:8px;pad
 .mut{color:var(--mut)}
 .figs{display:flex;flex-direction:column;gap:8px}.fig{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--fc);border-radius:10px;cursor:pointer;background:rgba(255,255,255,.02)}.fig:hover{background:rgba(255,255,255,.05)}.fig .fa{flex:none}.fig .fb{display:flex;flex-direction:column;min-width:0;flex:1}.fig .fb small{font-size:12px;color:var(--mut)}.fbn{font-weight:800;color:var(--gold,#f2c230);font-size:13px;white-space:nowrap}.fhead{display:flex;gap:14px;align-items:center;margin-bottom:8px}.rip{text-align:center;padding:10px 4px}.rip-s{line-height:0;margin:4px 0 8px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}.golpes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.golpes span{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}.golpes span.on{color:var(--ink);border-color:var(--rc)}.frtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.frtags span{font-size:11.5px;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.06);color:#d9e6f5}.espL{display:flex;flex-direction:column;gap:5px;margin:7px 0 2px}.espPic{image-rendering:pixelated;display:block;max-width:100%;height:auto;margin:2px 0 3px}.espPv{margin:2px 0 4px}.espI{border-left:3px solid var(--ec);padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.03);opacity:.7}.espI.on{opacity:1;background:rgba(255,255,255,.06)}.espI b{color:var(--ec);font-size:14px}.espI small{margin:0}[data-esf] small{opacity:.7;font-size:11px}.nika{margin-top:6px;font-weight:800;color:#fff3c4;text-shadow:0 0 8px #ffd24a}.situ{margin:10px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--sc);background:rgba(255,255,255,.03)}.situ small{color:var(--mut)}
 .lacos small{display:block;margin-top:3px}.lacos .lcR{margin-top:7px}.lacos .pcs{flex-wrap:wrap;overflow:visible;margin-top:4px}
+.eqPref{margin:10px 0}.eqPref .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.eqPref small{display:block}
+.vdL{display:flex;flex-direction:column;gap:4px}.vdR{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.04);border-left:3px solid var(--lc)}.vdR>span:first-child{flex:1;min-width:0}.vdR small{color:var(--lc)}
 .pcs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.pcs .pc{flex:none}.pc{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 3px;border-radius:99px;border:1px solid var(--line);border-left:3px solid var(--pc,var(--line));background:rgba(255,255,255,.03);color:var(--ink);font:600 12px Nunito,sans-serif;cursor:pointer}.pc:hover{background:rgba(255,255,255,.08)}.pc.loja{border-color:#1fae63;padding-left:9px}.pc canvas,.pc img{border-radius:50%}.isfeed .news{font-size:13.5px;padding:7px 10px}.isfeed .news.amb{opacity:.85;border-left-color:rgba(255,255,255,.18)}
 .posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .poster{background:var(--kraft);color:#1c140a;border:3px solid #1c140a;padding:8px 8px 10px;text-align:center;box-shadow:3px 4px 0 rgba(0,0,0,.5);cursor:pointer;background-image:radial-gradient(rgba(120,80,20,.15) 1px,transparent 1.5px);background-size:7px 7px}
@@ -104,6 +106,8 @@ h3.sec{font-size:16px;margin:18px 0 8px;color:var(--gold)}
 .wh button{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:44px;font-weight:700;text-align:left}
 .wh button:hover:not(:disabled){border-color:var(--gold)}
 .wh button:disabled{opacity:.4}
+.wh button b{display:block;font-size:14px}
+.wh button small{display:block;font-weight:400;font-size:11.5px;line-height:1.3;color:var(--mut,#9aa3b2);margin-top:3px}
 .pips{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
 .pips i{width:11px;height:11px;border-radius:50%;background:var(--gold)}
 .pips i.off{background:#24405f}
@@ -1076,7 +1080,7 @@ function clean(uid,d){
  const o={uid,mar:num(d.mar,1,5,1),n:str(d.n,16)||'?',ep:str(d.ep,22)||null,fk:d.fk?1:0,g:d.g==='f'?'f':'m',fac:FAC[d.fac]?d.fac:'pov',
   lvl:num(d.lvl,1,99,1),hp:num(d.hp,0,100,100),gold:num(d.gold,0,1e9,0),fame:num(d.fame,0,1e6,0),bounty:num(d.bounty,0,1e12,0),bday:num(d.bday,0,1e7,0),crimes:num(d.crimes,0,1e6,0),
   tr:Array.isArray(d.tr)&&d.tr.length===8?d.tr.map(v=>num(v,0,10,5)):[5,5,5,5,5,5,5,5],of:str(d.of,8),dr:str(d.dr,12),
-  st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),perp:num(d.perp,0,1,0),cor:num(d.cor,0,1e9,0),corC:d.corC&&typeof d.corC==='object'?{t:num(d.corC.t,0,1e9,0),ate:num(d.corC.ate,0,1e9,0)}:null,cr:Array.isArray(d.cr)?d.cr.slice(0,30).filter(c=>c&&typeof c==='object').map(c=>({t:num(c.t,0,1e9,0),tx:str(c.tx,200),i:num(c.i,0,3,0)})):[],
+  st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),perp:num(d.perp,0,1,0),cor:num(d.cor,0,1e9,0),prefA:['esp','fog','mao'].includes(d.prefA)?d.prefA:'auto',corC:d.corC&&typeof d.corC==='object'?{t:num(d.corC.t,0,1e9,0),ate:num(d.corC.ate,0,1e9,0)}:null,cr:Array.isArray(d.cr)?d.cr.slice(0,30).filter(c=>c&&typeof c==='object').map(c=>({t:num(c.t,0,1e9,0),tx:str(c.tx,200),i:num(c.i,0,3,0)})):[],
   via:d.via&&typeof d.via==='object'?{from:num(d.via.from,0,500,0),to:num(d.via.to,0,500,0),t0:num(d.via.t0,0,1e9,0),t1:num(d.via.t1,0,1e9,0)}:null,
   crew:typeof d.crew==='string'?d.crew.slice(0,128):null,imd:typeof d.imd==='string'?d.imd.slice(0,128):null,cap:d.cap&&typeof d.cap==='object'?{n:str(d.cap.n,40),col:/^#[0-9a-f]{6}$/i.test(d.cap.col)?d.cap.col:'#888888',al:alC(d.cap.al)}:null,
   hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1e7,0)])):{},naufr:num(d.naufr,0,1e5,0),
@@ -1362,7 +1366,7 @@ function decideInbox(t){
   resolveInbox(k,chance(p),false)}
 }
 function fundar(n,col){
- if(!P||P.crew||P.fb||P.lvl<10||P.st==='preso')return false;if(!P.it.saveiro){if(P.gold<200)return false;P.gold-=200;P.it.saveiro=1}
+ if(!P||P.crew||P.fb||P.lvl<5||P.st==='preso')return false;if(!P.it.saveiro){if(P.gold<200)return false;P.gold-=200;P.it.saveiro=1}
  P.crew=P.uid;P.cap={n:n.slice(0,40),col};P.alp=null;
  pub(`${nm(P)} fundou ${grpA(P.fac)} ${grpN(P.fac)} ${P.cap.n} em ${isleName(P.st==='mar'&&P.via?P.via.to:P.isl)}.`,P.lvl>=10?2:1);return true}
 function convidar(o){if(!P||P.crew!==P.uid||!P.cap||o.crew)return;P.sent=P.sent||{};P.sent['c'+o.uid]=Date.now();
@@ -1384,7 +1388,7 @@ const crIco=tx=>/desenterrou|baú|tesouro/.test(tx)?'moneybag':/não volta mais|
 function crHTML(a){const L=(a.cr||[]).slice().sort((x,y)=>x.t-y.t);if(!L.length)return'';const sh=L.slice(-10);
  return`<h3 class="sec">${ic('book')} A história de ${esc(a.n)}</h3><div class="cro">${L.length>sh.length?`<p class="mut" style="margin:0 0 6px;font-size:12px">… e mais ${L.length-sh.length} capítulo${L.length-sh.length>1?'s':''} antes.</p>`:''}${sh.map((c,k)=>`<div class="crI i${c.i||0}"><span class="crD">${ic(crIco(c.tx))}</span><div><small>Capítulo ${L.length-sh.length+k+1} · Dia ${dayOf(c.t)}</small><p>${icTxt(esc(c.tx))}</p></div></div>`).join('')}</div>`}
 function pub(txt,imp,extra){if(!P)return;const e=Object.assign({t:SIMT!=null?SIMT:gnow(),txt,imp:imp||0},extra||{});if((imp||0)>=2||CRK.test(txt))marco(e.t,txt,imp||0);P.news.unshift(e);if(P.news.length>25)P.news.length=25;diary(txt)}
-function treino(k,n){if(!P)return;if(!P.hab)P.hab={};const b=hlR(P,k);P.hab[k]=Math.min(1e7,(P.hab[k]||0)+n);const a=hlR(P,k);
+function treino(k,n){if(!P)return;if(!P.hab)P.hab={};if(W8('treinar')&&['luta','lamina','mira'].includes(k))n*=2;const b=hlR(P,k);P.hab[k]=Math.min(1e7,(P.hab[k]||0)+n);const a=hlR(P,k);
  if(a>b){const h=HAB.find(x=>x.k===k),ti=HTIT.find(x=>x[0]===a);if(ti)pub(`${nm(P)} virou ${G(P,ti[1],ti[2])} em ${h.n.toLowerCase()}: nível ${a}.`,2);else if(a>10&&a%5===0)pub(`${nm(P)} chegou ao nível ${a} em ${h.n.toLowerCase()}.`,1);else diary(`Ficou melhor em ${h.n.toLowerCase()}: agora está no nível ${a}.`)}}
 
 /* ---------------- CONVERSAS ----------------
@@ -1716,7 +1720,11 @@ function cvAchado(X){const {B}=X;if(!B.npc)return null;const k=ACHK.find(k=>P.it
  const aceita=GAN(X.A)<=6||pr>=it.p;
  L.push([0,aceita?pick(['Fechado.','Negócio feito.','Tá na mão.']):pick(['Vale mais que isso. Fica pra próxima.','Nem pensar.'])]);
  return{tp:'achado',L,da:aceita?4:0,s:aceita?`vendeu ${it.n.toLowerCase()} pra ${B.n} por ${fmt(pr)} dobrões`:`mostrou ${it.n.toLowerCase()} pra ${B.n}`,fx:aceita?()=>{if(P.it[k]>0){P.it[k]--;P.gold+=pr}}:null}}
-const LENDAS=[i=>`Contam que um capitão sem nome enterrou o ouro de três navios aqui em ${i.n}, e morreu antes de voltar.`,
+const LENDAS=[i=>`Os velhos dizem que antes do Governo existia um reino chamado Aurora, e que as pedras negras são a única coisa que sobrou dele.`,
+ i=>`Tem cem anos de história que ninguém sabe contar. O Século Calado. Quem pergunta demais some.`,
+ i=>`Teodora Sal passou por ${i.n}, sabia? Dizem que deixou uma página do diário escondida aqui.`,
+ i=>`Lá em cima da Muralha Carmesim tem uma cidade que nunca desceu. Os Altíssimos. Nem olhar pra eles pode.`,
+ i=>`Contam que um capitão sem nome enterrou o ouro de três navios aqui em ${i.n}, e morreu antes de voltar.`,
  i=>`Nas noites sem lua, dizem que um navio fantasma passa rente a ${i.n} e acende uma lanterna verde.`,
  i=>`O primeiro farol de ${i.n} foi aceso por uma menina que esperava o pai voltar do mar. Ele nunca voltou. Ela também nunca apagou o farol.`,
  i=>`Tem uma caverna do outro lado da ilha onde o eco responde com outra voz.`,
@@ -2198,19 +2206,22 @@ const ESTN={1:'Uma Espada',2:'Duas Espadas',3:'Três Espadas',g:'Espada Grande'}
 const espVal=(id,sk)=>{const e=ES[id];if(!e)return 1;let v=1+(e.m-1)*(.5+.05*sk);if(e.fl.includes('k'))v+=.05;if(e.fl.includes('q')||e.fl.includes('t'))v+=.03;if(e.fl.includes('d'))v+=.08;return v};
 // o estilo de luta: o pirata escolhe sozinho, pelo que carrega, pela mão que tem e pelo jeito dele
 function espKitL(ids,sk,tr,seed){ids=(ids||[]).filter(id=>ES[id]);if(!ids.length)return null;
- const v=id=>espVal(id,sk),srt=ids.slice().sort((a,b)=>v(b)-v(a)),L=srt.filter(id=>espSz(id)===1);
- const pB=tr?(tr[0]-5)*.012:0,pC=tr?(tr[3]-5)*.008:0,hs=((seed||0)%7-3)*.004;
- const O=[];const b=srt[0];O.push({n:1,ids:[b],big:espSz(b)===2,m:v(b)*(espSz(b)===2?1.06:1),s:pC+hs});
- if(L.length>=2&&sk>=2)O.push({n:2,ids:L.slice(0,2),big:false,m:(v(L[0])+v(L[1]))/2*(1.08+.006*sk),s:hs});
- if(L.length>=3&&sk>=5)O.push({n:3,ids:L.slice(0,3),big:false,m:(v(L[0])+v(L[1])+v(L[2]))/3*(1.14+.008*sk),s:pB-hs});
- const k=O.reduce((a,o)=>o.m+o.s>a.m+a.s?o:a);k.sea=k.ids.some(id=>ES[id].fl.includes('a')||ES[id].tp==='naginata')?1.08:1;return k}
+ // luta com todas as que estão equipadas: a grande sozinha (precisa das duas mãos), ou até três leves. Sem treino, mais lâmina atrapalha.
+ const v=id=>espVal(id,sk),srt=ids.slice().sort((a,b)=>v(b)-v(a)),big=srt.find(id=>espSz(id)===2);let k;
+ if(big)k={n:1,ids:[big],big:true,m:v(big)*1.06,s:0};
+ else{const L=srt.filter(id=>espSz(id)===1).slice(0,3),n=L.length,avg=L.reduce((a,id)=>a+v(id),0)/n;
+  k={n,ids:L,big:false,m:avg*(n===1?1:n===2?(sk>=2?1.08+.006*sk:.94+sk*.03):(sk>=5?1.14+.008*sk:.9+sk*.045)),s:0}}
+ k.sea=k.ids.some(id=>ES[id].fl.includes('a')||ES[id].tp==='naginata')?1.08:1;return k}
+// preferência de arma na luta: com você jogando, ele segue o que você pediu; sem você, decide sozinho
+const prefOf=a=>a===P?(live&&!(typeof awayOn==='function'&&awayOn())?P.pref||'auto':'auto'):(a&&a.prefA)||'auto';
+function armKits(a){let k=espKit(a),q=fogKit(a);const pr=prefOf(a);if(pr==='esp'&&k)q=null;else if(pr==='fog'&&q)k=null;else if(pr==='mao'){k=null;q=null}return[k,q]}
 const espIds=a=>(a&&a.esp||[]).map(e=>e.id);
 const espKit=a=>espKitL(espIds(a),hl(a,'lamina'),a.tr,strH(a.uid||a.n||''));
 const espFl=(k,c)=>!!k&&k.ids.some(id=>ES[id].fl.includes(c));
 const espDf=a=>{const k=espKit(a);if(!k)return fogDf(a);let d=0;for(const id of k.ids){const e=ES[id];if(e.fl.includes('r')||e.tp==='florete')d+=.05;if(e.fl.includes('h'))d+=.1}return Math.min(.18,d)+fogDf(a)};
 const espWk=a=>{const k=espKit(a);if(!k)return fogWk(a);let w=0;for(const id of k.ids){if(ES[id].fl.includes('f'))w+=.08;if(ES[id].fl.includes('v'))w+=.06}return Math.min(.14,w)+fogWk(a)};
 // força que a arma dá: a melhor entre a arma de fogo/porrete e as espadas, com um pouquinho a mais pra quem tem as duas
-function armM(a,ctx){const g=a.arma&&ARMM[a.arma.ar]?ARMM[a.arma.ar]:1;const k=espKit(a),q=fogKit(a);const m=k?k.m*(ctx&&ctx.mar?k.sea:1)*(1+eqV(a,'esp')):1,f=q?q.m*(ctx&&ctx.mar?q.sea:1)*(1+eqV(a,'fog')):1;
+function armM(a,ctx){const g=a.arma&&ARMM[a.arma.ar]?ARMM[a.arma.ar]:1;const [k,q]=armKits(a);const m=k?k.m*(ctx&&ctx.mar?k.sea:1)*(1+eqV(a,'esp')):1,f=q?q.m*(ctx&&ctx.mar?q.sea:1)*(1+eqV(a,'fog')):1;
  // espada numa mão e pistola na outra: o jeito mais velho de ser pirata
  return Math.max(g,m,f)+((g>1)+(m>1)+(f>1)>=2?.03:0)+(k&&q&&!k.big&&k.n===1&&q.st==='p1'?.03:0)}
 const figEspM=x=>{const k=x.esp&&x.esp.length?espKitL(x.esp,clamp(Math.floor(x.lvl/6),0,10),null,x.f.q):null;return k?k.m:1};
@@ -2246,9 +2257,10 @@ function espArruma(){P.esp=P.esp||[];P.espB=P.espB||[];const sk=hl(P,'lamina');
  const seen=new Set(),dd=L=>L.filter(e=>{if(!ES[e.id]||espUni(e.id)&&seen.has(e.id))return false;seen.add(e.id);return true});
  let car=dd(P.esp),rest=dd(P.espB);
  if(P.eqA){// o jogador deixou: leva a melhor; se for grande, ainda duas leves
-  const v=e=>espVal(e.id,sk);const U=[...car,...rest].sort((a,b)=>v(b)-v(a));car=[];
-  for(const e of U){if(car.length>=3)break;if(espSz(e.id)===2&&car.some(c=>espSz(c.id)===2))continue;car.push(e)}rest=U.filter(e=>!car.includes(e))}
- else{const ok=[];for(const e of car){if(ok.length>=3||espSz(e.id)===2&&ok.some(c=>espSz(c.id)===2))rest.unshift(e);else ok.push(e)}car=ok}
+  const v=e=>espVal(e.id,sk);const U=[...car,...rest].sort((a,b)=>v(b)-v(a));const Lt=U.filter(e=>espSz(e.id)===1),Bg=U.find(e=>espSz(e.id)===2);
+  const op=[];if(Bg)op.push([Bg]);for(let n=1;n<=Math.min(3,Lt.length);n++)op.push(Lt.slice(0,n));
+  car=op.length?op.reduce((b,o)=>espKitL(o.map(e=>e.id),sk).m>espKitL(b.map(e=>e.id),sk).m?o:b):[];rest=U.filter(e=>!car.includes(e))}
+ else{const ok=[];const bg=car.find(e=>espSz(e.id)===2);for(const e of car){if(bg?e!==bg:ok.length>=3)rest.unshift(e);else ok.push(e)}car=ok}
  if(rest.length>ESBMAX)rest.sort((a,b)=>espPreco(b.id)-espPreco(a.id));
  P.esp=car;P.espB=rest.slice(0,ESBMAX);
  for(const e of rest.slice(ESBMAX)){const g=Math.round(espPreco(e.id)*.35);P.gold+=g;diary(`Vendeu ${ES[e.id].n} por ${fmt(g)} dobrões. Não cabia mais nada no baú.`)}}
@@ -2298,9 +2310,19 @@ function espDawn(){if(!P)return;const own=espOwners();for(const e of [...(P.esp|
 const ESCOL={k:['#16161f','#e0405a'],d:['#2e2346','#a060ff'],f:['#dff4ff','#8fd8ff'],q:['#ffc08a','#ff7a2a'],t:['#fff6b0','#ffe14a'],a:['#d6f3ff','#3fc8ff'],v:['#d2f2a8','#7ad04a'],m:['#eeeef4','#d02838'],h:['#ffffff','#fff2b0'],r:['#eef4fa','#cfe8ff']};
 const espCor=id=>{const f=ES[id]?ES[id].fl:'';for(const c of 'kdqtfavmhr')if(f.includes(c))return ESCOL[c];return['#e6edf4','#ffffff']};
 // espadas na cintura do pirata (só de perto)
-function espHip(ids,wx,wy,f){const z=cam.z;if(z<3||!ids||!ids.length)return;const [x,y]=w2s(wx,wy);const hy=y-z*.62,bx=x-f*z*.05;
- ids.slice(0,3).forEach((id,k)=>{if(!ES[id])return;const big=espSz(id)===2,s=espSprite(id),len=s.height*z/(big?48:54);
-  if(big)espDraw(cx,id,x-f*z*.25,y-z*.95,-f*.45,-1,len);else{const a=.55+k*.22;espDraw(cx,id,bx+f*z*.12,hy-k*z*.04,-f*Math.cos(a),Math.sin(a),len)}})}
+function espHip(ids,wx,wy,f){const z=cam.z;if(z<3||!ids||!ids.length)return;const [x,y]=w2s(wx,wy);const L=ids.filter(id=>ES[id]).slice(0,3);
+ const big=L.find(id=>espSz(id)===2),u=Math.max(.8,z/13);cx.save();cx.lineCap='butt';
+ const sheath=(hx,hy,dx,dy,len,id)=>{const e=ES[id],gc=EGR[e.g].c,[bl]=espCor(id);const ex=hx+dx*len,ey=hy+dy*len;
+  cx.strokeStyle='#2a1a10';cx.lineWidth=u*2.2;cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(ex,ey);cx.stroke();
+  cx.strokeStyle='#5a3a22';cx.lineWidth=u*1.1;cx.beginPath();cx.moveTo(hx+dx*u,hy+dy*u);cx.lineTo(ex-dx*u,ey-dy*u);cx.stroke();
+  cx.fillStyle=gc;cx.fillRect(Math.round(ex-u),Math.round(ey-u),Math.round(u*2),Math.round(u*2));
+  // guarda e cabo saindo da bainha
+  cx.fillStyle='#c9a54a';cx.fillRect(Math.round(hx-u*1.2),Math.round(hy-u*1.2),Math.round(u*2.4),Math.round(u*2.4));
+  cx.strokeStyle='#2b2230';cx.lineWidth=u*1.5;cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx-dx*len*.26,hy-dy*len*.26);cx.stroke();
+  cx.fillStyle=gc;cx.fillRect(Math.round(hx-dx*len*.26-u*.7),Math.round(hy-dy*len*.26-u*.7),Math.max(1,Math.round(u*1.4)),Math.max(1,Math.round(u*1.4)))};
+ if(big)sheath(x-f*u*2.5,y-z*1.18,f*.55,.84,z*1.25,big);
+ else L.forEach((id,k)=>{const a=1.0+k*.2;sheath(x+f*z*(.12-k*.1),y-z*(.6-k*.03),-f*Math.cos(a),Math.sin(a),z*.82,id)});
+ cx.restore()}
 // o golpe de espada na luta: uma, duas ou três lâminas; a grande racha o chão
 function espAttack(g,k,AX,AY,BX,BY,s,ph,t,sd){if(!k)return;const f=BX>=AX?1:-1,hx=AX+f*s*.35,hy=AY-s*.75,tx=BX,ty=BY-s*.75;
  const seg=(a,b)=>clamp((ph-a)/(b-a),0,1),n=k.big?1:k.n;
@@ -3374,7 +3396,7 @@ const W8=k=>P.wh&&P.wh.ok&&gnow()<P.wh.until&&P.wh.k===k;
 function pickW(o,rg){let s=0;for(const k in o)s+=Math.max(0,o[k]);let r=(rg||R)()*s;for(const k in o){r-=Math.max(0,o[k]);if(r<=0)return k}return Object.keys(o)[0]}
 // quanto acima do próprio nível o pirata topa se arriscar: valente arrisca, astuto pensa duas vezes
 const dangerTol=()=>2+(P.tr[0]-5)*.5-(P.tr[3]-5)*.25+(P.tr[5]-5)*.2-(W8('cuidado')?3:0);
-const dmgMod=()=>(P.it.patua?.8:1)*(perk('carp')?.75:1)*(1-hl(P,'sobrev')*.03);
+const dmgMod=()=>(W8('cuidado')?.7:1)*(P.it.patua?.8:1)*(perk('carp')?.75:1)*(1-hl(P,'sobrev')*.03);
 /* ---------------- O QUE ESTÁ FAZENDO AGORA ---------------- */
 // o pirata nunca fica parado: entre uma aventura e outra ele pesca, joga dados, conversa, conserta o barco, dorme…
 const ACTS={
@@ -3382,7 +3404,7 @@ const ACTS={
  taverna:{e:'mug',t:'na taverna'},briga:{e:'swords',t:'procurando briga'},treinar:{e:'glove',t:'treinando'},comprar:{e:'cart',t:'fazendo compras'},missao:{e:'crate',t:'fazendo um serviço'},
  pescar:{e:'fishing',t:'pescando no cais'},pescamar:{e:'fishing',t:'pescando de bote no mar'},obra:{e:'hammer',t:'ajudando na obra'},festa:{e:'note',t:'dançando na festa do porto'},dados:{e:'dice',t:'jogando dados'},nadar:{e:'swim',t:'nadando perto da praia'},consertar:{e:'hammer',t:'consertando o barco'},
  cozinhar:{e:'pot',t:'cozinhando'},passear:{e:'boot',t:'passeando'},conversar:{e:'chat',t:'conversando'},cantar:{e:'note',t:'cantando no cais'},afiar:{e:'sword',t:'afiando a lâmina'},mapa:{e:'scroll',t:'estudando cartas náuticas'},
- viajar:{e:'ship',t:'preparando o barco'}};
+ viajar:{e:'ship',t:'preparando o barco'},vender:{e:'coin',t:'vendendo no comércio'}};
 const CBD=24; // quanto tempo (minutos do jogo) uma luta fica na tela
 const cbOn=(d,t)=>d&&d.cb&&t>=d.cb.t&&t<d.cb.t+CBD?d.cb:null;
 function acNow(d,t){t=t==null?gnow():t;
@@ -3396,7 +3418,7 @@ function acNow(d,t){t=t==null?gnow():t;
  const A=ACTS[a.k];return{k:a.k,e:A.e,t:A.t+(a.o?(a.k==='conversar'||a.k==='taverna'||a.k==='dados'?' com ':' · ')+a.o:''),o:a.o}}
 const LZD={
  dormir:['Dormiu que nem pedra.','Sonhou que achava um baú do tamanho de um navio.','Roncou tão alto que o vizinho bateu na parede.'],
- pescar:['Pescou um peixe-espada e vendeu no mercado.','Passou a tarde no cais com a vara na mão. Só veio alga.','Fisgou uma bota velha. Dentro tinha uma moeda.'],
+ pescar:['Pescou uns peixinhos pro cesto, de passatempo.','Passou a tarde no cais com a vara na mão. Só veio alga.','Fisgou uma bota velha. Dentro tinha uma moeda.'],
  festa:['Dançou até o músico pedir arrego.','Puxou a roda de dança no cais.','A festa no porto foi até o sol nascer.'],
  dados:['Ganhou uns dobrões nos dados.','Perdeu nos dados e jurou que o dado era viciado.','Apostou no seis três vezes seguidas. Deu um.'],
  nadar:['Nadou até a boia e voltou.','Mergulhou atrás de concha e achou uma estrela-do-mar.','Boiou de barriga pra cima olhando as nuvens.'],
@@ -3410,30 +3432,45 @@ const LZD={
  descansar:['Deitou na rede e ficou olhando o mar.']};
 /* ---------- pesca: no cais, de bote perto da costa ou do convés, viajando ---------- */
 // [nome, valor em dobrões, chance (peso), xp, onde (null = qualquer mar; 'frio', 'fundo' = Novo Mundo, 'quente')]
-const PEIXES=[['sardinha',2,30,1,null],['tainha',3,24,1,null],['cavala',4,20,2,null],['pescada',5,18,2,null],['robalo',7,14,3,null],['linguado',9,10,3,null],['garoupa',13,8,4,null],
- ['arraia',17,6,4,null],['moreia',16,5,4,'quente'],['polvo',15,6,4,null],['lagosta',24,4,5,'quente'],['atum',30,4,6,null],['peixe-espada',28,3,6,null],['salmão do gelo',36,6,6,'frio'],
- ['bacalhau gigante',40,4,7,'frio'],['peixe-lua',48,1.4,8,null],['enguia-trovão',95,1.2,12,'fundo'],['peixe-lanterna',140,.8,14,'fundo'],['peixe-palhaço dourado',120,.5,12,'quente'],['peixe-rei de escamas de prata',650,.06,40,null]];
-const PXF=new Set(['sardinha','tainha','cavala','pescada','garoupa','arraia','moreia','lagosta','enguia-trovão']),pxArt=n=>PXF.has(n)?'uma':'um';
+// peixes: [nome, preço no comércio, chance, xp, onde (quente/frio/fundo ou o mar: eq ne sul se ab ba), raridade]
+const PXR={c:{n:'Comum',c:'#c9cfd8'},i:{n:'Incomum',c:'#5fd38a'},r:{n:'Raro',c:'#4aa3ff'},l:{n:'Lendário',c:'#ffc83d'},m:{n:'Mítico',c:'#ff6158'}};
+const PEIXES=[['sardinha',2,30,1,null,'c'],['tainha',3,24,1,null,'c'],['cavala',4,20,2,null,'c'],['pescada',5,18,2,null,'c'],['bagre',3,14,1,null,'c'],
+ ['robalo',7,13,3,null,'i'],['linguado',9,10,3,null,'i'],['garoupa',13,8,4,null,'i'],['arraia',17,6,4,null,'i'],['polvo',15,6,4,null,'i'],['moreia',16,5,4,'quente','i'],['truta-do-gelo',12,7,3,'frio','i'],
+ ['lagosta',24,4,5,'quente','r'],['atum',30,4,6,null,'r'],['peixe-espada',28,3,6,null,'r'],['salmão do gelo',36,4,6,'frio','r'],['bacalhau gigante',40,3,7,'frio','r'],['peixe-lua',48,1.4,8,null,'r'],
+ ['peixe-palhaço dourado',120,.5,12,'quente','r'],['enguia-trovão',95,1.2,12,'fundo','r'],['peixe-lanterna',140,.8,14,'fundo','r'],['lula-gigante',110,.7,12,'fundo','r'],
+ ['peixe-sol de fogo',400,.12,30,'eq','l'],['arraia-de-vento',360,.12,30,'ne','l'],['baleote de cristal',450,.1,32,'sul','l'],['tubarão-fantasma',380,.12,30,'se','l'],['carpa-dragão',420,.12,32,'ba','l'],['serpente-filhote do abismo',900,.07,45,'ab','l'],
+ ['peixe-rei de escamas de prata',1500,.03,60,null,'m']];
+const PXV=Object.fromEntries(PEIXES.map(x=>[x[0],x])),PXMAX=30;
+const pxN=a=>Object.values((a&&a.px)||{}).reduce((s,n)=>s+n,0);
+// o cesto cabe 30 peixes: cheio, solta os mais baratos de volta no mar
+function pxGuarda(n){P.px=P.px||{};P.px[n]=(P.px[n]||0)+1;let tot=pxN(P);const solt=[];
+ while(tot>PXMAX){const low=Object.keys(P.px).sort((a,b)=>(PXV[a]?PXV[a][1]:0)-(PXV[b]?PXV[b][1]:0))[0];P.px[low]--;if(!P.px[low])delete P.px[low];solt.push(low);tot--}return solt}
+const PXF=new Set(['sardinha','tainha','cavala','pescada','garoupa','arraia','moreia','lagosta','enguia-trovão','truta-do-gelo','lula-gigante','arraia-de-vento','carpa-dragão','serpente-filhote do abismo']),pxArt=n=>PXF.has(n)?'uma':'um';
 const pxZona=i=>!i?null:i.z==='ab'?'fundo':(i.z==='sul'||/gelo|frio|neve/.test(i.th))?'frio':(i.z==='eq'||/tropical|praia|coral|savana|deserto/.test(i.th))?'quente':null;
-function pescaReal(t,modo){const isl=modo==='mar'&&P.via?I[P.via.to]:I[P.isl];const zn=pxZona(isl);
+function pescaReal(t,modo){const isl=modo==='mar'&&P.via?I[P.via.to]:I[P.isl];const zn=pxZona(isl),zk=isl&&isl.z;
  const sk=hl(P,'sobrev')*.5+hl(P,'nav')*.5+(P.it.rede?2.5:0)+(P.of==='peix'?3:0)+(perk('peix')?1:0);
- const tent=1+(P.it.rede?1:0)+(chance(.3+Math.min(.4,sk*.04))?1:0);const L=PEIXES.filter(x=>!x[4]||x[4]===zn);const got=[];let ach='';
- for(let k=0;k<tent;k++){if(chance(clamp(.32-sk*.02,.1,.32)))continue;const w={};L.forEach((x,j)=>w[j]=x[2]*(x[1]>=40?1+sk*.06:1));got.push(L[+pickW(w)])}
+ const onde=modo==='mar'?'do convés, navegando':modo==='bote'?`de bote perto de ${isl.n}`:`no cais de ${isl.n}`;
+ treino('sobrev',1);if(modo==='mar')treino('nav',1);P.xp+=1;
+ // nem sempre tem peixe: mar parado, água turva, cardume que foi embora
+ if(chance(clamp(.3-sk*.015,.08,.3))){diary(pick([`O mar tá calmo demais ${onde}: nenhum peixe subiu.`,`Água turva ${onde}. Os peixes sumiram.`,`Uma tempestade lá longe espantou os cardumes. Nada ${onde}.`,`Passou horas pescando ${onde} e só fisgou alga.`,`O cardume passou longe hoje. Linha parada o dia todo ${onde}.`]));return 0}
+ const tent=1+(P.it.rede?1:0)+(chance(.3+Math.min(.4,sk*.04))?1:0);const L=PEIXES.filter(x=>!x[4]||x[4]===zn||x[4]===zk);const got=[];let ach='';
+ for(let k=0;k<tent;k++){if(chance(clamp(.32-sk*.02,.1,.32)))continue;const w={};L.forEach((x,j)=>w[j]=x[2]*('rlm'.includes(x[5])?1+sk*.06:1));got.push(L[+pickW(w)])}
  // o que vem preso no anzol além de peixe
  const r=R();
  if(r<.04&&!P.it.mapa){P.it.mapa=1;P.mapaF=chance(.3)?1:0;ach='Veio uma garrafa com um mapa dentro.'}
- else if(r<.07){const g=ri(30,160)+Math.round((isl?isl.dg:1)*ri(4,12));P.gold+=g;ach=`A rede trouxe um bauzinho velho com ${fmt(g)} dobrões.`}
+ else if(r<.055){const g=ri(20,90)+Math.round((isl?isl.dg:1)*ri(2,6));P.gold+=g;ach=`A rede trouxe um bauzinho velho e enferrujado. Dentro, ${fmt(g)} dobrões de algum naufrágio.`}
  else if(r<.085){guarda('joia');ach='No bucho de um peixe tinha um anel de ouro.'}
  else if(r<.095){vsAchar('veio enroscado na linha','c');ach=''}
  else if(r<.12&&(modo==='mar'||modo==='bote')&&isl&&isl.dg>=6){const dmg=Math.round(ri(8,20)*dmgMod());P.hp=Math.max(5,P.hp-dmg);ach=`Um bicho do fundo puxou a linha e quase levou ${nm(P)} junto (-${dmg} de saúde).`}
  else if(r<.16)ach=pick(['Fisgou uma bota velha. Dentro tinha uma moeda.','Veio uma alga do tamanho de um homem.','Um pelicano roubou o primeiro peixe.']);
- const val=got.reduce((a,x)=>a+x[1],0);P.gold+=val;P.xp+=got.reduce((a,x)=>a+x[3],0)+1;treino('sobrev',1);if(modo==='mar')treino('nav',1);
+ const val=got.reduce((a,x)=>a+x[1],0);P.xp+=got.reduce((a,x)=>a+x[3],0);
  P.pex=P.pex||{n:0,v:0,b:null,bv:0};P.pex.n+=got.length;P.pex.v+=val;const best=got.slice().sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>P.pex.bv){P.pex.bv=best[1];P.pex.b=best[0]}
  if(P.mis&&P.mis.tp==='pesca'&&got.length){P.mis.f=(P.mis.f||0)+got.length;if(P.mis.f>=P.mis.n)completeMis(`Trouxe ${P.mis.n} peixes.`)}
- const onde=modo==='mar'?'do convés, navegando':modo==='bote'?`de bote perto de ${isl.n}`:`no cais de ${isl.n}`;
+ const solt=[];for(const x of got)solt.push(...pxGuarda(x[0]));
  const cnt={};for(const x of got)cnt[x[0]]=(cnt[x[0]]||0)+1;const lista=Object.entries(cnt).map(([n,c])=>c>1?`${n} ×${c}`:`${pxArt(n)} ${n}`).join(', ');
- if(best&&best[1]>=95)pub(`${nm(P)} fisgou ${pxArt(best[0])} ${best[0]} ${onde}! O cais inteiro veio ver.`,best[1]>=600?2:1);
- diary(got.length?`Pescou ${lista} ${onde}. Vendeu tudo por ${fmt(val)} dobrões.${ach?' '+ach:''}`:`Passou horas pescando ${onde}, e nada de peixe.${ach?' '+ach:''}`);
+ if(best&&'lm'.includes(best[5]))pub(`${nm(P)} fisgou ${pxArt(best[0])} ${best[0]} ${onde}! Peixe ${PXR[best[5]].n.toLowerCase()}: o cais inteiro veio ver.`,best[5]==='m'?3:2);
+ else if(best&&best[1]>=95)pub(`${nm(P)} fisgou ${pxArt(best[0])} ${best[0]} ${onde}. Peixe raro.`,1);
+ diary(got.length?`Pescou ${lista} ${onde}. Foi pro cesto (${pxN(P)}/${PXMAX}); pra virar dinheiro, só vendendo no comércio.${solt.length?` O cesto encheu: devolveu ${solt.length} peixe${solt.length>1?'s':''} pequeno${solt.length>1?'s':''} pro mar.`:''}${ach?' '+ach:''}`:`Os peixes beliscaram a isca e fugiram ${onde}.${ach?' '+ach:''}`);
  return got.length}
 function lazer(t,night){
  const isl=I[P.isl],tr=P.tr,fo=P.wh&&P.wh.ok&&t<P.wh.until?P.wh.k:null,ps=here();
@@ -3456,7 +3493,7 @@ function lazer(t,night){
   else o=pick(['o taverneiro','um pescador','uma velha marinheira','o dono do armazém','uma criança do porto','o faroleiro','um mercador'])}
  if(k==='dormir'||k==='descansar')P.hp=Math.min(100,P.hp+(k==='dormir'?6:4));
  if(k==='cozinhar')P.hp=Math.min(100,P.hp+3+(P.of==='coz'?3:0));
- if(k==='pescar'&&chance(.45))P.gold+=ri(1,6);
+ if(k==='pescar'&&chance(.45)){const c=PEIXES.filter(x=>x[5]==='c');pxGuarda(pick(c)[0])}
  if(k==='dados'){const v=Math.min(P.gold,ri(1,8));if(chance(.47+tr[3]*.01))P.gold+=v;else P.gold-=v}
  if(k==='nadar')treino('sobrev',1);
  if(k==='afiar')treino(estilo(P),1);
@@ -3496,6 +3533,8 @@ function hour(t){
  if(P.cor>0&&P.fac!=='cor'){P.cor=0;P.corX=t;pub(`${nm(P)} mudou de lado e devolveu a carta de corso ao Governo Central.`,2)}
  if(h===6)dawn(t);
  exPlayer(t);
+ P.prefA=prefOf(P);
+ if(W8('descansar')&&P.st!=='mar')P.hp=Math.min(100,P.hp+6);if(W8('diversao')){P.hp=Math.min(100,P.hp+2);if(chance(.15))P.fame+=1}
  if(!P.fk&&(P.bounty>0||P.fame>=20)){P.fk=1;diary(`Agora o mar conhece o nome de ${P.n}. ${P.ep?'E o apelido “'+P.ep+'” pegou.':'Já dá pra ganhar um apelido.'}`);if(!P.ep)P.epAsk=1;dirty=true}
  if(live)applyIncoming();
  if(P.st!=='preso'&&(P.perp||P.resg)){P.perp=0;P.resg=null}
@@ -3509,7 +3548,7 @@ function hour(t){
    diary(`${qb.n} invadiu o presídio. ${nm(P)} tentou correr, mas um guarda segurou pelo colarinho.`)}
   else if(chance((.002*(P.lvl/5+P.tr[3]/3)+LGv(P,'jail',0)+(P.exec?.003:0))*(P.perp?.25:1)*(I[P.isl].sec===3?.6:2.2))){P.st='terra';P.crimes+=2;P.fame+=5;const sx=I[P.isl].sec===3;feito((sx?5e6:1.5e6)+P.lvl*P.lvl*3e4,P.exec?'fugir da Fossa Negra antes da execução':'fugir '+prDo(I[P.isl]));P.last=t;pub(`FUGA! ${nm(P)} escapou ${prDo(I[P.isl])}${sx?', a prisão de segurança máxima':''}${P.exec?' dias antes da própria execução':''}.`,2);P.exec=0}return}
  if(live)decideInbox(t);
- maoLeve(t);if(P.st==='preso')return;vender(t);bandoConvite(t);
+ maoLeve(t);if(P.st==='preso')return;{const hh=Math.floor(t/60)%24;if(hh>=7&&hh<=20&&!cbOn(P,t)&&!(P.ac&&t<P.ac.t+P.ac.d))vender(t)}bandoConvite(t);
  if(P.st==='mar'){seaHour(t);return}
  if(P.hp<30&&LGv(P,'regen',0)&&P.rgD!==dayOf(t)){P.rgD=dayOf(t);P.hp=Math.min(100,P.hp+60);diary(ZO[zoOf(P)].f==='bird'?`As chamas azuis da fênix fecharam todas as feridas de ${nm(P)}.`:ZO[zoOf(P)].f==='oro'?`${nm(P)} perdeu uma cabeça… e outra nasceu no lugar.`:`${nm(P)} caiu, riu e levantou de novo como se nada fosse.`)}
  P.hp=Math.min(100,P.hp+(P.of==='rez'?4:2)+(P.of!=='rez'&&perk('rez')?1:0)+(perk('coz')?1:0)+LGv(P,'heal',0));
@@ -3562,25 +3601,81 @@ function act(t,night){
  maybeFound(t);
 }
 function pescaAto(t){const isl=I[P.isl];const cais=isl.pier.length&&chance(.35);P.ac={k:cais?'pescar':'pescamar',t,d:ri(70,130)};pescaReal(t,cais?'cais':'bote')}
-function descansar(){P.hp=Math.min(100,P.hp+25);if(chance(.3))diary(pick(['Armou a rede no convés e dormiu feito pedra.','Passou a tarde na sombra de uma palmeira.','Enfaixou as feridas e ficou quieto.']))}
+function descansar(){if(P.hp<70&&pxN(P)){const n=Object.keys(P.px).sort((a,b)=>(PXV[a]?PXV[a][1]:0)-(PXV[b]?PXV[b][1]:0))[0];P.px[n]--;if(!P.px[n])delete P.px[n];P.hp=Math.min(100,P.hp+12);diary(`Assou ${pxArt(n)} ${n} do cesto na fogueira e comeu. Recuperou as forças.`)}P.hp=Math.min(100,P.hp+25);if(chance(.3))diary(pick(['Armou a rede no convés e dormiu feito pedra.','Passou a tarde na sombra de uma palmeira.','Enfaixou as feridas e ficou quieto.']))}
 function treinar(){P.xp+=8+P.tr[1];P.hp=Math.max(10,P.hp-5);const e=estilo(P);treino(e,3);
  if(chance(.4))diary(pick({luta:['Treinou luta na areia até o sol baixar.','Socou um saco de areia até os nós dos dedos sangrarem.'],lamina:['Passou a manhã afiando o sabre e treinando golpes.','Duelou com a própria sombra até cansar.'],mira:['Treinou pontaria em garrafas vazias.','Acertou dez cocos seguidos de longe.']}[e]))}
 function hazard(isl,over){
  const L=PERIGOS[isl.th]||['Uma fera da mata atacou sem aviso','Um deslizamento de pedras fechou a trilha'];const dmg=Math.round(ri(12,28)*(1+over/6)*dmgMod());treino('sobrev',2);
  if(P.hp-dmg<=0){P.hp=1;const lost=Math.round(P.gold*.2);P.gold-=lost;pub(`${pick(L)} em ${isl.n}. ${nm(P)} foi ${G(P,'massacrado','massacrada')}${lost?' e acordou sem '+fmt(lost)+' dobrões':''}.`,1);return}
  P.hp-=dmg;diary(`${pick(L)} em ${isl.n}. ${nm(P)} saiu ${G(P,'ferido','ferida')} (-${dmg} de saúde).`)}
+/* ---------------- HISTÓRIA DO MUNDO: Pedras-Memória e o Século Calado ---------------- */
+// Doze pedras negras, impossíveis de quebrar, guardam o que o papel não guardou. Oito contam a história; quatro (Pedras-Rumo) apontam o caminho até o Último Horizonte.
+const PEDRAS=[
+ {k:'m1',tp:'mem',lv:1,n:'Pedra do Primeiro Sol',txt:'“Nós, de Aurora, gravamos na pedra porque o papel queima e a boca mente. Quem ler isto: o mundo já foi um só reino, sem muralha nem trono acima dos outros.”'},
+ {k:'m2',tp:'mem',lv:2,n:'Pedra dos Construtores',txt:'“Erguemos faróis que falavam entre si de ilha em ilha, navios que dormiam no fundo e acordavam na superfície, e esta pedra, que nenhum fogo derrete.”'},
+ {k:'m3',tp:'mem',lv:3,n:'Pedra da Aliança Partida',txt:'“Vinte e um reis invejavam a nossa luz. Juntaram exércitos, juraram fidelidade uns aos outros e chamaram a guerra de salvação.”'},
+ {k:'m4',tp:'mem',lv:3,n:'Pedra do Século Calado',txt:'“Foram cem anos de guerra. Quem vencer vai apagar estes cem anos dos livros. Por isso escrevemos aqui, onde a borracha não alcança.”'},
+ {k:'m5',tp:'mem',lv:4,n:'Pedra das Três Fúrias',txt:'“Deixamos escondidas três coisas que nunca deviam acordar juntas: a Âncora do Mundo, que segura as marés; o Farol Negro, que queima frotas inteiras; a Coroa das Marés, que chama o fundo do mar.”'},
+ {k:'m6',tp:'mem',lv:4,n:'Pedra da Muralha',txt:'“Os vencedores levantaram a Muralha Carmesim de polo a polo para dividir o mar, e lá no alto fizeram a cidade de onde nunca mais desceram.”'},
+ {k:'m7',tp:'mem',lv:5,n:'Pedra dos Nomes Riscados',txt:'“Nossos nomes vão ser riscados das cartas, das canções e das lápides. Mas o mar lembra. E quem lembra não é escravo de ninguém.”'},
+ {k:'m8',tp:'mem',lv:6,n:'Pedra da Promessa',txt:'“A última rainha de Aurora prometeu: um dia alguém junta as pedras, chega ao fim do horizonte e conta ao mundo a verdade inteira. Nesse dia, a muralha cai.”'},
+ {k:'r1',tp:'rumo',lv:2,n:'Pedra-Rumo das Estrelas',txt:'Uma linha de estrelas e um número: a primeira coordenada do caminho.'},
+ {k:'r2',tp:'rumo',lv:3,n:'Pedra-Rumo das Correntes',txt:'Um desenho de corrente marinha que só existe depois do Monte das Correntes.'},
+ {k:'r3',tp:'rumo',lv:4,n:'Pedra-Rumo dos Ventos',txt:'Uma rosa dos ventos quebrada, com uma ponta a mais apontando pra baixo do mar.'},
+ {k:'r4',tp:'rumo',lv:5,n:'Pedra-Rumo do Fundo',txt:'A última coordenada. Junto com as outras três, aponta pro Último Horizonte.'},
+];
+const PDK=Object.fromEntries(PEDRAS.map(x=>[x.k,x]));
+// onde fica cada pedra muda de mar pra mar (mas é igual pra todo mundo do mesmo mar)
+let PDC=null;
+function pedrasMapa(){if(PDC&&PDC.mar===MAR)return PDC.m;const r=mkS('pedras'+MAR),m=new Map(),used=new Set();
+ const ok=i=>!i.prisao&&!i.lenda&&!used.has(i.id);
+ const pickI=f=>{const L=I.filter(i=>ok(i)&&f(i));if(!L.length)return null;const i=L[Math.floor(r()*L.length)];used.add(i.id);return i};
+ for(const x of PEDRAS){const z=x.tp==='rumo'?{r1:['eq','ne'],r2:['ba'],r3:['se','sul'],r4:['ab']}[x.k]:null;
+  const i=pickI(i=>z?z.includes(i.z):i.dg>=x.lv*3-2&&i.dg<=x.lv*5+2)||pickI(i=>i.dg>=x.lv*2)||pickI(()=>true);if(i)m.set(i.id,x.k)}
+ PDC={mar:MAR,m};return m}
+const pedraAqui=id=>pedrasMapa().get(id)||null;
+const pmN=(a,tp)=>Object.entries((a&&a.pm)||{}).filter(([k,v])=>v===2&&PDK[k]&&(!tp||PDK[k].tp===tp)).length;
+// estudar a língua antiga: ruínas, velhos, professores e as próprias pedras
+function lgSobe(n,onde){P.lg=Math.min(10,(P.lg||0)+n);pmLer(onde)}
+function pmLer(onde){if(!P.pm)return;for(const k in P.pm){const x=PDK[k];if(P.pm[k]===1&&x&&(P.lg||0)>=x.lv){P.pm[k]=2;pmLida(x,onde)}}}
+function pmLida(x,onde){P.xp+=20+x.lv*10;P.fame+=x.lv;diary(`Leu a ${x.n}${onde?' '+onde:''}: ${x.txt}`);
+ const n=pmN(P);if(CRON.some(c=>c.req===n||c.rumo&&pmN(P,'rumo')===4&&x.tp==='rumo'))diary('Um capítulo novo da História do Mundo se abriu (Como funciona > História do Mundo).');
+ if(pmN(P,'rumo')===4&&x.tp==='rumo')pub(`${nm(P)} leu as quatro Pedras-Rumo. Sabe o caminho do Último Horizonte.`,3);
+ else if(n===PEDRAS.length)pub(`${nm(P)} leu todas as Pedras-Memória. O mundo inteiro devia saber o que ${G(P,'ele','ela')} sabe agora.`,3);
+ // ler as pedras é crime para o Governo Central
+ if(chance(.35)){feito(3e6*x.lv*(1+P.lvl/20),'ler as pedras proibidas');if(OUT(P.fac)||P.crimes>3)diary('Alguém viu e contou pra Marinha. Ler as pedras é crime.')}}
+function pedraAchou(t,isl){const k=pedraAqui(isl.id);if(!k)return false;P.pm=P.pm||{};if(P.pm[k])return false;const x=PDK[k];
+ P.pm[k]=1;P.xp+=15;treino('escav',1);diary(`No meio do mato de ${isl.n} tinha um cubo de pedra negra, liso como vidro e coberto de letras antigas: a ${x.n}. Copiou tudo num decalque.`);
+ if(chance(.5))lgSobe(1,'');if((P.lg||0)>=x.lv)pmLer('ali mesmo');else diary(`A língua é antiga demais pra ${nm(P)} (precisa estudar mais pra ler).`);return true}
+// capítulos: os três primeiros todo mundo conhece; os outros só abrem lendo as pedras
+const CRON=[
+ {n:'O mundo como ele é',req:0,txt:`<p>O mundo é um planeta de água com quatro mares: <b>Norte, Leste, Oeste e Sul</b>. No meio, de polo a polo, corre a <b>Muralha Carmesim</b>, um paredão de rocha vermelha que nenhum navio atravessa. Cortando o mundo na outra direção vai a <b>Rota Dourada</b>, uma faixa de ilhas onde as bússolas enlouquecem, protegida dos dois lados pelo <b>Cinturão Calmo</b>, mar sem vento onde moram as feras maiores.</p><p>Quem quer entrar na Rota Dourada sobe pelo <b>Monte das Correntes</b>, onde a água dos quatro mares corre morro acima. Depois da Rota fica o <b>Novo Mundo</b>, o mar mais perigoso, e em algum lugar dele, o <b>Último Horizonte</b>, a ilha que quase ninguém viu.</p><p>Tem ilha de mata, mangue, deserto, gelo, vulcão, coral, sertão, cidade de lanternas e cemitério de navios. Cada uma com seu povo, suas brigas e seu governo.</p>`},
+ {n:'A versão do Governo',req:0,txt:`<p>Os livros oficiais contam assim: há uns oitocentos anos, <b>vinte e um reis</b> salvaram o mundo de um tirano sem nome e fundaram o <b>Governo Central</b>. Dezenove deles juraram lealdade e voltaram pros seus reinos. Os outros dois e seus filhos subiram a Muralha Carmesim e lá fundaram a <b>Cidade Suspensa</b>, onde vivem até hoje os <b>Altíssimos</b>, os descendentes dos fundadores, que ninguém pode tocar, julgar ou olhar nos olhos.</p><p>Quem manda de verdade é o <b>Conselho dos Sete Tronos</b>, sete velhos que ninguém sabe o nome. Abaixo deles: a <b>Marinha</b>, que caça piratas; os <b>Corsários do Mar</b>, piratas com licença; e o <b>Concílio das Coroas</b>, que reúne os reis aliados a cada quatro anos.</p><p>E os livros dizem uma coisa a mais: é proibido estudar as pedras antigas. Quem lê, é inimigo do mundo.</p>`},
+ {n:'A Era dos Piratas',req:0,txt:`<p><b>Teodora Sal</b> foi a única capitã a chegar no Último Horizonte e voltar. Ninguém sabe o que ela viu. Quando a Marinha finalmente cercou o navio dela, Teodora rasgou o próprio diário de bordo em mil páginas e jogou ao vento sobre o mar.</p><p>Ela sumiu naquela noite. As páginas, não: até hoje aparecem em garrafas, em barrigas de peixe, em baús enterrados. Cada uma fala de um tesouro, de uma rota ou de uma pedra. Quando o primeiro jornal publicou uma página, metade do mundo pegou um barco. Assim começou a <b>Era dos Piratas</b>.</p>`},
+ {n:'O Reino de Aurora',req:1,txt:`<p>Antes do Governo existiu <b>Aurora</b>, um reino que não tinha capital porque estava em todas as ilhas. Os <b>auroranos</b> eram construtores: faróis que conversavam entre si, navios que mergulhavam, cidades no alto das árvores e debaixo do mar.</p><p>Foram eles que fizeram as <b>Pedras-Memória</b>, cubos de pedra negra que não quebram, não derretem e não afundam. Eles sabiam que um dia alguém ia querer apagar a história.</p>`},
+ {n:'O Século Calado',req:3,txt:`<p>Os vinte e um reis não salvaram o mundo de um tirano. Eles fizeram <b>cem anos de guerra contra Aurora</b> e ganharam. Depois, queimaram cada livro, cada mapa e cada canção daquele tempo. Esses cem anos sumiram dos registros: é o <b>Século Calado</b>.</p><p>Quem conta a história é quem ganha a guerra. Mas as pedras ficaram, espalhadas por todos os mares, esperando quem soubesse ler.</p>`},
+ {n:'As Três Fúrias',req:5,txt:`<p>Aurora perdeu, mas escondeu as três maiores coisas que tinha feito: a <b>Âncora do Mundo</b>, que segura ou solta as marés de um mar inteiro; o <b>Farol Negro</b>, cuja luz incendeia frotas no horizonte; e a <b>Coroa das Marés</b>, que acorda o que dorme no fundo.</p><p>O Governo procura as três há oitocentos anos. Os revolucionários também. E dizem que alguns piratas do Novo Mundo já sabem onde fica pelo menos uma.</p>`},
+ {n:'A Queima de Lúmen',req:6,txt:`<p>Há vinte e poucos anos, numa ilha de sábios chamada <b>Lúmen</b>, um grupo de professores aprendeu a ler as pedras. O Governo descobriu e mandou a frota. A ilha queimou por três dias. A biblioteca, a maior do mundo, virou cinza.</p><p>Contam que uma aluna fugiu num bote com uma pilha de livros molhados, e que até hoje é a pessoa mais procurada do mundo sem nunca ter dado um soco em ninguém. A lição do Governo foi clara: <b>saber também é crime</b>.</p>`},
+ {n:'O caminho do Último Horizonte',rumo:1,txt:`<p>As quatro <b>Pedras-Rumo</b> não contam história: cada uma tem uma coordenada. Juntas, apontam o único caminho seguro até o <b>Último Horizonte</b>, no fundo do Novo Mundo.</p><p>Foi assim que Teodora Sal chegou lá. Quem leu as quatro e explora o Último Horizonte tem chance real de achar o que ela deixou.</p>`},
+ {n:'A Promessa',req:8,txt:`<p>A última rainha de Aurora não fugiu. Ficou, gravou a última pedra com as próprias mãos e prometeu: <b>alguém vai juntar todas as pedras, chegar ao fim do horizonte e contar a verdade ao mundo inteiro. Nesse dia, a Muralha cai.</b></p><p>Os Altíssimos têm medo dessa promessa há oitocentos anos. Por isso a Marinha caça quem lê. Por isso os mapas mentem. E por isso, talvez, cada pirata que zarpa está mais perto do que imagina.</p>`},
+];
+function cronHTML(a){const n=pmN(a),r=pmN(a,'rumo');const tem=c=>c.rumo?r>=4:n>=c.req;
+ return`<p class="mut" style="font-size:13px">Pedras lidas: <b style="color:var(--ink)">${n} de ${PEDRAS.length}</b> (${r} de 4 Pedras-Rumo). Língua antiga: ${(a.lg||0)}/10. As pedras ficam espalhadas pelas ilhas: explorar acha, e estudar (ruínas, conversar com velhos e professores) ensina a ler.</p>`+
+  CRON.map(c=>tem(c)?`<details><summary>${esc(c.n)}</summary>${c.txt}</details>`:`<details><summary style="opacity:.55">${ic('lock')} ${esc(c.n)}</summary><p class="mut">${c.rumo?'Leia as quatro Pedras-Rumo.':`Leia ${c.req} ${c.req===1?'pedra':'pedras'} pra abrir.`}</p></details>`).join('')+
+  (a.pm&&Object.keys(a.pm).length?`<h3 class="sec">Decalques de ${esc(a.n)}</h3>`+PEDRAS.filter(x=>a.pm[x.k]).map(x=>`<p style="font-size:13.5px"><b>${esc(x.n)}</b>${a.pm[x.k]===2?' — '+esc(x.txt):' <span class="mut">(ainda não sabe ler)</span>'}</p>`).join(''):'')}
 function explorar(t){
- const isl=I[P.isl],zm=1+isl.dg/5,over=isl.dg-P.lvl;P.xp+=Math.round(6*clamp(1+over/8,.5,2.5));
+ const isl=I[P.isl],zm=1+isl.dg/5,over=isl.dg-P.lvl;P.xp+=Math.round(6*clamp(1+over/8,.5,2.5)*(W8('explorar')?1.5:1));
  if(P.mis&&P.mis.tp==='busca'&&P.mis.to===P.isl&&chance(.35)){completeMis(`Achou ${P.mis.txt.replace(/^Achar /,'').replace(/ em .*$/,'')}.`);return}
  if(over>2&&chance(.1+Math.min(.2,over*.015))){hazard(isl,over);return}
- if(isl.lenda&&chance(.002)){P.gold+=20000;P.fame+=50;P.last=t;pub(`LENDA! ${nm(P)} achou o tesouro escondido no Último Horizonte.`,3);return}
+ if(pedraAqui(isl.id)&&chance(W8('explorar')?.35:.15)&&pedraAchou(t,isl))return;
+ if(isl.lenda&&chance(pmN(P,'rumo')>=4?.06:.002)){P.gold+=20000;P.fame+=50;P.last=t;pub(`LENDA! ${nm(P)} achou o tesouro escondido no Último Horizonte.`,3);return}
  if(chance(DROP.explorar)){findFruit(t,'explorando '+isl.n);return}
  if(chance(.025)){vsAchar(`achou largado em ${isl.n}`,chance(.25)?'b':'c');return}
  const r=R();
  if(r<.12){const g=Math.round(ri(2,20)*zm);P.gold+=g;diary(`Achou ${g} dobrões jogados no mato de ${isl.n}.`)}
  else if(r<.17){const k=pick(['ferrugem','bugiganga']);guarda(k);diary(`Achou ${k==='ferrugem'?'uma espada enferrujada':'uma bugiganga velha'} largada em ${isl.n}.`)}
- else if(r<.38&&!P.it.mapa){P.it.mapa=1;P.mapaF=chance(.3)?1:0;diary(`Achou um mapa do tesouro dentro de uma garrafa em ${isl.n}.`)}
- else if(r<.42){P.xp+=15;treino('escav',1);diary(pick([`Achou ruínas antigas em ${isl.n} e passou o dia decifrando os desenhos.`,`Encontrou uma caverna em ${isl.n} cheia de pinturas antigas.`]))}
+ else if(r<.22){P.xp+=15;treino('escav',1);diary(pick([`Achou ruínas antigas em ${isl.n} e passou o dia decifrando os desenhos.`,`Encontrou uma caverna em ${isl.n} cheia de pinturas antigas.`,`Achou um pedaço de muro com letras que ninguém mais escreve, perto de ${isl.n}.`]));if(chance(.35))lgSobe(1,'depois de estudar as ruínas')}
+ else if(r<(W8('tesouro')||W8('explorar')?.5:.38)&&!P.it.mapa){P.it.mapa=1;P.mapaF=chance(.3)?1:0;diary(`Achou um mapa do tesouro dentro de uma garrafa em ${isl.n}.`)}
  else if(chance(.4))diary(pick([`Andou por ${isl.n} o dia todo e só achou mosquito.`,`Subiu num morro de ${isl.n} pra ver o mar lá de cima.`,`Seguiu uma trilha de ${isl.n} até ruínas antigas.`,`Comprou peixe assado de uma senhora no cais de ${isl.n}.`]));
 }
 function tesouro(t){
@@ -3590,6 +3685,7 @@ function tesouro(t){
   if(chance(.08)&&espAchar(`num baú enterrado em ${isl.n}`,2))return;
   if(chance(.06)&&fogAchar(`num baú enterrado em ${isl.n}`,2))return;
   const g=Math.round(ri(150,900)*(1+isl.dg/4)*(1+hl(P,'escav')*.04));P.gold+=g;P.fame+=2;P.xp+=20;P.last=t;pub(`${nm(P)} desenterrou um baú com ${fmt(g)} dobrões em ${isl.n}.`,g>1500?2:1);return}
+ if(W8('tesouro')&&chance(.35)){P.it.mapa=1;P.mapaF=chance(.2)?1:0;P.xp+=6;diary(`Seguindo pistas pela ilha ${isl.n} (uma marca na pedra, um velho que falou demais), achou um mapa do tesouro.`);return}
  if(chance(.15)){const g=ri(10,60);P.gold+=g;diary(`Mergulhou num naufrágio perto de ${isl.n} e voltou com ${g} dobrões.`)}
  else if(chance(.5))diary('Procurou tesouro, mas sem mapa é procurar agulha no palheiro.');
 }
@@ -3597,12 +3693,25 @@ function tesouro(t){
 // guarda no baú (no máximo 9 de cada)
 function guarda(k){P.it[k]=Math.min(9,(P.it[k]||0)+1)}
 // vender o que achou: quando para numa ilha com mercado, vende as tralhas. Ferreiro paga mais pelo ferro, vidente pelos ídolos.
-function vender(t){const isl=I[P.isl];if(P.st!=='terra'||!isl||isl.prisao)return;const ks=Object.keys(ITENS).filter(k=>ITENS[k].venda&&(P.it[k]||0)>0);if(!ks.length||!chance(.25))return;
- const ms=moradores(isl);const tem=k=>ms.some(m=>m.k===k);if(!(isl.npc&&isl.npc.k==='loja')&&!tem('merc')&&!tem('ferr'))return;
- let g=0,n=0;for(const k of ks){const q=P.it[k];const it=ITENS[k];const mul=(it.lixo&&tem('ferr')?1.4:1)*(k==='idolo'&&tem('vid')?1.5:1)*(.7+R()*.4)*(1+(P.tr[6]-5)*.03);g+=Math.max(1,Math.round(it.p*mul))*q;n+=q;P.it[k]=0}
- P.gold+=g;diary(`Vendeu ${n>1?n+' coisas achadas':'uma coisa achada'} no mercado de ${isl.n} por ${fmt(g)} dobrões.`)}
+// comércio: onde tem loja, mercador, ferreiro ou pescador. Lá o pirata vende o que pescou e o que achou; o preço muda a cada dia.
+function temComercio(isl){if(!isl||isl.prisao)return false;const ms=moradores(isl);return !!(isl.npc&&isl.npc.k==='loja')||ms.some(m=>m.k==='merc'||m.k==='ferr'||m.k==='pesc')}
+function pxDia(isl){return isl?.85+mkS('pxd'+MAR+':'+isl.id+':'+dayOf(gnow()))()*.3:1}
+function vendaItens(isl){const ms=isl?moradores(isl):[],tem=k=>ms.some(m=>m.k===k),lb=1+(P.tr[6]-5)*.03+hl(P,'labia')*.01,dia=pxDia(isl),out=[];
+ for(const [n,q] of Object.entries(P.px||{}))if(q>0&&PXV[n])out.push({t:'px',k:n,n:n,q,r:PXV[n][5],p:Math.max(1,Math.round(PXV[n][1]*dia*lb*(tem('pesc')?1.15:1)))});
+ for(const k of Object.keys(ITENS))if(ITENS[k].venda&&(P.it[k]||0)>0){const it=ITENS[k];out.push({t:'it',k,n:it.n,q:P.it[k],r:it.p>=300?'r':it.p>=100?'i':'c',p:Math.max(1,Math.round(it.p*lb*(it.lixo&&tem('ferr')?1.4:1)*(k==='idolo'&&tem('vid')?1.5:1)))})}
+ return out.sort((a,b)=>b.p-a.p)}
+function vendaTira(x,q){if(x.t==='px'){P.px[x.k]-=q;if(P.px[x.k]<=0)delete P.px[x.k]}else P.it[x.k]=Math.max(0,(P.it[x.k]||0)-q)}
+const vendaLista=L=>L.map(x=>x.q>1?`${x.n.toLowerCase()} ×${x.q}`:`${x.t==='px'?pxArt(x.n)+' ':''}${x.n.toLowerCase()}`).join(', ');
+// o pirata decide ir vender (força = sussurro ou cesto cheio). Fica um tempo no balcão.
+function vender(t,forca){const isl=I[P.isl];if(P.st!=='terra'||!temComercio(isl))return false;const L=vendaItens(isl);if(!L.length)return false;
+ if(!forca&&!chance(pxN(P)>=PXMAX*.8?.8:.3))return false;
+ const g=L.reduce((a,x)=>a+x.p*x.q,0);for(const x of L)vendaTira(x,x.q);P.gold+=g;P.ac={k:'vender',t,d:40};
+ const onde=isl.npc&&isl.npc.k==='loja'?isl.npc.n:'o comércio de '+isl.n;
+ diary(`Levou tudo até ${onde} e vendeu: ${vendaLista(L)}. Ganhou ${fmt(g)} dobrões.`);if(L.some(x=>x.t==='px'&&'lm'.includes(x.r)))pub(`${nm(P)} vendeu um peixe ${L.some(x=>x.r==='m')?'mítico':'lendário'} em ${isl.n} por uma fortuna.`,1);return true}
+// troca: sem dinheiro, paga com o que tem no cesto e no baú (cada coisa vale a sua raridade). Troco volta em dobrões.
+function trocaPlano(isl,falta){const L=vendaItens(isl);const use=[];let v=0;for(const x of L){if(v>=falta)break;const q=Math.min(x.q,Math.ceil((falta-v)/x.p));if(q<=0)continue;use.push(Object.assign({},x,{q}));v+=q*x.p}return v>=falta?{use,v}:null}
 function cavar(t){
- const isl=I[P.isl];const e=hl(P,'escav')+(perk('pesq')?2:0)+LGv(P,'dig',0);treino('escav',ri(1,3));P.xp+=3;
+ const isl=I[P.isl];const e=hl(P,'escav')+(perk('pesq')?2:0)+LGv(P,'dig',0)+(W8('cavar')||W8('tesouro')?3:0);treino('escav',ri(1,3));P.xp+=3;
  const d=dayOf(t);if(!P.xd||P.xd.d!==d)P.xd={d,l:[]};
  if(xMarks().has(isl.id)&&!P.xd.l.includes(isl.id)&&chance(.3+e*.05)){P.xd.l.push(isl.id);
   if(chance(DROP.tesouro)){findFruit(t,'num baú marcado com X em '+isl.n);return}
@@ -3647,6 +3756,25 @@ function frDisc(){if(!P||!P.fruta||!FR[P.fruta.id])return;P.frK=P.frK||[];if(P.f
  const fr=FR[P.fruta.id];pub(`${nm(P)} descobriu no meio de uma briga o que a fruta ${fr.n} faz: ${fr.d}`,2)}
 const frKnown=id=>!!(P&&(P.frK||[]).includes(id));
 function here(){if(!live)return[];return alive().filter(d=>d.uid!==P.uid&&d.st==='terra'&&d.isl===P.isl&&!(d.via&&gnow()<d.via.t1))}
+// sussurro "Fazer amigos": puxa conversa com alguém da ilha. Amizade de verdade rende dica, presente e aviso.
+function fazerAmigo(t){const isl=I[P.isl];const ps=here().filter(o=>!P.fr.includes(o.uid));
+ if(ps.length&&chance(.6)){taverna(t);return}
+ const ms=moradores(isl);if(!ms.length){diary(`Tentou fazer amizade em ${isl.n}, mas não tinha vivalma por perto.`);return}
+ const m=pick(ms),r=relGet('m'+m.id,m.n,{k:'m',isl:isl.id,role:m.role});const ga=ri(12,22)+hl(P,'labia')+Math.max(0,P.tr[6]-5)*2;r.a=clamp(r.a+ga,-100,100);r.c++;r.lt=t;treino('labia',2);P.xp+=4;
+ let ex='';if(r.a>=40&&chance(.45)){const xm=[...xMarks().keys()].filter(id=>id!==P.isl&&!I[id].prisao);
+  if(xm.length&&chance(.5)){const j=pick(xm);P.dica={k:'x',isl:j,until:t+12*60,why:`${m.n} contou que tem um X marcado em ${I[j].n}.`};ex=` De amigo pra amigo, contou que tem um X de tesouro em ${I[j].n}.`}
+  else if(chance(.5)){P.it.remedio=Math.min(3,(P.it.remedio||0)+1);ex=` Deu um remédio de presente, “pra quando precisar”.`}
+  else{const c=PEIXES.filter(x=>x[5]==='i');const x=pick(c);pxGuarda(x[0]);ex=` Deu ${pxArt(x[0])} ${x[0]} pro cesto.`}}
+ if(['velh','hist','prof','sab','carto'].includes(m.k)&&r.a>=30&&chance(.4)&&(P.lg||0)<10){ex+=` Ensinou umas letras da língua antiga, das pedras.`;P.lg=Math.min(10,(P.lg||0)+1)}
+ diary(`Puxou conversa com ${m.n}, ${m.role} de ${isl.n}. ${r.a>=60?'Já são unha e carne.':r.a>=30?'Estão virando amigos.':'Começo de amizade.'}${ex}`);pmLer('com a ajuda de '+m.n)}
+// sussurro "Conversar com o pessoal": fofoca do cais que serve pra alguma coisa
+function fofoca(t){const isl=I[P.isl];const ps=here();if(ps.length&&chance(.5)){cvTry(t,pick(ps));return}
+ const q=R(),xm=[...xMarks().keys()].filter(id=>!I[id].prisao);
+ if(q<.35&&xm.length){const j=pick(xm);if(j===P.isl){P.dica={k:'x',isl:j,until:t+12*60,why:''};diary(`O pessoal do cais garante: o X de hoje é aqui mesmo, em ${isl.n}.`)}else{P.dica={k:'x',isl:j,until:t+12*60,why:`Ouviu no cais que tem um X marcado em ${I[j].n}.`};diary(`Fofoca do cais: tem um X de tesouro marcado em ${I[j].n}.`)}}
+ else if(q<.6){const L=figsNow(t).filter(x=>x.st==='ok'&&x.f.k==='pir'&&x.b>0&&x.isl!=null&&I[x.isl]&&I[x.isl].z===isl.z);if(L.length){const x=pick(L);diary(`Contaram que ${x.f.n} (cartaz de ${money(x.b)}) foi ${G(x.f,'visto','vista')} em ${I[x.isl].n}.`)}else diary('Ninguém viu pirata famoso por essas bandas.')}
+ else if(q<.8){const b=bandos().L,w=bndWarsAt(t).find(w=>w.k==='guerra');if(w)diary(`O assunto do cais é a guerra entre ${b[w.a].n} e ${b[w.b].n}.`);else diary(`O assunto do cais hoje: ${pick(['o preço do peixe subiu','um navio estranho no horizonte','as pedras negras que ninguém sabe ler (e que a Marinha não quer que ninguém leia)','um tesouro que ninguém achou','uma página do diário de Teodora Sal que apareceu numa garrafa','o Século Calado, que os velhos só comentam baixinho'])}.`)}
+ else{const S=situ(isl,t);diary(S.k!=='paz'?`Todo mundo falando da ${SITU[S.k].n.toLowerCase()} em ${isl.n}.`:`Conversa à toa no cais de ${isl.n}. Nada de mais.`)}
+ treino('labia',1);P.xp+=2}
 function taverna(t){
  P.xp+=2;treino('labia',1);const isl=I[P.isl];const o=pick(here());
  if((P.tm||[]).length<tmMax()&&P.fac!=='pov'&&chance(.06+P.tr[6]*.008)&&recrutar(t))return;
@@ -3779,12 +3907,14 @@ function comprar(){
  if(chance(.55)&&espCompra(isl))return;
  if(chance(.5)&&fogCompra(isl))return;
  if(chance(.35)&&vsCompra(isl))return;
- const opts=Object.entries(ITENS).filter(([k,it])=>!it.venda&&(!it.ab||isl.z==='ab')&&(it.stack?P.it[k]<3:!P.it[k])&&P.gold>=it.p*(P.tr[4]>=7?2:1.3)&&!(k==='saveiro'&&(P.crew||!OUT(P.fac))));
+ const tv=vendaItens(isl).reduce((a,x)=>a+x.p*x.q,0);
+ const opts=Object.entries(ITENS).filter(([k,it])=>!it.venda&&(!it.ab||isl.z==='ab')&&(it.stack?P.it[k]<3:!P.it[k])&&P.gold+tv*.8>=it.p*(P.tr[4]>=7?2:1.3)&&!(k==='saveiro'&&(P.crew||!OUT(P.fac))));
  if(!opts.length){if(chance(.4))diary(`Olhou as prateleiras de ${isl.npc.n} e saiu sem nada.`);return}
  const [k,it]=W8('comprar')?opts.sort((a,b)=>b[1].p-a[1].p)[0]:pick(opts);
  const pr=Math.round(it.p*(1-hl(P,'labia')*.02-(perk('masc')?.1:0)));
- P.gold-=pr;P.it[k]=(P.it[k]||0)+1;if(k==='mapa')P.mapaF=chance(.3)?1:0;treino('labia',1);
- diary(`Comprou ${it.n} no ${isl.npc.n} por ${pr} dobrões.`);
+ let tz='';if(P.gold<pr){const pl=trocaPlano(isl,pr-P.gold);if(!pl)return;for(const x of pl.use)vendaTira(x,x.q);tz=` Sem dinheiro que chegasse, pagou ${fmt(P.gold)} dobrões e deu ${vendaLista(pl.use)} na troca.`;const tr=pl.v-(pr-P.gold);P.gold=tr;if(tr>0)tz+=` Ainda voltou ${fmt(tr)} de troco.`}else P.gold-=pr;
+ P.it[k]=(P.it[k]||0)+1;if(k==='mapa')P.mapaF=chance(.3)?1:0;treino('labia',1);P.ac={k:'comprar',t:gnow(),d:40};
+ diary(`Comprou ${it.n} no ${isl.npc.n} por ${pr} dobrões.${tz}`);
 }
 function missao(t){
  const isl=I[P.isl];const ms=missionsAt(P.isl).filter(m=>(!m.lado||(m.lado==='lei'?LAW(P.fac):OUT(P.fac)))&&!(m.tp==='saque'&&corOn(P)));
@@ -4036,17 +4166,31 @@ function applyIncoming(){
 
 /* ---------------- SUSSURROS ---------------- */
 const WHIS=[
- {k:'tesouro',n:'Procurar tesouro'},{k:'explorar',n:'Explorar a ilha'},{k:'cavar',n:'Cavar'},{k:'amigos',n:'Fazer amigos'},{k:'briga',n:'Arrumar briga'},
- {k:'cuidado',n:'Tomar cuidado'},{k:'viajar',n:'Viajar'},{k:'ficar',n:'Ficar na ilha'},{k:'treinar',n:'Treinar'},
- {k:'descansar',n:'Descansar'},{k:'diversao',n:'Se divertir'},{k:'conversar',n:'Conversar com o pessoal'},{k:'missao',n:'Pegar um serviço'},{k:'comprar',n:'Ir às compras'},{k:'chefe',n:'Caçar o monstro'},{k:'pescar',n:'Pescar no mar'},
- {k:'bau',n:'Comer a fruta do baú'},
+ {k:'tesouro',n:'Procurar tesouro',d:'Com mapa, vai direto cavar o baú. Sem mapa, segue pistas e acha mapa bem mais fácil.'},
+ {k:'explorar',n:'Explorar a ilha',d:'Anda a ilha inteira: moedas, achados, ruínas, mapas e pedras antigas. +50% de experiência.'},
+ {k:'cavar',n:'Cavar',d:'Cava agora, com mais sorte na pá. Se a ilha tem o X do dia, vai direto nele.'},
+ {k:'amigos',n:'Fazer amigos',d:'Puxa conversa e faz amizade aqui. Amigo de verdade dá dica de tesouro e presente.'},
+ {k:'briga',n:'Arrumar briga',d:'Procura briga agora. Treina a luta e dá fama (fora da lei, às vezes cartaz).'},
+ {k:'cuidado',n:'Tomar cuidado',d:'Foge de briga e de lugar perigoso, e toma 30% menos dano enquanto durar.'},
+ {k:'viajar',n:'Viajar',d:'Levanta âncora pra outra ilha que dê conta.'},
+ {k:'ficar',n:'Ficar na ilha',d:'Não sai daqui enquanto durar o foco.'},
+ {k:'treinar',n:'Treinar',d:'Treina agora. Habilidade de luta sobe em dobro enquanto durar.'},
+ {k:'descansar',n:'Descansar',d:'Recupera saúde agora e mais rápido a cada hora (come peixe do cesto se precisar).'},
+ {k:'diversao',n:'Se divertir',d:'Festa, dados e música: recupera um pouco da saúde e ganha fama no cais.'},
+ {k:'conversar',n:'Conversar com o pessoal',d:'Ouve as fofocas: dicas de tesouro e de festa, e notícias de quem anda por perto.'},
+ {k:'missao',n:'Pegar um serviço',d:'Aceita um serviço do quadro, onde tiver quem ofereça.'},
+ {k:'comprar',n:'Ir às compras',d:'Compra o melhor que couber no bolso. Sem dinheiro, troca peixe e achados.'},
+ {k:'vender',n:'Vender no comércio',d:'Leva o cesto de peixe e os achados ao comércio e vende tudo. Sem comércio aqui, vai até o mais perto.'},
+ {k:'chefe',n:'Caçar o monstro',d:'Vai atrás do monstro do mar que estiver por perto.'},
+ {k:'pescar',n:'Pescar no mar',d:'Pesca agora e mais vezes. O peixe vai pro cesto; pra virar dinheiro, precisa vender.'},
+ {k:'bau',n:'Comer a fruta do baú',d:'Come a fruta mais rara que está guardada.'},
  {k:'rumo',n:'Navegar até uma ilha',hide:1},
 ];
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function whLeft(){return P?99:0} // sussurro sem limite: quem decide se topa é o pirata
 function whisper(k,arg){
  if(!P||readOnly||whLeft()<=0||P.st==='preso')return;
- P.whL--;let p=clamp(.3+P.tr[7]*.05+P.tr[2]*.03,.15,.9),medo=false;const t=gnow();
+ P.whL--;let p=clamp(.45+P.tr[7]*.04+P.tr[2]*.03,.3,.93),medo=false;const t=gnow();
  // mandar pra um lugar muito acima do nível dá medo: quanto mais perigoso, menos chance de topar
  if(k==='rumo'&&I[arg]&&P.st==='terra'){const risk=tripDg(P.isl,arg)-(P.lvl+dangerTol());if(risk>0){p*=clamp(1-risk*.07,.25,1);medo=true}}
  const ok=R()<p;
@@ -4057,7 +4201,11 @@ function whisper(k,arg){
   if(k==='rumo'&&I[arg]){if(P.crew&&P.crew!==P.uid)diary('Mas o rumo quem decide é a capitania.');else go(arg,'Seguiu o seu sussurro.')}
   if(k==='descansar')P.hp=Math.min(100,P.hp+10);
   if(['diversao','conversar','amigos','descansar'].includes(k)&&!cbOn(P,t)){P.ac=null;lazer(t,false)}
-  if(['treinar','explorar','tesouro'].includes(k)&&!cbOn(P,t))P.ac={k,t,d:90};
+  if(['treinar','explorar','tesouro'].includes(k)&&!cbOn(P,t)){P.ac={k,t,d:90};({treinar,explorar,tesouro}[k])(t)}
+  if(k==='amigos'&&!cbOn(P,t))fazerAmigo(t);
+  if(k==='briga'&&!cbOn(P,t))briga(t);
+  if(k==='conversar'&&!cbOn(P,t))fofoca(t);
+  if(k==='vender'&&!vender(t,1)){const L=vendaItens(I[P.isl]);if(!L.length)diary('Não tem nada pra vender: cesto e baú vazios.');else if(P.crew&&P.crew!==P.uid)diary('Aqui não tem comércio, e o rumo quem decide é a capitania.');else{const alvo=I.filter(i=>i.id!==P.isl&&!i.prisao&&temComercio(i)&&tripDg(P.isl,i.id)<=P.lvl+dangerTol()).sort((a,b)=>Math.hypot(wdx(a.x,I[P.isl].x),a.y-I[P.isl].y)-Math.hypot(wdx(b.x,I[P.isl].x),b.y-I[P.isl].y))[0];if(alvo)go(alvo.id,'Foi vender o que tinha no comércio de '+alvo.n+'.');else diary('Não achou comércio por perto que desse pra ir.')}}
   if(k==='missao'&&I[P.isl].npc&&I[P.isl].npc.k==='mis')missao(t);
   if(k==='comprar')comprar(t);
   if(k==='cavar')cavar(t);
@@ -5039,6 +5187,7 @@ function actSpot(d,i,t){const a=acNow(d,t);const h=strH(d.uid);const j=(h%7-3)*.
   case 'consertar':{if(!i.pier.length)return null;const ti=i.pier[Math.min(1,i.pier.length-1)];return{x:ti%W+.5,y:((ti/W)|0)+.6,f:1,k:'consertar'}}
   case 'dormir':case 'cozinhar':{const hs=i.objs.filter(HOUSEK);if(!hs.length)return null;const o=hs[h%hs.length];return{x:o.x+o.w/2+(a.k==='cozinhar'?1.1:.2),y:o.y+o.h+.8,f:1,k:a.k}}
   case 'festa':case 'cantar':case 'dados':case 'taverna':case 'conversar':case 'treinar':case 'afiar':case 'mapa':{const pz=i.plaza||i.npcAt;if(!pz)return null;return{x:pz[0]+j*1.7,y:pz[1]+jy*1.7+.6,f:j<0?1:-1,k:a.k}}
+  case 'vender':case 'comprar':{const pz=i.npcAt||i.plaza;if(!pz)return null;return{x:pz[0]+.9+j*.4,y:pz[1]+.6,f:-1,k:a.k}}
   case 'obra':{const o=obraAqui(i,t);if(!o)return null;return{x:o.x+o.w+.6,y:o.y+o.h+.5,f:-1,k:'obra'}}
   case 'pescamar':{if(!i.coast.length)return null;const ti=i.coast[(h*13+5)%i.coast.length];const tx=ti%W+.5,ty=((ti/W)|0)+.5;const dx=wdx(tx,i.x),dy=ty-i.y,l=Math.hypot(dx,dy)||1;let bx=tx,by=ty;for(let k=1;k<=4;k++){const nx=tx+dx/l*k*.6,ny=ty+dy/l*k*.6;const q=T[Math.floor(ny)*W+wrapX(Math.floor(nx))];if(q>1)break;bx=nx;by=ny}return{x:bx,y:by,f:dx>=0?1:-1,k:'pescamar'}}
   case 'nadar':{if(!i.coast.length)return null;const ti=i.coast[(h*7)%i.coast.length];return{x:ti%W+.5,y:((ti/W)|0)+.5,f:h%2?1:-1,k:'nadar'}}
@@ -5873,7 +6022,7 @@ function draw(){
     const [MX,MY]=w2s(c.x,c.y),[AX]=w2s(c.x-.75,c.y),[BX]=w2s(c.x+.75,c.y);FXL.push(()=>fightFx(MX,MY,z,e,now,strH(d.uid)+c.t,e>=18?(c.w?AX:BX):null,e>=18?(c.w?BX:AX):null,c))}
    if(p.fight&&!zf&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,e=gt0-c.t,dfp=p.fight.role==='def'?.5:0,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);
     // cada golpe é uma escolha: o normal é mão, espada ou tiro; a fruta só de vez em quando, mais quando a luta aperta
-    const lg=lgOf(d),pk=paOf(d),rb=d.fruta&&d.fruta.id==='rubber',ek=espKit(d),fk=fogKit(d),cyc=Math.floor(now/1300+dfp),ph=(now/1300+dfp)%1,h=strH(d.uid+':'+cyc)%100,sd=strH(d.uid)%97,S=Math.max(z,5)*1.25;
+    const lg=lgOf(d),pk=paOf(d),rb=d.fruta&&d.fruta.id==='rubber',[ek,fk]=armKits(d),cyc=Math.floor(now/1300+dfp),ph=(now/1300+dfp)%1,h=strH(d.uid+':'+cyc)%100,sd=strH(d.uid)%97,S=Math.max(z,5)*1.25;
     const need=e>=11||(p.fight.role==='atk'?!c.w:c.w),fr=(lg||pk||rb)&&(!(ek||fk)||h<(need?55:22));
     if(fr){if(lg)FXL.push(()=>lgAttack(cx,lg,AX,AY,BX,BY,S,ph,now/1000,sd));else if(pk)FXL.push(()=>paAttack(cx,pk,AX,AY,BX,BY,S,ph,now/1000,sd,d.fruta.aw));else{const [RX,RY]=w2s(p.x,p.y-.8),[QX,QY]=w2s(ox,c.y-.8);FXL.push(()=>rubberArm(cx,RX,RY,QX,QY,z,ph,d.look.skin))}}
     else if(ek||fk){const sp=ek&&espSpecK(ek);
@@ -6050,16 +6199,23 @@ function lojaPode(i,o){if(!P||readOnly)return'Só o dono do pirata compra.';if(P
  const [t,k]=o.key.split(':');
  if(t==='i'){const it=ITENS[k];if(it.stack?(P.it[k]||0)>=3:P.it[k])return it.stack?'Já leva o máximo (3).':'Já tem um desses.';if(k==='saveiro'&&(P.crew||!OUT(P.fac)))return'Chalupa é pra quem vai fundar tripulação fora da lei.'}
  if(t==='e'&&espTem(k))return'Já tem essa espada.';if(t==='f'&&fogTem(k))return'Já tem essa arma.';if(t==='v'&&vsTem(k))return'Já tem essa peça.';
- if(P.gold<lojaPr(o))return`Faltam ${fmt(lojaPr(o)-P.gold)} dobrões.`;return''}
+ if(P.gold<lojaPr(o)&&!trocaPlano(i,lojaPr(o)-P.gold))return`Faltam ${fmt(lojaPr(o)-P.gold)} dobrões, e o que ${P.n} tem pra trocar não cobre.`;return''}
 const lojaPr=o=>o.key[0]==='i'?Math.round(o.p*(1-hl(P,'labia')*.02-(perk('masc')?.1:0))):o.p;
 function lojaBuy(id,key){const i=I[id];const o=lojaCat(i).find(x=>x.key===key);if(!o)return;const why=lojaPode(i,o);if(why){toast(why);return}
- const [t,k]=key.split(':');const pr=lojaPr(o);let ok=true;
+ const [t,k]=key.split(':');const pr=lojaPr(o);let ok=true;let tz='';
+ // sem dinheiro: troca o que tem (peixe, anel, ídolo...) pelo valor de cada um; o troco volta em dobrões
+ if(P.gold<pr){const pl=trocaPlano(i,pr-P.gold);if(!pl){toast('Não dá: falta dinheiro.');return}for(const x of pl.use)vendaTira(x,x.q);tz=` Pagou ${fmt(P.gold)} dobrões e deu ${vendaLista(pl.use)} na troca.`;P.gold+=pl.v}
  if(t==='i'){P.gold-=pr;P.it[k]=(P.it[k]||0)+1;if(k==='mapa')P.mapaF=chance(.3)?1:0;treino('labia',1)}
  else if(t==='e'){P.gold-=pr;ok=espGive(k);if(!ok)P.gold+=pr}
  else if(t==='f'){P.gold-=pr;ok=fogGive(k);if(!ok)P.gold+=pr}
  else if(t==='v'){P.gold-=pr;ok=vsGive(k,`comprou em ${i.npc.n}`);if(ok===false)P.gold+=pr;ok=ok!==false}
  if(!ok){toast('Não deu: alguém já levou.');return}
- diary(`Comprou ${o.n} no ${i.npc.n} por ${fmt(pr)} dobrões.`);persist();flush(true);dirty=true;toast(`Comprou ${o.n}!`);openLoja(id)}
+ diary(`Comprou ${o.n} no ${i.npc.n} por ${fmt(pr)} dobrões.${tz}`);persist();flush(true);dirty=true;toast(`Comprou ${o.n}!`);openLoja(id)}
+// vender no balcão: um de cada vez ou tudo
+function lojaVende(id,key){const i=I[id];if(!P||readOnly||P.st!=='terra'||P.isl!==id){toast(`${P?P.n:'O pirata'} precisa estar em ${i.n} pra vender.`);return}
+ const L=vendaItens(i),sel=key==='*'?L:L.filter(x=>x.t+':'+x.k===key).map(x=>Object.assign({},x,{q:1}));if(!sel.length)return;
+ const g=sel.reduce((a,x)=>a+x.p*x.q,0);for(const x of sel)vendaTira(x,x.q);P.gold+=g;P.ac={k:'vender',t:gnow(),d:30};
+ diary(`Vendeu ${vendaLista(sel)} no ${i.npc.n} por ${fmt(g)} dobrões.`);persist();flush(true);dirty=true;toast(`+${fmt(g)} dobrões`);const sc=$('#mbox').scrollTop;openLoja(id,1);$('#mbox').scrollTop=sc}
 // serviços: escolher um e aceitar
 function misPode(i,m){if(!P||readOnly)return'Só o dono do pirata aceita serviço.';if(P.st!=='terra'||P.isl!==i.id)return`${P.n} precisa estar em ${i.n} pra aceitar.`;
  if(m.lado==='lei'&&!LAW(P.fac))return'Esse serviço é só pra Marinha e caçadores.';if(m.lado==='fora'&&!OUT(P.fac))return'Esse serviço é só pra fora-da-lei.';if(m.tp==='saque'&&corOn(P))return'Corsário não saqueia a Marinha: perderia a carta de corso.';
@@ -6074,8 +6230,11 @@ function openLoja(id,keep){const i=I[id];if(!i||!i.npc)return;let h;if(!keep)LJS
  const bolsa=P?`<div class="ljBolsa">${ic('coin')} ${P?esc(P.n):''} tem <b>${fmt(P.gold)}</b> dobrões</div>`:'';
  if(i.npc.k==='loja'){const L=lojaCat(i);if(!LJS||!L.some(o=>o.key===LJS))LJS=L[0]&&L[0].key;const o=L.find(x=>x.key===LJS);
   const why=o?lojaPode(i,o):'';const secs=[...new Set(L.map(x=>x.sec))];
-  h=`<h2>${ic('cart',24)} ${esc(i.npc.n)}</h2>${bolsa}`+(o?`<div class="ljD" style="--lc:${o.c}"><div class="ljDp">${o.picG}</div><div class="ljDt"><b style="color:${o.c}">${esc(o.n)}</b><small>${esc(o.g)}</small><p>${esc(o.d)}</p><div class="ljDb"><span class="ljPr">${ic('coin')} ${fmt(lojaPr(o))}</span><button class="btn gold" data-ljbuy="${esc(o.key)}" ${why?'disabled':''}>Comprar</button></div>${why?`<small class="ljWhy">${esc(why)}</small>`:''}</div></div>`:'')+
+  h=`<h2>${ic('cart',24)} ${esc(i.npc.n)}</h2>${bolsa}`+(o?`<div class="ljD" style="--lc:${o.c}"><div class="ljDp">${o.picG}</div><div class="ljDt"><b style="color:${o.c}">${esc(o.n)}</b><small>${esc(o.g)}</small><p>${esc(o.d)}</p><div class="ljDb"><span class="ljPr">${ic('coin')} ${fmt(lojaPr(o))}</span><button class="btn gold" data-ljbuy="${esc(o.key)}" ${why?'disabled':''}>${P&&!why&&P.gold<lojaPr(o)?'Comprar com troca':'Comprar'}</button></div>${why?`<small class="ljWhy">${esc(why)}</small>`:''}</div></div>`:'')+
    secs.map(sc=>`<h3 class="sec">${esc(sc)}</h3><div class="ljG">${L.filter(x=>x.sec===sc).map(x=>`<button class="ljC ${x.key===LJS?'on':''}" data-ljsel="${esc(x.key)}" style="--lc:${x.c}">${x.pic}<b>${esc(x.n)}</b><span>${ic('coin')} ${fmt(lojaPr(x))}</span></button>`).join('')}</div>`).join('')+
+   (()=>{if(!P)return'';const V=vendaItens(i);const tot=V.reduce((a,x)=>a+x.p*x.q,0);
+    return`<h3 class="sec">Vender <small class="mut">preço de hoje</small></h3>${V.length?`<div class="vdL">${V.map(x=>`<div class="vdR" style="--lc:${PXR[x.r].c}"><span>${ic(x.t==='px'?'fishing':ITI[x.k]||'gift')} <b>${esc(cap1(x.n))}</b> <small>${x.t==='px'?PXR[x.r].n:'achado'} · ×${x.q}</small></span><span class="ljPr">${ic('coin')} ${fmt(x.p)}</span><button class="btn sm" data-ljvd="${esc(x.t+':'+x.k)}">Vender 1</button></div>`).join('')}</div><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn gold" data-ljvd="*">Vender tudo por ${fmt(tot)}</button></div>`:`<p class="mut">Nada pra vender: o cesto de peixe e o baú de achados estão vazios.</p>`}
+     <p class="mut" style="font-size:13px">Sem dinheiro? Na hora de comprar, o que falta pode ser pago com peixe e achados: cada um vale o preço dele (o raro vale mais).</p>`})()+
    `<p class="mut" style="font-size:13px">Toque num item pra ver os detalhes. As espadas, armas e roupas raras mudam toda semana. Quando você não está olhando, ${P?esc(P.n):'o pirata'} também compra sozinho.</p>`}
  else{const ms=missionsAt(id);if(!LJS||!ms.some(m=>m.id===LJS))LJS=ms[0]&&ms[0].id;const m=ms.find(x=>x.id===LJS);const why=m?misPode(i,m):'';
   const cur=P&&P.mis?`<div class="ljMis">${ic('scroll')} <span><b>Serviço atual:</b> ${esc(P.mis.txt)}${P.mis.tp==='caca'||P.mis.tp==='pesca'||P.mis.tp==='obra'?` · ${P.mis.f||0}/${P.mis.n}`:''} <small>de ${esc(P.mis.npc)}</small></span><button class="btn sm" data-mislarga="1">Largar</button></div>`:'';
@@ -6084,7 +6243,7 @@ function openLoja(id,keep){const i=I[id];if(!i||!i.npc)return;let h;if(!keep)LJS
  modal(h+`<div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div>`);$('#okc').onclick=closeModal;
  $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x)return;
   if(x.dataset.ljsel){LJS=x.dataset.ljsel;const sc=$('#mbox').scrollTop;openLoja(id,1);$('#mbox').scrollTop=0;return}
-  if(x.dataset.ljbuy){lojaBuy(id,x.dataset.ljbuy);return}if(x.dataset.misok){misAceitar(id,x.dataset.misok);return}if(x.dataset.mislarga){misLargar(id);return}}}
+  if(x.dataset.ljvd){lojaVende(id,x.dataset.ljvd);return}  if(x.dataset.ljbuy){lojaBuy(id,x.dataset.ljbuy);return}if(x.dataset.misok){misAceitar(id,x.dataset.misok);return}if(x.dataset.mislarga){misLargar(id);return}}}
 // conquistas e título, iguais pra jogador de qualquer lado
 function conquistas(a){const L=[];const fr=a.fruta&&FR[a.fruta.id];
  if(a.bounty>=1e9)L.push(['crown','Um bilhão na cabeça']);else if(a.bounty>=1e8)L.push(['skull','Cem milhões na cabeça']);else if(a.bounty>0)L.push(['target','Primeiro cartaz']);
@@ -6267,7 +6426,7 @@ $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||
 function whPop(force){const el=$('#whPop');if(!force&&!el.hidden){el.hidden=true;return}if(!P)return;
  const wh=P.wh&&gnow()<P.wh.until?`<p class="mut" style="margin:0 0 8px;font-size:13px">${P.wh.ok?'Focado em':'Você pediu'} <b style="color:var(--ink)">${esc((WHIS.find(x=>x.k===P.wh.k)||{n:'navegar'}).n.toLowerCase())}</b> até ${hhmm(P.wh.until)}${P.wh.ok?'.':' — e não quis saber.'}</p>`:'';
  el.innerHTML=`<button class="x" id="whX" aria-label="Fechar"><i class="ic ic-close"></i></button><b class="slab" style="font-size:16px">Sussurrar</b><p class="mut" style="margin:4px 0 8px;font-size:13px">${esc(P.n)} pode topar… ou não, depende do jeito d${G(P,'ele','ela')}.${P.st==='preso'?' Na cadeia não adianta.':''}</p>${wh}
- <div class="wh">${WHIS.filter(w=>!w.hide&&(w.k!=='bau'||P.bau&&P.bau.length)).map(w=>`<button data-wh="${w.k}" ${P.st==='preso'||readOnly?'disabled':''}>${esc(w.n)}</button>`).join('')}</div>`;el.hidden=false}
+ <div class="wh">${WHIS.filter(w=>!w.hide&&(w.k!=='bau'||P.bau&&P.bau.length)).map(w=>`<button data-wh="${w.k}" title="${esc(w.d||'')}" ${P.st==='preso'||readOnly?'disabled':''}><b>${esc(w.n)}</b>${w.d?`<small>${esc(w.d)}</small>`:''}</button>`).join('')}</div>`;el.hidden=false}
 $('#whPop').addEventListener('click',e=>{if(e.target.closest('#whX')){$('#whPop').hidden=true;return}const w=e.target.closest('[data-wh]');if(w){whisper(w.dataset.wh);$('#whPop').hidden=true;
  const d=P.dia[0];if(d)toast(cut(d.txt.replace(/^Você sussurrou: [^.]*\. /,''),110))}});
 
@@ -6387,8 +6546,9 @@ function armaGanha(a){P.armaB=P.armaB||[];if(!P.arma){P.arma=a;return}
  if(P.armaB.length>ARBMAX){P.armaB.sort((x,y)=>ARMM[y.ar]-ARMM[x.ar]);const v=P.armaB.pop();P.gold+=({lend:400,rara:60})[v.ar]||10}}
 // espadas e armas de fogo: equipar e guardar
 function espEquip(id){P.espB=P.espB||[];P.esp=P.esp||[];const i=P.espB.findIndex(e=>e.id===id);if(i<0)return;const e=P.espB.splice(i,1)[0];
- if(espSz(id)===2){const big=P.esp.find(c=>espSz(c.id)===2);if(big){P.esp=P.esp.filter(c=>c!==big);P.espB.push(big)}}
- if(P.esp.length>=3)P.espB.push(P.esp.pop());P.esp.push(e);EOWc=null;FIGNC=null}
+ // espada grande precisa das duas mãos: as outras voltam pro baú. Leve tira a grande da mão. No máximo três leves.
+ if(espSz(id)===2){P.espB.push(...P.esp);P.esp=[]}else{const big=P.esp.find(c=>espSz(c.id)===2);if(big){P.esp=P.esp.filter(c=>c!==big);P.espB.push(big)}if(P.esp.length>=3)P.espB.push(P.esp.shift())}
+ P.esp.push(e);EOWc=null;FIGNC=null}
 function espGuardar(id){const i=(P.esp||[]).findIndex(e=>e.id===id);if(i<0||(P.espB||[]).length>=ESBMAX)return false;P.espB.push(P.esp.splice(i,1)[0]);FIGNC=null;return true}
 function fogEquip(id){P.fogB=P.fogB||[];P.fog=P.fog||[];const i=P.fogB.findIndex(e=>e.id===id);if(i<0)return;const e=P.fogB.splice(i,1)[0];
  if(fogSz(id)>1){const big=P.fog.find(c=>fogSz(c.id)>1);if(big){P.fog=P.fog.filter(c=>c!==big);P.fogB.push(big)}}
@@ -6433,6 +6593,8 @@ function eqHTML(){const ro=readOnly?'disabled':'';const S=eqSum(P);const k=espKi
  return`<p class="mut" style="margin-top:0;font-size:14px">Só vale na luta o que está equipado. Guarde e troque à vontade pra testar o que combina melhor.</p>
  <div class="eqG">${slot('cab')}${slot('cor')}${slot('ace')}${arma}</div>
  <div class="eqT"><b>Bônus das roupas:</b> ${esc(bon)}<br><b>Estilo de luta:</b> ${k?esc(ESTN[k.big?'g':k.n])+(espSpecK(k)?' · golpe especial: '+esc(espSpecK(k).n):''):'sem espada'}${q?' · '+esc(FSTN[q.st]):''}</div>
+ <div class="eqPref"><b>Na luta, ${esc(P.n)} usa:</b><div class="seg">${[['auto',G(P,'Ele decide','Ela decide')],['esp','Espadas'],['fog','Arma de fogo'],['mao','Na mão']].map(([v,n])=>`<button class="btn sm${(P.pref||'auto')===v?' gold':''}" data-pref="${v}" ${ro}>${n}</button>`).join('')}</div>
+  <small class="mut">${k?`Leva na cintura ${k.big?'a espada grande, com as duas mãos':k.n===1?'uma espada':k.n===2?'duas espadas e luta com as duas':'três espadas e luta com as três'}${!k.big&&k.n>1&&hl(P,'lamina')<(k.n===2?2:5)?' (ainda sem treino pra tantas lâminas: elas atrapalham um pouco até treinar)':''}. `:'Sem espada equipada. '}Sua escolha vale enquanto você está jogando; quando você sai, ${esc(P.n)} decide sozinh${G(P,'o','a')}. Só luta com o que está equipado: o que fica no baú não sai de lá.</small></div>
  <label class="eqA"><input type="checkbox" id="eqA" ${P.eqA?'checked':''} ${ro}> Deixar ${esc(P.n)} trocar sozinh${G(P,'o','a')} pelo melhor que achar</label>`}
 function vsBauHTML(){const L=P.vsB||[];const ro=readOnly?'disabled':'';if(!L.length)return`<p class="mut">Nada guardado. Roupas e acessórios aparecem em lojas, cavando, explorando ou no corpo de quem ${esc(P.n)} derruba.</p>`;
  return`<div class="bzG">${L.map((b,i)=>{const e=VS[b.id];return`<div class="bzI" style="border-left:3px solid ${VGR[e.g].c}">${vsPic(b.id)}<b style="color:${VGR[e.g].c}">${esc(e.n)}</b><small>${esc(VSLOT[e.s].n)} · ${esc(VGR[e.g].n)} · ${esc(vsStT(e.st))}</small><small class="mut">${esc(e.d)}</small><div class="row" style="margin-top:6px"><button class="btn sm" data-eq="v:${i}" ${ro}>Equipar</button><button class="btn sm" data-vd="v:${i}" ${ro}>Vender ${fmt(Math.round(vsPreco(b.id)*.4))}</button></div></div>`}).join('')}</div>`}
@@ -6466,12 +6628,15 @@ function openBau(back){if(!P)return;PBACK=null;const its=Object.keys(ITENS).filt
  <h3 class="sec">Roupas e acessórios guardados</h3>${vsBauHTML()}
  <h3 class="sec">Espadas</h3>${espBauHTML()}
  <h3 class="sec">Armas de fogo</h3>${fogBauHTML()}${armaBauHTML()}
+ <h3 class="sec">Cesto de peixes <small class="mut">${pxN(P)}/${PXMAX}</small></h3>${pxN(P)?`<div class="bzG">${Object.entries(P.px).sort((a,b)=>(PXV[b[0]]?PXV[b[0]][1]:0)-(PXV[a[0]]?PXV[a[0]][1]:0)).map(([n,q])=>{const x=PXV[n];if(!x)return'';return`<div class="bzI" style="border-left:3px solid ${PXR[x[5]].c}"><span>${ic('fishing',32)}</span><b>${esc(cap1(n))}${q>1?' ×'+q:''}</b><small style="color:${PXR[x[5]].c}">${PXR[x[5]].n}</small><small class="mut">Vale uns ${fmt(x[1])} dobrões no comércio</small></div>`}).join('')}</div><p class="mut" style="font-size:13px">Peixe só vira dinheiro vendido num comércio (loja, mercador, ferreiro ou pescador). ${esc(P.n)} vai vender quando passar por um, ou quando você sussurrar.</p>`:`<p class="mut">Vazio. O que ${esc(P.n)} pescar vem pra cá.</p>`}
  <h3 class="sec">Objetos</h3>${its.length?`<div class="bzG">${its.map(k=>`<div class="bzI"><span>${ic(ITI[k]||'gift',32)}</span><b>${esc(ITENS[k].n)}${P.it[k]>1?' ×'+P.it[k]:''}</b><small>${esc(ITENS[k].d)}</small></div>`).join('')}</div>`:`<p class="mut">Nada ainda. ${esc(P.n)} compra nas lojas, acha explorando ou ganha de presente.</p>`}
  <h3 class="sec">Fruta no corpo</h3>${P.fruta&&FR[P.fruta.id]?`<div class="bzI wide"><span>${ic('fruit',32)}</span><b style="color:${RAR[FR[P.fruta.id].rar].c}">${esc(FR[P.fruta.id].n)}</b><small>${frKnown(P.fruta.id)?esc(FR[P.fruta.id].d)+' · maestria '+msLv(P):'Ainda não sabe o que ela faz. Só numa briga pra descobrir.'}</small></div>`:'<p class="mut">Nenhuma. Ainda.</p>'}
  <h3 class="sec">Frutas guardadas</h3>${(P.bau||[]).length?`<div class="bzG">${P.bau.map((b,k)=>{const f=FR[b.id];return`<div class="bzI"><span>${ic('fruit',32)}</span><b style="color:${RAR[f.rar].c}">${esc(f.n)}</b><small>${esc(RAR[f.rar].n)} · ${frKnown(b.id)?esc(f.d):'o que ela faz, ninguém sabe'}</small><div class="row" style="margin-top:6px"><button class="btn" data-bz="comer" data-i="${k}" ${readOnly?'disabled':''}>${ic('face_yum')} Sugerir comer</button><button class="btn" data-bz="largar" data-i="${k}" ${readOnly?'disabled':''}>${ic('wave')} Largar</button></div></div>`}).join('')}</div>`:'<p class="mut">O baú de frutas está vazio.</p>'}
  <div class="nav"><span></span><button class="btn gold" id="bzOk">Fechar</button></div>`,'wide');
  {const cb=$('#eqA');if(cb)cb.onchange=()=>{P.eqA=cb.checked?1:0;if(P.eqA){espArruma();fogArruma();for(const s of ['cab','cor','ace']){const b=(P.vsB||[]).map((e,i)=>[e,i]).filter(([e])=>VS[e.id].s===s).sort((x,y)=>vsScore(y[0].id)-vsScore(x[0].id))[0];if(b&&vsScore(b[0].id)>vsScore(P.eq&&P.eq[s]))vsEquip(b[1])}}persist();flush(true);dirty=true;const sc=$('#mbox').scrollTop;openBau();$('#mbox').scrollTop=sc;toast(P.eqA?`${P.n} vai escolher sozinh${G(P,'o','a')}.`:'Agora quem escolhe é você.')}}
- $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.id==='bzX'||x.id==='bzOk'){closeModal();return}if(eqClick(x))return;
+ $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.id==='bzX'||x.id==='bzOk'){closeModal();return}
+  if(x.dataset.pref&&!readOnly){P.pref=x.dataset.pref;P.prefA=P.pref;persist();flush(true);dirty=true;const sc=$('#mbox').scrollTop;openBau();$('#mbox').scrollTop=sc;toast({auto:`${P.n} escolhe sozinh${G(P,'o','a')} com o que lutar.`,esp:`${P.n} vai lutar de espada.`,fog:`${P.n} vai lutar com arma de fogo.`,mao:`${P.n} vai lutar na mão.`}[P.pref]);return}
+  if(eqClick(x))return;
   if(x.dataset.a){openPerfil(x.dataset.a,()=>openBau());return}
   if(x.dataset.bz==='comer'){const i=+x.dataset.i;const ok=R()<clamp(.35+P.tr[7]*.05+P.tr[1]*.03,.15,.9);if(ok){comerBau(i);toast(`${P.n} comeu!`)}else{diary(`Você sussurrou pra comer a fruta do baú. ${nm(P)} não quis: “Ainda não.”`);toast(`${P.n} não quis.`)}persist();flush(true);openBau();return}
   if(x.dataset.bz==='largar'){const i=+x.dataset.i;const b=P.bau[i];if(b&&confirm(`Largar a ${FR[b.id].n} no mar? Alguém vai achar.`)){P.bau.splice(i,1);diary(`Jogou a ${FR[b.id].n} no mar.`);persist();flush(true);openBau()}return}}}
@@ -6880,7 +7045,7 @@ function renderDrawer(){
    const wh=P.wh&&gnow()<P.wh.until?`<div class="reply">${P.wh.ok?'Focado em':'Você pediu foco em'} <b>${esc((WHIS.find(x=>x.k===P.wh.k)||{n:'navegar'}).n.toLowerCase())}</b> até ${hhmm(P.wh.until)}${P.wh.ok?' — e topou.':' — mas não quis saber.'}</div>`:'';
    h=banner+(readOnly&&P?`<div class="reply" style="font-style:normal;margin:0 0 12px">Seu pirata está aberto em outra aba ou aparelho. <button class="btn gold" id="takeBtn">Jogar aqui</button></div>`:'')+inboxBox()+ficha(P,true)+`<h3 class="sec">Sussurrar</h3>
    <p class="mut" style="margin-top:0;font-size:14px">${G(P,'Ele','Ela')} tem vida própria e nunca fica parad${G(P,'o','a')}. Diga o que você quer que ${G(P,'ele','ela')} faça: pode topar… ou não, depende do jeito d${G(P,'ele','ela')}.${P.st==='preso'?' Na cadeia não adianta.':''}</p>
-   <div class="wh">${WHIS.filter(w=>!w.hide&&(w.k!=='bau'||P.bau&&P.bau.length)).map(w=>`<button data-wh="${w.k}" ${wl<=0||P.st==='preso'||readOnly?'disabled':''}>${esc(w.n)}</button>`).join('')}</div>${wh}
+   <div class="wh">${WHIS.filter(w=>!w.hide&&(w.k!=='bau'||P.bau&&P.bau.length)).map(w=>`<button data-wh="${w.k}" title="${esc(w.d||'')}" ${wl<=0||P.st==='preso'||readOnly?'disabled':''}><b>${esc(w.n)}</b>${w.d?`<small>${esc(w.d)}</small>`:''}</button>`).join('')}</div>${wh}
    ${bauSec()}
    ${tmSec(P)}
    ${myCrewSec()}
@@ -6935,6 +7100,7 @@ function renderDrawer(){
   <details><summary>Eventos do mar</summary><p>De tempos em tempos, sem aviso, começa um acontecimento que todo mundo do mesmo mar vê ao mesmo tempo: <b>Festa no porto</b> (quem estiver lá se cura e fica famoso), <b>Cerco da Marinha</b> (fora-da-lei correm risco de prisão), <b>Maré de Ouro</b> (cavar rende mais), <b>a Grande Tormenta</b> (uma tempestade gigante atravessando um mar) e a <b>Fruta à deriva</b> (o primeiro a pescar fica com ela).</p><p>O evento aparece no topo do Jornal e marcado no mapa. Seu pirata pode ir sozinho, ou você sussurra pra ele ir.</p></details>
   <details><summary>Amigos</summary><p>Na aba <b>Amigos</b> copie seu link e mande pra quem quiser, ou procure o pirata de alguém pelo nome. Também dá pra adicionar pela ficha de qualquer pirata. Amigos aparecem em verde no mapa, você vê quem está jogando agora e onde, e os piratas de dois amigos nunca brigam entre si.</p></details>
   <details><summary>O planeta</summary><p>O mapa é um planeta: quem sai por um lado volta pelo outro. Afaste o zoom além do mapa inteiro e ele vira um <b>globo</b>: arraste pra girar o planeta e toque num lugar pra descer até lá.</p><p>A <b>Muralha Carmesim</b>, um paredão vermelho, dá a volta no planeta de polo a polo. Ela e a faixa do equador dividem o mundo em quatro mares azuis: Norte, Leste, Oeste e Sul. A faixa do equador é a <b>Rota Dourada</b> de um lado da Muralha e o <b>Novo Mundo</b> do outro. Entre a faixa e os mares fica o <b>Cinturão Calmo</b>: sem vento e cheio de feras, nenhum barco atravessa.</p><p>Pra entrar na Rota Dourada o barco sobe o <b>Monte das Correntes</b>, onde os canais dos quatro mares levam a água morro acima. Pra chegar ao Novo Mundo, segue até a <b>Passagem do Farol</b>, a única fenda na Muralha. Cada ilha tem um formato: crânio, lua crescente, atol, serpente, ilhas gêmeas, ilha nas nuvens, tartaruga gigante…</p></details>
+  <h3 class="sec">História do Mundo</h3>${cronHTML(P||{})}
   <details><summary>Servidores (mares)</summary><p>São 5 mundos separados, cada um com seu mapa. Seu pirata vive no mar onde nasceu, mas você pode visitar os outros pelo seletor lá em cima.</p></details>
   <p class="mut" style="font-size:13px">Seu pirata fica salvo nesta página e todo mundo que joga aqui consegue ver o nome, o visual e as façanhas dele. Ninguém vê seu nome ou e-mail.</p>`;
  }
@@ -6946,8 +7112,8 @@ function myCrewSec(){
  if(P.crew){const c=capOf(P);if(!c||!c.cap)return'';const cap=P.crew===P.uid;
   return`<h3 class="sec">${cap?'Sua '+esc(grpN(P.fac)):'Tripulação'}</h3>${crewBox(c)}<p class="mut" style="font-size:13px;margin:4px 0 8px">${cap?`Cada um tem uma função: o ofício. Quanto mais postos cobertos e mais variada a gente a bordo, maior a harmonia e mais forte a tripulação no mar. Pode ter vários do mesmo tipo, mas a harmonia cai. Pra chamar alguém, abra a ficha da pessoa (no ranking ou tocando nela no mapa). Pra se aliar a outra tripulação, abra a ficha da capitania dela.`:'Quem decide o rumo é a capitania. Você segue junto.'}</p>
   <div class="row">${cap&&P.cap.al?'<button class="btn" id="sairAli">Sair da aliança</button>':''}<button class="btn red" id="sairCrew">${cap?'Desfazer '+grpA(P.fac)+' '+esc(grpN(P.fac)):'Sair da tripulação'}</button></div>`}
- const nv=P.lvl>=10&&!P.fb;const can=nv&&(P.it.saveiro||P.gold>=200);
- return`<h3 class="sec">Tripulação</h3><p class="mut" style="margin-top:0;font-size:14px">${esc(P.n)} navega ${G(P,'sozinho','sozinha')}. Ter tripulação não é obrigatório, mas no mar faz diferença: navegador desvia de tempestade, médico salva náufrago, carpinteiro segura o barco.</p><button class="btn gold" id="fundarBtn" ${can&&P.st!=='preso'&&!readOnly?'':'disabled'}>Fundar ${grpA(P.fac)==='o'?'meu':'minha'} ${esc(grpN(P.fac))}${P.it.saveiro?'':' (200 dobrões)'}</button>${can?'':`<p class="mut" style="font-size:13px">${P.fb?`${esc(P.n)} já navega com ${esc(P.fb.n)}.`:!nv?`Só dá pra fundar a partir do nível 10. ${esc(P.n)} está no nível ${P.lvl}.`:`Precisa de uma chalupa ou 200 dobrões. ${esc(P.n)} tem ${fmt(P.gold)}.`}</p>`}${P.fb?`<button class="btn red" id="sairFb" ${P.st==='preso'||readOnly?'disabled':''}>Pedir pra sair de ${esc(P.fb.n)}</button>`:''}`}
+ const nv=P.lvl>=5&&!P.fb;const can=nv&&(P.it.saveiro||P.gold>=200);
+ return`<h3 class="sec">Tripulação</h3><p class="mut" style="margin-top:0;font-size:14px">${esc(P.n)} navega ${G(P,'sozinho','sozinha')}. Ter tripulação não é obrigatório, mas no mar faz diferença: navegador desvia de tempestade, médico salva náufrago, carpinteiro segura o barco.</p><button class="btn gold" id="fundarBtn" ${can&&P.st!=='preso'&&!readOnly?'':'disabled'}>Fundar ${grpA(P.fac)==='o'?'meu':'minha'} ${esc(grpN(P.fac))}${P.it.saveiro?'':' (200 dobrões)'}</button>${can?'':`<p class="mut" style="font-size:13px">${P.fb?`${esc(P.n)} já navega com ${esc(P.fb.n)}.`:!nv?`Só dá pra fundar a partir do nível 5. ${esc(P.n)} está no nível ${P.lvl}.`:`Precisa de uma chalupa ou 200 dobrões. ${esc(P.n)} tem ${fmt(P.gold)}.`}</p>`}${P.fb?`<button class="btn red" id="sairFb" ${P.st==='preso'||readOnly?'disabled':''}>Pedir pra sair de ${esc(P.fb.n)}</button>`:''}`}
 function openFundar(){
  if(!P)return;const sug=(P.fac==='can'?'Frente dos ':'Os ')+pick(CANI)+' '+pick(CADJ);let col=pick(CLR);const um=grpA(P.fac)==='o'?'um':'uma';
  modal(`<button class="x" id="fx" aria-label="Fechar"><i class="ic ic-close"></i></button><h2>Fundar ${um} ${esc(grpN(P.fac))}</h2><p class="mut">${P.it.saveiro?'A chalupa já está no cais.':'Custa 200 dobrões: o preço de uma chalupa.'} Depois é chamar gente. Cada um entra com a função que tem.</p>
