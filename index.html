@@ -254,6 +254,7 @@ summary{font-weight:800;cursor:pointer}
 .acI{display:flex;gap:10px;align-items:center;text-align:left;background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:48px}.acI:hover{border-color:var(--gold2)}.acI>span:first-child{font-size:20px;line-height:0;flex:none}.acI svg{border-radius:8px}.acI small{display:block;color:var(--mut);font-size:12px}
 .acOut{margin-top:4px}
 .pf .pfAv{border-radius:14px;overflow:hidden;border:2px solid var(--line);line-height:0;flex:none}.pf h2{font-size:24px}.pfT{color:var(--mut);font-style:italic}
+.rum{background:rgba(255,200,61,.06);border:1px dashed rgba(255,200,61,.45);border-radius:12px;padding:8px 12px;margin:10px 0}.rum>small{display:block;color:var(--gold);font-weight:900;font-size:11px;letter-spacing:.08em}.rum p{margin:5px 0;font-size:14px}.rum i{display:block;color:var(--mut);font-size:12px}
 .pfBox{background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.pfBox>b{display:block}.pfBox small{display:block;color:var(--mut);font-size:13px}
 .pfRk{font:18px "Alfa Slab One";letter-spacing:.04em;text-transform:uppercase}.pfLv{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:10px 0 4px}.pfLv b{font:18px "Alfa Slab One";color:var(--gold)}.pfLv .bar{margin:0}.pfLv .bar i{background:var(--gold)}.pfLv small{color:var(--mut);font-variant-numeric:tabular-nums}
 .pfBox .habs u{background:#5fd1c1}
@@ -284,7 +285,7 @@ summary{font-weight:800;cursor:pointer}
 .hcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.hc{background:#fbf1d8;border:2px solid #d9b25f;border-radius:12px;padding:10px;cursor:pointer}.hcT{display:flex;gap:10px;align-items:center}.hcT svg{border-radius:8px}.hcT b{display:block}.hcT small{display:block;color:#6a5236;font-size:12px}
 .hcS{display:flex;justify-content:space-between;gap:8px;margin:8px 0 4px;font-size:13px}.hcC{display:flex;gap:4px;flex-wrap:wrap}.hcC span{background:#f2e2bd;border:1px solid #c9ad7a;border-radius:4px;padding:2px;text-align:center;line-height:1}.hcC small{display:block;font-size:9px;font-weight:800}
 .hw{display:flex;gap:12px;align-items:center;background:#e9f1fb;border:2px solid #4f9cf0;border-radius:14px;padding:12px;margin:14px auto;max-width:640px}.hw small{display:block;color:#2f5fa8;font-weight:800;letter-spacing:.1em;font-size:11px}.hw b{display:block;font:20px "Alfa Slab One"}.hw span{font-size:13px}.hw svg{border-radius:10px}
-.hrs{display:flex;flex-direction:column;gap:8px}.hr{display:flex;gap:12px;align-items:center;background:#fbf1d8;border-radius:10px;padding:8px 12px;cursor:pointer}.hr.top{border:2px solid #d9b25f}.hr svg{border-radius:8px;flex:none}
+.hrs{display:flex;flex-direction:column;gap:8px}.hr{display:flex;gap:12px;align-items:center;background:#fbf1d8;border-radius:10px;padding:8px 12px;cursor:pointer}.hr.hrTop{border:2px solid #d9b25f}.hr svg{border-radius:8px;flex:none}
 .hrN{font:20px "Alfa Slab One";width:40px;text-align:center;flex:none}.hrT{flex:1;min-width:0}.hrT b{display:block}.hrT small{display:block;color:#6a5236;font-size:12px}.hrV{text-align:right}.hrV small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6a5236}.hrV b{font:18px "Alfa Slab One";white-space:nowrap}
 .ex{background:#fbf1d8;border-radius:12px;padding:10px 12px;margin-bottom:12px;cursor:pointer}.exH{display:flex;gap:10px;align-items:center}.exH svg{border-radius:8px}.exH b{display:block;font:18px "Alfa Slab One"}.exT{display:inline-block;border:1.5px solid #b0372b;color:#b0372b;border-radius:4px;font-size:11px;font-weight:900;padding:0 6px;margin-top:2px}
 .exM{display:block;width:100%;max-width:640px;height:auto;aspect-ratio:2/1;margin:8px auto;background:#efe0bd repeating-linear-gradient(0deg,transparent 0 10px,rgba(120,90,50,.12) 10px 11px);border:1px solid #c9ad7a;border-radius:6px}
@@ -1557,6 +1558,19 @@ const ARMAS={comum:['Sabre de ferro','Pistola velha','Porrete de pau-ferro','Arp
  rara:['Sabre de aço do sul','Par de pistolas de prata','Bastão de jitte','Lança de três pontas','Canhão de mão'],
  lend:['Espada negra “Noite Eterna”','Katana “Lua Partida”','Bacamarte “Trovão do Rei”','Machado “Quebra-Mar”','Lâmina “Céu Aberto”','Arco “Último Suspiro”']};
 const ARMC={comum:'#b9c4d0',rara:'#4aa3ff',lend:'#ffc83d'},ARMM={comum:1,rara:1.15,lend:1.4};
+// o que se fala por aí da arma e da fruta de alguém: quase sempre é verdade, às vezes não. O boato muda de semana em semana.
+const rumW=()=>Math.floor(gnow()/(1440*7));
+function rumArma(id,arma,ar){if(!arma)return null;const h=strH('ra'+MAR+id+':'+rumW());
+ if(h%100<16){const ks=Object.keys(ARMAS);const k2=ks[(h>>>7)%ks.length];const L=ARMAS[k2].filter(a=>a!==arma);return{n:L[(h>>>11)%L.length],ar:k2,v:false}}
+ return{n:arma,ar,v:true}}
+function rumFruta(id,frId){const h=strH('rf'+MAR+id+':'+rumW());const p=h%100;const o=FRUTAS[(h>>>9)%FRUTAS.length][0];
+ if(frId){if(p<10)return{n:null};if(p<22&&o!==frId)return{n:o,v:false};return{n:frId,v:true}}
+ return p<7?{n:o,v:false}:null}
+function rumHTML(id,arma,ar,frId,viu){const a=viu&&arma?{n:arma,ar}:rumArma(id,arma,ar);const f=viu&&frId?{n:frId}:rumFruta(id,frId);const L=[];
+ if(a)L.push(viu?`🗡️ Anda com <b style="color:${ARMC[a.ar]}">${esc(a.n)}</b>. <span class="mut">Você viu de perto.</span>`:`🗡️ Há rumores de que carrega <b style="color:${ARMC[a.ar]}">${esc(a.n)}</b>.`);
+ if(f)L.push(!f.n?'🍈 Dizem que comeu uma fruta maldita, mas ninguém sabe qual.':viu&&frId?`🍈 Comeu a <b style="color:${RAR[FR[f.n].rar].c}">${esc(FR[f.n].n)}</b>. <span class="mut">Você viu na briga.</span>`:`🍈 Há rumores de que comeu a <b style="color:${RAR[FR[f.n].rar].c}">${esc(FR[f.n].n)}</b>.`);
+ return L.length?`<div class="rum"><small>O QUE SE DIZ NO CAIS</small>${L.map(x=>`<p>${x}</p>`).join('')}${viu?'':'<i>Pode ser verdade. Pode não ser.</i>'}</div>`:''}
+const rumCurto=(id,arma,ar,frId)=>{const a=rumArma(id,arma,ar),f=rumFruta(id,frId);return[a?`<span style="color:${ARMC[a.ar]}">${esc(a.n)}?</span>`:'',f&&f.n?`<span style="color:${RAR[FR[f.n].rar].c}">${esc(FR[f.n].n)}?</span>`:''].filter(Boolean).join(' · ')};
 const FIGC=new Map();
 function figGen(k,g){const key=MAR+':'+k+':'+g;let f=FIGC.get(key);if(f)return f;if(FIGC.size>400)FIGC.clear();const r=mkS('fig'+key);
  const kind=pickW({pir:4,mar:3.5,cac:2.5},r);const sex=r()<.4?'f':'m';const NS=sex==='f'?NF:NM;const nome=NS[Math.floor(r()*NS.length)];
@@ -1674,7 +1688,7 @@ function figFruitIds(){const s=new Set();for(const x of figsNow(gnow()))if(x.fr)
 /* ---------- fichas e quadros ---------- */
 function figCard(x){const f=x.f,J=JEITO[f.jeito];
  return`<div class="fig" data-fig="${f.id}" style="--fc:${FK[f.k].c}"><div class="fa">${avatar(f.lk,44)}</div><div class="fb"><b>${FK[f.k].i} ${esc(f.n)}</b><small>${esc(FK[f.k].n)} · nível ${x.lvl} · ${esc(f.jeito)}${x.st==='preso'?' · preso':''}</small>
- <small><span style="color:${ARMC[f.ar]}">${esc(f.arma)}</span>${x.fr?` · <span style="color:${RAR[FR[x.fr].rar].c}">${esc(FR[x.fr].n)}</span>`:''}</small></div>${x.b?`<div class="fbn">${money(x.b)}</div>`:''}</div>`}
+ <small class="mut">dizem: ${rumCurto(f.id,f.arma,f.ar,x.fr)}</small></div>${x.b?`<div class="fbn">${money(x.b)}</div>`:''}</div>`}
 function figBox(){const t=gnow();const L=figsNow(t);const pir=L.filter(x=>x.f.k==='pir').sort((a,b)=>b.b-a.b).slice(0,10),law=L.filter(x=>x.f.k!=='pir').sort((a,b)=>b.lvl-a.lvl).slice(0,8);
  return`<h3 class="sec">Piratas do mar (NPC)</h3><p class="mut" style="margin-top:0;font-size:14px">Gente que vive aqui com nome, jeito e cartaz próprio. A recompensa cresce com o tempo. Toque pra ver a ficha.</p><div class="figs">${pir.map(figCard).join('')}</div>
  <h3 class="sec">Marinha e caçadores</h3><div class="figs">${law.map(figCard).join('')}</div>`}
@@ -3950,9 +3964,9 @@ function alvoAqui(al){if(!P||P.st!=='terra')return false;const t=gnow();
 const giftList=()=>P?Object.keys(ITENS).filter(k=>k!=='saveiro'&&(P.it[k]||0)>0):[];
 function pfActs(al,nome){if(!P||readOnly)return'';const aqui=alvoAqui(al),bloq=P.st==='preso'||P.st==='morto';const why=bloq?`${P.n} não pode agora.`:!aqui?`${P.n} não está na mesma ilha.`:'';
  const gl=giftList();
- return actBtns([['falar','💬 Falar','',bloq||!aqui,why],['brigar','⚔️ Brigar','red',bloq||!aqui,why],['presente','🎁 Dar presente','',bloq||!aqui||!gl.length,why||(!gl.length?'Nada no baú pra dar.':'')],
+ return actBtns([['falar','💬 Falar','',bloq||!aqui,why],['brigar','⚔️ Brigar','red',bloq||!aqui,why],['presente','🎁 Dar item','',bloq||!aqui||!gl.length,why||(!gl.length?'Nada no baú pra dar.':'')],
   al.t==='p'&&amOK()?(()=>{const st=amSt(al.uid);return st==='ok'?['x','💚 Amigos','',1]:st==='enviado'?['x','Pedido enviado','',1]:st==='recebido'?['amok','✔ Aceitar amizade','gold']:['amigo','➕ Adicionar amigo','']})():null,
-  !aqui&&!bloq&&al.t!=='p'&&(al.isl!=null)?['ir','⛵ Ir até lá','']:null])+(aqui||bloq?'':`<p class="mut" style="font-size:13px;margin:6px 0 0">Pra falar, brigar ou dar presente, ${esc(P.n)} precisa estar na mesma ilha que ${esc(nome)}.</p>`)}
+  !aqui&&!bloq&&al.t!=='p'&&(al.isl!=null)?['ir','⛵ Ir até lá','']:null])+(aqui||bloq?'':`<p class="mut" style="font-size:13px;margin:6px 0 0">Pra falar, brigar ou dar um item, ${esc(P.n)} precisa estar na mesma ilha que ${esc(nome)}.</p>`)}
 function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{const x=e.target.closest('[data-pa],[data-gift],#okc,#pfMore,#pfMap,#pfEd,#pfWh');if(!x)return;
  if(x.id==='okc'){if(PBACK){const f=PBACK;PBACK=null;f()}else closeModal();return}
  if(x.id==='pfMore'){PBACK=null;closeModal();showAgent(al.uid);return}
@@ -3974,7 +3988,7 @@ function acao(op,al,nome,item){if(!P||readOnly||P.st==='preso'||P.st==='morto')r
  let p=clamp(.35+P.tr[7]*.05+P.tr[2]*.03,.15,.9);
  if(op==='brigar')p=clamp(p+(P.tr[0]-5)*.07,.08,.95);if(op==='falar')p=clamp(p+(P.tr[6]-5)*.05+.1,.1,.95);if(op==='presente')p=clamp(p+(5-P.tr[4])*.06,.05,.95);
  const rel=P.rel&&P.rel[al.t==='p'?al.uid:al.t==='f'?'f'+al.id:'m'+al.mid];if(rel){if(op==='brigar')p=clamp(p-rel.a/250,.05,.95);else p=clamp(p+rel.a/250,.05,.95)}
- const ok=R()<p;const w={falar:'ir falar com '+nome,brigar:'brigar com '+nome,presente:'dar '+(ITENS[item]?ITENS[item].n.toLowerCase():'um presente')+' pra '+nome}[op];
+ const ok=R()<p;const w={falar:'ir falar com '+nome,brigar:'brigar com '+nome,presente:'dar '+(ITENS[item]?ITENS[item].n.toLowerCase():'um item')+' pra '+nome}[op];
  diary(`Você sussurrou: ${w}. ${ok?nm(P)+' topou. “'+pick(op==='brigar'?['Tava querendo isso faz tempo.','Segura meu chapéu.','Bora resolver isso.']:op==='presente'?['Boa, vai que vira amizade.','Tá bom, tá bom…','Gostei da ideia.']:['Vou lá ver qual é.','Boa, faz tempo que não converso.','Já é.'])+'”':nm(P)+' não quis. “'+pick(op==='brigar'?['Não vale a pena.','Hoje não, tô cansad'+G(P,'o','a')+'.','Briga sem motivo? Tô fora.']:op==='presente'?['Dar? O que é meu é meu.','Nem conheço direito.','Outro dia.']:['Agora não.','Não tô a fim de papo.','Depois, quem sabe.'])+'”'}`);
  if(!ok){toast(`${P.n} não quis.`);PBACK=null;closeModal();persist();flush(true);dirty=true;return}
  P.cvT=0;const isl=I[P.isl];
@@ -3983,10 +3997,17 @@ function acao(op,al,nome,item){if(!P||readOnly||P.st==='preso'||P.st==='morto')r
   else if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);if(x){relGet('f'+x.f.id,x.f.n,{k:'f',role:FK[x.f.k].n,isl:P.isl}).a-=15;figLuta(t,x,x.f.k==='pir'?(LAW(P.fac)?'captura':'saque'):'briga')}}
   else{const m=moradores(isl)[al.ix];if(m){const r=relGet('m'+m.id,m.n,{k:'m',isl:isl.id,role:m.role});r.a=clamp(r.a-20,-100,100);r.lf=1;pub(`${nm(P)} arrumou briga com ${m.n}, ${m.role} de ${isl.n}.`,0);cvBrawl(t,cvM(m))}}}
  if(op==='presente'&&ITENS[item]&&(P.it[item]||0)>0){P.it[item]--;const nn=ITENS[item].n.toLowerCase();
-  if(al.t==='p'){const d=byUid(al.uid);if(d){const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+15,-100,100);r.m='ganhou '+nn+' de presente';pub(`${nm(P)} deu ${nn} de presente pra ${nm(d)} em ${isl.n}.`,0,{to:d.uid,k:'presente',c:item})}}
-  else if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);if(x){const r=relGet('f'+x.f.id,x.f.n,{k:'f',role:FK[x.f.k].n,isl:P.isl});r.a=clamp(r.a+18,-100,100);r.m='ganhou '+nn+' de presente';diary(`Deu ${nn} pra ${x.f.n}. ${pick(['Ficou desconfiad'+(x.f.g==='f'?'a':'o')+', mas aceitou.','Abriu um sorriso que ninguém esperava.','Guardou sem dizer nada. Mas não vai esquecer.'])}`)}}
-  else{const m=moradores(isl)[al.ix];if(m){const r=relGet('m'+m.id,m.n,{k:'m',isl:isl.id,role:m.role});r.a=clamp(r.a+20,-100,100);r.m='ganhou '+nn+' de presente';if(r.lf)r.lf=0;diary(`Deu ${nn} de presente pra ${m.n}, ${m.role} de ${isl.n}. ${pick(['Ganhou um amigo na ilha.','A ilha inteira ficou sabendo.','“Nunca ninguém me deu nada”, disse.'])}`)}}}
+  if(al.t==='p'){const d=byUid(al.uid);if(d){const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+Math.round(itRel(item,'pir')*.8),-100,100);r.m='ganhou '+nn;pub(`${nm(P)} deu ${nn} pra ${nm(d)} em ${isl.n}.`,0,{to:d.uid,k:'presente',c:item})}}
+  else if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);if(x){const r=relGet('f'+x.f.id,x.f.n,{k:'f',role:FK[x.f.k].n,isl:P.isl});const v=itRel(item,x.f.k);r.a=clamp(r.a+v,-100,100);r.m='ganhou '+nn;diary(`Deu ${nn} pra ${x.f.n}. ${itReac(v,x.f.g==='f'?'a':'o')}`)}}
+  else{const m=moradores(isl)[al.ix];if(m){const r=relGet('m'+m.id,m.n,{k:'m',isl:isl.id,role:m.role});const v=itRel(item,m.k);r.a=clamp(r.a+v,-100,100);r.m='ganhou '+nn;if(r.lf&&v>0)r.lf=0;diary(`Deu ${nn} pra ${m.n}, ${m.role} de ${isl.n}. ${itReac(v,m.g==='f'?'a':'o')}`)}}}
  PBACK=null;closeModal();persist();flush(true);dirty=true;follow=true;toast(`${P.n} topou!`)}
+// quanto o item agrada quem recebe: o mesmo objeto alegra uns e ofende outros
+const GOSTO={mar:{remedio:8,bussola:6,pedra:10,mapa:-6,bacamarte:3},cac:{bacamarte:10,peixeira:8,pedra:8,mapa:3},pir:{mapa:10,bacamarte:6,peixeira:5,patua:4,remedio:-3},
+ tav:{rede:4,joia:8,mapa:2},pesc:{rede:14,bussola:4},velh:{bussola:10,mapa:8,remedio:6},merc:{joia:12,idolo:12,bussola:4},cri:{mapa:14,bussola:10,ferrugem:4},
+ ferr:{peixeira:8,bacamarte:8,ferrugem:6,quebrada:6},vid:{patua:14,pedra:12,idolo:14},faro:{bussola:12,remedio:4},guar:{remedio:8,patua:5,bacamarte:-6},cont:{mapa:10,pedra:10,joia:8,bacamarte:6}};
+function itRel(item,who){const it=ITENS[item];if(!it)return 0;let v=it.lixo?-2:Math.round(4+Math.min(22,Math.sqrt(it.p)*1.1));
+ const g=GOSTO[who]||{};if(g[item]!=null)v+=g[item];return clamp(v,-12,40)}
+const itReac=(v,g)=>v>=26?pick(['Ficou encantad'+g+'. Nem sabia o que dizer.','“Isso aqui vale ouro pra mim.”','Abraçou o objeto como se fosse um tesouro.']):v>=12?pick(['Agradeceu de verdade.','Abriu um sorriso que ninguém esperava.','Guardou com cuidado.']):v>0?pick(['Aceitou, meio sem jeito.','Guardou sem dizer nada.','“Hm. Obrigad'+g+', acho.”']):pick(['Torceu o nariz. “Isso é piada?”','Pegou só por educação.','“Lixo eu acho na praia.”']);
 const ITI={remedio:'💊',mapa:'🗺️',peixeira:'🗡️',rede:'🎣',bussola:'🧭',saveiro:'⛵',patua:'🧿',bacamarte:'🔫',pedra:'🪨'};
 // a ficha de um jogador (ou do meu)
 function openPerfil(uid,back){PBACK=back||null;const me=P&&P.uid===uid;const a=me?P:byUid(uid);if(!a)return;const c=a.crew?(a.crew===a.uid?a:byUid(a.crew)):null;const so=SONHOS.find(s=>s.k===a.dr);const fr=a.fruta&&FR[a.fruta.id];const t=gnow();
@@ -4004,7 +4025,7 @@ function openPerfil(uid,back){PBACK=back||null;const me=P&&P.uid===uid;const a=m
  <div class="seals">${so?`<span>${SOI[so.k]||''} ${esc(so.n)}</span>`:''}${sealsOf(a).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
  ${a.bounty?`<div class="pfBox"><small>RECOMPENSA</small><b class="slab" style="font-size:20px">${fmt(a.bounty)} 🪙</b>${a.bwl?`<small>Último cartaz: por ${esc(a.bwl)}.</small>`:''}</div>`:''}
  ${a.arrests?`<p class="mut" style="margin:6px 0;font-size:14px">⛓ ${a.arrests} pris${a.arrests>1?'ões':'ão'}${a.capMax?` · maior captura: ${esc(a.capMaxN||'?')} (${money(a.capMax)})`:''}</p>`:''}
- ${fr?`<p style="margin:6px 0"><b>Fruta:</b> <span style="color:${RAR[fr.rar].c}">${esc(fr.n)}</span>${me&&!frKnown(a.fruta.id)?' · poder ainda desconhecido':' · maestria '+msLv(a)+'/10'}${golpesDe(a).length?' · '+esc(golpesDe(a).join(', ')):''}</p>`:''}
+ ${me?(fr?`<p style="margin:6px 0"><b>Fruta:</b> <span style="color:${RAR[fr.rar].c}">${esc(fr.n)}</span>${!frKnown(a.fruta.id)?' · poder ainda desconhecido':' · maestria '+msLv(a)+'/10'}${golpesDe(a).length?' · '+esc(golpesDe(a).join(', ')):''}</p>`:''):rumHTML(a.uid,(a.it&&(a.it.bacamarte?ITENS.bacamarte.n:a.it.peixeira?ITENS.peixeira.n:''))||'',(a.it&&a.it.bacamarte)?'rara':'comum',a.fruta&&a.fruta.id,!!(r&&r.lf))}
  ${r?`<p class="mut" style="margin:6px 0">Com ${esc(P.n)}: <b style="color:var(--ink)">${esc(relTxt(r.a))}</b>${r.m?' · '+esc(r.m):''}.</p>`:''}
  <h3 class="sec">Conquistas</h3>${cq.length?`<div class="seals">${cq.map(([i,n])=>`<span>${i} ${esc(n)}</span>`).join('')}</div>`:'<p class="mut">Nada ainda. O mar é grande.</p>'}
  ${me?`<div class="pfAct"><button class="btn gold" id="pfWh">✨ Sussurrar</button><button class="btn" id="pfEd">✏️ Editar</button><button class="btn" id="pfMap">📍 Ver no mapa</button></div>`:pfActs({t:'p',uid:a.uid},a.n)+`<div class="pfAct"><button class="btn" id="pfMap">📍 Ver no mapa</button><button class="btn" id="pfMore">📰 No jornal</button></div>`}
@@ -4017,9 +4038,9 @@ function openFig(id,back){PBACK=back||null;const t=gnow();const x=figsNow(t).fin
  modal(`<div class="pf"><div class="fhead"><div class="pfAv">${avatar(f.lk,88)}</div><div><h2>${esc(f.n)}</h2><div class="tag"><span class="dot" style="background:${FK[f.k].c}"></span> ${esc(FK[f.k].n)} · ${esc(posto)}</div><div class="mut" style="font-size:13px">${f.k==='mar'?'Governo Central':f.k==='cac'?'Trabalha sozinho':'Bando próprio'}</div></div></div>
  <div class="pfBox"><b>${x.st==='preso'?'Preso na Fossa Negra.':'Andando pelas ilhas.'}</b><small>${x.st==='preso'?'':'Agora em '+esc(isleName(x.isl))+(I[x.isl]?' ('+esc(ZONES[I[x.isl].z].n)+')':'')}</small></div>
  <div class="pfBox"><div class="pfRk">${esc(posto)}</div><div class="pfLv"><b>NÍVEL ${lv}</b></div>${attrBars([['👊','Luta',at('l',0)],['🗡️','Arma',at('a',3)],['🎯','Pontaria',at('m',6)],['🧭','Navegação',at('n',9)]])}
-  <div class="seals" style="margin:8px 0 0"><span>${esc(cap1(f.jeito))}</span><span style="color:${ARMC[f.ar]}">${esc(f.arma)}</span></div></div>
+  <div class="seals" style="margin:8px 0 0"><span>${esc(cap1(f.jeito))}</span></div></div>
  <p class="mut" style="margin:6px 0">${esc(cap1(J.d))}.</p>
- ${x.fr?`<p style="margin:6px 0"><b>Fruta maldita:</b> <span style="color:${RAR[FR[x.fr].rar].c}">${esc(FR[x.fr].n)}</span></p>`:''}
+ ${rumHTML(f.id,f.arma,f.ar,x.fr,!!(r&&r.lf))}
  ${x.b?`<div class="pfBox"><small>RECOMPENSA</small><b class="slab" style="font-size:20px">${fmt(x.b)} 🪙</b></div>`:''}
  ${f.k!=='pir'?`<p class="mut" style="margin:6px 0;font-size:14px">⛓ ${ar} prisões na carreira.</p>`:''}
  ${r?`<p class="mut" style="margin:6px 0">Com ${esc(P.n)}: <b style="color:var(--ink)">${esc(relTxt(r.a))}</b>${r.m?' · lembra que '+esc(r.m):''}.</p>`:P?`<p class="mut" style="margin:6px 0">Ainda não conhece ${esc(P.n)}.</p>`:''}
@@ -4137,13 +4158,11 @@ function awayAgain(){let h=null;try{h=localStorage.getItem('eraPiratas-fora')}ca
 
 /* ---------- baú: dobrões, armas, itens e frutas ---------- */
 function openBau(back){if(!P)return;PBACK=null;const its=Object.keys(ITENS).filter(k=>(P.it[k]||0)>0);const own=fruitOwners();
- const cats=Object.entries(CATS).map(([k,c])=>{const fs=FRUTAS.filter(f=>f[2]===k);return`<details><summary>${esc(c.n)} <span class="mut">· ${fs.length}</span></summary><div class="seals">${fs.map(f=>{const o=own[f[0]];return`<span style="border-color:${RAR[f[3]].c}" title="${esc(RAR[f[3]].n)}">${esc(f[1])}${o?` · <button class="lnk" data-a="${esc(o.uid)}">${esc(o.n)}</button>`:''}</span>`}).join('')}</div></details>`}).join('');
  modal(`<button class="x" id="bzX" aria-label="Fechar">×</button><div class="crTop"><small>BAÚ DE ${esc(P.n.toUpperCase())}</small><h2>🧰 Baú</h2></div>
  <div class="stats"><div><small>Dobrões</small><b>🪙 ${fmt(P.gold)}</b></div><div><small>Objetos</small><b>${its.reduce((s,k)=>s+P.it[k],0)}</b></div><div><small>Frutas guardadas</small><b>${(P.bau||[]).length}/${BAUMAX}</b></div></div>
  <h3 class="sec">Armas e objetos</h3>${its.length?`<div class="bzG">${its.map(k=>`<div class="bzI"><span>${ITI[k]||'🎁'}</span><b>${esc(ITENS[k].n)}${P.it[k]>1?' ×'+P.it[k]:''}</b><small>${esc(ITENS[k].d)}</small></div>`).join('')}</div>`:`<p class="mut">Nada ainda. ${esc(P.n)} compra nas lojas, acha explorando ou ganha de presente.</p>`}
  <h3 class="sec">Fruta no corpo</h3>${P.fruta&&FR[P.fruta.id]?`<div class="bzI wide"><span>🍈</span><b style="color:${RAR[FR[P.fruta.id].rar].c}">${esc(FR[P.fruta.id].n)}</b><small>${frKnown(P.fruta.id)?esc(FR[P.fruta.id].d)+' · maestria '+msLv(P)+'/10':'Ainda não sabe o que ela faz. Só numa briga pra descobrir.'}</small></div>`:'<p class="mut">Nenhuma. Ainda.</p>'}
  <h3 class="sec">Frutas guardadas</h3>${(P.bau||[]).length?`<div class="bzG">${P.bau.map((b,k)=>{const f=FR[b.id];return`<div class="bzI"><span>🍈</span><b style="color:${RAR[f.rar].c}">${esc(f.n)}</b><small>${esc(RAR[f.rar].n)} · ${frKnown(b.id)?esc(f.d):'o que ela faz, ninguém sabe'}</small><div class="row" style="margin-top:6px"><button class="btn" data-bz="comer" data-i="${k}" ${readOnly?'disabled':''}>😋 Sugerir comer</button><button class="btn" data-bz="largar" data-i="${k}" ${readOnly?'disabled':''}>🌊 Largar</button></div></div>`}).join('')}</div>`:'<p class="mut">O baú de frutas está vazio.</p>'}
- <h3 class="sec">Frutas do mar</h3><p class="mut" style="margin-top:0;font-size:14px">São ${FRUTAS.length}. O que cada uma faz, só quem come descobre. Raras de verdade: explorando é 1 em 60.000.</p>${cats}
  <div class="nav"><span></span><button class="btn gold" id="bzOk">Fechar</button></div>`,'wide');
  $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.id==='bzX'||x.id==='bzOk'){closeModal();return}
   if(x.dataset.a){openPerfil(x.dataset.a,()=>openBau());return}
@@ -4225,7 +4244,7 @@ function openMural(t){if(t)MU.t=t;const day=dayOf(gnow());let body='';const ALL=
    (L.length>3?`<h3 class="muH">Na ativa</h3><div class="hcs">${L.slice(3,15).map((o,i)=>card(o,i+3)).join('')}</div>`:'')}
  if(MU.t==='cacadores'){const L=ALL.filter(o=>o.fac==='cac'&&muOk(o)).map(o=>o.k==='p'?Object.assign(o,{tot:o.a.hunt||0,pr:o.a.arrests||0,mx:o.a.capMax||0,mxn:o.a.capMaxN||''}):Object.assign(o,{tot:Math.round(o.lvl*o.lvl*4e5),pr:Math.round(o.lvl*1.5+(strH(o.id)%9)),mx:Math.round(o.lvl*o.lvl*1.2e5),mxn:''})).sort((a,b)=>b.tot-a.tot);
   body=head('CAÇADORES DE RECOMPENSA','O valor cobrado, anotado a mão.')+`<p class="muP">Quando um caçador prende um pirata, a recompensa é dele. Aqui está quanto cada um já cobrou, quantos prendeu e qual foi o prêmio mais caro.</p>`+chips+
-   (L.length?`<div class="hrs">${L.slice(0,20).map((o,i)=>`<div class="hr ${i<3?'top':''}" ${muAttr(o)} role="button" tabindex="0"><span class="hrN">${i+1}º</span>${avatar(o.lk,44)}<div class="hrT"><b>${esc(o.n)}</b><small>${o.k==='p'?esc(rankF(o.a)):(o.x&&o.x.f.jeito?esc(cap1(o.x.f.jeito)):'Caçador')} · ${fmt(o.pr)} piratas presos</small>${o.mx?`<small>Prêmio mais caro: ${o.mxn?esc(o.mxn)+' ':''}(${money(o.mx)})</small>`:''}</div><div class="hrV"><small>TOTAL COBRADO</small><b>🪙 ${fmt(o.tot)}</b></div></div>`).join('')}</div>`:'<p class="muE">Nenhum caçador com esse filtro.</p>')}
+   (L.length?`<div class="hrs">${L.slice(0,20).map((o,i)=>`<div class="hr ${i<3?'hrTop':''}" ${muAttr(o)} role="button" tabindex="0"><span class="hrN">${i+1}º</span>${avatar(o.lk,44)}<div class="hrT"><b>${esc(o.n)}</b><small>${o.k==='p'?esc(rankF(o.a)):(o.x&&o.x.f.jeito?esc(cap1(o.x.f.jeito)):'Caçador')} · ${fmt(o.pr)} piratas presos</small>${o.mx?`<small>Prêmio mais caro: ${o.mxn?esc(o.mxn)+', ':''}${money(o.mx)}</small>`:''}</div><div class="hrV"><small>TOTAL COBRADO</small><b>🪙 ${fmt(o.tot)}</b></div></div>`).join('')}</div>`:'<p class="muE">Nenhum caçador com esse filtro.</p>')}
  if(MU.t==='exploradores'){const L=ALL.filter(o=>o.k==='p'&&muOk(o)).map(o=>{const v=(o.a.vis||[]).filter(i=>I[i]);const zs=new Set(v.map(i=>I[i].z));return Object.assign(o,{v,zs:zs.size,pr:o.a.prim||0})}).filter(o=>o.v.length).sort((a,b)=>b.v.length-a.v.length||b.zs-a.zs);
   const tier=o=>o.zs>=ZK.length&&o.v.length>=60?'MITO':o.v.length>=25||o.zs>=4?'GRANDE EXPLORADOR':o.v.length>=10?'VIAJANTE':'NOVATO';
   const mapa=o=>{const S=360/W;let d='',lx=null,ly=null;for(const i of o.v){const x=I[i].x*S,y=I[i].y*S;d+=(lx==null||Math.abs(I[i].x-lx)>W/2?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)+' ';lx=I[i].x;ly=I[i].y}
@@ -4437,8 +4456,8 @@ const amLink=()=>location.origin+location.pathname+'#amigo-'+store.uid;
 const amOK=()=>store.mode==='sb'&&!!store.uid&&!!P;
 // traduz os erros do banco para a pessoa entender
 function dbMsg(e){const m=String(e&&(e.message||e.code)||e||'');
- if(e&&e.code==='42501'||/permission denied/i.test(m))return'O servidor recusou (permissão). Quem cuida do jogo precisa rodar o arquivo supabase/schema.sql atualizado no Supabase.';
- if(e&&e.code==='42P01'||/does not exist|schema cache/i.test(m))return'Falta criar uma tabela no servidor: rode o arquivo supabase/schema.sql atualizado no Supabase.';
+ if(e&&e.code==='42501'||/permission denied/i.test(m)){console.warn('[admin] permissão negada: rode supabase/schema.sql atualizado no Supabase.',m);return'O servidor recusou agora. Tente de novo daqui a pouco.'}
+ if(e&&e.code==='42P01'||/does not exist|schema cache/i.test(m)){console.warn('[admin] falta uma tabela: rode supabase/schema.sql atualizado no Supabase.',m);return'Isso ainda não abriu neste mar. Volte mais tarde.'}
  if(/calma: muitas/i.test(m))return'Calma: muitas mensagens seguidas. Espere um minuto.';
  if(/limite de pedidos/i.test(m))return'Você já mandou pedidos demais. Espere alguém aceitar.';
  if(/fetch|network|Failed/i.test(m))return'Sem conexão com o servidor agora. Tentando de novo…';
