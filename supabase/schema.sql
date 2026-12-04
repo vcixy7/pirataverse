@@ -127,3 +127,48 @@ end $$;
 -- Para rodar sozinho todo dia, ative a extensão pg_cron (Database > Extensions) e rode:
 -- select cron.schedule('faxina-piratas', '0 4 * * *',
 --   $$delete from public.piratas where updated_at < now() - interval '60 days'$$);
+
+-- 9) Conversa: na ilha, no mar (região) ou em todos os mares. Mensagens somem depois de 3 dias.
+create table if not exists public.chat (
+  id bigint generated always as identity primary key,
+  uid uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  mar smallint not null check (mar between 1 and 5),
+  esc text not null check (esc in ('ilha', 'mar', 'todos')),
+  zona text not null default '' check (char_length(zona) <= 4),
+  isl smallint,
+  nome text not null check (char_length(nome) between 1 and 40),
+  txt text not null check (char_length(txt) between 1 and 200),
+  criado timestamptz not null default now()
+);
+create index if not exists chat_mar_criado on public.chat (mar, criado desc);
+create index if not exists chat_uid_criado on public.chat (uid, criado desc);
+alter table public.chat enable row level security;
+
+drop policy if exists "conversa todo mundo le" on public.chat;
+create policy "conversa todo mundo le" on public.chat
+  for select to authenticated using (true);
+
+drop policy if exists "conversa cada um fala por si" on public.chat;
+create policy "conversa cada um fala por si" on public.chat
+  for insert to authenticated with check ((select auth.uid()) = uid);
+
+drop policy if exists "conversa apaga a propria" on public.chat;
+create policy "conversa apaga a propria" on public.chat
+  for delete to authenticated using ((select auth.uid()) = uid);
+
+-- hora sempre do servidor, no máximo 8 mensagens por minuto por pessoa, e faxina do que passou de 3 dias
+create or replace function public.chat_regras() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  new.criado := now();
+  if (select count(*) from public.chat where uid = new.uid and criado > now() - interval '1 minute') >= 8 then
+    raise exception 'calma: muitas mensagens seguidas';
+  end if;
+  delete from public.chat where criado < now() - interval '3 days';
+  return new;
+end $$;
+drop trigger if exists chat_regras on public.chat;
+create trigger chat_regras before insert on public.chat
+  for each row execute function public.chat_regras();
+
+grant select, insert, delete on public.chat to authenticated;
