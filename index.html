@@ -114,6 +114,7 @@ h3.sec{font-size:16px;margin:18px 0 8px;color:var(--gold)}
 .list .it .r{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 #isle{position:fixed;left:10px;bottom:calc(var(--meh,0px) + 20px);width:min(380px,calc(100vw - 20px));max-height:calc(100vh - var(--meh,0px) - 110px);overflow-y:auto;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px;z-index:6;box-shadow:0 10px 40px rgba(0,0,0,.45)}
 #isle h2{font-size:20px;padding-right:40px}
+#isle .idesc{margin:6px 0 0;font-size:13.5px;line-height:1.4;font-style:italic;color:#d9e6f5;border-left:3px solid rgba(255,200,61,.55);padding:2px 0 2px 10px}
 .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:10px;border:0;background:var(--pan2);font-size:20px;line-height:1}
 #newBtn{font-weight:800}
 #modal{position:fixed;inset:0;background:rgba(2,8,18,.72);z-index:20;display:grid;place-items:center;padding:14px}
@@ -357,11 +358,11 @@ const pick=a=>a[Math.floor(R()*a.length)];
 const chance=p=>R()<p;
 
 /* ---------------- DADOS DO MUNDO ---------------- */
-const W=1600,H=900,PASS_Y=450,MID=800;
+const W=2400,H=1350,PASS_Y=675,MID=1200;
 // O mundo é um planeta: o mapa dá a volta (quem sai pela direita aparece na esquerda).
 // A Muralha Carmesim corre de polo a polo e aparece duas vezes no mapa (na emenda e no meio).
 // A faixa do equador (Rota Dourada + Novo Mundo) corta os quatro mares; entre ela e os mares fica o Cinturão Calmo.
-const BY0=365,BY1=535,CB=30;
+const BY0=548,BY1=802,CB=40;
 const ZONES={
  eq:{n:'Mar do Norte',x0:70,x1:MID-40,y0:22,y1:BY0-CB-8,min:1},
  ne:{n:'Mar do Leste',x0:MID+40,x1:W-70,y0:22,y1:BY0-CB-8,min:1},
@@ -374,7 +375,7 @@ const wrapX=x=>((x%W)+W)%W;
 const wdx=(a,b)=>{let d=a-b;d-=Math.round(d/W)*W;return d};
 const wdist=(ax,ay,bx,by)=>Math.hypot(wdx(ax,bx),ay-by);
 const belt=y=>(y>=BY0-CB&&y<BY0)||(y>BY1&&y<=BY1+CB);
-const WV=2; // versão do mapa: quem jogava no mapa antigo acorda numa ilha do novo
+const WV=3; // versão do mapa: quem jogava num mapa antigo é levado para o novo (as ilhas antigas mantêm o lugar no mapa)
 const ZK=Object.keys(ZONES);
 const TH={
  mata:{n:'mata fechada',land:'#3f8f3a',tree:'#1f5e2a',sand:'#e3cf8b',trees:.6,houses:.05},
@@ -399,30 +400,104 @@ const TH={
  gelo:{n:'ilha de gelo',land:'#dfe9f0',tree:'#2c4f3e',sand:'#cbd9e3',trees:.25,houses:.15,arau:1},
  cerej:{n:'terra das cerejeiras',land:'#6aa452',tree:'#f19ac0',sand:'#e6d6a8',trees:.45,houses:.45,roofs:['#3a3a46','#8a3a32','#5a4a3a']},
  fantasma:{n:'navio-ilha assombrado',land:'#4e3f37',tree:'#2a2238',sand:'#3d322c',trees:.25,houses:.2,roofs:['#3a2f45','#2a2238']},
+ coral:{n:'recife de coral',land:'#e7a585',tree:'#ff7a6a',sand:'#ffe3c4',trees:.32,houses:.06,roofs:['#ffffff','#7fd3ff']},
+ cogumelo:{n:'floresta de cogumelos',land:'#5f8a52',tree:'#c8443c',sand:'#d9c9a0',trees:.6,houses:.08,roofs:['#c8443c','#f2efe6']},
+ trigo:{n:'campos de trigo',land:'#d8c36a',tree:'#5f8f3a',sand:'#eadcaa',trees:.07,houses:.4,roofs:['#b5563c','#e9e3d3','#8a5a3a']},
+ salina:{n:'salinas brancas',land:'#efece4',tree:'#8fae86',sand:'#f8f6f0',trees:.05,houses:.18,lagoa:1,roofs:['#7fb0d0','#ffffff']},
+ bambu:{n:'bambuzal',land:'#7fb85a',tree:'#8fcf4a',sand:'#e6dca8',trees:.75,houses:.12,bambu:1,roofs:['#5a4a3a','#8a3a32']},
+ basalto:{n:'rocha vulcânica',land:'#46403f',tree:'#5c7a4a',sand:'#2c2a2b',trees:.12,houses:.04},
+ especiaria:{n:'porto das especiarias',land:'#c9874a',tree:'#3f7a3a',sand:'#e8c08a',trees:.15,houses:.75,palms:1,roofs:['#e07a3a','#f2c230','#b5563c','#f6e7c8']},
+ pantano:{n:'pântano',land:'#4a5a34',tree:'#2f3f22',sand:'#6a6a4a',trees:.5,houses:.04,lagoa:1},
+ outono:{n:'bosque de outono',land:'#8a9a4a',tree:'#e07a2a',sand:'#e3cf9a',trees:.55,houses:.14,roofs:['#8a3a32','#5a4a3a']},
+ lavanda:{n:'campos de lavanda',land:'#9a86c8',tree:'#5f7a4a',sand:'#e8dcc0',trees:.12,houses:.22,roofs:['#e9e3d3','#b5563c']},
+ ferro:{n:'ilha das forjas',land:'#6a6660',tree:'#4a5a3a',sand:'#8a857a',trees:.05,houses:.6,roofs:['#3a3a40','#7a4a32','#5a5a62']},
+ cristal:{n:'ilha de cristal',land:'#cfe8f0',tree:'#7fe6ff',sand:'#eaf6fa',trees:.32,houses:.08,roofs:['#bfefff','#ffffff']},
+ savana:{n:'savana dourada',land:'#cdb35a',tree:'#6f8a3a',sand:'#e6d39a',trees:.12,houses:.16,roofs:['#c9a05a','#8a5a3a']},
+ jade:{n:'terra de jade',land:'#3f9a7a',tree:'#1f6a52',sand:'#cfe0c0',trees:.4,houses:.28,roofs:['#2a8a6a','#e8c25a']},
+ tormenta:{n:'ilha da tempestade',land:'#4a5a6a',tree:'#2a3a4a',sand:'#7a8590',trees:.3,houses:.05},
 };
+// o jeito de cada tipo de terra, para as ilhas que não têm história própria
+const THD={mata:'Mata fechada, cipó por todo lado e bicho que ninguém nunca viu.',tropical:'Praia de areia fina, coqueiros e água morna.',sertao:'Chão rachado, cacto e um sol que não perdoa.',colorido:'Uma vila de casas coloridas e gente que adora visita.',
+ cidade:'Casinhas empilhadas morro acima e um cais sempre cheio.',pampa:'Campo aberto até o horizonte e vento o dia todo.',frio:'Serra fria, pinheiros e neblina de manhã.',dunas:'Dunas que andam com o vento e lagoas de água doce.',mangue:'Raízes dentro da água, caranguejo e mosquito.',
+ forte:'Muralhas, canhões e bandeiras da Marinha.',prisao:'Muros altos e grades frias.',rosa:'Flores por todo lado e um perfume doce no ar.',fogo:'Terra quente e fumaça saindo do chão.',sombra:'Uma mata escura onde o vento sussurra.',ouro:'Até a areia parece brilhar.',
+ deserto:'Areia, palmeiras e um oásis azul.',doce:'Cheiro de açúcar e árvores de pirulito.',nuvem:'Parece uma nuvem que pousou no mar.',osso:'Pedras brancas como osso e nenhum barulho.',gelo:'Gelo, pinheiros nevados e um frio que corta.',cerej:'Cerejeiras em flor e telhados escuros.',
+ fantasma:'Madeira podre, névoa e luzes que andam sozinhas.',coral:'Coral vivo de todas as cores; na maré baixa dá para andar sobre ele.',cogumelo:'Cogumelos gigantes e esporos que brilham no escuro.',trigo:'Trigo dourado até onde a vista alcança.',
+ salina:'Salinas brancas que brilham ao sol.',bambu:'Bambu alto que assobia quando venta.',basalto:'Pedra negra de vulcão e areia escura.',especiaria:'Cheiro de canela, cravo e pimenta no ar.',pantano:'Lama, árvores mortas e água parada.',
+ outono:'Folhas laranja que nunca param de cair.',lavanda:'Colinas roxas e um perfume que chega antes da ilha.',ferro:'Fumaça, bigornas e marteladas o dia todo.',cristal:'Cristais que tilintam com o vento.',savana:'Capim dourado e árvores de copa chata.',
+ jade:'Pedras verdes que brilham quando chove.',tormenta:'Vento forte, chuva de lado e trovão o tempo todo.'};
+// a história de cada ilha fixa
+const IDS={
+ 'Porto Âncora':'Onde quase todo pirata começa: um cais velho, uma taverna e muita promessa.','Vila das Gaivotas':'Casas de palafita no meio do mangue e gaivotas que roubam peixe da mão.',
+ 'Cidade das Lanternas':'Mil lanternas acesas toda noite, uma em cada janela, por quem não voltou do mar.','Dunas do Sol Branco':'Dunas altas e lagoas de água doce que mudam de lugar a cada ventania.',
+ 'Ilha da Serpente':'Tem o formato de uma cobra. Os velhos juram que ela se mexe nas noites de lua cheia.','Rochedo da Caveira':'Um rochedo com cara de caveira. Ninguém mora lá por vontade própria.',
+ 'Vila Bandeirola':'Bandeirinhas de todas as cores cruzam as ruas o ano inteiro.','Ilha da Forca':'Terra seca, uma forca velha na praça e contrabandistas que não fazem perguntas.',
+ 'Rochedo do Corvo':'Metade ilha, metade paredão. Os corvos daqui sabem contar moedas.','Ilha das Muralhas Floridas':'Paredões cobertos de cerejeiras e cachoeiras que caem direto no mar.',
+ 'Porto Festeiro':'Um atol onde a festa nunca termina. O último a dormir ganha um barril.','Cais da Brisa':'Coqueiros, o vento mais gostoso do Leste e um faroleiro que conta histórias.',
+ 'Ilha do Rum':'Pequena, cheirosa e cheia de alambiques. Metade do rum dos mares sai daqui.','Ilha Rosa-Coral':'Flores cor-de-rosa até onde a vista alcança e a melhor sopa da Rota.',
+ 'Selva dos Titãs':'Uma árvore tão grande que faz sombra na ilha inteira. Tem casas lá em cima.','Ilha dos Picos Gelados':'Quatro picos de gelo no meio do mar quente. Ninguém sabe de onde vem o frio.',
+ 'Reino das Areias Altas':'Palácio, pirâmides e um oásis azul. O rei cobra pedágio até da sombra.','Ilha Celeste':'Parece uma nuvem que pousou no mar. O chão é macio e branco.',
+ 'Cidade da Bússola':'O coração da Rota Dourada: canais, pontes e um mercado onde se vende de tudo.','Tribunal das Cascatas':'Um abismo no meio da ilha engole o mar sem parar. É aqui que o Governo julga.',
+ 'Presídio da Fossa Negra':'Muros altos, grades frias e um pátio onde o sol mal entra.','Fortaleza da Marinha':'O quartel da Marinha na Rota Dourada. Canhões apontados para todo lado.',
+ 'Cidade do Morro Alto':'Casinhas empilhadas morro acima e uma escola que ensina a ler as estrelas.','Atol das Tartarugas':'Um anel de areia onde as tartarugas desovam. A lagoa do meio é lisa como um prato.',
+ 'Porto Carnaval':'Tambores dia e noite. Até os papagaios sabem sambar.','Ilha dos Papagaios':'Papagaios que repetem segredos de piratas que passaram por aqui.',
+ 'Base Naval do Oeste':'O posto da Marinha que vigia o Mar do Oeste.','Vila dos Pastores':'Campo aberto, ovelhas e um ferreiro que faz as melhores lâminas do Sul.',
+ 'Ilha dos Pinheiros':'Pinheiros, névoa e pescadores que falam pouco.','Cabo da Névoa':'A névoa nunca sai daqui. Às vezes se ouve um sino que não existe.',
+ 'Ilha do Lobo Cinzento':'Uivos à noite e pegadas enormes na praia ao amanhecer.','Farol da Muralha':'O farol que guia os barcos pela única passagem da Muralha Carmesim.',
+ 'Arquipélago das Sereias':'Ilhotas ligadas por pontes de corda. As canções na água não são do vento.','Ilha dos Gigantes':'Paredões tão altos que parecem feitos para gente de outro tamanho.',
+ 'Ilha da Tartaruga-Mãe':'Uma ilha nas costas de uma tartaruga que dorme há mil anos.','Ilha do Vulcão Rubro':'O vulcão ronca toda noite. A terra é quente debaixo dos pés.',
+ 'Ilha Fogo-e-Gelo':'Metade queima, metade congela. A linha do meio é o único lugar para dormir.','Trono do Pirata Velho':'Um coliseu de pedra onde o Pirata Velho espera quem tenha coragem de sentar no trono.',
+ 'Ilha dos Confeiteiros':'Árvores de pirulito, casas de bolo e um cheiro de açúcar que dá fome.','Ilha dos Mortos-Vivos':'Um navio enorme que encalhou e virou ilha. A tripulação nunca desembarcou.',
+ 'Ilha do Último Horizonte':'O fim do mundo. Dizem que o maior tesouro de todos está enterrado aqui.',
+ 'Recife das Mil Cores':'Um anel de coral vivo. Na maré baixa dá para andar sobre o arco-íris.','Ilhota do Eremita':'Um só morador, uma só cabana e uma horta que ninguém sabe quem rega.',
+ 'Bosque dos Cogumelos':'Cogumelos do tamanho de casas. Quem come o errado passa a conversar com as árvores.','Ilha do Coração':'Tem o formato de um coração. Casais vêm de longe para casar na praia.',
+ 'Vila dos Moinhos':'Trigo dourado e moinhos que giram sem parar. O pão daqui atravessa o mar.','Ilha da Lua Pálida':'Salinas brancas que brilham à noite como se a lua tivesse caído ali.',
+ 'Bambuzal do Vento':'Um bambuzal que assobia com o vento. Cada sopro toca uma música diferente.','Penedo do Trovão':'Pedra negra em forma de garra. Os raios caem sempre no mesmo lugar.',
+ 'Porto das Especiarias':'Uma baía em ferradura cheia de barracas de canela, cravo e pimenta.','Ilha dos Cem Degraus':'Uma cidade em cima de um paredão. São cem degraus do cais até a praça.',
+ 'Pântano das Vozes':'Ilhotas de lama e árvores mortas. À noite, vozes chamam pelo nome de quem passa.','Ilha do Outono Eterno':'As folhas nunca param de cair e as árvores nunca ficam peladas.',
+ 'Baía da Ferradura':'Uma baía protegida por um braço de terra. O ancoradouro mais calmo do Oeste.','Rocha do Sino':'Quando a maré sobe, um sino toca debaixo d\'água.',
+ 'Vila das Redes':'Casinhas coloridas e redes secando em todo varal. Aqui se pesca até a lua.','Campos de Lavanda':'Colinas roxas e um perfume que chega no barco antes da ilha.',
+ 'Geleira do Urso Branco':'Uma cordilheira de gelo comprida. Os ursos daqui são maiores que os botes.','Ilha das Forjas':'Fumaça, bigornas e marteladas dia e noite. Se é de ferro, se faz aqui.',
+ 'Ilhota da Baleia Encalhada':'O esqueleto de uma baleia gigante virou casa de caranguejos.','Cratera Adormecida':'Um vulcão apagado com um lago de lava no fundo. Ele só está dormindo.',
+ 'Ilha dos Espelhos':'Cristais por toda parte. Quem se olha neles vê quem era antes de virar pirata.','Mercado Flutuante':'Ilhotas amarradas por pontes e jangadas. Tudo se troca, até segredo.',
+ 'Ilha do Relógio de Sol':'Uma savana com um relógio de pedra gigante que nunca atrasa.','Ilha de Jade':'Pedras verdes que brilham na chuva e templos de telhado verde.',
+ 'Olho da Tempestade':'Um anel de terra no meio de um temporal que nunca acaba. Dentro, o mar é liso.','Floresta de Cristal':'Árvores de cristal que tilintam com o vento. Ninguém tem coragem de cortar uma.',
+ 'Ilha das Garras':'Três dedos de pedra negra saindo do mar, como se algo enorme estivesse por baixo.','Selva dos Cogumelos Gigantes':'Cogumelos mais altos que mastros e esporos que brilham no escuro.',
+};
+const tamIlha=r=>r<=13?'ilhota':r<=19?'pequena':r<=26?'média':r<=33?'grande':'enorme';
 // [nome, mar, x, y, raio, tipo de terra, marcas, formato]
 const CANON=[
- ['Porto Âncora','eq',200,110,30,'mata',null,'blob'],['Vila das Gaivotas','eq',395,232,28,'mangue',null,'estrela'],['Cidade das Lanternas','eq',610,110,32,'colorido',null,'crescente'],
- ['Dunas do Sol Branco','eq',395,78,30,'dunas',null,'comprida'],['Ilha da Serpente','eq',640,262,26,'mata',null,'serpente'],['Rochedo da Caveira','eq',165,225,22,'osso',null,'caveira'],
- ['Vila Bandeirola','ne',925,120,30,'colorido',null,'blob'],['Ilha da Forca','ne',900,268,20,'sertao',null,'blob'],['Rochedo do Corvo','ne',1120,232,28,'sertao',null,'meia'],
- ['Ilha das Muralhas Floridas','ne',1150,88,28,'cerej',null,'penhasco'],['Porto Festeiro','ne',1360,120,30,'colorido',null,'atol'],['Cais da Brisa','ne',1440,268,26,'tropical',null,'estrela'],
- ['Ilha do Rum','ba',118,422,18,'tropical',null,'blob'],['Ilha Rosa-Coral','ba',172,497,20,'rosa',null,'estrela'],['Selva dos Titãs','ba',252,417,28,'mata',null,'arvore'],
- ['Ilha dos Picos Gelados','ba',337,493,28,'gelo',null,'inverno'],['Reino das Areias Altas','ba',426,420,34,'deserto',null,'blob'],['Ilha Celeste','ba',507,497,24,'nuvem',null,'nuvem'],
- ['Cidade da Bússola','ba',588,420,34,'colorido',{hub:1},'canais'],['Tribunal das Cascatas','ba',664,497,24,'forte',{base:1},'abismo'],['Presídio da Fossa Negra','ba',703,398,16,'prisao',{prisao:1},'blob'],
- ['Fortaleza da Marinha','ba',742,490,22,'forte',{base:1,rot:-Math.PI/2},'crescente'],
- ['Cidade do Morro Alto','se',205,662,32,'cidade',null,'blob'],['Atol das Tartarugas','se',165,815,24,'tropical',null,'atol'],['Porto Carnaval','se',420,705,30,'colorido',null,'crescente'],
- ['Ilha dos Papagaios','se',620,640,24,'tropical',null,'estrela'],['Base Naval do Oeste','se',655,805,20,'forte',{base:1},'blob'],
- ['Vila dos Pastores','sul',925,682,30,'pampa',null,'blob'],['Ilha dos Pinheiros','sul',1130,632,28,'frio',null,'estrela'],['Cabo da Névoa','sul',1160,805,24,'frio',null,'meia'],['Ilha do Lobo Cinzento','sul',1385,690,22,'pampa',null,'blob'],
- ['Farol da Muralha','ab',845,410,12,'forte',{base:1,farol:1},'blob'],['Arquipélago das Sereias','ab',915,492,30,'rosa',null,'bolhas'],['Ilha dos Gigantes','ab',1000,415,30,'mata',null,'penhasco'],
- ['Ilha da Tartaruga-Mãe','ab',1085,494,26,'mata',null,'costas'],['Ilha do Vulcão Rubro','ab',1170,415,28,'fogo',null,'blob'],['Ilha Fogo-e-Gelo','ab',1252,494,28,'gelo',null,'gemeas'],
- ['Trono do Pirata Velho','ab',1328,412,30,'sertao',null,'coliseu'],['Ilha dos Confeiteiros','ab',1402,494,28,'doce',null,'doce'],['Ilha dos Mortos-Vivos','ab',1462,410,28,'fantasma',null,'navio'],
- ['Ilha do Último Horizonte','ab',1513,490,16,'ouro',{lenda:1},'blob'],
+ ['Porto Âncora','eq',300,165,36,'mata',null,'blob'],['Vila das Gaivotas','eq',592,348,34,'mangue',null,'estrela'],['Cidade das Lanternas','eq',915,165,38,'colorido',null,'crescente'],
+ ['Dunas do Sol Branco','eq',592,117,36,'dunas',null,'comprida'],['Ilha da Serpente','eq',960,393,31,'mata',null,'serpente'],['Rochedo da Caveira','eq',248,338,26,'osso',null,'caveira'],
+ ['Vila Bandeirola','ne',1388,180,36,'colorido',null,'blob'],['Ilha da Forca','ne',1350,402,24,'sertao',null,'blob'],['Rochedo do Corvo','ne',1680,348,34,'sertao',null,'meia'],
+ ['Ilha das Muralhas Floridas','ne',1725,132,34,'cerej',null,'penhasco'],['Porto Festeiro','ne',2040,180,36,'colorido',null,'atol'],['Cais da Brisa','ne',2160,402,31,'tropical',null,'estrela'],
+ ['Ilha do Rum','ba',177,633,22,'tropical',null,'blob'],['Ilha Rosa-Coral','ba',258,746,24,'rosa',null,'estrela'],['Selva dos Titãs','ba',378,626,34,'mata',null,'arvore'],
+ ['Ilha dos Picos Gelados','ba',506,740,34,'gelo',null,'inverno'],['Reino das Areias Altas','ba',639,630,41,'deserto',null,'blob'],['Ilha Celeste','ba',760,746,29,'nuvem',null,'nuvem'],
+ ['Cidade da Bússola','ba',882,630,41,'colorido',{hub:1},'canais'],['Tribunal das Cascatas','ba',996,746,29,'forte',{base:1},'abismo'],['Presídio da Fossa Negra','ba',1054,597,19,'prisao',{prisao:1},'blob'],
+ ['Fortaleza da Marinha','ba',1113,735,26,'forte',{base:1,rot:-Math.PI/2},'crescente'],['Cidade do Morro Alto','se',308,993,38,'cidade',null,'blob'],['Atol das Tartarugas','se',248,1222,29,'tropical',null,'atol'],
+ ['Porto Carnaval','se',630,1058,36,'colorido',null,'crescente'],['Ilha dos Papagaios','se',930,960,29,'tropical',null,'estrela'],['Base Naval do Oeste','se',982,1208,24,'forte',{base:1},'blob'],
+ ['Vila dos Pastores','sul',1388,1023,36,'pampa',null,'blob'],['Ilha dos Pinheiros','sul',1695,948,34,'frio',null,'estrela'],['Cabo da Névoa','sul',1740,1208,29,'frio',null,'meia'],
+ ['Ilha do Lobo Cinzento','sul',2078,1035,26,'pampa',null,'blob'],['Farol da Muralha','ab',1268,615,14,'forte',{base:1,farol:1},'blob'],['Arquipélago das Sereias','ab',1372,738,36,'rosa',null,'bolhas'],
+ ['Ilha dos Gigantes','ab',1500,622,36,'mata',null,'penhasco'],['Ilha da Tartaruga-Mãe','ab',1628,741,31,'mata',null,'costas'],['Ilha do Vulcão Rubro','ab',1755,622,34,'fogo',null,'blob'],
+ ['Ilha Fogo-e-Gelo','ab',1878,741,34,'gelo',null,'gemeas'],['Trono do Pirata Velho','ab',1992,618,36,'sertao',null,'coliseu'],['Ilha dos Confeiteiros','ab',2103,741,34,'doce',null,'doce'],
+ ['Ilha dos Mortos-Vivos','ab',2193,615,34,'fantasma',null,'navio'],['Ilha do Último Horizonte','ab',2270,735,19,'ouro',{lenda:1},'blob'],
+ // ilhas novas do mapa maior (vêm depois das antigas para não mudar o número de nenhuma)
+ ['Recife das Mil Cores','eq',781,280,26,'coral',null,'atol'],['Ilhota do Eremita','eq',1089,60,10,'pampa',null,'blob'],['Bosque dos Cogumelos','eq',429,441,28,'cogumelo',null,'lagrima'],
+ ['Ilha do Coração','eq',1080,300,22,'rosa',null,'coracao'],['Vila dos Moinhos','eq',761,449,30,'trigo',null,'blob'],['Ilha da Lua Pálida','ne',1529,260,24,'salina',null,'crescente'],
+ ['Bambuzal do Vento','ne',1900,301,26,'bambu',null,'comprida'],['Penedo do Trovão','ne',2261,71,18,'basalto',null,'garra'],['Porto das Especiarias','ne',1900,451,32,'especiaria',null,'ferradura'],
+ ['Ilha dos Cem Degraus','ne',2000,59,24,'cidade',null,'penhasco'],['Pântano das Vozes','se',521,1241,30,'pantano',null,'bolhas'],['Ilha do Outono Eterno','se',759,1209,28,'outono',null,'blob'],
+ ['Baía da Ferradura','se',1091,1079,30,'tropical',null,'ferradura'],['Rocha do Sino','se',130,1081,11,'basalto',null,'blob'],['Vila das Redes','se',471,900,22,'colorido',null,'estrela'],
+ ['Campos de Lavanda','sul',1419,1239,28,'lavanda',null,'blob'],['Geleira do Urso Branco','sul',2230,1240,32,'gelo',null,'cordilheira'],['Ilha das Forjas','sul',2251,901,26,'ferro',null,'blob'],
+ ['Ilhota da Baleia Encalhada','sul',1560,1110,13,'osso',null,'lagrima'],['Cratera Adormecida','sul',1949,1220,30,'basalto',null,'cratera'],['Ilha dos Espelhos','ba',418,769,20,'cristal',null,'estrela'],
+ ['Mercado Flutuante','ba',785,584,24,'colorido',null,'bolhas'],['Ilha do Relógio de Sol','ba',298,580,20,'savana',null,'blob'],['Ilha de Jade','ba',680,770,18,'jade',null,'lagrima'],
+ ['Olho da Tempestade','ab',1401,586,26,'tormenta',null,'atol'],['Floresta de Cristal','ab',1720,764,24,'cristal',null,'cordilheira'],['Ilha das Garras','ab',1975,764,24,'basalto',null,'garra'],
+ ['Selva dos Cogumelos Gigantes','ab',2097,586,26,'cogumelo',null,'blob'],
 ];
-const GEN_TH={eq:['mata','mangue','tropical','dunas'],ne:['sertao','tropical','colorido','dunas','cerej'],ba:['tropical','colorido','rosa','gelo'],se:['cidade','tropical','mata'],sul:['pampa','frio','mata','gelo'],ab:['mata','fogo','sombra','rosa','sertao','gelo','cerej']};
-const GEN_N={eq:4,ne:3,ba:2,se:5,sul:5,ab:2};
-const GEN_SH=['blob','blob','estrela','meia','serpente','atol','comprida','crescente','blob','estrela'];
-const IPRE=['Ilha','Ilhota','Ponta','Praia','Cabo','Porto','Rochedo','Atol'];
-const INOUN=['da Caveira','do Corvo','da Âncora','do Sabre','das Lanternas','do Kraken','da Pólvora','da Névoa','do Coral','da Sereia','do Tubarão','da Gaivota','do Farol','da Tempestade','do Rum','da Baleia','do Trovão','da Lua','do Sol Poente','da Concha','do Polvo','da Brisa','das Correntes','do Mastro','da Bússola','do Cofre','da Tartaruga','do Canhão','das Ossadas','da Maré Vermelha','do Albatroz','da Areia Negra','do Pelicano','da Garrafa','do Arpão','da Medusa','do Leme','das Velas Rotas','do Dente de Ouro','da Ostra'];
+const OLDCANON=41; // quantas ilhas fixas existiam no mapa 2 (as primeiras da lista)
+const GEN_TH={eq:['mata','mangue','tropical','dunas','coral','trigo'],ne:['sertao','tropical','colorido','dunas','cerej','salina','bambu','especiaria'],ba:['tropical','colorido','rosa','gelo','savana','jade'],se:['cidade','tropical','mata','outono','pantano','coral'],sul:['pampa','frio','mata','gelo','lavanda','ferro','basalto'],ab:['mata','fogo','sombra','rosa','sertao','gelo','cerej','tormenta','cristal','cogumelo','basalto']};
+const GEN_N={eq:6,ne:6,ba:2,se:6,sul:6,ab:2};
+const GEN_SH=['blob','blob','estrela','meia','serpente','atol','comprida','crescente','blob','estrela','lagrima','ferradura','garra','blob'];
+const IPRE=['Ilha','Ilhota','Ponta','Praia','Cabo','Porto','Rochedo','Atol','Recife','Baía','Morro','Enseada'];
+const INOUN=['da Caveira','do Corvo','da Âncora','do Sabre','das Lanternas','do Kraken','da Pólvora','da Névoa','do Coral','da Sereia','do Tubarão','da Gaivota','do Farol','da Tempestade','do Rum','da Baleia','do Trovão','da Lua','do Sol Poente','da Concha','do Polvo','da Brisa','das Correntes','do Albatroz','da Maré Alta','do Bucaneiro','da Garoa','do Cachalote','da Estrela-do-Mar','do Lampião','da Bruma','do Mastro','da Bússola','do Cofre','da Tartaruga','do Canhão','das Ossadas','da Maré Vermelha','do Albatroz','da Areia Negra','do Pelicano','da Garrafa','do Arpão','da Medusa','do Leme','das Velas Rotas','do Dente de Ouro','da Ostra'];
 const NM=['Kiro','Bram','Toma','Rocco','Juno','Ezra','Dax','Nilo','Tavo','Gus','Hugo','Ciro','Fito','Dino','Kai','Marco','Ulisses','Zaco','Fermin','Joel','Otto','Quino','Rufo','Teo','Vito','Yago','Boro','Felix','Goro','Ivo','Leo','Nuno','Pablo','Saul','Vasco','Bento','Cosme','Ferro','Remy','Sancho'];
 const NF=['Lupe','Ness','Mila','Rina','Olga','Vera','Lia','Zoe','Nora','Ada','Elsa','Ines','Lola','Tina','Yara','Duna','Gala','Iris','Kira','Lara','Momo','Paz','Sami','Uma','Wen','Cata','Dora','Emi','Hana','Mara','Ona','Rita','Tara','Vale','Yuki','Zuri','Greta','Nadia','Telma','Zita'];
 const EPI=['Mão de Ferro','Perna de Pau','Olho de Águia','Barba Cinzenta','Sete Vidas','Dente de Ouro','Punho de Pedra','Sem Medo','Cem Cicatrizes','Tempestade','Faca Cega','Sorriso Torto','Vento Norte','Fio Duplo','Âncora','Relâmpago','Mil Nós','Cão Danado','Bala Perdida','Gancho','Pólvora','Nariz de Cão','Língua Solta','Chapéu Furado','Quebra-Ossos','Maré Vermelha','Furacão','Lua Cheia','Coração de Leão','Fogo Fátuo'];
@@ -708,7 +783,8 @@ const NPCS=[
  ['Porto Carnaval','loja','Empório do Malaquias'],['Vila dos Pastores','loja','Ferreiro Brann'],['Arquipélago das Sereias','loja','Mercador das Brumas'],
  ['Vila das Gaivotas','mis','Vó Úrsula, a curandeira'],['Rochedo do Corvo','mis','Contramestre Tibério'],['Cidade do Morro Alto','mis','Professora Lia'],
  ['Ilha dos Pinheiros','mis','Pescador Neco'],['Porto Festeiro','mis','Mestre Bento, o carpinteiro'],['Fortaleza da Marinha','mis','Comodora Leopoldina','lei'],
- ['Cais da Brisa','mis','Faroleiro Damião'],['Ilha da Forca','mis','Contrabandista Mara','fora'],['Trono do Pirata Velho','mis','O Pirata Velho'],['Ilha Rosa-Coral','mis','Taberneira Rosa'],
+ ['Cais da Brisa','mis','Faroleiro Damião'],['Porto das Especiarias','loja','Tenda da Zuleica'],['Ilha das Forjas','loja','Forja da Odete'],['Mercado Flutuante','loja','Jangada do Tião'],
+ ['Vila dos Moinhos','mis','Moleiro Anselmo'],['Vila das Redes','mis','Pescadora Iracema'],['Ilha dos Cem Degraus','mis','Guarda Joaquina','lei'],['Ilhota do Eremita','mis','O Eremita'],['Pântano das Vozes','mis','Nhá Benta, a benzedeira','fora'],['Ilha da Forca','mis','Contrabandista Mara','fora'],['Trono do Pirata Velho','mis','O Pirata Velho'],['Ilha Rosa-Coral','mis','Taberneira Rosa'],
 ];
 const ITENS={
  remedio:{n:'Remédio do médico',p:25,d:'Cura metade das feridas. Usa sozinho quando precisa.',stack:1},
@@ -738,7 +814,7 @@ const BOSSES=[
 ];
 // perigo: nível recomendado de cada mar e de cada ilha. Dá pra ir a qualquer lugar, mas acima do seu nível o mar cobra caro.
 const ZDG={eq:2,ne:3,ba:8,se:4,sul:5,ab:24};
-const DGFIX={'Rochedo da Caveira':5,'Ilha das Muralhas Floridas':6,'Selva dos Titãs':8,'Ilha dos Picos Gelados':9,'Reino das Areias Altas':10,'Ilha Celeste':11,'Tribunal das Cascatas':13,'Ilha da Tartaruga-Mãe':25,'Ilha Fogo-e-Gelo':29,'Ilha dos Confeiteiros':32,'Ilha da Serpente':6,'Ilha da Forca':7,'Cabo da Névoa':8,'Cidade da Bússola':7,'Fortaleza da Marinha':12,'Base Naval do Oeste':9,'Farol da Muralha':16,'Ilha dos Gigantes':24,'Arquipélago das Sereias':22,'Trono do Pirata Velho':28,'Ilha do Vulcão Rubro':30,'Ilha dos Mortos-Vivos':34,'Ilha do Último Horizonte':40};
+const DGFIX={'Rochedo da Caveira':5,'Ilha das Muralhas Floridas':6,'Selva dos Titãs':8,'Ilha dos Picos Gelados':9,'Reino das Areias Altas':10,'Ilha Celeste':11,'Tribunal das Cascatas':13,'Ilha da Tartaruga-Mãe':25,'Ilha Fogo-e-Gelo':29,'Ilha dos Confeiteiros':32,'Ilha da Serpente':6,'Ilha da Forca':7,'Cabo da Névoa':8,'Cidade da Bússola':7,'Fortaleza da Marinha':12,'Base Naval do Oeste':9,'Farol da Muralha':16,'Ilha dos Gigantes':24,'Arquipélago das Sereias':22,'Trono do Pirata Velho':28,'Ilha do Vulcão Rubro':30,'Ilha dos Mortos-Vivos':34,'Ilha do Último Horizonte':40,'Penedo do Trovão':7,'Geleira do Urso Branco':9,'Cratera Adormecida':10,'Pântano das Vozes':7,'Ilha das Forjas':6,'Olho da Tempestade':27,'Floresta de Cristal':29,'Ilha das Garras':31,'Selva dos Cogumelos Gigantes':26,'Ilha de Jade':9,'Ilha dos Espelhos':8};
 const FERAS={baixo:['Moreia Gigante','Polvo-Rochedo','Tubarão-Martelo Gigante','Enguia Elétrica'],medio:['Serpe-do-Abismo','Arraia-Sombra','Caranguejo-Rochedo','Baleia-Chifre'],alto:['Lula Colossal','Enguia-Trovão','Tartaruga-Ilha','Gigante das Marés']};
 const FERK={'Moreia Gigante':'serpente','Polvo-Rochedo':'kraken','Tubarão-Martelo Gigante':'tubarao','Enguia Elétrica':'serpente','Serpe-do-Abismo':'serpente','Arraia-Sombra':'tubarao','Caranguejo-Rochedo':'caranguejo','Baleia-Chifre':'padrao','Lula Colossal':'kraken','Enguia-Trovão':'serpente','Tartaruga-Ilha':'padrao','Gigante das Marés':'padrao'};
 const feraNome=l=>pick(l<=6?FERAS.baixo:l<=15?FERAS.medio:FERAS.alto);
@@ -921,15 +997,16 @@ async function flush(force){
 function genWorld(seed){
  R=mk(seed*7919+13);I=[];
  const place=(n,z,x,y,r,th,fl,sh)=>{const ks=[];const ph=R()*6,ph2=R()*6;for(let i=0;i<24;i++){const a=i/24*Math.PI*2;ks.push(.78+.14*Math.sin(a*2+ph)+.09*Math.sin(a*3+ph2)+R()*.06)}
-  let rot=R()*Math.PI*2;if(sh==='navio'||sh==='serpente'||sh==='gemeas')rot=(R()<.5?0:Math.PI)+(R()-.5)*.5;if(sh==='canais'||sh==='coliseu')rot=(R()-.5)*.3;
-  I.push(Object.assign({id:I.length,n,z,x,y,r,th,ks,sh:sh||'blob',rot},fl||{}))};
+  let rot=R()*Math.PI*2;if(sh==='navio'||sh==='serpente'||sh==='gemeas')rot=(R()<.5?0:Math.PI)+(R()-.5)*.5;if(sh==='canais'||sh==='coliseu'||sh==='coracao')rot=(R()-.5)*.3;
+  I.push(Object.assign({id:I.length,n,z,x,y,r,th,ks,sh:sh||'blob',rot,d:IDS[n]||THD[th]||''},fl||{}))};
  for(const c of CANON)place(c[0],c[1],c[2],c[3],c[4],c[5],c[6],c[7]);
  const used=new Set(CANON.map(c=>c[0]));
  for(const z of ZK){const Z=ZONES[z];let n=GEN_N[z],tries=0;
-  while(n>0&&tries++<900){const r=ri(12,21),x=ri(Z.x0+r,Z.x1-r),y=ri(Z.y0+r,Z.y1-r);
+  while(n>0&&tries++<1500){const r=ri(9,22),x=ri(Z.x0+r,Z.x1-r),y=ri(Z.y0+r,Z.y1-r);
    if(I.some(o=>wdist(o.x,o.y,x,y)<o.r*1.3+r*1.3+16))continue;
-   let nm;do{nm=pick(IPRE)+' '+pick(INOUN)}while(used.has(nm));used.add(nm);
-   place(nm,z,x,y,r,pick(GEN_TH[z]),null,pick(GEN_SH));n--}}
+   const sh=pick(GEN_SH),pres=sh==='atol'?['Atol']:r<=12?['Ilhota','Rochedo','Ponta']:IPRE.filter(p_=>p_!=='Atol'&&p_!=='Ilhota');
+   let nm;do{nm=pick(pres)+' '+pick(INOUN)}while(used.has(nm));used.add(nm);
+   place(nm,z,x,y,r,pick(GEN_TH[z]),null,sh);n--}}
  for(const [isl,k,n,lado] of NPCS){const i=I.find(x=>x.n===isl);if(i)i.npc={k,n,lado}}
  R=Math.random;
  buildTerrain();
@@ -937,7 +1014,7 @@ function genWorld(seed){
  for(const i of I){const r=mkS('dg'+seed+':'+i.id);let d=DGFIX[i.n];if(d==null)d=i.z==='ab'||i.z==='ba'?Math.round(seaDg(i.x,i.y)-2+r()*5):Math.max(1,ZDG[i.z]-1+Math.floor(r()*4));i.dg=d}
  // feras que rondam águas fundas, sempre no mesmo lugar e no mesmo ritmo para todo mundo. No Cinturão Calmo elas são maiores
  FER=[];const fr=mkS('fer'+seed);
- for(const [z,n] of [['eq',1],['ne',1],['se',1],['sul',1],['ba',2],['ab',4],['cal',5]])for(let k=0;k<n;k++){const Z=ZONES[z];
+ for(const [z,n] of [['eq',2],['ne',2],['se',2],['sul',2],['ba',3],['ab',5],['cal',7]])for(let k=0;k<n;k++){const Z=ZONES[z];
   for(let tr=0;tr<400;tr++){const cal=z==='cal';const hx=cal?120+fr()*(W-240):Z.x0+fr()*(Z.x1-Z.x0),hy=cal?(fr()<.5?BY0-CB/2:BY1+CB/2):Z.y0+fr()*(Z.y1-Z.y0),rad=cal?10+fr()*10:12+fr()*16;
    if(cal&&Math.abs(hx-MID)<50)continue;let ok=true;
    for(let a=0;a<28&&ok;a++){const an=a/28*6.283;for(const rr of [rad-5,rad,rad+5]){const x=wrapX(Math.round(hx+Math.cos(an)*rr)),y=Math.round(hy+Math.sin(an)*rr*(cal?.35:.6));if(y<0||y>=H||T[y*W+x]!==0){ok=false;break}}}
@@ -946,9 +1023,9 @@ function genWorld(seed){
  // feras andarilhas: atravessam o mar numa rota fechada de águas fundas, sem nunca encostar em terra
  const fw=mkS('ferw'+seed);const wet=(x,y)=>{x=wrapX(Math.round(x));y=Math.round(y);return y>=0&&y<H&&T[y*W+x]===0};
  const clear=(a,b)=>{const d=Math.hypot(wdx(b[0],a[0]),b[1]-a[1]),n=Math.ceil(d/2);for(let i=0;i<=n;i++){const u=i/n,x=a[0]+wdx(b[0],a[0])*u,y=a[1]+(b[1]-a[1])*u;for(const [ox,oy] of [[0,0],[4,0],[-4,0],[0,4],[0,-4]])if(!wet(x+ox,y+oy))return false}return true};
- for(const [z,n] of [['eq',2],['ne',2],['se',2],['sul',2],['ba',2],['ab',3]])for(let k=0;k<n;k++){const Z=ZONES[z];
+ for(const [z,n] of [['eq',3],['ne',3],['se',3],['sul',3],['ba',2],['ab',4]])for(let k=0;k<n;k++){const Z=ZONES[z];
   for(let tr=0;tr<300;tr++){const cx_=Z.x0+30+fw()*(Z.x1-Z.x0-60),cy_=Z.y0+20+fw()*(Z.y1-Z.y0-40),m=4+Math.floor(fw()*3),pts=[];let ok=true;
-   for(let j=0;j<m&&ok;j++){const an=j/m*6.283+fw()*.6,rx=40+fw()*90,ry=20+fw()*45;const x=clamp(cx_+Math.cos(an)*rx,Z.x0+8,Z.x1-8),y=clamp(cy_+Math.sin(an)*ry,Z.y0+8,Z.y1-8);if(!wet(x,y))ok=false;else pts.push([x,y])}
+   for(let j=0;j<m&&ok;j++){const an=j/m*6.283+fw()*.6,rx=50+fw()*120,ry=25+fw()*60;const x=clamp(cx_+Math.cos(an)*rx,Z.x0+8,Z.x1-8),y=clamp(cy_+Math.sin(an)*ry,Z.y0+8,Z.y1-8);if(!wet(x,y))ok=false;else pts.push([x,y])}
    if(!ok)continue;for(let j=0;j<m&&ok;j++)if(!clear(pts[j],pts[(j+1)%m]))ok=false;if(!ok)continue;
    if(fw()<.5)pts.reverse();const cum=[0];for(let j=0;j<m;j++){const a=pts[j],b=pts[(j+1)%m];cum.push(cum[j]+Math.hypot(wdx(b[0],a[0]),b[1]-a[1]))}
    const lvl=Math.round(seaDg(cx_,cy_)+1+fw()*5);const tier=lvl<=6?FERAS.baixo:lvl<=15?FERAS.medio:FERAS.alto;const nm_=tier[Math.floor(fw()*tier.length)];
@@ -958,7 +1035,7 @@ function genWorld(seed){
 let FER=[],RDG=new Map(),XM=null,XMd=-1;
 // perigo do mar em cada ponto do planeta
 function seaDg(x,y){x=wrapX(x);
- if(Math.min(x,W-x)<72&&y>250&&y<650)return 5; // canais do Monte das Correntes
+ if(Math.min(x,W-x)<72&&y>PASS_Y-300&&y<PASS_Y+300)return 5; // canais do Monte das Correntes
  if(Math.abs(x-MID)<34&&Math.abs(y-PASS_Y)<42)return 16; // Passagem do Farol, na Muralha
  if(belt(y))return 14; // Cinturão Calmo
  const z=zoneAt(x,y);
@@ -966,8 +1043,9 @@ function seaDg(x,y){x=wrapX(x);
  if(z==='ab')return Math.round(20+clamp((x-MID)/(W-60-MID),0,1)*14);
  return ZDG[z]}
 // perigo do caminho: o pior trecho, pelos pontos por onde todo barco passa (bocas dos canais, o lago do monte, a Passagem)
-const MOUTH={eq:[72,292],se:[72,608],ne:[W-72,292],sul:[W-72,608]};
-const LAKE=[0,450],LOUT=[80,450],GPW=[MID-30,PASS_Y],GPE=[MID+30,PASS_Y];
+const MOY=237; // distância das bocas dos canais até o lago do monte
+const MOUTH={eq:[72,PASS_Y-MOY],se:[72,PASS_Y+MOY],ne:[W-72,PASS_Y-MOY],sul:[W-72,PASS_Y+MOY]};
+const LAKE=[0,PASS_Y],LOUT=[80,PASS_Y],GPW=[MID-30,PASS_Y],GPE=[MID+30,PASS_Y];
 function wayPts(A,B){const a=A.z,b=B.z,out=[[A.x,A.y]];if(a!==b){
   const blue=z=>!!MOUTH[z];
   if(blue(a))out.push(MOUTH[a],LAKE);
@@ -985,7 +1063,7 @@ function feraPos(f,t){if(f.rv){let d=((f.ph*f.len+t/60*f.sp)%f.len+f.len)%f.len;
 // tempo: chuvas e tempestades que atravessam o mapa. O mesmo tempo que você vê é o que o seu pirata enfrenta.
 const WZ=['eq','ne','ba','ba','se','sul','sul','ab','ab','ab','ab'];
 function storms(t){const out=[];
- for(let k=0;k<14;k++){const DUR=(8+(k%4)*3)*60,off=k*211,w=Math.floor((t+off)/DUR),u=(t+off-w*DUR)/DUR,r=mkS('w'+MAR+':'+k+':'+w);
+ for(let k=0;k<20;k++){const DUR=(8+(k%4)*3)*60,off=k*211,w=Math.floor((t+off)/DUR),u=(t+off-w*DUR)/DUR,r=mkS('w'+MAR+':'+k+':'+w);
   if(r()<.25)continue;
   const zk=WZ[Math.floor(r()*WZ.length)],Z=ZONES[zk];const sx=Z.x0+r()*(Z.x1-Z.x0),sy=Z.y0+r()*(Z.y1-Z.y0),an=r()*6.283,sp=8+r()*14,hrs=DUR/60;
   const type=r()<(zk==='ab'?.65:zk==='ba'||zk==='sul'?.45:.3)?'tempestade':'chuva';
@@ -995,13 +1073,13 @@ function storms(t){const out=[];
 function weatherAt(x,y,t){let b=null,bs=0;for(const s of storms(t)){const d=wdist(s.x,s.y,x,y)/s.rad;if(d>=1)continue;const it=s.it*(1-d*d),sc=it*(s.type==='tempestade'?1.6:1);if(sc>bs){bs=sc;b={type:s.type,it}}}return b}
 // um X de tesouro marcado em algumas ilhas, trocado todo dia de jogo
 function xMarks(){const d=dayOf(gnow());if(XM&&XMd===d)return XM;XMd=d;XM=new Map();const r=mkS('x'+MAR+':'+d);const c=I.filter(i=>!i.prisao&&!i.base&&i.walk&&i.walk.length>20);
- for(let k=0;k<12&&c.length;k++){const i=c[Math.floor(r()*c.length)];XM.set(i.id,i.walk[Math.floor(r()*i.walk.length)])}return XM}
+ for(let k=0;k<18&&c.length;k++){const i=c[Math.floor(r()*c.length)];XM.set(i.id,i.walk[Math.floor(r()*i.walk.length)])}return XM}
 const dugToday=id=>!!(P&&P.xd&&P.xd.d===dayOf(gnow())&&P.xd.l.includes(id));
 function missionsAt(id){
  const i=I[id];if(!i||!i.npc||i.npc.k!=='mis')return[];
  const hr=Math.floor((Date.now()-EPOCH)/3.6e6);const r=mkS(MAR+':'+id+':'+hr);const P_=a=>a[Math.floor(r()*a.length)];
  const zmin=ZONES[i.z].min;const out=[];
- const near=I.filter(x=>x.id!==id&&!x.prisao&&!x.lenda&&x.dg<=Math.max(i.dg,3)+5&&wdist(x.x,x.y,i.x,i.y)<450);
+ const near=I.filter(x=>x.id!==id&&!x.prisao&&!x.lenda&&x.dg<=Math.max(i.dg,3)+5&&wdist(x.x,x.y,i.x,i.y)<675);
  for(let k=0;k<3;k++){
   const tp=i.npc.lado==='lei'?P_(['prender','caca','entrega']):i.npc.lado==='fora'?P_(['saque','caca','entrega']):P_(['entrega','entrega','caca','busca']);
   const to=P_(near.length?near:I);const mult=1+Math.max(i.dg,to.dg||1)/5;
@@ -1236,7 +1314,7 @@ function cvCartaz(X){const {A,B,t,isl}=X;const L=[];
  if(!B.npc&&fora(B)){L.push([1,pick([`${money(A.b)}, hein? Tô quase te alcançando.`,'Vi seu cartaz. Saiu feio no desenho.','Seu cartaz tá no cais inteiro. Que fama!'])]);L.push([0,pick(['Inveja é feio.','Um dia o seu chega lá.','Fama dá trabalho, viu.'])]);
   return{tp:'cartaz',L,da:3,s:`falaram do cartaz de ${A.n}`}}
  return null}
-function cvFuga(){const c=I.filter(i=>i.id!==P.isl&&!i.prisao&&!i.lenda&&!i.base&&i.dg<=P.lvl+1&&wdist(i.x,i.y,I[P.isl].x,I[P.isl].y)<500);return c.length?pick(c).id:null}
+function cvFuga(){const c=I.filter(i=>i.id!==P.isl&&!i.prisao&&!i.lenda&&!i.base&&i.dg<=P.lvl+1&&wdist(i.x,i.y,I[P.isl].x,I[P.isl].y)<750);return c.length?pick(c).id:null}
 function cvFruta(X){const {A,B}=X;const L=[];
  if(A.fr){const f=FR[A.fr],z=ZO[A.fr];
   L.push([1,pick([`É verdade que você comeu a ${f.n}?`,'Me disseram que você tem fruta maldita. É verdade?','Você é daqueles que não sabem nadar, né?'])]);
@@ -1631,7 +1709,7 @@ function situAto(t){const i=I[P.isl];const S=situ(i,t);if(S.k==='paz'||P.sit===i
  diary(`${o.i} ${i.n}: ${o.d}`)}
 
 /* ---------- figuras do mar: marinheiros, caçadores e piratas com nome ---------- */
-const FIGN=84,FLIFE=24*1440; // quantos por mar e quanto dura a "vida" de cada um no mapa (24 dias de jogo)
+const FIGN=124,FLIFE=24*1440; // quantos por mar e quanto dura a "vida" de cada um no mapa (24 dias de jogo)
 const FK={mar:{n:'Marinha',i:'⚓',c:'#4f9cf0'},cac:{n:'Caçador',i:'🎯',c:'#9b59b6'},pir:{n:'Pirata',i:'🏴‍☠️',c:'#e5534b'}};
 const PATM=['Recruta','Cabo','Sargento','Tenente','Capitão','Comodoro','Contra-Almirante','Vice-Almirante'];
 const JEITO={bondoso:{c:2,d:'tem bom coração'},honrado:{c:1,d:'luta limpo e cumpre a palavra'},justo:{c:1,d:'segue a lei, mas escuta'},brincalhao:{c:1,d:'ri de tudo, até apanhando'},
@@ -2173,7 +2251,7 @@ const PERPB=5e8;
 function sentenca(t){const b=P.bounty||0;P.perp=0;P.resg=null;
  if(!P.exec&&b>=PERPB&&chance(b>=2e9?.7:b>=1e9?.4:.15)){P.perp=1;P.jail=9e8}
  const k=P.exec?'exec':P.perp?'perp':'pena',d=k==='pena'?Math.max(1,Math.round((P.jail-t)/1440)):0;
- P.sent={t,k,d,v:0};
+ P.sen={t,k,d,v:0};
  if(k==='perp'){pub(`Sentença do Tribunal: ${nm(P)} pegou PRISÃO PERPÉTUA. Vai pro nível mais fundo da Fossa Negra, de onde ninguém sai pela porta da frente.`,3);planResg(t,0)}
  else if(k==='pena')diary(`O Tribunal deu a sentença: ${d} dia${d>1?'s':''} na Fossa Negra.`)}
 const lealTm=()=>(P.tm||[]).filter(m=>m.le>=6&&m.a>=55);
@@ -2192,7 +2270,7 @@ function resgHora(t){if(!P.resg||t<P.resg.t)return false;const R0=P.resg;P.resg=
  pub(`O resgate de ${nm(P)} deu errado: ${R0.by} ${pick(['foram rechaçados no portão da Fossa Negra','perderam o barco pros canhões da baía','caíram numa emboscada dos guardas'])}.`,2);
  if(R0.k==='tm'&&L.length&&chance(.4))tmMorre(pick(L),'morreu tentando invadir a Fossa Negra',1);
  if(R0.n<2&&chance(.7))planResg(t,R0.n+1);else diary(`Depois do resgate que falhou, ninguém mais mandou bilhete.`);return false}
-function sentModal(){const s=P.sent;s.v=1;persist();if(P.st!=='preso')return;
+function sentModal(){const s=P.sen;s.v=1;persist();if(P.st!=='preso')return;
  const big=s.k==='perp'?'Prisão perpétua':s.k==='exec'?'Execução':`${s.d} dia${s.d>1?'s':''} de cela`;
  const sub=s.k==='perp'?(P.resg?`Corre um boato no pátio: ${esc(P.resg.by)} não vão deixar isso barato.`:'Ninguém sai dessa cela pela porta da frente.'):s.k==='exec'?`Marcada pro dia ${dayOf(P.exec)}.`:`Sai no dia ${dayOf(P.jail)}.`;
  modal(`<div class="sent ${s.k}"><small>TRIBUNAL DA MARINHA · DIA ${dayOf(s.t)}</small><div class="sAv">${avatar(P.look,96)}</div><b class="sN">${esc(nm(P))}</b><div class="sB">${P.bounty?'Recompensa de '+esc(money(P.bounty)):'Sem cartaz'}${P.pby?' · preso por '+esc(P.pby):''}</div><div class="sV">${big}</div><p>${sub}</p><div class="nav"><span></span><button class="btn gold" id="okc">Entendi</button></div></div>`)}
@@ -2234,7 +2312,7 @@ function go(to,why){
  if(to==null||to===P.isl||!I[to])return;
  if(awayOn()&&tripDg(P.isl,to)>P.lvl+1)return; // sozinho, não se arrisca
  const pts=pathOf(P.isl,to);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
- const sp=45*(P.of==='nav'?1.3:perk('nav')?1.15:1)*(1+hl(P,'nav')*.02)*(P.it.bussola?1.25:1)*(P.fac==='gua'?1.1:1)*LGv(P,'sp',1)*(LGv(P,'fly',0)?1.2:1);
+ const sp=58*(P.of==='nav'?1.3:perk('nav')?1.15:1)*(1+hl(P,'nav')*.02)*(P.it.bussola?1.25:1)*(P.fac==='gua'?1.1:1)*LGv(P,'sp',1)*(LGv(P,'fly',0)?1.2:1);
  const t=gnow();const risk=tripDg(P.isl,to)-P.lvl;P.via={from:P.isl,to,t0:live?t:P.tk*60,t1:(live?t:P.tk*60)+len/sp*60};P.st='mar';
  diary(`${why?why+' ':''}Levantou âncora em ${I[P.isl].n} rumo a ${I[to].n}.`);
 }
@@ -2453,7 +2531,7 @@ const DIRS=[[1,0],[0,1],[-1,0],[0,-1]];
 function line(x0,y0,x1,y1,fn){const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy;for(let k=0;k<4000;k++){fn(x0,y0);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}
 
 // canais do Monte das Correntes (x relativo à emenda do planeta; negativo = do lado do Leste e do Sul)
-const CANAIS=[[[72,292],[16,292],[16,446]],[[72,608],[16,608],[16,454]],[[-72,292],[-16,292],[-16,446]],[[-72,608],[-16,608],[-16,454]],[[0,450],[80,450]]];
+const CANAIS=[[[72,PASS_Y-MOY],[16,PASS_Y-MOY],[16,PASS_Y-4]],[[72,PASS_Y+MOY],[16,PASS_Y+MOY],[16,PASS_Y+4]],[[-72,PASS_Y-MOY],[-16,PASS_Y-MOY],[-16,PASS_Y-4]],[[-72,PASS_Y+MOY],[-16,PASS_Y+MOY],[-16,PASS_Y+4]],[[0,PASS_Y],[80,PASS_Y]]];
 const shw=(ti,v,c)=>{if(v>SHW[ti]){SHW[ti]=v;SHC[ti]=c||0}};
 function buildTerrain(){
  T=new Uint8Array(W*H);OWN=new Int16Array(W*H).fill(-1);SHW=new Uint8Array(W*H);SHC=new Uint8Array(W*H);ROOF=new Map();PATHS=new Map();MER=null;
@@ -2467,7 +2545,7 @@ function buildTerrain(){
  for(let y=0;y<H;y++)for(const c0 of [0,MID]){const seam=c0===0;
   if(!seam&&Math.abs(y-PASS_Y)<15)continue; // a Passagem do Farol
   let w=8+vn(2.7+c0*.01,y/7,sd+4)*5+Math.sin(y/37+c0)*1.5;
-  if(seam&&y>240&&y<660)w+=Math.pow(Math.sin((y-240)/420*Math.PI),.6)*50; // o Monte das Correntes
+  if(seam&&y>PASS_Y-315&&y<PASS_Y+315)w+=Math.pow(Math.sin((y-PASS_Y+315)/630*Math.PI),.6)*50; // o Monte das Correntes
   const c=c0+Math.sin(y/45+c0)*4+(vn(1.3+c0*.01,y/6,sd+3)-.5)*5;
   for(let x=Math.floor(c-w-5);x<=Math.ceil(c+w+5);x++){const ti=y*W+wrapX(x),dd=Math.abs(x+.5-c);
    if(dd<w){if(OWN[ti]===-2)continue;OWN[ti]=-3;const n1=vn(x/9,y/9,sd+21),n2=vn(x/5,y/5,sd+22);T[ti]=w>22&&dd<w-4?(dd<w*.24&&n1>.55?11:n2>.5?5:12):12}
@@ -2477,7 +2555,7 @@ function buildTerrain(){
    for(let yy=Math.floor(py-hw);yy<=Math.ceil(py+hw);yy++)for(let xx=Math.floor(px-hw);xx<=Math.ceil(px+hw);xx++){if(yy<0||yy>=H)continue;
     if(Math.hypot(xx+.5-px,yy+.5-py)>hw)continue;const ti=yy*W+wrapX(xx);T[ti]=1;OWN[ti]=-4;SHW[ti]=150;SHC[ti]=5}}};
  for(const c of CANAIS)for(let k=1;k<c.length;k++)carve(c[k-1][0],c[k-1][1],c[k][0],c[k][1],7);
- carve(0,450,0,450,20);
+ carve(0,PASS_Y,0,PASS_Y,20);
  for(const i of I)buildIsle(i);
  buildNav();
 }
@@ -2500,8 +2578,15 @@ const SHAPE={
  navio:(u,v)=>{const w=.42*(u>.55?Math.max(.001,1-(u-.55)/.9):1)*(u<-1.2?Math.max(.001,1-(-1.2-u)/.3):1);return Math.max(Math.abs(u)/1.5,Math.abs(v)/w)},
  costas:(u,v)=>el(u,v,0,0,1,.8),
  doce:(u,v)=>Math.min(el(u,v,0,0,.95,.8),el(u,v,-.72,-.5,.4,.35),el(u,v,.76,.45,.38,.33)),
+ // formatos do mapa maior
+ coracao:(u,v)=>{const lob=Math.min(el(u,v,-.44,-.24,.54,.5),el(u,v,.44,-.24,.54,.5));if(v<-.3)return lob;const w=.98*(.95-v)/1.25;return Math.min(lob,w<=.001?9:Math.abs(u)/w)},
+ ferradura:(u,v,K)=>{const a=Math.atan2(v,u),h=Math.hypot(u,v/.92)/(.9+.1*K.at(a));const gap=Math.abs(Math.atan2(u,v))<.55;return gap?9:Math.abs(h-.66)/.32},
+ garra:(u,v)=>{let d=el(u,v,0,.38,.62,.42);for(const a of [-2.15,-1.57,-.99])d=Math.min(d,el(u,v,Math.cos(a)*.52,Math.sin(a)*.52+.1,.52,.17,a));return d},
+ lagrima:(u,v)=>{const c=el(u,v,0,.25,.72,.72);if(v>.25)return c;const w=.72*(v+1.05)/1.3;return Math.min(c,w<=.001?9:Math.abs(u)/w)},
+ cordilheira:(u,v,K)=>Math.hypot(u/1.35,v/.5)/(.88+.12*K.at(Math.atan2(v,u))),
+ cratera:(u,v,K)=>K.d(u,v),
 };
-const NZ={canais:.1,navio:.08,caveira:.12,comprida:.2,serpente:.18,gemeas:.2,costas:.12,nuvem:.16,bolhas:.18};
+const NZ={coracao:.1,ferradura:.16,garra:.14,lagrima:.16,cordilheira:.2,canais:.1,navio:.08,caveira:.12,comprida:.2,serpente:.18,gemeas:.2,costas:.12,nuvem:.16,bolhas:.18};
 // o que é água por dentro da ilha (lagoa, canal, abismo, olho da caveira)
 const INNER={
  atol:(u,v)=>Math.hypot(u,v/.9)<.46,
@@ -2509,8 +2594,9 @@ const INNER={
  caveira:(u,v)=>el(u,v,-.36,-.12,.2,.24)<1||el(u,v,.36,-.12,.2,.24)<1||el(u,v,0,.24,.08,.12)<1,
  canais:(u,v)=>Math.abs(u+.55)<.045||Math.abs(u)<.04||Math.abs(u-.55)<.045||Math.abs(v+.32)<.05||Math.abs(v-.32)<.05,
  deserto:(u,v)=>el(u,v,.38,-.28,.2,.15)<1,
+ cratera:(u,v)=>Math.hypot(u,v)<.3,
 };
-const LAGC={abismo:'#06121f',caveira:'#1b2532',canais:'#3a8fc0',deserto:'#38b7c9'};
+const LAGC={cratera:'#ff6a2a',abismo:'#06121f',caveira:'#1b2532',canais:'#3a8fc0',deserto:'#38b7c9'};
 function buildIsle(i){
  const t=TH[i.th],r=i.r,s=i.id*977+MAR*13+5;
  const m=Math.ceil(r*1.9);const bx0=Math.max(1,Math.floor(i.x-m)),bx1=Math.min(W-2,Math.ceil(i.x+m)),by0=Math.max(1,Math.floor(i.y-m)),by1=Math.min(H-2,Math.ceil(i.y+m));
@@ -2528,15 +2614,18 @@ function buildIsle(i){
  const hc=i.sh==='nuvem'?1:i.th==='gelo'||i.sh==='inverno'?4:i.th==='doce'?6:0;
  const mine=(x,y)=>x>=bx0&&x<=bx1&&y>=by0&&y<=by1&&OWN[y*W+x]===i.id;
  for(let y=by0;y<=by1;y++)for(let x=bx0;x<=bx1;x++){const ti=y*W+x;if(OWN[ti]!==-1)continue;
-  const [u,v]=U(x,y);const d=shp(u,v,K,i)+(fbm(x*.13,y*.13,s)-.5)*nz;D[(y-by0)*bw+(x-bx0)]=d;
+  const dx_=x+.5-i.x,dy_=y+.5-i.y,u=(dx_*cr+dy_*sr)/r,v=(-dx_*sr+dy_*cr)/r;const d0=shp(u,v,K,i),d=d0>1.8?d0:d0+(fbm(x*.13,y*.13,s)-.5)*nz;D[(y-by0)*bw+(x-bx0)]=d;
   if(d<1){OWN[ti]=i.id;T[ti]=inner&&inner(u,v)?9:d>(t.palms||i.th==='dunas'?.78:.86)?2:3}
   else if(lagIn&&inner(u,v)){OWN[ti]=i.id;T[ti]=9}
   else if(d<1.6)shw(ti,Math.min(255,(1.6-d)/.6*255),hc)}
  // relevo
- const mount=['frio','sertao','sombra','mata','fogo','gelo'].includes(i.th)&&!['canais','coliseu','doce','navio','costas','arvore'].includes(i.sh);
- for(let y=by0;y<=by1;y++)for(let x=bx0;x<=bx1;x++){if(!mine(x,y))continue;const ti=y*W+x,tt=T[ti];if(tt!==3&&tt!==2)continue;const d=Di(x,y),[u,v]=U(x,y);
+ const mount=['frio','sertao','sombra','mata','fogo','gelo','basalto','tormenta'].includes(i.th)&&!['canais','coliseu','doce','navio','costas','arvore','coracao','cratera'].includes(i.sh);
+ for(let y=by0;y<=by1;y++)for(let x=bx0;x<=bx1;x++){if(!mine(x,y))continue;const ti=y*W+x,tt=T[ti];if(tt!==3&&tt!==2)continue;const d=Di(x,y),dx_=x+.5-i.x,dy_=y+.5-i.y,u=(dx_*cr+dy_*sr)/r,v=(-dx_*sr+dy_*cr)/r;
   if(i.sh==='gemeas'){if(u<-.04){T[ti]=vn(x*.2,y*.2,s+80)>.66?10:5}else if(fbm(x*.1,y*.1,s+81)>.58)T[ti]=11;continue}
   if(i.sh==='meia'&&u>-.1){T[ti]=5;continue}
+  if(i.sh==='cratera'&&Math.hypot(u,v)<.56){T[ti]=Math.hypot(u,v)<.4||h2(x,y,s+5)<.5?5:3;continue}
+  if(i.sh==='cordilheira'&&Math.abs(v)<.2-.08*Math.abs(u)&&Math.abs(u)<1.15&&(Math.abs(v)<.08||fbm(x*.12,y*.12,s+55)>.46)){T[ti]=(i.th==='gelo'||i.th==='frio')&&Math.abs(v)<.1?11:5;continue}
+  if(i.sh==='garra'&&v<.05&&h2(x,y,s+6)<.25){T[ti]=5;continue}
   if(i.sh==='penhasco'&&d>.78){T[ti]=5;continue}
   if(i.sh==='inverno'){let hit=false;for(const [pu,pv,pr] of i.pk){const e=el(u,v,pu,pv,pr,pr*.8);if(e<1){T[ti]=e<.55?11:5;hit=true;break}}if(hit)continue}
   if(tt!==3)continue;
@@ -2599,7 +2688,7 @@ function buildIsle(i){
    if(i.npc){if(i.shop)i.npcAt=[i.shop.x+i.shop.w/2,i.shop.y+i.shop.h+.9];else{i.npcAt=[px+1.6,py+.9];if(i.npc.k==='mis')i.objs.push({k:'quadro',x:px+2,y:py,w:1,h:1})}}
    i.vil=Math.min(12,Math.max(2,Math.round(i.objs.length*.6)))}}
  // árvores, flores e pedras
- const tk0=t.palms?'palma':t.arau?'pinho':t.cactus?'cacto':t.doce?'pirulito':['sombra','fogo','osso','fantasma'].includes(i.th)?'morta':'redonda';
+ const tk0=t.palms?'palma':t.arau?'pinho':t.cactus?'cacto':t.doce?'pirulito':t.bambu?'bambu':['sombra','fogo','osso','fantasma','pantano','tormenta'].includes(i.th)?'morta':'redonda';
  const nearRoad=(x,y)=>{for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++){const q=T[(y+yy)*W+x+xx];if(q===6||q===7||q===8)return true}return false};
  for(let y=by0;y<=by1;y++)for(let x=bx0;x<=bx1;x++){if(!mine(x,y))continue;const ti=y*W+x,tt=T[ti],hv=h2(x,y,s+31);
   const tk=i.sh==='gemeas'?(U(x,y)[0]<0?'morta':'pinho'):tk0;
@@ -2626,10 +2715,19 @@ function buildIsle(i){
 }
 const sortY=o=>o.k==='presidio'?o.y+1:o.y+(o.h||1);
 function buildNav(){NW=W/NC;NH=Math.ceil(H/NC);NAVG=new Uint8Array(NW*NH);
- for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(T[y*W+x]>1)NAVG[((y/NC)|0)*NW+((x/NC)|0)]=1;
+ for(let y=0;y<H;y++){const row=((y/NC)|0)*NW,o=y*W;for(let x=0;x<W;x++)if(T[o+x]>1)NAVG[row+((x/NC)|0)]=1}
  // o Cinturão Calmo não tem vento: ninguém navega por ele (só pelos canais do monte)
  for(let cy=0;cy<NH;cy++){const y=(cy+.5)*NC;if(!belt(y))continue;for(let c=0;c<NW;c++)if(OWN[(y|0)*W+c*NC+2]!==-4)NAVG[cy*NW+c]=1}
- for(const i of I)NAVG[cellOf(i.dock.ex,i.dock.ey)]=0}
+ for(const i of I)NAVG[cellOf(i.dock.ex,i.dock.ey)]=0;
+ // ilhas recortadas (arquipélagos, ferraduras, garras) podem prender o cais num canal estreito demais para a grade: abre caminho até o mar aberto
+ const N=NW*NH,seen=new Uint8Array(N),NB=[0,0,0,0],nb=n=>{const x=n%NW,y=n-x;NB[0]=y+(x+1)%NW;NB[1]=y+(x+NW-1)%NW;NB[2]=n>=NW?n-NW:-1;NB[3]=n+NW<N?n+NW:-1;return NB};
+ const FQ=new Int32Array(N),flood=s0=>{if(seen[s0])return;let h=0;FQ[h++]=s0;seen[s0]=1;while(h){const n=FQ[--h];for(const m of nb(n))if(m>=0&&!seen[m]&&!NAVG[m]){seen[m]=1;FQ[h++]=m}}};
+ const wet=n=>{const x=(n%NW)*NC+2,y=((n/NW)|0)*NC+2,ti=y*W+x;return T[ti]<=1&&!belt(y+.5)};
+ flood(cellOf(I[0].dock.ex,I[0].dock.ey));
+ for(const i of I){const c0=cellOf(i.dock.ex,i.dock.ey);if(seen[c0])continue;
+  for(const ok of [n=>!NAVG[n]||wet(n),n=>!NAVG[n]||wet(n)||OWN[(((n/NW)|0)*NC+2)*W+(n%NW)*NC+2]===i.id]){const from=new Int32Array(N).fill(-1);from[c0]=c0;const q=[c0];let hit=-1;
+   for(let h=0;h<q.length&&hit<0;h++){const n=q[h];for(const m of nb(n).slice()){if(m<0||from[m]>=0||!ok(m))continue;from[m]=n;if(seen[m]){hit=m;break}q.push(m)}}
+   if(hit<0)continue;for(let n=hit;n!==c0;n=from[n])NAVG[n]=0;NAVG[c0]=0;flood(c0);break}}}
 const cellOf=(x,y)=>clamp(Math.floor(y/NC),0,NH-1)*NW+Math.floor(wrapX(x)/NC)%NW;
 function astar(a,b){if(a===b)return[a];const N=NW*NH,g=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),done=new Uint8Array(N);
  const hp=[],hf=[];
@@ -2676,9 +2774,13 @@ function buildOff(){
  const bil=(a,st,o,x,y)=>{const fx=x/S,fy=y/S,ix=fx|0,iy=fy|0,u=fx-ix,v=fy-iy,q=iy*GW+ix;return(a[q*st+o]*(1-u)+a[(q+1)*st+o]*u)*(1-v)+(a[(q+GW)*st+o]*(1-u)+a[(q+GW+1)*st+o]*u)*v};
  for(let y=0;y<H;y++){const la=(y-H/2)/(H/2),lat=1-.2*la*la;const bt=belt(y);
   for(let x=0;x<W;x++){const i=y*W+x,t=T[i],hv=h2(x,y,sd+3);let c;
-  if(t<=1){const n=bil(gn,1,0,x,y);
-   c=bt&&OWN[i]!==-4?shC(beltC,(.97+n*.25+(hv-.5)*.01)*lat):shC(zc[zoneAt(x+bil(gz,2,0,x,y),y+bil(gz,2,1,x,y))],(.92+n+(hv-.5)*.025)*lat);
-   if(SHW[i])c=mixC(c,SHK[SHC[i]]||SH,SHW[i]/255*(SHC[i]===1?.85:.72))}
+  if(t<=1){const n=bil(gn,1,0,x,y);let Z,k;
+   // mar: sem criar arrays por pixel (o mapa tem 3 milhões deles)
+   if(bt&&OWN[i]!==-4){Z=beltC;k=(.97+n*.25+(hv-.5)*.01)*lat}
+   else{let zx=x+bil(gz,2,0,x,y);zx=zx<0?zx+W:zx>=W?zx-W:zx;const zy=y+bil(gz,2,1,x,y),e=zx>=MID;Z=zy<BY0-CB/2?(e?zc.ne:zc.eq):zy>BY1+CB/2?(e?zc.sul:zc.se):(e?zc.ab:zc.ba);k=(.92+n+(hv-.5)*.025)*lat}
+   let cr=Z[0]*k,cg=Z[1]*k,cb=Z[2]*k;
+   if(SHW[i]){const q=SHK[SHC[i]]||SH,a=SHW[i]/255*(SHC[i]===1?.85:.72);cr+=(q[0]-cr)*a;cg+=(q[1]-cg)*a;cb+=(q[2]-cb)*a}
+   const p=i*4;px[p]=cr;px[p+1]=cg;px[p+2]=cb;px[p+3]=255;continue}
   else{const o=OWN[i];const P_=o>=0?TC[I[o].th]:cont;
    if(t===2)c=shC(P_[2],.94+hv*.1);else if(t===3)c=shC(P_[3],.9+hv*.08+((x+y)&1?.03:0));else if(t===4)c=shC(P_[4],.85+hv*.12);
    else if(t===5)c=shC(rock,.85+hv*.2);else if(t===6)c=shC(road,.92+hv*.1);else if(t===7)c=shC(hexRGB(ROOF.get(i)||'#b5563c'),.95+hv*.08);
@@ -2704,9 +2806,12 @@ function treeSpr(kind,col,v){const C=hexRGB(col||'#2e7d3a');
   for(let y=1;y<17;y++){const w=Math.min(5.5,.6+((y-1)%5)*.75+((y-1)/5|0)*.9);for(let x=Math.round(6-w);x<Math.round(6+w);x++){const k=x<6?1.05:.82;p(x,y,v===3&&((y-1)%5)<2?'#eef4f6':css(shC(C,k*(y%5===0?.85:1))))}}});
  if(kind==='cacto')return mkSpr('tc'+col+v,10,14,(p,rc)=>{const c1=css(shC(C,1.1)),c2=css(shC(C,.8));rc(4,2,2,12,c1);p(5,2,c2);rc(5,3,1,11,c2);rc(1,5,1,4,c1);rc(1,8,3,1,c1);if(v!==1){rc(8,4,1,4,c1);rc(6,7,3,1,c1)}p(4,1,'#f0c8d8')});
  if(kind==='pirulito')return mkSpr('tl'+v,10,18,(p,rc)=>{rc(4,8,2,10,'#f4efe6');rc(5,8,1,10,'#d9d2c4');const cc=['#ff6fa8','#7fd3ff','#ffd84a'][v%3];for(let y=0;y<9;y++)for(let x=0;x<10;x++){const dx=x+.5-5,dy=y+.5-4.5,d=Math.hypot(dx,dy);if(d>4.6)continue;const a=Math.atan2(dy,dx)+d*.9;p(x,y,Math.sin(a*2)>0?cc:'#fff6fb')}});
+ if(kind==='bambu')return mkSpr('tb'+col+v,12,22,(p,rc)=>{const c1=css(shC(C,1.05)),c2=css(shC(C,.72)),c3=css(shC(C,.55));for(const [x,h] of [[3,20],[6,22],[9,18]].slice(0,2+(v%2))){const y0=22-h;rc(x,y0,2,h,c1);rc(x+1,y0,1,h,c2);for(let y=y0+3;y<22;y+=4)rc(x,y,2,1,c3);rc(x-2,y0+2,2,1,c1);rc(x+2,y0+5,2,1,c1)}});
  if(kind==='morta')return mkSpr('tm'+col+v,12,16,(p,rc)=>{const b='#4a3b36',l='#6a5a52';rc(5,6,2,10,b);rc(3,3,1,4,l);rc(4,6,1,1,l);rc(8,2,1,5,l);rc(7,6,1,1,l);rc(2,2,1,1,b);rc(9,1,1,1,b);rc(6,4,1,2,l);if(v===2){p(3,2,'#ff7a3a');p(8,1,'#ff7a3a')}});
  return mkSpr('tr'+col+v,16,20,(p,rc)=>{rc(7,13,2,7,'#5a3a1e');rc(8,13,1,7,'#3f2814');const R0=5.4+v*.6,cx0=8,cy0=8;
   for(let y=0;y<16;y++)for(let x=0;x<16;x++){const dx=x+.5-cx0,dy=y+.5-cy0;const dd=Math.hypot(dx,dy*1.08);if(dd>R0+(((x*7+y*3+v)%4===0)?.7:0))continue;const l=(-dx-dy)/R0;p(x,y,css(shC(C,.8+l*.22+(((x+y+v)&1)?.05:-.05))))}
+  if(col&&/c8443c/.test(col))for(let k=0;k<6;k++)p(4+((k*5+v)%8),3+((k*3+v)%7),'#fff6ea');
+  if(col&&/7fe6ff/.test(col))for(let k=0;k<4;k++)p(5+((k*3+v)%6),3+((k*5)%8),'#ffffff');
   if(col&&/e27aa8|f2d46b|f19ac0/.test(col))for(let k=0;k<5;k++)p(4+((k*5+v)%8),3+((k*3)%9),'#fff3f8')})}
 function flowerSpr(v){return mkSpr('fl'+v,6,4,(p)=>{const c=['#ff5a7a','#ffd23a','#ffffff','#b46aff'][v];p(1,1,c);p(4,0,c);p(3,2,c);p(1,3,'#2e7d3a');p(4,3,'#2e7d3a')})}
 function rockSpr(){return mkSpr('rk',8,6,(p,rc)=>{rc(1,2,6,4,'#77736a');rc(2,1,4,1,'#8f8b80');rc(2,2,3,1,'#a39f93');rc(1,5,6,1,'#5c5952')})}
@@ -3372,7 +3477,7 @@ function morEmCasa(i,k){return vilPos(i,'v'+MAR+':'+i.id+':'+k,vilPool(i),nightK
 // monstros que sobem do fundo em lugares sorteados (iguais para todo mundo); o Cinturão Calmo é onde mais aparecem
 const SURF_W=40,SURFC=new Map();
 function surfWin(w){let a=SURFC.get(w);if(a)return a;a=[];
- for(let k=0;k<20;k++){const r=mkS('sf'+MAR+':'+w+':'+k);const on=r(),t0=w*SURF_W+r()*SURF_W,dur=10+r()*14,ty=r(),pk=r(),fl=r();if(on<.3)continue;
+ for(let k=0;k<28;k++){const r=mkS('sf'+MAR+':'+w+':'+k);const on=r(),t0=w*SURF_W+r()*SURF_W,dur=10+r()*14,ty=r(),pk=r(),fl=r();if(on<.3)continue;
   let x=0,y=0,ok=false;for(let tr=0;tr<10&&!ok;tr++){const q=mkS('sfp'+MAR+':'+w+':'+k+':'+tr);x=q()*W;y=k%3===0?(q()<.5?BY0-CB+5+q()*(CB-10):BY1+5+q()*(CB-10)):40+q()*(H-80);const ti=(y|0)*W+(x|0);ok=T[ti]===0&&SHW[ti]<25}
   if(!ok)continue;const lvl=clamp(Math.round(seaDg(x,y)+1+pk*5),1,60);const tier=lvl<=6?FERAS.baixo:lvl<=15?FERAS.medio:FERAS.alto;const n=tier[Math.floor(ty*tier.length)];
   a.push({id:w*100+k,x,y,t0,dur,n,k:FERK[n],lvl,f:fl<.5?1:-1})}
@@ -3515,7 +3620,7 @@ function drawPlanet(q,now){const t=now/1000;const al=1-q.fa;
  if(q.ov>0){cx.globalAlpha=al*q.ov;const P2=(x,y)=>glP(x,y,q);
   cx.textAlign='center';cx.font='italic 13px "Alfa Slab One",serif';
   for(const kk of ZK){const Z=ZONES[kk];const p=P2((Z.x0+Z.x1)/2,(Z.y0+Z.y1)/2);if(p.z<.25)continue;cx.fillStyle=`rgba(230,242,255,${Math.min(.85,(p.z-.25)*1.6)})`;cx.fillText(Z.n.toUpperCase(),p.X,p.Y)}
-  for(const [xx,yy] of [[MID,PASS_Y-120],[0,PASS_Y+150]]){const p=P2(xx,yy);if(p.z<.3)continue;cx.save();cx.translate(p.X,p.Y);cx.rotate(Math.PI/2);cx.font='10px "Alfa Slab One",serif';cx.fillStyle=`rgba(255,200,190,${Math.min(.8,(p.z-.3)*1.5)})`;cx.fillText('MURALHA CARMESIM',0,3);cx.restore()}
+  for(const [xx,yy] of [[MID,PASS_Y-180],[0,PASS_Y+225]]){const p=P2(xx,yy);if(p.z<.3)continue;cx.save();cx.translate(p.X,p.Y);cx.rotate(Math.PI/2);cx.font='10px "Alfa Slab One",serif';cx.fillStyle=`rgba(255,200,190,${Math.min(.8,(p.z-.3)*1.5)})`;cx.fillText('MURALHA CARMESIM',0,3);cx.restore()}
   const b=bossNow();if(b.active&&!b.dead){const i=I[b.isl];const p=P2(i.x,i.y);if(p.z>0){const pul=(Math.sin(t*4)+1)/2;cx.fillStyle=`rgba(229,83,75,${.35+pul*.3})`;cx.beginPath();cx.arc(p.X,p.Y,6+pul*6,0,7);cx.fill();cx.fillStyle='#ff6b5e';cx.beginPath();cx.arc(p.X,p.Y,3.5,0,7);cx.fill()}}
   for(const d of everyone()){const pp=posOf(d);if(!pp||(P&&d.uid===P.uid))continue;const p=P2(pp.x,pp.y);if(p.z<=0)continue;cx.fillStyle=FAC[d.fac].c;cx.beginPath();cx.arc(p.X,p.Y,2.6,0,7);cx.fill();cx.strokeStyle='rgba(0,0,0,.5)';cx.lineWidth=1;cx.stroke();if(cbOn(d,gnow()))swordsIcon(p.X,p.Y-12,5,(Math.sin(t*8)+1)/2)}
   if(P&&P.mar===MAR){const pp=posOf(P);if(pp){const p=P2(pp.x,pp.y);if(p.z>0){const pul=(Math.sin(t*3)+1)/2;cx.strokeStyle='#ffcf3a';cx.lineWidth=2.5;cx.beginPath();cx.arc(p.X,p.Y,6+pul*5,0,7);cx.stroke();cx.fillStyle='#ffcf3a';cx.beginPath();cx.arc(p.X,p.Y,3,0,7);cx.fill();nameTag(p.X,p.Y-12,P.n,true)}}}
@@ -3528,7 +3633,7 @@ function perfTick(dt){if(document.hidden||dt>.25)return;pfN++;pfS+=dt;if(pfN<45)
  else if(avg<.0185&&DPRK<1){if(++pfGood>=6){pfGood=0;DPRK=Math.min(1,DPRK+.1);resize()}}else pfGood=0}
 function resize(){DPRMAX=Math.min(2,window.devicePixelRatio||1);DPR=Math.max(1,DPRMAX*DPRK);vw=innerWidth;vh=innerHeight;MOB=vw<600;cv.width=Math.round(vw*DPR);cv.height=Math.round(vh*DPR);minZ=Math.max(.2,vw/W);if(cam.z<minZ)fit()}
 let minZ=.5;
-function fit(){const aw=vw>760?vw-420:vw,ah=vw>760?vh-70:vh-120;cam.z=Math.max(minZ,ah/H*.98);cam.x=wrapX(400-aw/2/cam.z);cam.y=H/2-(vw>760?vh+70:vh-60)/2/cam.z;clampCam()}
+function fit(){const aw=vw>760?vw-420:vw,ah=vw>760?vh-70:vh-120;cam.z=Math.max(minZ,ah/H*.98);cam.x=wrapX(W/4-aw/2/cam.z);cam.y=H/2-(vw>760?vh+70:vh-60)/2/cam.z;clampCam()}
 // a cópia do mundo mais perto do centro da tela (o mapa dá a volta)
 const w2s=(x,y)=>{let X=x-cam.x;const hw=vw/2/cam.z;X-=Math.round((X-hw)/W)*W;return[X*cam.z,(y-cam.y)*cam.z]};
 const s2w=(x,y)=>[x/cam.z+cam.x,y/cam.z+cam.y];
@@ -4029,9 +4134,9 @@ function draw(){
  // nomes dos mares, da Muralha e do Cinturão
  if(z<1.7){const lf=LF();cx.textAlign='center';cx.font=`italic ${Math.round(15*lf)}px "Alfa Slab One",serif`;cx.fillStyle=`rgba(220,236,255,${MOB?.26:.34})`;
   for(const k of ZK){const Z=ZONES[k];const band=k==='ba'||k==='ab';const [x,y]=w2s((Z.x0+Z.x1)/2,band?BY0+4:Z.y0+(k==='eq'||k==='ne'?26:Z.y1-Z.y0-12));cx.fillText(Z.n.toUpperCase(),x,y)}
-  if(!MOB||z>=minZ*1.8){cx.font=`italic ${Math.round(10*lf)}px "Alfa Slab One",serif`;cx.fillStyle='rgba(200,230,230,.4)';for(const yy of [BY0-CB/2+4,BY1+CB/2+4])for(const xx of [400,1200]){const [x,y]=w2s(xx,yy);cx.fillText('CINTURÃO CALMO',x,y)}
-  cx.font=`${Math.round(12*lf)}px "Alfa Slab One",serif`;cx.fillStyle='rgba(255,210,200,.55)';for(const [xx,yy] of [[MID,180],[MID,720],[0,140],[0,780]]){cx.save();const [rx,ry]=w2s(xx,yy);cx.translate(rx,ry);cx.rotate(Math.PI/2);cx.fillText('MURALHA CARMESIM',0,4);cx.restore()}
-  cx.font=`${Math.round(11*lf)}px "Alfa Slab One",serif`;cx.fillStyle='rgba(255,240,190,.65)';{const [x,y]=w2s(0,676);cx.fillText('MONTE DAS CORRENTES',x,y)}{const [x,y]=w2s(MID,PASS_Y+30);cx.fillText('PASSAGEM DO FAROL',x,y)}}}
+  if(!MOB||z>=minZ*1.8){cx.font=`italic ${Math.round(10*lf)}px "Alfa Slab One",serif`;cx.fillStyle='rgba(200,230,230,.4)';for(const yy of [BY0-CB/2+4,BY1+CB/2+4])for(const xx of [W/4,W*3/4]){const [x,y]=w2s(xx,yy);cx.fillText('CINTURÃO CALMO',x,y)}
+  cx.font=`${Math.round(12*lf)}px "Alfa Slab One",serif`;cx.fillStyle='rgba(255,210,200,.55)';for(const [xx,yy] of [[MID,H*.2],[MID,H*.8],[0,H*.16],[0,H*.86]]){cx.save();const [rx,ry]=w2s(xx,yy);cx.translate(rx,ry);cx.rotate(Math.PI/2);cx.fillText('MURALHA CARMESIM',0,4);cx.restore()}
+  cx.font=`${Math.round(11*lf)}px "Alfa Slab One",serif`;cx.fillStyle='rgba(255,240,190,.65)';{const [x,y]=w2s(0,PASS_Y+338);cx.fillText('MONTE DAS CORRENTES',x,y)}{const [x,y]=w2s(MID,PASS_Y+30);cx.fillText('PASSAGEM DO FAROL',x,y)}}}
  if(z>1.25&&z<30){cx.font=MOB?`700 ${clamp(9*z/1.6,9,13)|0}px Nunito,sans-serif`:`700 ${clamp(10*z/1.6,10,14)|0}px Nunito,sans-serif`;cx.textAlign='center';
   for(const i of vis){const [x,y]=w2s(i.x,i.y+i.r*.95+(z>=DETZ?2.5:4));if(x<-80||x>vw+80||y<-20||y>vh+20)continue;cx.fillStyle='rgba(2,10,24,.65)';const w=cx.measureText(i.n).width;const dgc=null;cx.fillRect(x-w/2-4-(dgc?11:0),y-10,w+8+(dgc?11:0),15);if(dgc){cx.fillStyle=dgc;cx.beginPath();cx.arc(x-w/2-8,y-2.5,3.5,0,7);cx.fill()}cx.fillStyle=i.lenda?'#ffe08a':'#e8f1ff';cx.fillText(i.n,x,y+1)}}
  else if(z<=1.25&&!(MOB&&z<.6)){cx.font=`700 ${Math.round(11*LF())}px Nunito,sans-serif`;cx.textAlign='center';for(const i of I){if(!(i.hub||i.prisao||i.lenda||i.base&&i.z==='ba'))continue;const [x,y]=w2s(i.x,i.y+i.r+5);cx.fillStyle='rgba(2,10,24,.6)';const w=cx.measureText(i.n).width;cx.fillRect(x-w/2-3,y-9,w+6,13);cx.fillStyle='#e8f1ff';cx.fillText(i.n,x,y+1)}}
@@ -4136,7 +4241,7 @@ function openIsle(id){const box=$('#isle');if(id==='me'&&(!P||P.mar!==MAR||P.st=
  if(me)head=`<h2>📜 Diário de ${esc(P.n)}</h2><div class="mut">${i?'em '+esc(i.n):'no mar, a caminho de '+esc(isleName(P.via.to))}${P.ac&&t<P.ac.t+P.ac.d&&ACTS[P.ac.k]?' · '+ACTS[P.ac.k].e+' '+esc(ACTS[P.ac.k].t):''}</div>`;
  else{const mine=P&&P.mar===MAR;const hidden=i.lenda&&!(P&&(P.lvl>=35||P.dr==='hybrasil'&&P.lvl>=25));
   const canGo=mine&&!readOnly&&(P.st==='terra'||P.st==='mar')&&P.isl!==id&&!(P.st==='mar'&&P.via&&P.via.to===id)&&!i.prisao&&!hidden;
-  head=`<h2>${esc(i.n)}</h2><div class="mut">${esc(ZONES[i.z].n)} · ${esc(TH[i.th].n)}</div>
+  head=`<h2>${esc(i.n)}</h2><div class="mut">${esc(ZONES[i.z].n)} · ${esc(TH[i.th].n)} · ${tamIlha(i.r)}</div>${i.d&&!hidden?`<p class="idesc">${esc(i.d)}</p>`:''}
   ${hidden?'<p class="mut">A névoa esconde esta ilha. Só acha o caminho quem já rodou muito mar.</p>':''}
   <div class="row" style="margin-top:8px">${canGo?`<button class="btn gold" id="goHere">⛵ Ir até aqui</button>`:''}${P&&P.st!=='morto'&&P.mar===MAR?'<button class="btn" data-mydia="1">📜 Meu diário</button>':''}</div>`}
  let body='';
@@ -4665,7 +4770,7 @@ function evAct(t,w,c){const e=seaEvent(t);if(!e)return false;const isl=I[P.isl];
  if(e.k==='tormenta'&&isl.z===e.z)w.viajar*=.1;
  if(e.k==='marinha'&&isl.z===e.z&&OUT(P.fac))w.viajar+=1.2;
  if(e.k==='fruta'&&P.isl===e.isl){w.explorar*=2;w.viajar*=.2}
- if(e.isl!=null&&P.isl!==e.isl&&!c&&!P.mis){const i=I[e.isl];if(i.dg<=P.lvl+dangerTol()+1&&wdist(isl.x,isl.y,i.x,i.y)<900&&chance(e.k==='fruta'?.12:.07)){
+ if(e.isl!=null&&P.isl!==e.isl&&!c&&!P.mis){const i=I[e.isl];if(i.dg<=P.lvl+dangerTol()+1&&wdist(isl.x,isl.y,i.x,i.y)<1350&&chance(e.k==='fruta'?.12:.07)){
   go(e.isl,e.k==='festa'?`Ouviu falar da festa em ${i.n} e não quis ficar de fora.`:`Ouviu que tinha uma fruta maldita boiando perto de ${i.n}.`);return true}}
  return false}
 // notícias do evento no jornal (iguais para todo mundo)
@@ -5097,10 +5202,12 @@ function normalize(p){
  if(p.fruta&&!FR[p.fruta.id]&&FRMIG[p.fruta.id])p.fruta.id=FRMIG[p.fruta.id];if(p.fruta&&!FR[p.fruta.id])p.fruta=null;
  if(!p.hab||typeof p.hab!=='object'){p.hab={};const k0=OF_HAB[p.of];if(k0)p.hab[k0]=50}
  if(!Array.isArray(p.inbox))p.inbox=[];
- if(!p.sent||typeof p.sent!=='object')p.sent={};for(const k in p.sent)if(Date.now()-p.sent[k]>3600e3)delete p.sent[k];
+ if(!p.sent||typeof p.sent!=='object')p.sent={};for(const k in p.sent)if(typeof p.sent[k]!=='number'||Date.now()-p.sent[k]>3600e3)delete p.sent[k];
  if(p.wv!==WV&&I.length){p.wv=WV;const ok=I.filter(i=>!i.prisao&&!i.lenda&&!i.base&&(i.z!=='ab'&&i.z!=='ba'||p.lvl>=20));
-  const isl=p.st==='preso'&&PRISON()?PRISON():ok[Math.floor(Math.random()*ok.length)];if(p.st==='mar')p.st='terra';p.via=null;p.isl=isl.id;p.vis=[isl.id];p.mis=null;p.xd=null;p.wh=null;
-  p.dia.unshift({t:gnow(),txt:`O mundo virou um planeta: a Muralha Carmesim agora dá a volta no globo e os mares mudaram de lugar. ${p.n} acordou em ${isl.n}.`})}
+  const fica=p.isl<OLDCANON&&I[p.isl]&&!(p.st==='mar'&&p.via&&p.via.to>=OLDCANON);const dest=p.st==='mar'&&p.via&&p.via.to<OLDCANON?I[p.via.to]:null;
+  const isl=p.st==='preso'&&PRISON()?PRISON():dest||(fica?I[p.isl]:ok[Math.floor(Math.random()*ok.length)]);
+  if(p.st==='mar')p.st='terra';p.via=null;p.isl=isl.id;p.vis=[...new Set([...(p.vis||[]).filter(v=>v<OLDCANON),isl.id])];p.mis=null;p.xd=null;p.wh=null;p.dica=null;
+  p.dia.unshift({t:gnow(),txt:`O mar cresceu. Cartógrafos voltaram com mapas novos: ilhas que ninguém tinha visto, recifes, geleiras e um coração no Mar do Norte. ${p.n} está em ${isl.n}.`})}
  p.uid=store.uid;return p;
 }
 function catchUp(){
@@ -5218,7 +5325,7 @@ function loop(now){
   {const e=seaEvent(t);const id=e?MAR+':'+e.s:null;if(id!==evSeen){if(e&&evSeen!==undefined&&t-e.t0<60)toast(`${EVT[e.k].i} ${EVT[e.k].n} ${evPlace(e)}! Começou agora.`);evSeen=id;dirty=true}}
   amT+=.5;if(amT>=90&&amOK()){amT=0;store.amFetch()}
   {const n=AM.filter(r=>!r.ok&&r.para===store.uid).length;const bg=$('#amBadge');if(bg&&(bg.hidden!==!n||bg.textContent!=String(n))){bg.hidden=!n;bg.textContent=n}}
-  if(dirty)renderDrawer();meCard();barAv();if(P&&P.frP&&!readOnly&&$('#modal').hidden&&P.mar===MAR)frModal();if(P&&P.sent&&!P.sent.v&&!readOnly&&$('#modal').hidden&&P.mar===MAR)sentModal();if(P&&P.epAsk&&!readOnly&&$('#modal').hidden&&P.mar===MAR)openApelido();
+  if(dirty)renderDrawer();meCard();barAv();if(P&&P.st==='morto'){P.frP=null;P.epAsk=null;if(P.sen)P.sen.v=1}else if(P&&!readOnly&&P.mar===MAR){if(P.frP&&$('#modal').hidden)frModal();if(P.sen&&!P.sen.v&&$('#modal').hidden)sentModal();if(P.epAsk&&$('#modal').hidden)openApelido()}
   CH.poll+=.5;if(CH.poll>=(tab==='conversa'&&!$('#drawer').classList.contains('shut')?4:15)){CH.poll=0;chLoad()}
   if(sel!=null&&!$('#isle').hidden)openIsle(sel);if(!isleAuto&&P&&P.mar===MAR&&P.st!=='morto'){isleAuto=1;if(innerWidth>760&&sel==null)openIsle('me')}}
  flush();
