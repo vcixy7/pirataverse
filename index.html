@@ -350,6 +350,11 @@ h2 .ic.s24,h3 .ic{vertical-align:-4px}
 .bzI.on{box-shadow:inset 0 0 0 2px rgba(76,208,125,.55)}.eqOn{color:#4cd07d;font-size:12px}.btn.sm{padding:5px 10px;font-size:13px;min-height:0}
 .it .nm .vsAv{float:left;margin-right:8px}
 .upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:#0d1f3a;border:1px solid #ffcf3a;color:#fff;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:92vw}
+.lkTop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:4px 0 10px}
+.lkC{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--lc);background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer}
+.lkC:hover{background:rgba(255,255,255,.06)}.lkT{display:flex;flex-direction:column;min-width:0}.lkT small:first-child{color:var(--lc);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.lkT b{font-size:15px;line-height:1.2}.lkT small.mut{font-size:12px}
+.lkAv{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#0c2140;line-height:0}.lkAv svg{display:block}
+.lkG{margin:6px 0}.lkG summary{cursor:pointer;font-weight:800;padding:6px 0}.lkG .rel[data-a],.lkG .rel[data-mor],.lkG .rel[data-fig]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -1054,7 +1059,7 @@ function clean(uid,d){
   st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),perp:num(d.perp,0,1,0),cr:Array.isArray(d.cr)?d.cr.slice(0,30).filter(c=>c&&typeof c==='object').map(c=>({t:num(c.t,0,1e9,0),tx:str(c.tx,200),i:num(c.i,0,3,0)})):[],
   via:d.via&&typeof d.via==='object'?{from:num(d.via.from,0,500,0),to:num(d.via.to,0,500,0),t0:num(d.via.t0,0,1e9,0),t1:num(d.via.t1,0,1e9,0)}:null,
   crew:typeof d.crew==='string'?d.crew.slice(0,128):null,imd:typeof d.imd==='string'?d.imd.slice(0,128):null,cap:d.cap&&typeof d.cap==='object'?{n:str(d.cap.n,40),col:/^#[0-9a-f]{6}$/i.test(d.cap.col)?d.cap.col:'#888888',al:alC(d.cap.al)}:null,
-  hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1500,0)])):{},naufr:num(d.naufr,0,1e5,0),
+  hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1e7,0)])):{},naufr:num(d.naufr,0,1e5,0),
   it:d.it&&typeof d.it==='object'?Object.fromEntries(Object.keys(ITENS).map(k=>[k,num(d.it[k],0,99,0)])):{},
   fruta:d.fruta&&FR[FR[d.fruta.id]?d.fruta.id:FRMIG[d.fruta.id]]?{id:FR[d.fruta.id]?d.fruta.id:FRMIG[d.fruta.id],t:num(d.fruta.t,0,1e15,0),aw:!!d.fruta.aw,rv:d.fruta.rv?1:0,m:num(d.fruta.m,0,1e6,0)}:null,
   bau:Array.isArray(d.bau)?d.bau.slice(0,3).filter(b=>b&&FR[b.id]).map(b=>({id:b.id,t:num(b.t,0,1e15,0)})):[],nk:num(d.nk,0,1e9,0),exec:num(d.exec,0,1e9,0),conv:num(d.conv,0,1,0),pT:num(d.pT,0,1e9,0),nkC:num(d.nkC,0,1e4,0),arrests:num(d.arrests,0,1e6,0),bwl:str(d.bwl,80),ttl:str(d.ttl,24),ofV:d.ofV?1:0,fb:d.fb&&Number.isFinite(+d.fb.id)?{id:+d.fb.id,n:str(d.fb.n,60)}:null,arma:d.arma&&ARMM[d.arma.ar]?{n:str(d.arma.n,40),ar:d.arma.ar}:null,esp:Array.isArray(d.esp)?d.esp.slice(0,3).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],espB:Array.isArray(d.espB)?d.espB.slice(0,ESBMAX).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fog:Array.isArray(d.fog)?d.fog.slice(0,2).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fogB:Array.isArray(d.fogB)?d.fogB.slice(0,FOBMAX).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],armaB:Array.isArray(d.armaB)?d.armaB.slice(0,ARBMAX).filter(a=>a&&ARMM[a.ar]).map(a=>({n:str(a.n,40),ar:a.ar})):[],eq:(()=>{const e=d.eq&&typeof d.eq==='object'?d.eq:{};const o={};for(const s of ['cab','cor','ace'])o[s]=typeof e[s]==='string'&&VS[e[s]]&&VS[e[s]].s===s?e[s]:null;return o})(),vsB:Array.isArray(d.vsB)?d.vsB.slice(0,VSBMAX).filter(e=>e&&VS[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],eqA:d.eqA?1:0,spx:d.spx&&ES[d.spx.id]?{t:num(d.spx.t,0,1e9,0),id:d.spx.id}:null,pby:str(d.pby,40),b1:num(d.b1,0,1e7,0),prim:num(d.prim,0,1e4,0),hunt:num(d.hunt,0,1e14,0),capMax:num(d.capMax,0,1e12,0),capMaxN:str(d.capMaxN,40),
@@ -1278,8 +1283,12 @@ function fruitOwners(){return fruitOwnersP()}
 
 /* ---------------- PODER E LUTA ---------------- */
 const fMult=a=>a.fruta&&FR[a.fruta.id]?RAR[FR[a.fruta.id].rar].m+(a.fruta.aw?.3:0)+msB(a)+(a.nk&&a.nk>gnow()?.8:0):1;
-// habilidade: 0 a 10, cresce devagar com a prática (nível 10 pede 1.200 pontos)
-const hl=(a,k)=>{const v=a&&a.hab?a.hab[k]||0:0;return Math.min(10,Math.floor(Math.sqrt(v/12)))};
+// habilidade sem teto: até a 10 pela raiz (1.200 pontos); depois cada nível custa 240 pontos, pra sempre
+const hlPts=L=>L<=10?12*L*L:1200+(L-10)*240;
+const hlR=(a,k)=>{const v=a&&a.hab?a.hab[k]||0:0;return v<=1200?Math.floor(Math.sqrt(v/12)):10+Math.floor((v-1200)/240)};
+// força que o nível dá nas contas: igual ao nível até a 10; depois continua crescendo, cada vez mais devagar
+const hl=(a,k)=>{const L=hlR(a,k);return L<=10?L:10+3*Math.log(1+(L-10)/5)};
+const HTIT=[[10,'mestre','mestra'],[25,'grão-mestre','grã-mestra'],[50,'lenda','lenda']];
 const estilo=a=>({capo:'luta',peix:'lamina',atir:'mira'})[a.of]||(a.esp&&a.esp.length?'lamina':a.fog&&a.fog.length?'mira':a.tr[0]>=6?'luta':a.tr[3]>=6?'mira':'lamina');
 function power(a,ctx){
  let f=fMult(a);if(ctx&&ctx.mar&&f>1)f=1+(f-1)*.7;if(ctx&&(ctx.pedra||ctx.nul))f=1;else f*=LGv(a,'pw',1)*(ctx&&ctx.mar?LGv(a,'sea',1):1);
@@ -1350,8 +1359,8 @@ const crIco=tx=>/desenterrou|baú|tesouro/.test(tx)?'moneybag':/não volta mais|
 function crHTML(a){const L=(a.cr||[]).slice().sort((x,y)=>x.t-y.t);if(!L.length)return'';const sh=L.slice(-10);
  return`<h3 class="sec">${ic('book')} A história de ${esc(a.n)}</h3><div class="cro">${L.length>sh.length?`<p class="mut" style="margin:0 0 6px;font-size:12px">… e mais ${L.length-sh.length} capítulo${L.length-sh.length>1?'s':''} antes.</p>`:''}${sh.map((c,k)=>`<div class="crI i${c.i||0}"><span class="crD">${ic(crIco(c.tx))}</span><div><small>Capítulo ${L.length-sh.length+k+1} · Dia ${dayOf(c.t)}</small><p>${icTxt(esc(c.tx))}</p></div></div>`).join('')}</div>`}
 function pub(txt,imp,extra){if(!P)return;const e=Object.assign({t:SIMT!=null?SIMT:gnow(),txt,imp:imp||0},extra||{});if((imp||0)>=2||CRK.test(txt))marco(e.t,txt,imp||0);P.news.unshift(e);if(P.news.length>25)P.news.length=25;diary(txt)}
-function treino(k,n){if(!P)return;if(!P.hab)P.hab={};const b=hl(P,k);P.hab[k]=Math.min(1500,(P.hab[k]||0)+n);const a=hl(P,k);
- if(a>b){const h=HAB.find(x=>x.k===k);if(a>=10)pub(`${nm(P)} virou ${G(P,'mestre','mestra')} em ${h.n.toLowerCase()}.`,2);else diary(`Ficou melhor em ${h.n.toLowerCase()}: agora está no nível ${a}.`)}}
+function treino(k,n){if(!P)return;if(!P.hab)P.hab={};const b=hlR(P,k);P.hab[k]=Math.min(1e7,(P.hab[k]||0)+n);const a=hlR(P,k);
+ if(a>b){const h=HAB.find(x=>x.k===k),ti=HTIT.find(x=>x[0]===a);if(ti)pub(`${nm(P)} virou ${G(P,ti[1],ti[2])} em ${h.n.toLowerCase()}: nível ${a}.`,2);else if(a>10&&a%5===0)pub(`${nm(P)} chegou ao nível ${a} em ${h.n.toLowerCase()}.`,1);else diary(`Ficou melhor em ${h.n.toLowerCase()}: agora está no nível ${a}.`)}}
 
 /* ---------------- CONVERSAS ----------------
  Ninguém controla ninguém: o pirata puxa assunto sozinho com quem estiver por perto, outro jogador ou morador da ilha.
@@ -1726,8 +1735,34 @@ function diaItem(e){const h=`<small>Dia ${dayOf(e.t)} · ${hhmm(e.t)}</small>`;i
 function cvCard(c,n){const L=n?c.L.slice(0,n):c.L;return`<div class="news cvc"><small>Dia ${dayOf(c.t)} · ${hhmm(c.t)} · ${esc(isleName(c.w))}</small><b>${esc(c.a)} e ${esc(c.b)}</b>${c.s?` <span class="mut">· ${esc(c.s)}</span>`:''}${chatHtml({a:c.a,b:c.b,L},P&&P.n)}${n&&c.L.length>n?'<small class="mut">…</small>':''}</div>`}
 function papoBox(){const t=gnow();const L=[];for(const d of everyone())for(const c of d.cv||[])if(t-c.t<480&&c.t<=t)L.push(c);if(!L.length)return'';L.sort((a,b)=>b.t-a.t);
  return`<h3 class="sec">${ic('chat')} Papo no cais</h3>${L.slice(0,4).map(c=>cvCard(c,4)).join('')}`}
-function relSec(){const L=Object.values(P.rel||{}).filter(r=>r.c>0).sort((a,b)=>Math.abs(b.a)-Math.abs(a.a)||b.lt-a.lt).slice(0,12);if(!L.length)return'';
- return`<h3 class="sec">Conhecidos</h3><p class="mut" style="margin-top:0;font-size:14px">Gente com quem ${esc(P.n)} já conversou. Amizade e rixa mudam o que ${G(P,'ele','ela')} faz: com rival tem briga, com amigo tem rum de graça e dica boa.</p><div class="rels">${L.map(r=>`<div class="rel"><span class="re">${ic(relEmo(r.a),24)}</span><span class="rn"><b>${esc(r.n)}</b><small class="mut">${r.k==='m'?esc((r.role||'morador')+' de '+isleName(r.isl)):'pirata'} · ${relTxt(r.a)} · ${r.c} conversa${r.c>1?'s':''}${r.m?' · lembra '+esc(r.m):''}</small></span><span class="rb"><i style="width:${Math.max(4,Math.abs(r.a))}%;background:${r.a>=0?'#4cd07d':'#e5534b'}"></i></span></div>`).join('')}</div>`}
+function relSec(){const R0=P.rel||{};const E=Object.entries(R0).filter(([,r])=>r.c>0||Math.abs(r.a)>=15);
+ // quem é quem: rosto, nome e o que liga
+ const face=(k,r)=>{let lk=null;if(r.k==='p'){const d=byUid(k);if(d)lk=d.look}else if(r.k==='m'&&I[r.isl]){const m=moradores(I[r.isl]).find(x=>'m'+x.id===k);if(m)lk=m.lk}else if(r.k==='f'){const f=figById(k.slice(1));if(f)lk=f.lk}
+  return lk?`<span class="lkAv">${avatar(lk,40)}</span>`:`<span class="lkAv lkI">${ic(relEmo(r.a),24)}</span>`};
+ const gOf=(k,r)=>{if(r.k==='p'){const d=byUid(k);return d?d.g:'m'}if(r.k==='m'&&I[r.isl]){const m=moradores(I[r.isl]).find(x=>'m'+x.id===k);return m?m.g:'m'}if(r.k==='f'){const f=figById(k.slice(1));return f?f.g:'m'}return'm'};
+ const gg=(k,r,o,a)=>gOf(k,r)==='f'?a:o;
+ const who=(k,r)=>r.k==='m'?esc((r.role||'morador')+' de '+isleName(r.isl)):r.k==='f'?esc(r.role||'figura do mar'):'pirata';
+ const tap=(k,r)=>{if(r.k==='p'&&byUid(k))return` data-a="${esc(k)}"`;if(r.k==='m'&&I[r.isl]){const ix=moradores(I[r.isl]).findIndex(x=>'m'+x.id===k);if(ix>=0)return` data-mor="${r.isl}:${ix}"`}if(r.k==='f')return` data-fig="${esc(k.slice(1))}"`;return''};
+ const bar=a=>`<span class="rb"><i style="width:${Math.max(4,Math.abs(a))}%;background:${a>=0?'#4cd07d':'#e5534b'}"></i></span>`;
+ const card=(lab,cor,k,r,extra)=>`<button class="lkC" style="--lc:${cor}"${tap(k,r)}>${face(k,r)}<span class="lkT"><small>${lab}</small><b>${esc(r.n)}</b><small class="mut">${extra||who(k,r)+' · '+relTxt(r.a)}</small></span></button>`;
+ const pcard=(lab,cor,d)=>{const k=d.uid,r=R0[k]||{n:d.n,a:0,c:0,k:'p'};return card(lab,cor,k,Object.assign({},r,{n:d.n,k:'p'}),`${esc(FAC[d.fac].n)} · nível ${d.lvl}${r.c?' · '+relTxt(r.a):''}`)};
+ const top=[];const usado=new Set();
+ // bando primeiro
+ if(P.crew){const c=capOf(P);
+  if(c&&c!==P&&c.uid!==P.uid){top.push(pcard(G(c,'Capitão','Capitã'),'#ffcf3a',c));usado.add(c.uid)}
+  const imd=c&&c.imd?byUid(c.imd):null;if(imd&&imd.uid!==P.uid){top.push(pcard(G(imd,'Imediato','Imediata'),'#f0a040',imd));usado.add(imd.uid)}}
+ const amg=E.filter(([k,r])=>!usado.has(k)&&r.a>=40).sort((x,y)=>y[1].a-x[1].a);const ini=E.filter(([k,r])=>!usado.has(k)&&r.a<=-40).sort((x,y)=>x[1].a-y[1].a);
+ if(amg[0]){const [k,r]=amg[0];top.push(card(gg(k,r,'Melhor amigo','Melhor amiga'),'#4cd07d',k,r));usado.add(k)}
+ if(ini[0]){const [k,r]=ini[0];top.push(card(r.a<=-80?gg(k,r,'Arqui-inimigo','Arqui-inimiga'):gg(k,r,'Maior inimigo','Maior inimiga'),'#e5534b',k,r,`${who(k,r)} · ${relTxt(r.a)}${r.m?' · '+esc(r.m):''}`));usado.add(k)}
+ const crew=P.crew?everyone().filter(d=>d.crew===P.crew&&d.uid!==P.uid&&!usado.has(d.uid)):[];
+ const grp=(t,L)=>L.length?`<details class="lkG" ${L.length<=4?'open':''}><summary>${t} <span class="mut">${L.length}</span></summary><div class="rels">${L.map(([k,r])=>`<div class="rel"${tap(k,r)}>${face(k,r)}<span class="rn"><b>${esc(r.n)}</b><small class="mut">${who(k,r)} · ${relTxt(r.a)} · ${r.c} conversa${r.c!==1?'s':''}${r.m?' · lembra '+esc(r.m):''}</small></span>${bar(r.a)}</div>`).join('')}</div></details>`:'';
+ const rest=E.filter(([k])=>!usado.has(k)&&!crew.some(d=>d.uid===k));
+ const A=rest.filter(([,r])=>r.a>=15).sort((x,y)=>y[1].a-x[1].a),N=rest.filter(([,r])=>r.a<=-15).sort((x,y)=>x[1].a-y[1].a),C=rest.filter(([,r])=>r.a>-15&&r.a<15).sort((x,y)=>(y[1].lt||0)-(x[1].lt||0)).slice(0,15);
+ if(!top.length&&!crew.length&&!A.length&&!N.length&&!C.length)return'';
+ return`<h3 class="sec">Laços</h3><p class="mut" style="margin-top:0;font-size:14px">Quem importa pra ${esc(P.n)}. Amizade e rixa mudam o que ${G(P,'ele','ela')} faz: com inimigo tem briga, com amigo tem rum de graça e dica boa.</p>
+ ${top.length?`<div class="lkTop">${top.join('')}</div>`:''}
+ ${crew.length?`<details class="lkG" open><summary>Tripulação <span class="mut">${crew.length}</span></summary><div class="rels">${crew.map(d=>{const r=R0[d.uid]||{n:d.n,a:0,c:0,k:'p'};return`<div class="rel" data-a="${esc(d.uid)}">${face(d.uid,{k:'p',a:r.a})}<span class="rn"><b>${esc(d.n)}</b><small class="mut">${esc(rankF(d))} · ${esc((OFI.find(o=>o.k===d.of)||{n:'sem ofício'}).n)} · nível ${d.lvl}</small></span>${bar(r.a)}</div>`}).join('')}</div></details>`:''}
+ ${grp('Amigos',A)}${grp('Inimigos e rivais',N)}${grp('Conhecidos',C)}`}
 
 /* ---------------- O MUNDO VIVO: FIGURAS DO MAR, ILHAS, COMPANHEIROS, BAÚ E MORTE ---------------- */
 // aparência sorteada a partir de um número: igual em todo aparelho
@@ -2217,7 +2252,7 @@ function espAttack(g,k,AX,AY,BX,BY,s,ph,t,sd){if(!k)return;const f=BX>=AX?1:-1,h
 // as espadas na ficha: o que carrega, como luta e os golpes que já sabe
 function espBox(a,me){const k=espKit(a);if(!k)return me?`<p class="mut" style="margin:6px 0;font-size:13px">${ic('swords')} Nenhuma espada. Ainda.</p>`:'';const gk=k.big?'g':k.n,sk=hl(a,'lamina');
  const car=espIds(a),bau=me?(a.espB||[]).map(e=>e.id):[];
- return`<div class="enc esp" style="--rc:${EGR[ES[k.ids[0]].g].c}"><b>${ic('swords')} ${esc(ESTN[gk])}</b> <span class="rar">${esc(ESTJ[gk])} · espada ${sk}/10</span>
+ return`<div class="enc esp" style="--rc:${EGR[ES[k.ids[0]].g].c}"><b>${ic('swords')} ${esc(ESTN[gk])}</b> <span class="rar">${esc(ESTJ[gk])} · espada ${hlR(a,'lamina')}</span>
   <div class="espL">${car.map(id=>{const e=ES[id];return`<div class="espI${k.ids.includes(id)?' on':''}" style="--ec:${EGR[e.g].c}">${espPic(id,1.5)}<b>${esc(e.n)}</b><small>${esc(espGr(id))}${e.fl?' · '+[...e.fl].map(c=>ic(EFL[c][0])+' '+EFL[c][1]).join(' · '):''}</small></div>`}).join('')}</div>
   <div class="golpes">${EGOL[gk].map((x,i)=>`<span class="${sk>=EMAE[i]?'on':''}">${ic(sk>=EMAE[i]?'swords':'lock')} ${esc(x)}${sk>=EMAE[i]?'':' · espada '+EMAE[i]}</span>`).join('')}</div>
   ${bau.length?`<small>No baú: ${bau.map(id=>esc(ES[id].n)).join(', ')}</small>`:''}</div>`}
@@ -2856,7 +2891,7 @@ function fogAttack(g,k,AX,AY,BX,BY,s,ph,t,sd){if(!k)return;const f=BX>=AX?1:-1,s
 // a ficha: o que leva, como atira e os golpes que já sabe
 function fogBox(a,me){const k=fogKit(a);if(!k)return me?`<p class="mut" style="margin:6px 0;font-size:13px">${ic('gun')} Nenhuma arma de fogo. Ainda.</p>`:'';const sk=hl(a,'mira');
  const car=fogIds(a),bau=me?(a.fogB||[]).map(e=>e.id):[];
- return`<div class="enc esp" style="--rc:${AGR[AF[k.ids[0]].g].c}"><b>${ic('gun')} ${esc(FSTN[k.st])}</b> <span class="rar">pontaria ${sk}/10</span>
+ return`<div class="enc esp" style="--rc:${AGR[AF[k.ids[0]].g].c}"><b>${ic('gun')} ${esc(FSTN[k.st])}</b> <span class="rar">pontaria ${hlR(a,'mira')}</span>
   <div class="espL">${car.map(id=>{const e=AF[id];return`<div class="espI${k.ids.includes(id)?' on':''}" style="--ec:${AGR[e.g].c}">${fogPic(id,1.6)}<b>${esc(e.n)}</b><small>${esc(fogGr(id))}${fogFlT(e)}</small></div>`}).join('')}</div>
   <div class="golpes">${FGOL[k.st].map((x,i)=>`<span class="${sk>=FMAE[i]?'on':''}">${ic(sk>=FMAE[i]?'target':'lock')} ${esc(x)}${sk>=FMAE[i]?'':' · pontaria '+FMAE[i]}</span>`).join('')}</div>
   ${bau.length?`<small>No baú: ${bau.map(id=>esc(AF[id].n)).join(', ')}</small>`:''}</div>`}
@@ -3629,7 +3664,7 @@ function maybeFound(t){
   const n=(P.fac==='can'?'Frente dos ':'Os ')+pick(CANI)+' '+pick(CADJ);fundar(n,pick(CLR))}
  else if(P.fac==='gua'&&P.lvl>=8&&chance(.02)){P.crew=P.uid;P.cap={n:'Esquadra '+pick(['Real','do Cruzeiro','Imperial','do Farol','do Atlântico']),col:'#2f6fd0'};pub(`${nm(P)} agora comanda a ${P.cap.n}.`,1)}
 }
-function leaveCrew(why){if(!P.crew)return;const was=P.crew===P.uid?P.cap&&P.cap.n:(byUid(P.crew)||{cap:{}}).cap&&byUid(P.crew).cap.n;if(P.crew===P.uid){P.cap=null;P.imd=null}P.crew=null;if(was)diary(`Saiu de ${was}${why?': '+why:''}.`)}
+function leaveCrew(why){if(!P.crew)return;const cw=P.crew===P.uid?P:byUid(P.crew);const was=cw&&cw.cap?cw.cap.n:null;if(P.crew===P.uid){P.cap=null;P.imd=null}P.crew=null;if(was)diary(`Saiu de ${was}${why?': '+why:''}.`)}
 function lvlUp(){
  while(P.xp>=need(P.lvl)){if(awayOn()&&P.lvl>=AW.cap){P.xp=need(P.lvl)-1;break}P.xp-=need(P.lvl);P.lvl++;
   pub(`${nm(P)} subiu para o nível ${P.lvl}.`,P.lvl%10===0?2:P.lvl%5===0?1:0);
@@ -5684,7 +5719,7 @@ function openPerfil(uid,back){PBACK=back||null;const me=P&&P.uid===uid;const a=m
  <div class="pfBox"><b>${esc(hpTxt(a))}</b><small>${esc(loc)}${ac?' · '+esc(ac):''}${a.mar!==MAR?' · vive no '+esc(MARES[a.mar-1]):''}</small></div>
  <div class="pfBox"><div class="pfRk">${esc(nr.cur)}</div><small>${nr.nx?`A seguir: <b style="color:#5fd1c1">${esc(nr.nx)}</b> · ${esc(nr.txt)}`:esc(nr.txt)}</small>
   <div class="pfLv"><b>NÍVEL ${a.lvl}</b>${me?`<span class="bar"><i style="width:${Math.round(100*P.xp/need(P.lvl))}%"></i></span><small>${P.xp} / ${need(P.lvl)}</small>`:''}</div>
-  ${attrBars(HAB.map(h=>[h.i,h.n,hl(a,h.k)]))}
+  ${attrBars(HAB.map(h=>[h.i,h.n,hlR(a,h.k)]))}
   <div class="seals" style="margin:8px 0 0">${of?`<span>${ic(OFIC[of.k])} ${esc(G(a,of.n,of.n.replace(/or$/,'ora').replace(/o$/,'a')))}</span>`:''}${(a.tm||[]).length?`<span>${ic('crew')} ${a.tm.length} companheiro${a.tm.length>1?'s':''}</span>`:''}</div></div>
  <div class="pfPath"><small>CAMINHO</small><b>${esc(FAC[want].n)}</b></div>
  <div class="seals">${so?`<span>${ic(SOI[so.k])} ${esc(so.n)}</span>`:''}${sealsOf(a).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
@@ -6079,6 +6114,7 @@ $('#isle').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dat
 $('#dbody').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.cvo){if(d.open)CVO.add(d.dataset.cvo);else CVO.delete(d.dataset.cvo)}},true);
 $('#dbody').addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(b){showAgent(b.dataset.a);return}
+ {const m=e.target.closest('[data-mor]');if(m){const [a,k]=m.dataset.mor.split(':').map(Number);openMor(a,k);return}}
  const f=e.target.closest('[data-nf]');if(f){nf=f.dataset.nf;renderDrawer();return}
  const fpb=e.target.closest('[data-fp]');if(fpb){openFruit(fpb.dataset.fp);return}
  const ef=e.target.closest('[data-ef]');if(ef){encF=ef.dataset.ef;renderDrawer();return}
@@ -6121,7 +6157,7 @@ function crewBox(c){const ci=crewInfo(c.uid);if(!ci||!c.cap)return'';const al=c.
  <div class="roles">${ci.ms.map(m=>`<button data-a="${esc(m.uid)}" title="${esc((OFI.find(o=>o.k===m.of)||{}).n||'')}">${ic(OFIC[m.of])||'•'} ${esc(m.n)}${m.uid===c.uid?' '+ic('anchor'):c.imd===m.uid?' <small class="mut">imediat'+G(m,'o','a')+'</small>':''}</button>`).join('')}</div>
  <small class="mut">${ci.miss.length?'Falta a bordo: '+esc(ci.miss.join(', '))+'.':'Todos os postos cobertos.'}</small>
  ${al?`<div style="margin-top:6px"><span class="dot" style="background:${al.col}"></span> <b>${esc(al.n)}</b> <span class="mut" style="font-size:13px">· ${allyCrews(al.id).length} tripulaç${allyCrews(al.id).length>1?'ões':'ão'}</span></div>`:''}</div>`}
-const habBox=a=>`<div class="habs">${HAB.map(h=>{const l=hl(a,h.k),v=(a.hab&&a.hab[h.k])||0,lo=12*l*l,hi=12*(l+1)*(l+1);return`<div title="${esc(h.n)}"><span>${ic(h.i)} ${esc(h.n)}</span><b>${l}</b><i><u style="width:${l>=10?100:clamp((v-lo)/(hi-lo)*100,0,100)}%"></u></i></div>`}).join('')}</div>`;
+const habBox=a=>`<div class="habs">${HAB.map(h=>{const l=hlR(a,h.k),v=(a.hab&&a.hab[h.k])||0,lo=hlPts(l),hi=hlPts(l+1);return`<div title="${esc(h.n)}"><span>${ic(h.i)} ${esc(h.n)}</span><b>${l}</b><i><u style="width:${clamp((v-lo)/(hi-lo)*100,0,100)}%"></u></i></div>`}).join('')}</div>`;
 function socialActs(a){
  if(!P||a===P||readOnly||P.mar!==a.mar||P.crew!==P.uid||!P.cap)return'';const out=[];
  if(!a.crew&&!anchored(a)&&a.st!=='preso')out.push(sentRecently('c',a.uid)?'<button class="btn" disabled>Convite enviado</button>':crewSize(P.uid)>=crewMax(P)?`<button class="btn" disabled>Tripulação cheia (${crewMax(P)})</button>`:`<button class="btn gold" data-conv="${esc(a.uid)}">Convidar pra ${esc(P.cap.n)}</button>`);
@@ -6410,7 +6446,7 @@ function renderDrawer(){
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, de qualquer tipo: mata, mangue, sertão, vila colorida, dunas, serra fria… Começa fraco, com 60 dobrões, e cresce aos poucos.</p><p>Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo, e <b>ninguém avisa</b>: o pirata descobre na pele (ou pelo jornal, quando outro volta sem metade da tripulação). Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos. A Rota Dourada, na faixa do equador, é brava. Do outro lado da Muralha Carmesim fica o Novo Mundo, onde quase tudo é mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35, ou 25 pra quem sonha com ela.</p></details>
   <details><summary>Mar bravo: tempestade, maremoto e feras</summary><p>As chuvas e tempestades que você vê passando no mapa são de verdade: barco que atravessa uma tempestade apanha. Em mar perigoso também tem maremoto, redemoinho e feras do mar. Algumas feras rondam sempre as mesmas águas fundas (chegue perto no mapa pra ver o nível delas); outras andam de mar em mar, deixando um rastro de espuma; e outras sobem do fundo sem aviso, em lugares sorteados que mudam a cada pouco (todo mundo vê os mesmos). No Cinturão Calmo elas são maiores e aparecem mais.</p><p>Quem não tem força pra encarar uma fera quase sempre perde. Um bom navegador às vezes consegue fugir. Quem perde <b>naufraga</b>: perde parte dos dobrões, às vezes um item, e acorda quase sem vida na praia mais perto. Fora-da-lei que dá na praia de uma base da Marinha costuma acordar no Presídio.</p></details>
   <details><summary>Cavar</summary><p>Seu pirata cava sozinho de vez em quando, ou quando você sussurra “cavar”. Quase sempre sai só terra. Às vezes saem moedas, relíquias, um mapa ou um baú pequeno. Todo dia de jogo aparecem uns <b style="color:#ff6b6b">X</b> vermelhos em algumas ilhas: quem cavar no X naquele dia tem boa chance de achar um baú de verdade.</p></details>
-  <details><summary>Habilidades</summary><p>São sete: luta, espada, pontaria, navegação, sobrevivência, escavação e lábia. Vão de 0 a 10 e só sobem com a prática: brigar treina luta, atravessar tempestade treina navegação, cavar treina escavação, conversar na taverna treina lábia. O ofício dá um empurrão no começo. Chegar no 10 leva muito tempo.</p></details>
+  <details><summary>Habilidades</summary><p>São sete: luta, espada, pontaria, navegação, sobrevivência, escavação e lábia. Não têm teto e só sobem com a prática: brigar treina luta, atravessar tempestade treina navegação, cavar treina escavação, conversar na taverna treina lábia. O ofício dá um empurrão no começo. Chegar no 10 leva muito tempo; depois continua subindo (mestre no 10, grão-mestre no 25, lenda no 50), e cada nível a mais ainda ajuda, só que um pouco menos.</p></details>
   <details><summary>Espadas</summary><p>As espadas famosas têm grau: <b>12 de Grau Supremo</b> (Saijō Ō Wazamono), <b>21 de Grande Grau</b> (Ō Wazamono), <b>50 de Bom Grau</b> (Ryō Wazamono) e as <b>de Grau</b> (Wazamono). Cada uma com grau é única no mar. O pirata consegue espada comprando no ferreiro (as comuns sempre, as de grau só às vezes), cavando, achando em baú de tesouro, no que sobra de um monstro marinho ou tomando de quem derrubar: figura do mar ou outro pirata. Quem decide como lutar é o pirata: <b>uma espada</b>, <b>duas</b> (com espada 2) ou <b>três, uma na boca</b> (com espada 5). Espada grande (nodachi, espadão, naginata, espada-serra, a grande cruz) só se usa sozinha. Espada boa na mão de novato rende pouco: quanto mais habilidade de espada, mais ela corta. Cada estilo tem três golpes com nome, que liberam com espada 3, 6 e 9. Algumas lâminas são negras, frias, envenenadas, em brasa ou trovejantes. Outras são malditas e às vezes cortam o próprio dono, e uma delas devora a força de quem não está pronto. Veja todas em “Espadas do mundo”, no menu do seu perfil.</p></details>
 <details><summary>Armas de fogo</summary><p>Pistolas, mosquetes, rifles, bacamartes, canhões de mão, bazucas e metralhadoras. As com nome (lendárias, famosas e de mestre) são únicas no mar, como as espadas: estão com alguém, num armeiro ou perdidas. O pirata leva até duas no corpo e decide sozinho como atirar: com uma pistola, com duas, com uma arma longa ou com uma pesada no ombro. Quanto mais pontaria, mais a arma rende, e cada jeito tem três golpes com nome (pontaria 3, 6 e 9). Tem bala de pedra abissal, que apaga a fruta do inimigo, tiro que congela, gás venenoso, tiro em brasa, rajada e até um canhão que late. Quem tem espada e pistola luta com as duas. Veja todas em “Armas de fogo do mundo”, no menu do seu perfil.</p></details>
   <details><summary>Frutas Malditas</summary><p>São ${FRUTAS.length} frutas malditas, em três famílias: <b>Logia</b> (vira um elemento), <b>Paramecia</b> (poder estranho no corpo) e <b>Zoan</b> (vira bicho). Quem come ganha um poder, mas nunca mais consegue nadar. Cada uma tem um dono só por mar e elas são raríssimas.</p><p>As Logias já funcionam de verdade: o golpe comum atravessa o corpo (menos contra Pedra Abissal e Dark-Dark), cada uma tem seu jeito (Light-Light viaja mais rápido, Thunder-Thunder não sente tempestade, Sand-Sand e Swamp-Swamp levam mais ouro, Smoke-Smoke e Gas-Gas fogem da cadeia, Forest-Forest se cura sozinha…) e o poder aparece no mapa e nas brigas. Na aba Frutas, toque em “Ver o poder” pra assistir.</p><p>As Zoans também já funcionam: nas brigas o pirata se transforma de verdade no mapa. Bicho simples não vira bicho de quatro patas: vira homem-fera, a forma híbrida de briga, de pé e de garra (homem-lobo, homem-leopardo, homem-bisão, homem-falcão com asas, homem-besouro, homem-vespa e o vampiro). As cobras viram serpente gigante. As antigas (mamute, dinossauros, dentes-de-sabre, aranha ancestral) são força bruta. As míticas são as mais raras: a fênix se cura e renasce, o dragão azul voa e sopra fogo, o Grande Buda solta onda de choque, a serpente de oito cabeças não morre fácil. Toque em “Ver a transformação” na aba Frutas.</p><p><b>Maestria:</b> quanto mais usa a fruta, mais ela rende. Nas maestrias 3, 6 e 9 o pirata aprende golpes novos. Não tem teto: depois da 10 continua subindo, e a fruta segue ficando mais forte. Na 10 o pirata vira Mestre da fruta, na 25 Grão-mestre e na 50 Lenda da fruta.</p><p><b>Baú:</b> quem tem sorte acha outra fruta e guarda no baú (até 3). Comer outra troca o poder, e o antigo volta pro mar. A fruta só se perde de vez quando o pirata <b>morre</b>; perder uma briga não tira nada.</p><p><b>Rubber-Rubber</b>, a mais rara de todas, estica o corpo de borracha. Dizem que, à beira da morte, um tambor pode tocar no peito de quem comeu e ele levanta como o <b>Deus do Sol</b>. É raro e não se escolhe; a maestria aumenta um pouco a chance.</p></details>
