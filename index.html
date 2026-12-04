@@ -349,6 +349,7 @@ h2 .ic.s24,h3 .ic{vertical-align:-4px}
 .eqA{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;cursor:pointer}.eqA input{width:18px;height:18px}
 .bzI.on{box-shadow:inset 0 0 0 2px rgba(76,208,125,.55)}.eqOn{color:#4cd07d;font-size:12px}.btn.sm{padding:5px 10px;font-size:13px;min-height:0}
 .it .nm .vsAv{float:left;margin-right:8px}
+.upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:#0d1f3a;border:1px solid #ffcf3a;color:#fff;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:92vw}
 </style>
 </head>
 <body>
@@ -1357,7 +1358,7 @@ function treino(k,n){if(!P)return;if(!P.hab)P.hab={};const b=hl(P,k);P.hab[k]=Ma
  O assunto sai do que está acontecendo de verdade (evento do mar, notícia, cartaz, fruta, tripulação, tesouro, briga antiga),
  cada um responde do seu jeito (traços, facção, humor) e a conversa muda alguma coisa: amizade, rixa, dica, briga, compra.
  A conversa com outro jogador vai no documento do pirata: o pirata do outro lado lê, lembra e responde quando cruzar de novo. */
-const CVLD=9; // minutos de jogo que cada fala fica no balão (4,5 s de verdade)
+const CVLD=10; // minutos de jogo que cada fala fica no balão (5 s de verdade)
 const cut=(s,n)=>s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s;
 // moradores: cada ilha tem os seus, com nome, ofício e humor, iguais para todo mundo do mesmo mar
 const MOR=[
@@ -5244,12 +5245,12 @@ function drawMonster(b,wx,wy,now,sc,fl){
 const EMO=[[/FRUTA MALDITA|DESPERTAR/,'sparkle'],[/NAUFRÁGIO|maremoto/,'wave'],[/aliança/,'handshake'],[/achou o X|desenterrou|Cavou|cavando|A pá/,'pickaxe'],[/virou (mestre|mestra)/,'star'],[/enfrentou|massacrou|Moreia|Polvo-|Serpe|Arraia|Baleia|Lula|Enguia|Tartaruga|Gigante das Marés/,'serpent'],[/prend|Presídio|FUGA/,'chains'],[/surra|venceu|derrot|levou a pior|Apanhou|briga/,'swords'],[/amigos/,'handshake'],[/baú|tesouro|LENDA/,'moneybag'],[/cartaz|Cartaz/,'scroll'],[/tripula|chamou|Frente dos|fundou|entrou/,'flag'],[/caiu em|monstro|Kraken|Leviatã|Hidra|Serpente|Caranguejo|Tubarão|Navio Fantasma/,'octopus'],[/serviço/,'crate'],[/âncora|Chegou|Pisou/,'ship'],[/decidiu/,'thought'],[/Gente nova/,'hand']];
 const emoOf=txt=>{for(const [re,e] of EMO)if(re.test(txt))return e;return'chat'};
 // balão só fica o tempo de ler: 5 a 12 s reais (1 s real = 2 min de jogo)
-const bubT=t=>2*clamp(4+String(t||'').length/14,5,12);
-// balão do meu pirata: conta em tempo real a partir de quando aparece (4 a 8 s) e não repete o mesmo texto em seguida
+const bubT=()=>10; // 10 minutos de jogo = 5 segundos de verdade, pra todo balão
+// balão do meu pirata: 5 s em tempo real a partir de quando aparece, e não repete o mesmo texto em seguida
 const BUBS=new Map();let BUBL={txt:'',at:0};
 function myBub(e){const k=e.t+'|'+e.txt,n=Date.now();let f=BUBS.get(k);
  if(f==null){if(BUBL.txt===e.txt&&n-BUBL.at<180000){BUBS.set(k,-1);return false}f=n;BUBS.set(k,f);BUBL={txt:e.txt,at:n};if(BUBS.size>60)BUBS.delete(BUBS.keys().next().value)}
- return f>0&&n-f<1000*clamp(3+String(e.txt).length/20,4,8)}
+ return f>0&&n-f<5000}
 function bubble(x,y,txt,big){if(big){talkBubble(x,y+4,'',icStrip(txt),true);return}const w=28,h=24;
  cx.fillStyle='rgba(255,252,240,.95)';cx.beginPath();cx.roundRect(x-w/2,y-h-6,w,h,8);cx.fill();cx.beginPath();cx.moveTo(x-4,y-7);cx.lineTo(x,y-1);cx.lineTo(x+4,y-7);cx.fill();
  icDraw(cx,txt,x-8,y-h-2,16)}
@@ -5385,7 +5386,7 @@ function draw(){
  const dots=[];
  buildCBV(gt0);buildCVV(gt0);const FXL=[];
  for(const d of ev){const p=walkTo(d,posOf(d));if(!p||!inV(p.x,p.y,6))continue;
-  {const cb=CHB.get(d.uid);if(cb&&now-cb.t<7000&&DET){const [BX,BY]=w2s(p.x,p.y);FXL.push(()=>talkBubble(BX,BY-z*1.3-(p.sea?40:30),d.n,cb.txt,!!P&&d.uid===P.uid))}else if(cb&&now-cb.t>=7000)CHB.delete(d.uid)}
+  {const cb=CHB.get(d.uid);if(cb&&now-cb.t<5000&&DET){const [BX,BY]=w2s(p.x,p.y);FXL.push(()=>talkBubble(BX,BY-z*1.3-(p.sea?40:30),d.n,cb.txt,!!P&&d.uid===P.uid))}else if(cb&&now-cb.t>=5000)CHB.delete(d.uid)}
   const capd=d.crew?(d.crew===d.uid?d:byUid(d.crew)):null;const flag=capd&&capd.cap?capd.cap.col:'#1a1a22';const fc=cbOn(d,gt0);
   if(p.sea)push(p.y,()=>{const s=drawShipW(p.x,p.y,p.f,d.fac==='gua'?'g':'p',FAC[d.fac].c,flag,strH(d.uid)%7,true);const lg=lgOf(d),zk=zoOf(d),fe0=fc&&fc.k==='f'?gt0-fc.t:-1,zsea=zk&&(fe0>=2&&fe0<18||ZO[zk].fly&&ZO[zk].big);if(z>=DETZ){if(zsea){const zy=p.y-.75-(ZO[zk].fly?1.2:0);drawZoan(zk,p.x+p.f*.3,zy,p.f,now,1);const [ZX,ZY]=w2s(p.x+p.f*.3,zy);zoAura(cx,zk,ZX,ZY,z,now/1000);if(fe0>=2&&fe0<3.2)zoPuff(cx,ZX,ZY,z*1.4,(fe0-2)/1.2)}else drawPerson(d.look,p.x+p.f*.3,p.y-.75,0,p.f,'',0);if(lg){const [AX,AY]=w2s(p.x+p.f*.3,p.y-.75);lgAura(cx,lg,AX,AY,z,now/1000,strH(d.uid)%97)}}else if((lg||zk)&&z>=1.2)lgDot(cx,lg||zk,s.sx,s.sy-s.h*.5,Math.max(4,s.w*.18),now/1000);HIT.push({x:s.sx,y:s.sy-s.h*.4,r:Math.max(12,s.w*.45),uid:d.uid});dots.push({d,x:s.sx,y:s.sy-s.h*.75,sea:1});
    if(fc&&fc.k==='f'&&gt0-fc.t<18){const mx=p.x+p.f*5,my=p.y+.8;if(z>=1.2)drawMonster({k:FERK[fc.n]||'serpente',n:fc.n,fe:1},mx,my,now,.75,-p.f);const [MX,MY]=w2s(mx,my);FXL.push(()=>{seaFx(s.sx,s.sy,MX,MY,z,gt0-fc.t,now,strH(d.uid));const e=gt0-fc.t;if(zk&&e>=2&&e<18&&z>=DETZ){const [AX,AY]=w2s(p.x+p.f*.3,p.y-.75-(ZO[zk].fly?1.2:0));zoAttack(cx,zk,AX,AY,MX,MY+z*.4,z,((now/1300)+strH(d.uid)%7/7)%1,now/1000)}if(lg&&e>=2&&e<18){const [AX,AY]=w2s(p.x+p.f*.3,p.y-.75);lgAttack(cx,lg,AX,AY,MX,MY+Math.max(z,4)*.4,Math.max(z,4)*1.2,((now/1300)+strH(d.uid)%7/7)%1,now/1000,strH(d.uid)%97)}const pk=!zk&&paOf(d);if(pk&&e>=2&&e<18){const [AX,AY]=w2s(p.x+p.f*.3,p.y-.75);paAttack(cx,pk,AX,AY,MX,MY+Math.max(z,4)*.4,Math.max(z,4)*1.2,((now/1300)+strH(d.uid)%7/7)%1,now/1000,strH(d.uid)%97,d.fruta.aw)}})}});
@@ -6811,6 +6812,15 @@ async function boot(){
   if(P||store.real&&want===false)try{sessionStorage.removeItem('eraPiratas-criar')}catch(e){}}
  if(amOK()){store.amListen();amPending()}
 }
+// versão nova no ar: a aba aberta há muito tempo percebe sozinha e oferece recarregar
+(()=>{const meu=()=>[...document.querySelectorAll('script:not([src])')].map(x=>x.textContent).join('\n');let avisou=false;
+ const ver=async()=>{if(avisou||!navigator.onLine)return;try{const r=await fetch(location.href.split('#')[0],{cache:'no-store'});if(!r.ok)return;const h=await r.text();
+  const d=new DOMParser().parseFromString(h,'text/html');const novo=[...d.querySelectorAll('script:not([src])')].map(x=>x.textContent).join('\n');
+  if(!novo||novo===meu())return;avisou=true;
+  if(document.hidden){if(P)try{persist();flush(true)}catch(e){}location.reload();return}
+  const b=document.createElement('div');b.className='upd';b.innerHTML=`<span>${ic('ship')} Saiu uma versão nova do jogo.</span><button class="btn gold sm" id="updB">Atualizar</button>`;document.body.appendChild(b);
+  $('#updB').onclick=()=>{if(P)try{persist();flush(true)}catch(e){}setTimeout(()=>location.reload(),400)}}catch(e){}};
+ setTimeout(ver,20000);setInterval(ver,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver()})})();
 window.__jogo={cv:{cvTry:(t,o)=>cvTry(t,o),moradores:i=>moradores(i),cvOn:(d,t)=>cvOn(d,t),CVLD},gnow:()=>gnow(),zo:{ZO,zoSpr:(i,f)=>zoSpr(i,f),drawZoan:(...a)=>drawZoan(...a),zoAura:(...a)=>zoAura(...a),zoAttack:(...a)=>zoAttack(...a)},dpr:()=>DPR,glPick:(x,y)=>glPick(x,y),camCenter:()=>({x:wrapX(cam.x+vw/2/cam.z),y:cam.y+vh/2/cam.z,z:cam.z}),ev:{now:()=>seaEvent(gnow()),at:s=>evAt(s),next:()=>nextEvent(gnow()),hour:t=>evHour(t),EVS},am:{get AM(){return AM},get AMP(){return AMP}},GL,avatar:(L,s)=>avatar(L,s),mon:{get MSPEC(){return MSPEC},monFrames:id=>monFrames(id)},get P(){return P},get OTH(){return OTH},get store(){return store},get I(){return I},look:(x,y,z)=>{anim=null;follow=false;cam.z=z;cam.x=x-vw/2/z;cam.y=y-vh/2/z},persist:()=>persist(),flush:f=>flush(f),get FER(){return FER},storms:t=>storms(t),sim:{step:()=>step(),setLive:v=>{live=v},hour:t=>hour(t),seaHour:t=>seaHour(t),cavar:t=>cavar(t),feraLuta:(t,n,l)=>feraLuta(t,n,l),naufragio:(t,w)=>naufragio(t,w),go:(to,w)=>go(to,w),crewInfo:c=>crewInfo(c),fundar:(n,c)=>fundar(n,c),tripDg:(a,b)=>tripDg(a,b),xMarks:()=>xMarks(),render:()=>renderDrawer(),surf:(t,b)=>surfNow(t,b),merchants:()=>merchants(),seaDg:(x,y)=>seaDg(x,y),zoneAt:(x,y)=>zoneAt(x,y),pathOf:(a,b)=>pathOf(a,b),seaPos:(v,t)=>seaPos(v,t),boss:()=>bossNow(),hydra:()=>hydraFrames().map(c=>c.toDataURL())},get cam(){return cam},get T(){return T},get OWN(){return OWN}}; // para testes e depuração no console
 boot();
 }
