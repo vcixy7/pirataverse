@@ -236,7 +236,7 @@ summary{font-weight:800;cursor:pointer}
 #bar button.on{background:var(--gold);color:#1a1200}
 #bar button:hover:not(.on){color:var(--ink)}
 #bar #meBtn{width:40px;height:40px;padding:0;border-radius:50%;overflow:hidden;border:2px solid var(--gold);margin-left:4px;justify-content:center}
-#bar #meBtn svg{display:block}
+#bar #meBtn svg{display:block}#bar #meBtn span{display:inline!important;font-size:18px;color:var(--gold)}
 #chBadge{position:absolute;top:0;right:2px;font-style:normal;min-width:17px;height:17px;line-height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;padding:0 4px;text-align:center}
 #me{position:fixed;left:10px;bottom:10px;width:min(372px,calc(100vw - 20px));background:var(--pan);border:1px solid var(--gold2);border-radius:16px;padding:12px;z-index:7;box-shadow:0 0 0 1px rgba(255,207,58,.15),0 10px 34px rgba(0,0,0,.5);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center}
 #me .meAv{grid-row:span 1;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:none;line-height:0}
@@ -268,6 +268,7 @@ summary{font-weight:800;cursor:pointer}
 #coach{position:fixed;z-index:30;background:linear-gradient(180deg,#16365c,#0d2037);border:1px solid rgba(255,200,61,.55);border-radius:16px;padding:14px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:coIn .25s ease-out}#coach small{color:var(--gold);font-weight:900;font-size:11px;letter-spacing:.1em}#coach h3{font:20px "Alfa Slab One";margin:4px 0 6px}#coach p{margin:0 0 12px;font-size:14px;line-height:1.45}.coF{display:flex;align-items:center;justify-content:space-between;gap:8px}.coF .lnk{background:none;border:0;color:var(--mut);font:700 14px Nunito,sans-serif;cursor:pointer}.coD{display:flex;gap:5px}.coD i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25)}.coD i.on{width:18px;background:var(--gold)}
 .coachOn{outline:2px solid var(--gold)!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,200,61,.18),0 0 30px rgba(255,200,61,.35)!important;border-radius:14px}
 @keyframes coIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sent{text-align:center;padding:6px 4px}.sent>small{color:var(--gold);font-weight:900;letter-spacing:.12em;font-size:11px}.sAv{width:96px;height:96px;margin:12px auto 8px;border-radius:14px;overflow:hidden;border:3px solid #3a4a60;filter:grayscale(.35);position:relative}.sAv:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(20,24,32,.75) 13px 17px)}.sN{display:block;font:22px "Alfa Slab One"}.sB{color:var(--mut);font-size:13px;margin-top:2px}.sV{display:inline-block;margin:14px 0 8px;padding:8px 18px;border:3px double currentColor;border-radius:8px;font:26px "Alfa Slab One";text-transform:uppercase;letter-spacing:.04em;color:#ffc83d;transform:rotate(-2deg)}.sent.perp .sV,.sent.exec .sV{color:#ff6b5e}.sent p{margin:4px 0 0;font-size:15px}
 .pfAct{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pfAct .btn{min-height:40px}
 .pfGift{background:var(--pan2);border:1px dashed var(--gold2);border-radius:12px;padding:10px;margin-top:8px}.pfGift .row{margin-top:6px}
 .frBig{font-size:64px;line-height:1;filter:drop-shadow(0 0 14px var(--rc));margin:4px 0}
@@ -296,11 +297,13 @@ summary{font-weight:800;cursor:pointer}
 .hw{display:flex;gap:12px;align-items:center;background:#e9f1fb;border:2px solid #4f9cf0;border-radius:14px;padding:12px;margin:14px auto;max-width:640px}.hw small{display:block;color:#2f5fa8;font-weight:800;letter-spacing:.1em;font-size:11px}.hw b{display:block;font:20px "Alfa Slab One"}.hw span{font-size:13px}.hw svg{border-radius:10px}
 .hrs{display:flex;flex-direction:column;gap:8px}.hr{display:flex;gap:12px;align-items:center;background:#fbf1d8;border-radius:10px;padding:8px 12px;cursor:pointer}.hr.hrTop{border:2px solid #d9b25f}.hr svg{border-radius:8px;flex:none}
 .hrN{font:20px "Alfa Slab One";width:40px;text-align:center;flex:none}.hrT{flex:1;min-width:0}.hrT b{display:block}.hrT small{display:block;color:#6a5236;font-size:12px}.hrV{text-align:right}.hrV small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#6a5236}.hrV b{font:18px "Alfa Slab One";white-space:nowrap}
+@media(max-width:560px){.hr{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;padding:8px 10px}.hrN{width:28px;font-size:17px}.hrV{grid-column:2/-1;display:flex;align-items:baseline;justify-content:space-between;text-align:left;border-top:1px dashed #d9c49a;padding-top:4px}.hrV b{font-size:16px}}
 .ex{background:#fbf1d8;border-radius:12px;padding:10px 12px;margin-bottom:12px;cursor:pointer}.exH{display:flex;gap:10px;align-items:center}.exH svg{border-radius:8px}.exH b{display:block;font:18px "Alfa Slab One"}.exT{display:inline-block;border:1.5px solid #b0372b;color:#b0372b;border-radius:4px;font-size:11px;font-weight:900;padding:0 6px;margin-top:2px}
 .exM{display:block;width:100%;max-width:640px;height:auto;aspect-ratio:2/1;margin:8px auto;background:#efe0bd repeating-linear-gradient(0deg,transparent 0 10px,rgba(120,90,50,.12) 10px 11px);border:1px solid #c9ad7a;border-radius:6px}
 .exS{display:flex;justify-content:space-between;gap:8px;font-size:13px}
 @media(max-width:760px){
- #bar{order:5;width:100%;justify-content:space-between}#bar button span{display:none}#bar button{padding:6px 10px;font-size:18px}
+ #bar{order:5;flex:1 1 210px;margin-left:0;justify-content:space-between}#clock{white-space:nowrap}
+ #toast{top:auto;bottom:calc(var(--meh,0px) + 22px)}#bar button span{display:none}#bar button{padding:6px 10px;font-size:18px}
  #me{left:6px;right:6px;bottom:6px;width:auto;padding:8px 10px;gap:4px 10px;border-radius:14px}#me .meAv svg{width:46px;height:46px}#me .meN b{font-size:16px}#me .meA .btn{min-height:36px;font-size:13px}
  #whPop{left:6px;width:calc(100vw - 12px);bottom:calc(var(--meh,0px) + 12px)}
  #acct{top:110px;right:6px}
@@ -793,7 +796,7 @@ function clean(uid,d){
  const o={uid,mar:num(d.mar,1,5,1),n:str(d.n,16)||'?',ep:str(d.ep,22)||null,fk:d.fk?1:0,g:d.g==='f'?'f':'m',fac:FAC[d.fac]?d.fac:'pov',
   lvl:num(d.lvl,1,99,1),hp:num(d.hp,0,100,100),gold:num(d.gold,0,1e9,0),fame:num(d.fame,0,1e6,0),bounty:num(d.bounty,0,1e12,0),bday:num(d.bday,0,1e7,0),crimes:num(d.crimes,0,1e6,0),
   tr:Array.isArray(d.tr)&&d.tr.length===8?d.tr.map(v=>num(v,0,10,5)):[5,5,5,5,5,5,5,5],of:str(d.of,8),dr:str(d.dr,12),
-  st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),
+  st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),perp:num(d.perp,0,1,0),
   via:d.via&&typeof d.via==='object'?{from:num(d.via.from,0,500,0),to:num(d.via.to,0,500,0),t0:num(d.via.t0,0,1e9,0),t1:num(d.via.t1,0,1e9,0)}:null,
   crew:typeof d.crew==='string'?d.crew.slice(0,128):null,cap:d.cap&&typeof d.cap==='object'?{n:str(d.cap.n,40),col:/^#[0-9a-f]{6}$/i.test(d.cap.col)?d.cap.col:'#888888',al:alC(d.cap.al)}:null,
   hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1500,0)])):{},naufr:num(d.naufr,0,1e5,0),
@@ -1467,7 +1470,7 @@ function showDeath(){if(!P||!P.dead||readOnly)return;const d=P.dead;
  modal(`<div class="rip"><div class="rip-s">☠</div><h2>${esc(nm(P))}</h2><p class="mut">Nível ${d.lvl}${d.b?' · recompensa de '+money(d.b):''} · dia ${d.dia} · ${esc(d.onde)}</p><p>${esc(d.como)}</p><p class="mut" style="font-size:14px">A fruta e o baú voltaram pro mar. O jornal vai lembrar. Quando quiser, solte outro pirata no mundo.</p></div><div class="nav"><button class="btn" id="ripOk">Ficar de luto</button><button class="btn gold" id="ripNew">Criar outro pirata</button></div>`);
  $('#ripOk').onclick=closeModal;$('#ripNew').onclick=()=>{closeModal();openCreator()}}
 // execução anunciada: dá tempo de fugir ou de a tripulação resgatar
-function execMarca(t){if(!P||P.exec||P.bounty<EXECB||!chance(.5))return;P.exec=t+5*1440;P.jail=Math.max(P.jail,P.exec+60);
+function execMarca(t){if(!P||P.exec||P.bounty<EXECB||!chance(.35))return;P.exec=t+5*1440;P.jail=Math.max(P.jail,P.exec+60);
  pub(`A Marinha anunciou: ${nm(P)} será ${G(P,'executado','executada')} no Presídio da Fossa Negra daqui a 5 dias. Recompensa de ${money(P.bounty)}.`,3)}
 function execHora(t){if(!P.exec)return false;
  if(t<P.exec){const leal=(P.tm||[]).filter(m=>m.le>=6&&m.a>=55);if(leal.length&&chance(.004*leal.length)){const m=pick(leal);P.exec=0;P.st='terra';P.crimes+=5;P.fame+=20;P.last=t;feito(4e7+P.lvl*P.lvl*1e5,'escapar da execução');
@@ -1879,13 +1882,14 @@ function hour(t){
  if(h===6)dawn(t);
  if(!P.fk&&(P.bounty>0||P.fame>=20)){P.fk=1;diary(`Agora o mar conhece o nome de ${P.n}. ${P.ep?'E o apelido “'+P.ep+'” pegou.':'Já dá pra ganhar um apelido.'}`);if(!P.ep)P.epAsk=1;dirty=true}
  if(live)applyIncoming();
- if(P.st==='preso'){if(execHora(t))return;if(t>=P.jail){P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} cumpriu a pena e saiu do Presídio da Fossa Negra.${b0>0?` A dívida com a lei foi paga: o cartaz caiu pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
+ if(P.st!=='preso'&&(P.perp||P.resg)){P.perp=0;P.resg=null}
+ if(P.st==='preso'){if(execHora(t))return;if(P.perp&&resgHora(t))return;if(t>=P.jail){P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} cumpriu a pena e saiu do Presídio da Fossa Negra.${b0>0?` A dívida com a lei foi paga: o cartaz caiu pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
   // fiança: quem tem ouro e não é pão-duro pode pagar e sair antes (menos quem vai ser executado)
-  const fi=fianca(P);if(!P.exec&&P.gold>=fi&&chance(.02+(10-P.tr[4])*.006)){P.gold-=fi;P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} pagou ${fmt(fi)} dobrões de fiança e saiu da Fossa Negra.${b0>0?` O cartaz baixou pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
+  const fi=fianca(P);if(!P.exec&&!P.perp&&P.gold>=fi&&chance(.02+(10-P.tr[4])*.006)){P.gold-=fi;P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} pagou ${fmt(fi)} dobrões de fiança e saiu da Fossa Negra.${b0>0?` O cartaz baixou pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
   // às vezes alguém invade o presídio; na confusão dá pra fugir (não é garantido)
-  const qb=quebraFossa(t);if(qb&&!P.qbF&&t>=qb.t&&t<qb.t+60){P.qbF=qb.t;if(chance(.55+P.tr[0]*.02)){P.st='terra';P.crimes+=2;P.fame+=4;feito(3e6+P.lvl*P.lvl*2e4,'fugir na invasão da Fossa Negra');P.last=t;pub(`INVASÃO! ${qb.n} atacou o Presídio da Fossa Negra e ${nm(P)} fugiu no meio da fumaça${P.exec?', dias antes da própria execução':''}.`,2);P.exec=0;return}
+  const qb=quebraFossa(t);if(qb&&!P.qbF&&t>=qb.t&&t<qb.t+60){P.qbF=qb.t;if(chance((P.perp?.3:.55)+P.tr[0]*.02)){P.st='terra';P.crimes+=2;P.fame+=4;feito(3e6+P.lvl*P.lvl*2e4,'fugir na invasão da Fossa Negra');P.last=t;pub(`INVASÃO! ${qb.n} atacou o Presídio da Fossa Negra e ${nm(P)} fugiu no meio da fumaça${P.exec?', dias antes da própria execução':''}.`,2);P.exec=0;return}
    diary(`${qb.n} invadiu o presídio. ${nm(P)} tentou correr, mas um guarda segurou pelo colarinho.`)}
-  else if(chance(.002*(P.lvl/5+P.tr[3]/3)+LGv(P,'jail',0)+(P.exec?.003:0))){P.st='terra';P.crimes+=2;P.fame+=5;feito(5e6+P.lvl*P.lvl*3e4,P.exec?'fugir da Fossa Negra antes da execução':'fugir da Fossa Negra');P.last=t;pub(`FUGA! ${nm(P)} escapou do Presídio da Fossa Negra${P.exec?' dias antes da própria execução':''}.`,2);P.exec=0}return}
+  else if(chance((.002*(P.lvl/5+P.tr[3]/3)+LGv(P,'jail',0)+(P.exec?.003:0))*(P.perp?.25:1))){P.st='terra';P.crimes+=2;P.fame+=5;feito(5e6+P.lvl*P.lvl*3e4,P.exec?'fugir da Fossa Negra antes da execução':'fugir da Fossa Negra');P.last=t;pub(`FUGA! ${nm(P)} escapou do Presídio da Fossa Negra${P.exec?' dias antes da própria execução':''}.`,2);P.exec=0}return}
  if(live)decideInbox(t);
  maoLeve(t);if(P.st==='preso')return;vender(t);bandoConvite(t);
  if(P.st==='mar'){seaHour(t);return}
@@ -2096,9 +2100,37 @@ function solto(b0){P.pby='';P.qbF=0;if(b0>0){P.bounty=b0<2e7?0:Math.round(b0*.25
 // invasões do presídio: no máximo uma a cada poucos dias, numa hora sorteada (igual para todo mundo)
 function quebraFossa(t){const d=Math.floor(t/1440);for(let k=d;k>=d-1;k--){const r=mkS('qb'+MAR+':'+k);if(r()<.12){const h=Math.floor(r()*1440);const L=figsNow(k*1440+h).filter(x=>x.f.k==='pir'&&x.st==='ok').sort((a,b)=>b.b-a.b);const f=L.length?L[Math.floor(r()*Math.min(6,L.length))].f:null;
   const T=k*1440+h;if(t>=T&&t<T+60)return{t:T,n:f?`O bando de ${f.n}`:'Um bando sem bandeira'}}}return null}
+// sentença: o Tribunal decide e o jogador sempre fica sabendo. Perpétua é rara e só pra cartaz gigantesco.
+const PERPB=5e8;
+function sentenca(t){const b=P.bounty||0;P.perp=0;P.resg=null;
+ if(!P.exec&&b>=PERPB&&chance(b>=2e9?.7:b>=1e9?.4:.15)){P.perp=1;P.jail=9e8}
+ const k=P.exec?'exec':P.perp?'perp':'pena',d=k==='pena'?Math.max(1,Math.round((P.jail-t)/1440)):0;
+ P.sent={t,k,d,v:0};
+ if(k==='perp'){pub(`Sentença do Tribunal: ${nm(P)} pegou PRISÃO PERPÉTUA. Vai pro nível mais fundo da Fossa Negra, de onde ninguém sai pela porta da frente.`,3);planResg(t,0)}
+ else if(k==='pena')diary(`O Tribunal deu a sentença: ${d} dia${d>1?'s':''} na Fossa Negra.`)}
+const lealTm=()=>(P.tm||[]).filter(m=>m.le>=6&&m.a>=55);
+function planResg(t,n){let by=null,k=null,pw=0;const B=P.fb&&bandos().L[P.fb.id];
+ if(B){const L=bndMembros(B,t);const c=L.find(f=>f.cap)||L[0];if(c){by=`${c.n} e ${B.n.startsWith('Piratas')?'os':'o'} ${B.n}`;k='fb';pw=B.lv/110+(B.imp?.25:0)+L.length*.04}}
+ if(!by){const L=lealTm();if(L.length>=2){by=`${L[0].n} e a tripulação`;k='tm';pw=.09*L.length}}
+ if(!by&&P.fame>=150&&chance(.45)){by=`uns piratas que admiram ${P.n}`;k='fa';pw=.08}
+ if(!by){if(!n)diary(`Na cela, ${nm(P)} contou nos dedos quem viria buscar. Sobrou dedo.`);return}
+ P.resg={t:t+(n?ri(5,12):ri(3,9))*1440,by,k,pw,n};
+ diary(n?`Chegou outro bilhete escondido no pão: ${by} não desistiram. Vão tentar de novo.`:`Chegou um bilhete escondido no pão: ${by} estão planejando tirar ${nm(P)} dali.`)}
+function resgHora(t){if(!P.resg||t<P.resg.t)return false;const R0=P.resg;P.resg=null;const L=lealTm();
+ if(chance(clamp(.3+R0.pw,.2,.82))){P.st='terra';P.perp=0;P.jail=0;P.crimes+=6;P.fame+=25;P.last=t;
+  feito(6e7+P.lvl*P.lvl*1.5e5,'ser resgatad'+G(P,'o','a')+' da prisão perpétua');
+  pub(`ATAQUE À FOSSA NEGRA! ${cap1(R0.by)} invadiram o presídio, arrombaram a cela de ${nm(P)} e fugiram com ${G(P,'ele','ela')} antes do amanhecer.`,3);
+  if(R0.k==='tm'&&L.length&&chance(.35))tmMorre(pick(L),'ficou pra trás segurando os guardas no portão da Fossa Negra',1);return true}
+ pub(`O resgate de ${nm(P)} deu errado: ${R0.by} ${pick(['foram rechaçados no portão da Fossa Negra','perderam o barco pros canhões da baía','caíram numa emboscada dos guardas'])}.`,2);
+ if(R0.k==='tm'&&L.length&&chance(.4))tmMorre(pick(L),'morreu tentando invadir a Fossa Negra',1);
+ if(R0.n<2&&chance(.7))planResg(t,R0.n+1);else diary(`Depois do resgate que falhou, ninguém mais mandou bilhete.`);return false}
+function sentModal(){const s=P.sent;s.v=1;persist();if(P.st!=='preso')return;
+ const big=s.k==='perp'?'Prisão perpétua':s.k==='exec'?'Execução':`${s.d} dia${s.d>1?'s':''} de cela`;
+ const sub=s.k==='perp'?(P.resg?`Corre um boato no pátio: ${esc(P.resg.by)} não vão deixar isso barato.`:'Ninguém sai dessa cela pela porta da frente.'):s.k==='exec'?`Marcada pro dia ${dayOf(P.exec)}.`:`Sai no dia ${dayOf(P.jail)}.`;
+ modal(`<div class="sent ${s.k}"><small>TRIBUNAL DA MARINHA · DIA ${dayOf(s.t)}</small><div class="sAv">${avatar(P.look,96)}</div><b class="sN">${esc(nm(P))}</b><div class="sB">${P.bounty?'Recompensa de '+esc(money(P.bounty)):'Sem cartaz'}${P.pby?' · preso por '+esc(P.pby):''}</div><div class="sV">${big}</div><p>${sub}</p><div class="nav"><span></span><button class="btn gold" id="okc">Entendi</button></div></div>`)}
 function arrest(t,dur,por){P.pby=cut(por||'a Marinha',40);
  if(P.crew&&P.crew!==P.uid)leaveCrew('');if(P.crew===P.uid)leaveCrew('');
- P.st='preso';P.isl=PRISON().id;P.via=null;P.jail=t+dur;P.hp=Math.max(P.hp,20);P.mis=null;execMarca(t);
+ P.st='preso';P.isl=PRISON().id;P.via=null;P.jail=t+dur;P.hp=Math.max(P.hp,20);P.mis=null;execMarca(t);sentenca(t);
 }
 function comprar(){
  const isl=I[P.isl];if(!isl.npc||isl.npc.k!=='loja')return;
@@ -3436,21 +3468,29 @@ const hsh=n=>{n=Math.imul(n^0x5bd1e995,0x27d4eb2d);n^=n>>>15;return(n>>>0)/42949
 let drag=null,pinch=null,moved=false;const ptrs=new Map();
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
  if(glBusy())return;if(GL.on){if(ptrs.size===1){GL.vl=0;GL.drag={tol:e.pointerType==='touch'?10:4,x:e.clientX,y:e.clientY,xc:GL.G.xc,lat:GL.G.lat,px:e.clientX,pt:performance.now()}}if(ptrs.size===2){const [p,q]=[...ptrs.values()];pinch={d:Math.hypot(p.x-q.x,p.y-q.y)};GL.drag=null}return}
- if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};
+ if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,tol:e.pointerType==='touch'?10:4,pt:e.pointerType};
  if(ptrs.size===2){const [p,q]=[...ptrs.values()];pinch={d:Math.hypot(p.x-q.x,p.y-q.y),z:cam.z,mx:(p.x+q.x)/2,my:(p.y+q.y)/2};drag=null}});
 cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(glBusy())return;if(GL.on){if(pinch&&ptrs.size===2){const [p,q]=[...ptrs.values()];if(Math.hypot(p.x-q.x,p.y-q.y)>pinch.d*1.25){pinch=null;exitGlobe()}return}
   if(GL.drag){const R_=glCenter().R,dx=e.clientX-GL.drag.x,dy=e.clientY-GL.drag.y;if(Math.abs(dx)+Math.abs(dy)>GL.drag.tol)moved=true;GL.G.xc=wrapX(GL.drag.xc-dx/R_*W/TAU2);GL.G.lat=clamp(GL.drag.lat+dy/R_,-1.2,1.2);
    const nw=performance.now();GL.vl=clamp(-(e.clientX-GL.drag.px)/R_/Math.max(.016,(nw-GL.drag.pt)/1000),-3,3);GL.drag.px=e.clientX;GL.drag.pt=nw}return}
  if(pinch&&ptrs.size===2){const [p,q]=[...ptrs.values()];const d=Math.hypot(p.x-q.x,p.y-q.y);zoomAt(pinch.mx,pinch.my,pinch.z*d/pinch.d);moved=true;return}
- if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;follow=false;cv.classList.add('drag')}cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam()}});
-const up=e=>{if(GL.on||glBusy()){if(glBusy()){ptrs.delete(e.pointerId);pinch=null;GL.drag=null;return}ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(ptrs.size===0){if(!moved&&GL.drag){const q=glPick(e.clientX,e.clientY);if(q)exitGlobe(q.x,q.y,Math.max(minZ*2.4,1.5))}GL.drag=null}return}ptrs.delete(e.pointerId);cv.classList.remove('drag');if(ptrs.size<2)pinch=null;if(ptrs.size===0){if(!moved&&drag)clickAt(e.clientX,e.clientY);drag=null}};
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.abs(dx)+Math.abs(dy)<=drag.tol)return;if(!moved){moved=true;follow=false;cv.classList.add('drag')}cam.x=drag.cx-dx/cam.z;cam.y=drag.cy-dy/cam.z;clampCam()}});
+const up=e=>{if(GL.on||glBusy()){if(glBusy()){ptrs.delete(e.pointerId);pinch=null;GL.drag=null;return}ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(ptrs.size===0){if(!moved&&GL.drag){const q=glPick(e.clientX,e.clientY);if(q)exitGlobe(q.x,q.y,Math.max(minZ*2.4,1.5))}GL.drag=null}return}ptrs.delete(e.pointerId);cv.classList.remove('drag');if(ptrs.size<2)pinch=null;if(ptrs.size===0){if(!moved&&drag)clickAt(e.clientX,e.clientY,drag.pt==='touch'?9:0);drag=null}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();if(glBusy())return;if(GL.on){if(e.deltaY<0)exitGlobe();return}zoomAt(e.clientX,e.clientY,cam.z*Math.exp(-e.deltaY*.0015))},{passive:false});
 function zoomAt(sx,sy,z){if(GL.M)return;if(z<minZ*.97&&cam.z<=minZ*1.02&&!anim){enterGlobe();return}z=clamp(z,minZ,40);const [wx,wy]=s2w(sx,sy);cam.z=z;cam.x=wx-sx/z;cam.y=wy-sy/z;clampCam()}
 function clampCam(){cam.x=wrapX(cam.x);const my=H-vh/cam.z;cam.y=my<0?my/2:clamp(cam.y,-60/cam.z,my+60/cam.z)}
 let anim=null;function animZoom(x,y,z){if(GL.M)glOff();const c=cam.x+vw/2/cam.z;anim={x0:cam.x,y0:cam.y,z0:cam.z,x:c+wdx(x,c),y,z,t:0}}
-function stepAnim(){if(!anim)return;anim.t=Math.min(1,anim.t+.06);const k=1-Math.pow(1-anim.t,3);const z=anim.z0+(anim.z-anim.z0)*k;const tx=anim.x-vw/2/z+(vw>760?210/z:0),ty=anim.y-vh/2/z+(vw>760?0:90/z);
+// o centro do pedaço de mapa que sobra entre os painéis (pra câmera não esconder o pirata atrás deles)
+let FPC={t:0,v:null};
+function focusPt(){const now=performance.now();if(FPC.v&&now-FPC.t<250)return FPC.v;
+ const vis=el=>el&&!el.hidden&&!el.classList.contains('shut')&&el.getBoundingClientRect().width>0;let L=0,R=vw,T=0,B=vh;
+ const hd=$('header.top');if(hd)T=hd.getBoundingClientRect().bottom;
+ if(vw>760){const il=$('#isle');if(vis(il))L=il.getBoundingClientRect().right;const d=$('#drawer');if(vis(d))R=d.getBoundingClientRect().left;if(R-L<160){L=0;R=vw}}
+ else{for(const sel of ['#me','#isle','#drawer']){const e=$(sel);if(vis(e))B=Math.min(B,e.getBoundingClientRect().top)}if(B-T<120){T=0;B=vh}}
+ FPC={t:now,v:{x:(L+R)/2,y:(T+B)/2}};return FPC.v}
+function stepAnim(){if(!anim)return;anim.t=Math.min(1,anim.t+.06);const k=1-Math.pow(1-anim.t,3);const z=anim.z0+(anim.z-anim.z0)*k;const F=focusPt(),tx=anim.x-F.x/z,ty=anim.y-F.y/z;
  const sx=anim.x0+(tx-anim.x0)*k,sy=anim.y0+(ty-anim.y0)*k;cam.z=z;cam.x=sx;cam.y=sy;if(anim.t>=1){anim=null;cam.x=wrapX(cam.x)}}
 
 /* ---------------- DESENHO ---------------- */
@@ -3808,7 +3848,7 @@ function draw(){
  frame++;const now=performance.now(),tsec=now/1000;HIT=[];
  cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#060c1c';cx.fillRect(0,0,vw,vh);
  const gq=glFrame(now);if(gq&&gq.fa<=0){drawPlanet(gq,now);return}
- if(follow&&P&&P.mar===MAR){const p=walkTo(P,posOf(P));if(p){const tx=p.x-vw/2/cam.z+(vw>760?210/cam.z:0),ty=p.y-vh/2/cam.z+(vw>760?0:90/cam.z);cam.x+=wdx(tx,cam.x)*.08;cam.y+=(ty-cam.y)*.08}}
+ if(follow&&P&&P.mar===MAR){const p=walkTo(P,posOf(P));if(p){const F=focusPt(),tx=p.x-F.x/cam.z,ty=p.y-F.y/cam.z;cam.x+=wdx(tx,cam.x)*.08;cam.y+=(ty-cam.y)*.08}}
  const z=cam.z;const x0=Math.floor(cam.x),x1=Math.ceil(cam.x+vw/z)+1,y0=Math.max(0,Math.floor(cam.y)),y1=Math.min(H,Math.ceil(cam.y+vh/z)+1);
  const inX=(x,m)=>wrapX(x-x0+m)<=x1-x0+2*m;const inV=(x,y,m)=>inX(x,m)&&y>=y0-m&&y<=y1+m;
  if(cam.y<0||cam.y+vh/z>H)drawSpace();
@@ -3944,8 +3984,10 @@ function draw(){
  if(DET)drawTalks(dots,gt);
  if(gq)drawPlanet(gq,now);
 }
-function clickAt(sx,sy){
- for(let k=HIT.length-1;k>=0;k--){const h=HIT[k];if(Math.hypot(h.x-sx,h.y-sy)>h.r)continue;
+function clickAt(sx,sy,slk){slk=slk||0;
+ // quem está mais perto do dedo ganha (gente amontoada no cais)
+ let hb=null,hd=1e9;for(let k=HIT.length-1;k>=0;k--){const h=HIT[k];const d=Math.hypot(h.x-sx,h.y-sy)/(h.r+slk);if(d<=1&&d<hd-.15){hd=d;hb=h}}
+ for(const h of hb?[hb]:[]){
   if(h.uid){openPerfil(h.uid);return}
   if(h.mor){openMor(h.mor[0],h.mor[1]);return}
   if(h.loja!=null){openLoja(h.loja);return}
@@ -4189,7 +4231,7 @@ function tourShow(){document.querySelectorAll('.coachOn').forEach(e=>e.classList
  c.innerHTML=`<small>PRIMEIROS PASSOS · ${TI+1} DE ${TOUR.length}</small><h3>${ti}</h3><p>${tx}</p><div class="coF"><button class="lnk" data-co="x">Pular</button><span class="coD">${TOUR.map((_,k)=>`<i class="${k===TI?'on':''}"></i>`).join('')}</span><button class="btn gold" data-co="n">${last?'Bora':'Próximo'}</button></div>`;
  const vw=innerWidth,vh=innerHeight,w=Math.min(320,vw-20);c.style.width=w+'px';const h=c.offsetHeight;
  let x=clamp(R.left+R.width/2-w/2,10,vw-w-10),y=R.bottom+12;if(y+h>vh-10)y=R.top-h-12;if(y<10)y=clamp(R.top+12,10,vh-h-10);
- if(R.width>vw*.5||(R.height>vh*.5)){x=R.right+12+w<vw?R.right+12:clamp(R.left-w-12,10,vw-w-10);y=clamp(R.top+20,10,vh-h-10)}
+ if(vw>760&&(R.width>vw*.5||R.height>vh*.5)){x=R.right+12+w<vw?R.right+12:clamp(R.left-w-12,10,vw-w-10);y=clamp(R.top+20,10,vh-h-10)}
  c.style.left=x+'px';c.style.top=y+'px'}
 addEventListener('resize',()=>{if(TI>=0)tourShow()});
 function meCard(){const el=$('#me');if(!P||P.mar!==MAR){if(!el.hidden){el.hidden=true;meH()}return}
@@ -4282,7 +4324,7 @@ function acctPop(){const el=$('#acct');if(!el.hidden){el.hidden=true;return}cons
  <button class="acI" data-ac="guia"><span>❔</span><span><b>Como funciona</b><small>o guia do jogo</small></span></button>
  ${P?`<button class="acI" data-ac="tour"><span>🧭</span><span><b>Primeiros passos</b><small>ver o tour de novo</small></span></button>`:''}
  ${store.user&&store.user.is_anonymous&&P?`<button class="acI" data-ac="salvar"><span>🔒</span><span><b>Não perca seu pirata</b><small>salvar numa conta</small></span></button>`:''}
- ${store.real?`<button class="btn acOut" data-ac="sair">Sair da conta</button>`:''}`;el.hidden=false}
+ ${store.real?`<button class="btn acOut" data-ac="sair">Sair da conta</button>`:''}`;el.hidden=false;const hb=$('header.top').getBoundingClientRect().bottom;el.style.top=Math.round(hb+6)+'px';el.style.maxHeight=Math.round(innerHeight-hb-16)+'px'}
 $('#acct').addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b)return;const k=b.dataset.ac;$('#acct').hidden=true;
  if(k==='pf')openPerfil(P.uid);if(k==='fora')awayAgain();if(k==='amigos')openDrawer('amigos');if(k==='bau')openBau();if(k==='guia')openDrawer('guia');if(k==='tour')tour(true);
  if(k==='salvar')openDrawer('meu');
@@ -4468,7 +4510,7 @@ function ficha(a,full){
  <p class="mut" style="margin:6px 0">Sonho: <b style="color:var(--ink)">${esc(so?so.n:'')}</b>${full&&so?` — “${esc(so.say)}”`:''}</p>
  ${full&&P.mis?`<p class="mut" style="margin:6px 0">Serviço: <b style="color:var(--ink)">${esc(P.mis.txt)}</b> (${esc(P.mis.npc)})${P.mis.tp==='caca'?` · ${P.mis.f||0}/${P.mis.n}`:''}</p>`:''}
  ${it.length?`<p class="mut" style="margin:6px 0;font-size:13px">Leva: ${esc(it.join(', '))}</p>`:''}
- <p class="mut" style="margin:6px 0;font-size:13px">${a.fr.length} amigos · fama ${a.fame}${a.exec&&a.st==='preso'?` · <b style="color:#ff8a80">execução marcada pro dia ${dayOf(a.exec)}</b>`:''}${a.naufr?` · ${a.naufr} naufrágio${a.naufr>1?'s':''}`:''}</p>
+ <p class="mut" style="margin:6px 0;font-size:13px">${a.fr.length} amigos · fama ${a.fame}${a.exec&&a.st==='preso'?` · <b style="color:#ff8a80">execução marcada pro dia ${dayOf(a.exec)}</b>`:a.perp&&a.st==='preso'?` · <b style="color:#ff8a80">prisão perpétua</b>`:a.st==='preso'&&a.jail?` · sai no dia ${dayOf(a.jail)}`:''}${a.naufr?` · ${a.naufr} naufrágio${a.naufr>1?'s':''}`:''}</p>
  <div class="row"><button class="btn" data-go="${esc(a.uid)}">Ver no mapa</button>${full&&a===P&&P.fk&&!P.ep&&!readOnly?'<button class="btn gold" data-epk="1">Escolher apelido</button>':''}${socialActs(a)}${amBtn(a)}</div></div>`;
 }
 const MARES=['Mar Fundador','Mar Carmesim','Mar Esmeralda','Mar de Prata','Mar das Tormentas'];
@@ -4965,7 +5007,10 @@ async function launch(){
  delete $('#mbox').dataset.lock;closeModal();persist();flush(true);
  tab='meu';view=null;renderDrawer();updFollow();follow=true;animZoom(isl.x,isl.y,14);if(amOK()){store.amListen();setTimeout(amPending,1500)}toast(`${P.n} está no mar. Agora é com ${G(P,'ele','ela')}!`);setTimeout(tour,2200);
 }
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3600)}
+function toastPos(e){e.style.left='';e.style.maxWidth='';if(innerWidth<=760)return;let L=0,Rr=innerWidth;const vis=el=>el&&!el.hidden&&el.getBoundingClientRect().width>0;
+ const il=$('#isle');if(vis(il))L=il.getBoundingClientRect().right;const d=$('#drawer');if(vis(d)&&!d.classList.contains('shut'))Rr=d.getBoundingClientRect().left;
+ if(Rr-L>=240){e.style.left=Math.round((L+Rr)/2)+'px';e.style.maxWidth=Math.round(Rr-L-24)+'px'}}
+function toast(t){const e=$('#toast');e.textContent=t;toastPos(e);e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3600)}
 function updFollow(){$('#followBtn').hidden=true;$('#newBtn').hidden=!!P&&P.st!=='morto'||readOnly;$('#inBtn').hidden=!!P||store.real}
 $('#followBtn').onclick=()=>{if(!P)return;if(GL.M){glOff();fit()}follow=true;const p=posOf(P);if(p)animZoom(p.x,p.y,Math.max(cam.z,14))};
 $('#newBtn').onclick=openCreator;$('#inBtn').onclick=()=>openAuth('entrar');
@@ -5102,7 +5147,7 @@ function loop(now){
   {const e=seaEvent(t);const id=e?MAR+':'+e.s:null;if(id!==evSeen){if(e&&evSeen!==undefined&&t-e.t0<60)toast(`${EVT[e.k].i} ${EVT[e.k].n} ${evPlace(e)}! Começou agora.`);evSeen=id;dirty=true}}
   amT+=.5;if(amT>=90&&amOK()){amT=0;store.amFetch()}
   {const n=AM.filter(r=>!r.ok&&r.para===store.uid).length;const bg=$('#amBadge');if(bg&&(bg.hidden!==!n||bg.textContent!=String(n))){bg.hidden=!n;bg.textContent=n}}
-  if(dirty)renderDrawer();meCard();barAv();if(P&&P.frP&&!readOnly&&$('#modal').hidden&&P.mar===MAR)frModal();if(P&&P.epAsk&&!readOnly&&$('#modal').hidden&&P.mar===MAR)openApelido();
+  if(dirty)renderDrawer();meCard();barAv();if(P&&P.frP&&!readOnly&&$('#modal').hidden&&P.mar===MAR)frModal();if(P&&P.sent&&!P.sent.v&&!readOnly&&$('#modal').hidden&&P.mar===MAR)sentModal();if(P&&P.epAsk&&!readOnly&&$('#modal').hidden&&P.mar===MAR)openApelido();
   CH.poll+=.5;if(CH.poll>=(tab==='conversa'&&!$('#drawer').classList.contains('shut')?4:15)){CH.poll=0;chLoad()}
   if(sel!=null&&!$('#isle').hidden)openIsle(sel);if(!isleAuto&&P&&P.mar===MAR&&P.st!=='morto'){isleAuto=1;if(innerWidth>760&&sel==null)openIsle('me')}}
  flush();
