@@ -61,6 +61,7 @@ select{background:var(--pan2);border:1px solid var(--line);border-radius:8px;pad
 .ond{display:inline-block;width:8px;height:8px;border-radius:50%;background:#56606e;vertical-align:middle}.ond.on{background:#4cd07d;box-shadow:0 0 6px #4cd07d}
 #amBadge{display:inline-block;font-style:normal;min-width:17px;height:17px;line-height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;margin-left:5px;padding:0 4px;text-align:center}
 #amBadge[hidden]{display:none}
+.news.cat:not(.mine){border-color:var(--nc)}.news .nct{color:var(--nc);text-transform:uppercase;letter-spacing:.06em;font-size:10px}.news .nmk{display:inline-block;margin-left:4px;padding:0 6px;border-radius:99px;border:1px solid var(--gold);color:var(--gold);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
 .news small{display:block;color:var(--mut);font-size:12px;font-weight:700}
 .news .wt{color:#7fb7e6;text-transform:uppercase;letter-spacing:.06em;font-size:10px}
 .filters{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
@@ -259,6 +260,14 @@ summary{font-weight:800;cursor:pointer}
 .pfRk{font:18px "Alfa Slab One";letter-spacing:.04em;text-transform:uppercase}.pfLv{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:10px 0 4px}.pfLv b{font:18px "Alfa Slab One";color:var(--gold)}.pfLv .bar{margin:0}.pfLv .bar i{background:var(--gold)}.pfLv small{color:var(--mut);font-variant-numeric:tabular-nums}
 .pfBox .habs u{background:#5fd1c1}
 .pfPath{border-left:3px solid #5fd1c1;padding:2px 0 2px 10px;margin:10px 0}.pfPath small{display:block;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.12em}
+.pf.dos .fhead{border-bottom:2px solid var(--fc);padding-bottom:10px}.dosOn{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#bfe3ff;background:rgba(127,183,230,.12);border:1px solid rgba(127,183,230,.3);border-radius:99px;padding:2px 9px}
+.dosStrip{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin:10px 0}.dosStrip>div{background:linear-gradient(180deg,rgba(255,200,61,.1),rgba(255,200,61,.03));border:1px solid rgba(255,200,61,.35);border-radius:12px;padding:8px 12px}.dosStrip small{display:block;color:var(--gold);font-weight:900;font-size:10px;letter-spacing:.1em}.dosStrip b{font:18px "Alfa Slab One";display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dosStrip>div+div b{font:800 14px Nunito,sans-serif;margin-top:3px}.cav{color:#ffd9a0;letter-spacing:1px}.cav i{font-style:normal;opacity:.22}
+.dosJ{display:block;font-size:14px}.dosJ .seals{display:inline-flex;vertical-align:middle;margin-right:6px}.dosJ small{margin-top:4px}
+.pfFoot{position:sticky;bottom:-22px;margin:12px -22px -22px;padding:10px 22px 14px;background:var(--pan);border-top:1px solid var(--line);box-shadow:0 -10px 18px -8px rgba(0,0,0,.5);z-index:2}.pfFoot .nav{margin-top:8px}.pfFoot .pfAct{margin-top:0}
+@media(max-width:520px){.dosStrip b{font-size:15px}.dosStrip>div{padding:7px 9px}.dosStrip>div+div b{white-space:normal;font-size:13px}.pfFoot{position:static;box-shadow:none;margin:12px 0 0;padding:10px 0 0;background:none}}
+#coach{position:fixed;z-index:30;background:linear-gradient(180deg,#16365c,#0d2037);border:1px solid rgba(255,200,61,.55);border-radius:16px;padding:14px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:coIn .25s ease-out}#coach small{color:var(--gold);font-weight:900;font-size:11px;letter-spacing:.1em}#coach h3{font:20px "Alfa Slab One";margin:4px 0 6px}#coach p{margin:0 0 12px;font-size:14px;line-height:1.45}.coF{display:flex;align-items:center;justify-content:space-between;gap:8px}.coF .lnk{background:none;border:0;color:var(--mut);font:700 14px Nunito,sans-serif;cursor:pointer}.coD{display:flex;gap:5px}.coD i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25)}.coD i.on{width:18px;background:var(--gold)}
+.coachOn{outline:2px solid var(--gold)!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,200,61,.18),0 0 30px rgba(255,200,61,.35)!important;border-radius:14px}
+@keyframes coIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pfAct{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pfAct .btn{min-height:40px}
 .pfGift{background:var(--pan2);border:1px dashed var(--gold2);border-radius:12px;padding:10px;margin-top:8px}.pfGift .row{margin-top:6px}
 .frBig{font-size:64px;line-height:1;filter:drop-shadow(0 0 14px var(--rc));margin:4px 0}
@@ -4138,21 +4147,18 @@ function openPerfil(uid,back){PBACK=back||null;const me=P&&P.uid===uid;const a=m
  <div class="nav"><span></span><button class="btn gold" id="okc">${PBACK?'← Voltar':'Fechar'}</button></div></div>`);
  pfWire({t:'p',uid:a.uid},a.n)}
 // a ficha de uma figura do mar (NPC com nome)
+const perigo=lv=>{const n=lv<10?1:lv<25?2:lv<45?3:lv<65?4:5;return{n,t:['','baixo','moderado','alto','muito alto','lendário'][n]}};
 function openFig(id,back){PBACK=back||null;const t=gnow();const x=figsNow(t).find(y=>y.f.id===id);if(!x)return;const f=x.f,J=JEITO[f.jeito];const r=P&&P.rel&&P.rel['f'+f.id];
  const ar=Math.round(x.lvl*x.lvl*.8+(strH(f.id)%20));const lv=x.lvl,h=strH(f.n);const at=(k,o)=>clamp(Math.round(lv/6+((h>>>o)%5)-1),0,10);
  const B=bndF(f);const ofn=(OFI.find(o=>o.k===f.of)||{n:''}).n;const posto=f.imp?'Imperador'+(f.g==='f'?'a':'')+' do Mar':B&&f.cap?(B.k==='mar'?'Comandante':B.k==='rev'?'Líder':'Capitão'):B?ofn:f.k==='mar'?(lv>=60?'Almirante':lv>=40?'Vice-Almirante':lv>=25?'Comodoro':lv>=12?'Tenente':'Sargento'):f.k==='cac'?(lv>=40?'Lenda':lv>=20?'Implacável':'Caçador'):(lv>=40?'Capitão temido':lv>=20?'Capitão':'Pirata');
  const bBox=B?`<div class="pfBox" style="border-left:4px solid ${B.cor}"><b>${bndIco(B)} ${esc(B.n)}</b><small>${f.cap?(f.g==='f'?'A capitã':'O capitão'):'Membro'+(ofn?' · '+esc(ofn.toLowerCase()):'')}${B.imp?' · um dos Quatro Imperadores':''}</small><div class="seals" style="margin:6px 0 0">${bndMembros(B,t).filter(m=>m.id!==f.id).map(m=>`<span data-figx="${m.id}" style="cursor:pointer">${m.cap?'⭐ ':''}${esc(m.n)}</span>`).join('')}</div></div>`:'';
- modal(`<div class="pf"><div class="fhead"><div class="pfAv">${avatar(f.lk,88)}</div><div><h2>${esc(f.n)}</h2><div class="tag"><span class="dot" style="background:${FK[f.k].c}"></span> ${esc(f.rev?'Revolucionário':FK[f.k].n)} · ${esc(posto)}</div><div class="mut" style="font-size:13px">${B?esc(B.n):f.k==='mar'?'Governo Central':f.k==='cac'?'Trabalha sozinho':'Sem bando'}</div></div></div>
- <div class="pfBox"><b>${x.st==='preso'?'Preso na Fossa Negra.':'Andando pelas ilhas.'}</b><small>${x.st==='preso'?'':'Agora em '+esc(isleName(x.isl))+(I[x.isl]?' ('+esc(ZONES[I[x.isl].z].n)+')':'')}</small></div>
- <div class="pfBox"><div class="pfRk">${esc(posto)}</div><div class="pfLv"><b>NÍVEL ${lv}</b></div>${attrBars([['👊','Luta',at('l',0)],['🗡️','Arma',at('a',3)],['🎯','Pontaria',at('m',6)],['🧭','Navegação',at('n',9)]])}
-  <div class="seals" style="margin:8px 0 0"><span>${esc(cap1(f.jeito))}</span></div></div>
- <p class="mut" style="margin:6px 0">${esc(cap1(J.d))}.</p>
+ const pg=perigo(lv),onde=x.st==='preso'?'⛓ Preso na Fossa Negra':'🧭 '+(x.isl!=null?'Em '+esc(isleName(x.isl))+(I[x.isl]?' · '+esc(ZONES[I[x.isl].z].n):''):'Pelo mar');
+ modal(`<div class="pf dos" style="--fc:${B?B.cor:FK[f.k].c}"><div class="fhead"><div class="pfAv">${avatar(f.lk,88)}</div><div><h2>${esc(f.n)}</h2><div class="tag"><span class="dot" style="background:${FK[f.k].c}"></span> ${esc(f.rev?'Revolucionário':FK[f.k].n)} · ${esc(posto)}</div><div class="mut" style="font-size:13px">${B?bndIco(B)+' '+esc(B.n):f.k==='mar'?'Governo Central':f.k==='cac'?'Trabalha sozinho':'Sem bando'}</div><div class="dosOn">${onde}</div></div></div>
+ <div class="dosStrip">${x.b?`<div><small>RECOMPENSA</small><b>${fmt(x.b)} 🪙</b></div>`:`<div><small>RECOMPENSA</small><b class="mut">nenhuma</b></div>`}<div title="O que se comenta sobre a força dessa figura"><small>PERIGO</small><b><span class="cav">${'☠'.repeat(pg.n)}<i>${'☠'.repeat(5-pg.n)}</i></span> ${pg.t}</b></div></div>
+ <div class="pfBox dosJ"><span class="seals" style="margin:0"><span>${esc(cap1(f.jeito))}</span></span> <span>${esc(cap1(J.d))}.</span>${f.k!=='pir'?`<small>⛓ ${ar} prisões na carreira.</small>`:''}</div>
  ${bBox}${rumHTML(f.id,f.arma,f.ar,x.fr,!!(r&&r.lf))}
- ${x.b?`<div class="pfBox"><small>RECOMPENSA</small><b class="slab" style="font-size:20px">${fmt(x.b)} 🪙</b></div>`:''}
- ${f.k!=='pir'?`<p class="mut" style="margin:6px 0;font-size:14px">⛓ ${ar} prisões na carreira.</p>`:''}
  ${r?`<p class="mut" style="margin:6px 0">Com ${esc(P.n)}: <b style="color:var(--ink)">${esc(relTxt(r.a))}</b>${r.m?' · lembra que '+esc(r.m):''}.</p>`:P?`<p class="mut" style="margin:6px 0">Ainda não conhece ${esc(P.n)}.</p>`:''}
- ${pfActs({t:'f',id,isl:x.st==='ok'?x.isl:null},f.n)}<div class="pfAct"><button class="btn" id="pfMap">📍 Ver no mapa</button></div>
- <div class="nav"><span></span><button class="btn gold" id="okc">${PBACK?'← Voltar':'Fechar'}</button></div></div>`);
+ <div class="pfFoot">${pfActs({t:'f',id,isl:x.st==='ok'?x.isl:null},f.n)}<div class="nav"><button class="btn" id="pfMap">📍 Ver no mapa</button><button class="btn gold" id="okc">${PBACK?'← Voltar':'Fechar'}</button></div></div></div>`);
  pfWire({t:'f',id,isl:x.st==='ok'?x.isl:null},f.n)}
 // a ficha de um morador
 function openMor(isl,ix,back){PBACK=back||null;const i=I[isl];const m=i&&moradores(i)[ix];if(!m)return;const r=P&&P.rel&&P.rel['m'+m.id];const S=situ(i,gnow());const bom=morBom(m);
@@ -4165,6 +4171,27 @@ function openMor(isl,ix,back){PBACK=back||null;const i=I[isl];const m=i&&morador
 /* ---------- cartão do meu pirata (canto de baixo) ---------- */
 function meLoc(a){const t=gnow();if(a.st==='morto')return'Descansa no fundo do mar';if(a.st==='preso')return'Na Fossa Negra'+(a.pby?', por '+a.pby:'');
  if(a.st==='mar'&&a.via&&t<a.via.t1)return'No mar, rumo a '+isleName(a.via.to);const i=I[a.isl];return i?'Em '+i.n+' · '+ZONES[i.z].n:'No mar'}
+// primeiros passos: um tour curto, uma vez só
+const TOUR=[['#me','Esse é seu pirata','Ele vive sozinho, até com o site fechado. Você não manda nele: sussurra ideias com ✨ Sussurrar, e ele decide se topa.'],
+ ['#isle','O diário da ilha','Tudo o que acontece onde seu pirata está. Toque em alguém em “Aqui agora” pra abrir a ficha.'],
+ ['#bar [data-o="jornal"]','O jornal dos mares','Bandos, prisões, feras e fofoca de todos os mares. ★ Marcante é o que vai entrar pra história.'],
+ ['#bar [data-o="mural"]','O mural do porto','Cartazes de procurados, listas de honra e bandos. Um dia a cara do seu pirata pode estar aqui.']];
+let TI=-1;
+function tour(force){if(!force&&localStorage.getItem('ep_tour'))return;if(!$('#modal').hidden){setTimeout(()=>tour(force),1200);return}TI=0;tourShow()}
+function tourEnd(){TI=-1;localStorage.setItem('ep_tour','1');const c=$('#coach');if(c)c.remove();document.querySelectorAll('.coachOn').forEach(e=>e.classList.remove('coachOn'))}
+function tourShow(){document.querySelectorAll('.coachOn').forEach(e=>e.classList.remove('coachOn'));
+ while(TI<TOUR.length){const el=document.querySelector(TOUR[TI][0]);if(el&&el.getBoundingClientRect().width>0){const R=el.getBoundingClientRect(),top=document.elementFromPoint(R.left+R.width/2,R.top+Math.min(R.height/2,20));if(top&&(el.contains(top)||top.closest('#coach')))break}TI++}
+ if(TI>=TOUR.length){tourEnd();return}
+ const [sel,ti,tx]=TOUR[TI],el=document.querySelector(sel),R=el.getBoundingClientRect();el.classList.add('coachOn');
+ let c=$('#coach');if(!c){c=document.createElement('div');c.id='coach';c.setAttribute('role','dialog');document.body.appendChild(c);
+  c.onclick=e=>{const b=e.target.closest('[data-co]');if(!b)return;if(b.dataset.co==='x')tourEnd();else{TI++;tourShow()}}}
+ const last=TI===TOUR.length-1;
+ c.innerHTML=`<small>PRIMEIROS PASSOS · ${TI+1} DE ${TOUR.length}</small><h3>${ti}</h3><p>${tx}</p><div class="coF"><button class="lnk" data-co="x">Pular</button><span class="coD">${TOUR.map((_,k)=>`<i class="${k===TI?'on':''}"></i>`).join('')}</span><button class="btn gold" data-co="n">${last?'Bora':'Próximo'}</button></div>`;
+ const vw=innerWidth,vh=innerHeight,w=Math.min(320,vw-20);c.style.width=w+'px';const h=c.offsetHeight;
+ let x=clamp(R.left+R.width/2-w/2,10,vw-w-10),y=R.bottom+12;if(y+h>vh-10)y=R.top-h-12;if(y<10)y=clamp(R.top+12,10,vh-h-10);
+ if(R.width>vw*.5||(R.height>vh*.5)){x=R.right+12+w<vw?R.right+12:clamp(R.left-w-12,10,vw-w-10);y=clamp(R.top+20,10,vh-h-10)}
+ c.style.left=x+'px';c.style.top=y+'px'}
+addEventListener('resize',()=>{if(TI>=0)tourShow()});
 function meCard(){const el=$('#me');if(!P||P.mar!==MAR){if(!el.hidden){el.hidden=true;meH()}return}
  const a=P,pc=Math.min(99,Math.floor(100*P.xp/need(P.lvl)));const lado=facLbl(a);
  const h=`<button class="meAv" id="meAv" title="Abrir a ficha">${avatar(a.look,58)}</button>
@@ -4253,10 +4280,11 @@ function acctPop(){const el=$('#acct');if(!el.hidden){el.hidden=true;return}cons
  <button class="acI" data-ac="amigos"><span>👥</span><span><b>Seus amigos</b><small>${nF?nOn+' no mar agora · '+nF+' no total':'ninguém ainda'}</small></span></button>
  <button class="acI" data-ac="bau"><span>🧰</span><span><b>Seu baú</b><small>${nBau} objeto${nBau===1?'':'s'}</small></span></button>`:''}
  <button class="acI" data-ac="guia"><span>❔</span><span><b>Como funciona</b><small>o guia do jogo</small></span></button>
+ ${P?`<button class="acI" data-ac="tour"><span>🧭</span><span><b>Primeiros passos</b><small>ver o tour de novo</small></span></button>`:''}
  ${store.user&&store.user.is_anonymous&&P?`<button class="acI" data-ac="salvar"><span>🔒</span><span><b>Não perca seu pirata</b><small>salvar numa conta</small></span></button>`:''}
  ${store.real?`<button class="btn acOut" data-ac="sair">Sair da conta</button>`:''}`;el.hidden=false}
 $('#acct').addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b)return;const k=b.dataset.ac;$('#acct').hidden=true;
- if(k==='pf')openPerfil(P.uid);if(k==='fora')awayAgain();if(k==='amigos')openDrawer('amigos');if(k==='bau')openBau();if(k==='guia')openDrawer('guia');
+ if(k==='pf')openPerfil(P.uid);if(k==='fora')awayAgain();if(k==='amigos')openDrawer('amigos');if(k==='bau')openBau();if(k==='guia')openDrawer('guia');if(k==='tour')tour(true);
  if(k==='salvar')openDrawer('meu');
  if(k==='sair'&&confirm('Sair da conta neste aparelho? O pirata continua salvo e vivendo no mar.'))store.logout()});
 function awayAgain(){let h=null;try{h=localStorage.getItem('eraPiratas-fora')}catch(e){}
@@ -4757,7 +4785,9 @@ function sairCrew(){
  modal(`<h2>${cap?'Desfazer '+esc(P.cap?P.cap.n:''):'Sair da tripulação'}?</h2><p>${cap?'Todo mundo a bordo fica sem tripulação. A chalupa continua sua.':'Seu pirata volta a navegar por conta própria.'}</p><div class="nav"><button class="btn" id="sno">Deixa quieto</button><button class="btn gold" id="syes">${cap?'Desfazer':'Sair'}</button></div>`);
  $('#sno').onclick=closeModal;$('#syes').onclick=()=>{closeModal();if(!cap&&!chance(clamp(.55-(P.tr[2]-5)*.08+(P.tr[7]-5)*.04,.12,.92))){diary(`Você pediu pra ${nm(P)} sair da tripulação. “Não. Aqui é meu lugar, por enquanto.”`);toast(`${P.n} não quis sair.`);persist();renderDrawer();return}if(cap){const n=P.cap&&P.cap.n;leaveCrew('');if(n)pub(`${n} se desfez.`,1)}else leaveCrew('decidiu seguir sozinho');persist();flush(true);renderDrawer()};
 }
-function newsItem(n){const mine=P&&(n.who===P.uid||n.to===P.uid);return`<div class="news i${Math.min(3,n.imp)}${mine?' mine':''}${n.w?' wn':''}"><small>Dia ${dayOf(n.t)} · ${hhmm(n.t)}${n.w?' · <span class="wt">pelo mar</span>':''}</small>${esc(n.txt)}</div>`}
+const NCAT=[[/Fossa|pris[ãa]o|preso|fian[çc]a|solt[oa]|fug/i,'⛓','prisão','#b48cff'],[/GUERRA|Imperador|bando|Piratas d|Comando|C[ée]lula|alian[çc]a/i,'⚔','bandos','#ffc83d'],[/Leviat|Rei Marinho|\bferas?\b|Kraken|Gigante das Mar|[Ss]erpe|monstro/i,'🐙','feras','#38d6c2'],[/Cartaz|recompensa|PROCURA/i,'📜','cartazes','#ff9b54'],[/morreu|matou|morto|enterr/i,'✝','luto','#e5534b'],[/fruta/i,'🍈','frutas','#9be15d'],[/Maré de Ouro|tesouro|moedas|baú/i,'💰','tesouro','#ffd76a'],[/tempestade|furac[ãa]o|nevoeiro|calmaria|ventania/i,'🌀','tempo','#7fb7e6']];
+const nCat=txt=>NCAT.find(c=>c[0].test(txt));
+function newsItem(n){const mine=P&&(n.who===P.uid||n.to===P.uid);const c=nCat(n.txt||'');return`<div class="news i${Math.min(3,n.imp)}${mine?' mine':''}${n.w?' wn':''}${c?' cat':''}"${c?` style="--nc:${c[3]}"`:''}><small>Dia ${dayOf(n.t)} · ${hhmm(n.t)}${n.w?' · <span class="wt">pelo mar</span>':''}${c?` · <span class="nct">${c[1]} ${c[2]}</span>`:''}${n.imp>=3?' <span class="nmk">★ marcante</span>':''}</small>${esc(n.txt)}</div>`}
 function poster(a){const c=a.crew?(a.crew===a.uid?a:byUid(a.crew)):null;return`<div class="poster" data-a="${esc(a.uid)}" role="button" tabindex="0"><h3>PROCURA-SE</h3><div class="ph">${avatar(a.look,120)}</div><b>${esc(nm(a))}</b><div class="vv">VIVO OU MORTO</div><div class="val">${fmt(a.bounty)} dobrões</div><small>${esc(c&&c.cap?c.cap.n:facN(a))}</small></div>`}
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');const d=$('#drawer');
  if(e.target.closest('#tg')){d.classList.toggle('open');return}
@@ -4933,7 +4963,7 @@ async function launch(){
  if(fac0!==fac)diary(`Ainda não ${FACJ(fac,P.g)}, mas é só questão de tempo.`);
  pub(`Gente nova no cais: ${nm(P)} desembarcou em ${isl.n}.`,1);
  delete $('#mbox').dataset.lock;closeModal();persist();flush(true);
- tab='meu';view=null;renderDrawer();updFollow();follow=true;animZoom(isl.x,isl.y,14);if(amOK()){store.amListen();setTimeout(amPending,1500)}toast(`${P.n} está no mar. Agora é com ${G(P,'ele','ela')}!`);
+ tab='meu';view=null;renderDrawer();updFollow();follow=true;animZoom(isl.x,isl.y,14);if(amOK()){store.amListen();setTimeout(amPending,1500)}toast(`${P.n} está no mar. Agora é com ${G(P,'ele','ela')}!`);setTimeout(tour,2200);
 }
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3600)}
 function updFollow(){$('#followBtn').hidden=true;$('#newBtn').hidden=!!P&&P.st!=='morto'||readOnly;$('#inBtn').hidden=!!P||store.real}
