@@ -341,6 +341,14 @@ h2 .ic.s24,h3 .ic{vertical-align:-4px}
 .wpOne .stamp{font-size:19px;letter-spacing:.02em;white-space:nowrap;border-width:4px;animation:stampIn .5s .35s both cubic-bezier(.2,1.5,.4,1)}.wpOne .stamp small{font-size:11px}
 @keyframes stampIn{0%{transform:rotate(-14deg) scale(2.6);opacity:0}60%{opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.wpOne .stamp{animation:none}}
+.eqG{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.eqS{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--gc,#3a4a60);border-radius:10px;background:rgba(255,255,255,.03)}
+.eqS>div{flex:1;min-width:0;display:flex;flex-direction:column}.eqS small{font-size:12px;color:var(--mut)}.eqS b{font-size:14px;line-height:1.2}.eqS.vazio{opacity:.6;border-style:dashed}
+.vsAv{flex:none;line-height:0;border-radius:8px;overflow:hidden;display:inline-block}.vsAv svg{display:block}.vsI{width:44px;height:44px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.eqT{margin-top:10px;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:10px;background:rgba(255,207,58,.07);border:1px dashed rgba(255,207,58,.35)}
+.eqA{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;cursor:pointer}.eqA input{width:18px;height:18px}
+.bzI.on{box-shadow:inset 0 0 0 2px rgba(76,208,125,.55)}.eqOn{color:#4cd07d;font-size:12px}.btn.sm{padding:5px 10px;font-size:13px;min-height:0}
+.it .nm .vsAv{float:left;margin-right:8px}
 </style>
 </head>
 <body>
@@ -605,7 +613,8 @@ const MARKN={nada:'Nada',barba:'Barba',bigode:'Bigode',tapaolho:'Tapa-olho',cica
 
 // retrato em pixel art 48×48: rosto com sombra, olhos, cabelo, roupa, marcas e chapéu
 const dkc=(c,k)=>{const n=parseInt(String(c).slice(1),16);const a=[n>>16&255,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(k>1?v+(255-v)*(k-1):v*k))));return'#'+a.map(v=>v.toString(16).padStart(2,'0')).join('')};
-function avatar(L,size){
+const lkFx=L=>{if(!L||!L.gv)return L;const g=L.gv,o=Object.assign({},L);if(g.h)o.hat=g.h;if(g.hc)o.hatC=g.hc;if(g.tp)o.top=g.tp;if(g.ou!=null)o.ou=g.ou;for(const k of ['hb','cp','cc','ct','ol','oc'])o[k]=g[k];return o};
+function avatar(L,size){L=lkFx(L);
  const sk=SKIN[L.skin]||SKIN[2],sk2=dkc(sk,.86),sk3=dkc(sk,.72),hr=HAIR[L.hair]||HAIR[0],hr2=dkc(hr,.72),hr3=dkc(hr,1.25),hc=L.hatC||'#8b5a2b',hc2=dkc(hc,.72),hc3=dkc(hc,1.22),tp=L.top||'#c0392b',tp2=dkc(tp,.74),tp3=dkc(tp,1.2);
  const hs=L.hs!=null?L.hs:(L.g==='f'?1:0),ou=L.ou||0,bg=L.bg||'#16365c',gid='av'+Math.random().toString(36).slice(2,8);
  let s=`<svg viewBox="0 0 48 48" width="${size}" height="${size}" shape-rendering="crispEdges" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dkc(bg,1.35)}"/><stop offset=".62" stop-color="${bg}"/><stop offset="1" stop-color="${dkc(bg,.6)}"/></linearGradient></defs><rect width="48" height="48" fill="url(#${gid})"/>`;
@@ -625,6 +634,12 @@ function avatar(L,size){
   if(ou===2){r(19,36,10,12,'#ece5d6');r(16,36,3,12,'#ffcf3a');r(29,36,3,12,'#ffcf3a');r(17,36,2,12,dkc('#ffcf3a',.8));for(const y of [41,45]){r(13,y,2,2,'#ffcf3a');r(33,y,2,2,'#ffcf3a')}r(7,38,3,2,'#ffcf3a');r(38,38,3,2,'#ffcf3a')}
   r(20,36,8,1,sk);r(21,37,6,1,sk);r(22,38,4,1,sk);r(23,39,2,1,sk);
   if(ou===0){r(18,36,3,3,tp3);r(27,36,3,3,tp3);r(23,42,2,1,tp2);r(23,45,2,1,tp2)}}
+ // casaco por cima da roupa: aberto na frente, nos ombros
+ if(L.cp){const c=L.cc||'#efe9dc',c2=dkc(c,.78),c3=dkc(c,1.18),t=L.ct||c2;
+  rows([[35,9,17],[36,7,17],[37,5,17],[38,4,16],[39,4,16],[40,3,16],[41,3,16],[42,3,16],[43,3,16],[44,3,16],[45,3,16],[46,3,16],[47,3,16]],c);
+  rows([[35,30,38],[36,30,40],[37,30,42],[38,31,43],[39,31,43],[40,31,44],[41,31,44],[42,31,44],[43,31,44],[44,31,44],[45,31,44],[46,31,44],[47,31,44]],c);
+  for(let y=37;y<48;y++){r(16,y,1,1,t);r(31,y,1,1,t)}r(3,40,1,8,c2);r(44,40,1,8,c2);r(6,37,3,1,c3);r(38,37,3,1,c3);r(9,44,1,4,c2);r(38,44,1,4,c2);
+  if(L.cp==='plumas'){const pl=L.ct||c3;for(let k=0;k<12;k++){const x=5+k*3;if(x>15&&x<30)continue;r(x,32+(k%2),3,4,pl);r(x+1,31+(k%2),1,1,pl)}for(const [x,y] of [[7,40],[11,43],[36,41],[40,44],[6,46],[41,47],[12,38],[34,38]])r(x,y,2,2,c3)}}
  // pescoço e orelhas
  r(20,30,8,7,sk);r(20,30,8,2,sk3);r(13,19,3,6,sk);r(32,19,3,6,sk);r(14,20,1,4,sk2);r(33,20,1,4,sk2);
  // rosto
@@ -663,6 +678,16 @@ function avatar(L,size){
  if(h==='tricorne'){r(6,9,36,5,hc);r(4,7,6,4,hc);r(38,7,6,4,hc);r(16,4,16,6,hc);r(18,3,12,1,hc);r(6,13,36,1,'#ffcf3a');r(4,7,6,1,'#ffcf3a');r(38,7,6,1,'#ffcf3a');r(18,5,6,2,hc3);r(22,9,4,3,'#f4f1ea')}
  if(h==='bone'){r(14,5,20,10,hc);r(15,4,18,1,hc);r(14,13,20,2,hc2);for(let k=0;k<5;k++)r(15+k*4,13,1,2,hc3);r(21,1,6,4,'#f4f1ea');r(22,2,2,1,'#ffffff');r(16,6,5,2,hc3)}
  if(h==='turbante'){r(12,4,24,11,hc);r(13,3,22,1,hc);r(12,14,24,1,hc2);for(let k=0;k<4;k++)r(13+k*5,5+k*2,7,1,hc2);r(14,5,6,2,hc3);r(22,8,4,4,'#ffcf3a');r(23,9,2,2,'#c0392b')}
+ const hb=L.hb||'#8b5a2b';
+ if(h==='palha'){const st2=dkc(hc,.78),st3=dkc(hc,1.15);rows([[3,18,29],[4,16,31],[5,15,32],[6,15,32],[7,14,33],[8,14,33],[9,14,33]],hc);r(14,9,20,3,hb);rows([[12,4,43],[13,3,44]],hc);r(5,14,38,1,st2);for(let k=0;k<7;k++)r(17+k*2,4+(k%3),1,1,st2);for(let k=0;k<9;k++)r(5+k*4,12+(k%2),2,1,st3)}
+ if(h==='pluma'){r(4,11,40,3,hc);r(3,12,2,1,hc);r(43,12,2,1,hc);r(14,4,20,7,hc);r(15,3,18,1,hc);r(14,9,20,2,hc2);r(16,4,6,2,hc3);for(let k=0;k<9;k++)r(30+k,9-k,3,2,'#f4f1ea');r(31,9,6,1,'#d8d2c4')}
+ if(h==='cowboy'){r(15,3,18,9,hc);r(16,2,16,1,hc);r(23,2,2,3,hc2);r(15,9,18,2,'#2a2a30');for(let k=0;k<6;k++)r(16+k*3,10,1,1,'#c0392b');r(8,11,32,3,hc);r(4,9,5,3,hc);r(39,9,5,3,hc);r(8,13,32,1,hc2);r(18,5,4,3,'#3a6fd8');r(19,6,1,1,'#fff');r(20,6,1,1,'#fff');r(26,5,4,3,'#3a6fd8');r(27,7,2,1,'#fff')}
+ if(h==='cartola'){r(16,0,16,12,hc);r(16,0,16,1,hc3);r(16,7,16,2,'#2f6fd0');r(17,6,5,4,'#c9a640');r(26,6,5,4,'#c9a640');r(18,7,3,2,'#9ad8ff');r(27,7,3,2,'#9ad8ff');r(9,11,30,3,hc);r(9,13,30,1,hc2);r(17,1,3,5,hc3)}
+ if(h==='gorromed'){r(15,1,18,11,hc);r(16,0,16,1,hc);r(15,9,18,2,hc2);r(10,11,28,3,hc);r(10,13,28,1,hc2);for(let k=0;k<5;k++){r(20+k,2+k,2,1,'#f4f1ea');r(25-k,2+k,2,1,'#f4f1ea')}}
+ if(h==='bicorne'){rows([[3,18,29],[4,15,32],[5,13,34],[6,11,36],[7,9,38],[8,6,41],[9,4,43],[10,3,44],[11,3,44],[12,4,43]],hc);r(3,12,42,1,'#ffcf3a');r(6,8,6,1,'#ffcf3a');r(36,8,6,1,'#ffcf3a');r(21,5,6,4,'#f4f1ea');r(22,6,1,1,'#111');r(25,6,1,1,'#111');r(16,4,4,2,hc3)}
+ // óculos por último (por cima do chapéu, quando é de testa)
+ if(L.ol==='oc'){const lc=L.oc||'#333';r(17,19,14,1,'#141418');r(17,20,5,3,'#141418');r(26,20,5,3,'#141418');r(18,20,3,2,lc);r(27,20,3,2,lc);r(18,20,1,1,dkc(lc,1.4));r(27,20,1,1,dkc(lc,1.4));r(22,20,4,1,'#141418')}
+ if(L.ol==='gog'){r(14,14,20,1,'#3a2a1a');r(17,12,6,4,'#c9a640');r(25,12,6,4,'#c9a640');r(18,13,4,2,'#9ad8ff');r(26,13,4,2,'#9ad8ff');r(18,13,1,1,'#fff');r(26,13,1,1,'#fff')}
  return s+'</svg>';
 }
 function randLook(g){return{g,skin:ri(0,5),hair:R()<.8?ri(0,4):ri(0,7),hs:g==='f'?pick([1,1,2,6,5,0]):pick([0,0,3,4,5,2]),ou:ri(0,3),hat:pick(HATS),hatC:pick(CLR),top:pick(CLR),mark:g==='m'?pick(MARKS):pick(['nada','brinco','cicatriz','tapaolho','nada']),bg:pick(BGS)}}
@@ -778,7 +803,8 @@ const LG={
  forest:{c:'#6cc94a',pw:1.05,dodge:.35,heal:3,t:'floresta',w:['Raízes saíram do chão e amarraram o inimigo.','Galhos cresceram dos braços e acertaram de todos os lados.','Levou um corte e a casca fechou na hora.']}};
 const lgOf=a=>a&&a.fruta&&LG[a.fruta.id]?a.fruta.id:null;
 // vale pras Logias e pras Zoans
-const LGv=(a,k,d)=>{const id=a&&a.fruta&&a.fruta.id;const g=id&&(LG[id]||ZO[id]||PA[id]);return g&&g[k]!=null?g[k]:d};
+const EQK=new Set(['dodge','heal','loot','flee','jail','sp','storm','dig']);
+const LGv=(a,k,d)=>{const id=a&&a.fruta&&a.fruta.id;const g=id&&(LG[id]||ZO[id]||PA[id]);const b=g&&g[k]!=null?g[k]:d;return EQK.has(k)&&a&&a.eq?b+eqV(a,k):b};
 /* o que cada Zoan faz de verdade (a forma de bicho)
  f: corpo desenhado · pw: força · sea: força no mar · dodge: esquiva/armadura · sp: barco · fly: voa (foge de fera e viaja mais rápido)
  flee: fugir de fera · storm: dano de tempestade · heal: saúde por hora · loot: ouro levado · dig: escavação · fear: o bandido foge só de olhar
@@ -881,6 +907,79 @@ const ITENS={
  joia:{n:'Anel de ouro antigo',p:150,d:'Vale um bom dinheiro no mercado.',venda:1},
  idolo:{n:'Ídolo de pedra antigo',p:420,d:'Colecionador paga caro. Vidente paga mais ainda.',venda:1},
 };
+/* ---------- vestuário: chapéus, casacos e acessórios ----------
+ [id, nome, lugar, grau, status, visual, descrição, preço (só nos comuns e bons), de quem cai (mar = só da Marinha)]
+ lugar: cab cabeça · cor corpo · ace acessório. Só vale o que está vestido.
+ status: pw força · sea força no mar · esp luta com espada · fog luta com arma de fogo · dodge esquiva · heal saúde por hora · loot ouro
+   fear bandido foge · flee fugir de fera · jail fugir da cadeia · sp barco mais rápido · storm dano de tempestade (negativo = menos) · dig escavação
+ visual (muda o boneco): h chapéu · hc cor do chapéu · hb faixa · cp casaco (manto, plumas) · cc cor · ct barra · tp roupa · ou corte · ol óculos (oc, gog) · oc lente */
+const VGR={c:{n:'Comum',c:'#c9cfd8'},b:{n:'Boa',c:'#5fd38a'},r:{n:'Rara',c:'#4aa3ff'},l:{n:'Lendária',c:'#ffc83d'},m:{n:'Mítica',c:'#ff6158'}};
+const VSLOT={cab:{n:'Cabeça',i:'crown'},cor:{n:'Corpo',i:'shield'},ace:{n:'Acessório',i:'amulet'}};
+const VSTN={pw:'força',sea:'força no mar',esp:'com espada',fog:'com arma de fogo',dodge:'esquiva',heal:'saúde por hora',loot:'ouro',fear:'intimida',flee:'fuga de feras',jail:'fuga da cadeia',sp:'velocidade do barco',storm:'dano de tempestade',dig:'escavação'};
+const VSL=[
+ // cabeça
+ ['lenco','Lenço de marinheiro','cab','c',{dodge:.02},{h:'bandana',hc:'#2f6fd0'},'Lenço azul amarrado na cabeça. Segura o suor e o juízo.',40],
+ ['gorrola','Gorro de lã','cab','c',{storm:-.1},{h:'bone',hc:'#7a2020'},'Esquenta a cabeça na tempestade.',35],
+ ['palhafeira','Chapéu de palha de feira','cab','c',{heal:1},{h:'palha',hc:'#d9b45a',hb:'#8b5a2b'},'Protege do sol. Custou três moedas.',30],
+ ['tricfeltro','Tricórnio de feltro','cab','c',{fear:.03},{h:'tricorne',hc:'#2a2a30'},'O chapéu de todo pirata de taverna.',60],
+ ['capcouro','Chapéu de capitão','cab','b',{fear:.04,loot:.05},{h:'couro',hc:'#5a3a1a'},'Couro velho com caveira bordada. Quem usa, manda.',220],
+ ['turbdeserto','Turbante do deserto','cab','b',{storm:-.15,dodge:.02},{h:'turbante',hc:'#e8e3da'},'Pano comprido que vale contra sol, areia e vento.',180],
+ ['bandconves','Bandana de convés','cab','b',{pw:.03},{h:'bandana',hc:'#c0392b'},'Bandana vermelha de quem sobe primeiro na abordagem.',150],
+ ['bandnegra','Bandana Negra do Caçador de Piratas','cab','r',{esp:.1,pw:.03},{h:'bandana',hc:'#1d1d22'},'Fica amarrada no braço e só vai pra cabeça quando a luta é séria. Era de um espadachim que se perdia até dentro do próprio navio.'],
+ ['doissorrisos','Chapéu de Abas com Dois Sorrisos','cab','r',{pw:.05,storm:-.1},{h:'cowboy',hc:'#e58a2b'},'Chapéu laranja com um rosto feliz e um triste. O dono, dizem, pegava fogo quando ficava bravo.'],
+ ['cartolarev','Cartola do Revolucionário','cab','r',{dodge:.04,pw:.04},{h:'cartola',hc:'#2a2a30'},'Cartola com óculos de aviador na faixa. Era de um garoto que fugiu de uma casa nobre pra ser livre.'],
+ ['cartolarosa','Cartola Rosa do Médico','cab','r',{heal:3},{h:'gorromed',hc:'#e86fa8'},'Rosa, com uma cruz branca. Ficou pequena pra todo mundo, menos pra um médico de chifres.'],
+ ['gorromalhado','Gorro Malhado do Cirurgião','cab','r',{heal:2,dodge:.03},{h:'bone',hc:'#f2efe6'},'Gorro branco de pelo, com manchas. Quem usa costuma saber onde fica cada osso do inimigo.'],
+ ['chapeupalha','Chapéu de Palha','cab','l',{pw:.06,heal:2,loot:.05,fear:.05},{h:'palha',hc:'#e8c25a',hb:'#c0392b'},'Passou de um capitão ruivo pra um garoto que prometeu devolver quando virasse um grande pirata. O tesouro mais barato e mais caro do mar.'],
+ ['plumagaviao','Chapéu de Pluma do Gavião','cab','l',{esp:.15,pw:.04},{h:'pluma',hc:'#2a2a30'},'Abas largas e uma pena comprida. Era do maior espadachim do mundo, que só tirava o chapéu pra quem merecia.'],
+ ['chapeuvivo','Chapéu Vivo da Imperatriz','cab','l',{pw:.08,fear:.08,heal:1},{h:'bicorne',hc:'#d63a6a'},'Um chapéu de pirata que fala, ri e pega fogo. A dona é uma imperatriz que come tudo e todos.'],
+ ['tricescuro','Tricórnio da Escuridão','cab','l',{loot:.08,jail:.003,pw:.04},{h:'tricorne',hc:'#1d1d22'},'De um pirata que ria alto, comia torta de cereja e esperava a hora certa de trair.'],
+ ['bicornerei','Chapéu do Rei dos Piratas','cab','m',{pw:.1,fear:.1,loot:.1},{h:'bicorne',hc:'#8b1f1f'},'O bicorne do homem que chegou ao fim do mar. Dizem que ainda tem cheiro de risada.'],
+ // corpo
+ ['listrada','Camisa listrada','cor','c',{dodge:.02},{tp:'#2f6fd0',ou:0},'Listras azuis e brancas, uniforme de quem lava convés.',40],
+ ['coletecouro','Colete de couro','cor','c',{pw:.02,dodge:.01},{tp:'#6b4a2b',ou:1},'Couro de vaca-marinha. Aguenta faca de briga de bar.',60],
+ ['capachuva','Capa de chuva encerada','cor','c',{storm:-.15},{cp:'manto',cc:'#c9a640',ct:'#8a6a20'},'Amarela, dura e fedida a cera. Não deixa passar uma gota.',70],
+ ['casacomarujo','Casaco de marinheiro','cor','b',{sea:.05},{cp:'manto',cc:'#1f3f7a',ct:'#ffcf3a'},'Lã azul-marinho com botões de latão.',200],
+ ['jaqcacador','Jaqueta de caçador','cor','b',{loot:.06,pw:.02},{tp:'#5a3a1a',ou:1},'Cheia de bolsos pra guardar cartaz, corda e dinheiro alheio.',220],
+ ['avental','Avental de cozinheiro','cor','b',{heal:2},{tp:'#f2efe6',ou:0},'Cozinheiro de bordo não passa fome, e quem anda com ele também não.',160],
+ ['casacojustica','Casaco da Justiça','cor','r',{pw:.05,fear:.04,jail:.002},{cp:'manto',cc:'#f4f4f6',ct:'#2f4f9a'},'O casaco branco dos oficiais da Marinha, com JUSTIÇA escrito nas costas.',0,'mar'],
+ ['ternonegro','Terno Negro do Cozinheiro','cor','r',{dodge:.07,pw:.03},{tp:'#1d1d22',ou:2},'Terno preto bem cortado. Quem usava lutava só com as pernas, pra não machucar as mãos de cozinheiro.'],
+ ['quimono','Quimono de Samurai','cor','r',{esp:.1,dodge:.03},{tp:'#3a5a8a',ou:1},'Quimono de um país fechado, onde os samurais ainda cortam fogo.'],
+ ['capanegra','Capa Negra do Capitão Ruivo','cor','l',{fear:.1,dodge:.04,pw:.05},{cp:'manto',cc:'#1d1d22',ct:'#4a4a55'},'Capa preta jogada nos ombros. O dono perdeu um braço apostando num garoto, e nunca se arrependeu.'],
+ ['plumasrosa','Casaco de Plumas Rosa','cor','l',{dodge:.08,fear:.06,pw:.05},{cp:'plumas',cc:'#f07ab8',ct:'#ffc2e0'},'Plumas cor-de-rosa e um sorriso torto. O dono puxava fios do céu e mexia nos homens como marionetes.'],
+ ['mantofera','Manto do Imperador-Fera','cor','l',{pw:.12,heal:2,fear:.08},{cp:'manto',cc:'#3d2a5a',ct:'#ffcf3a',tp:'#efe9dc'},'Manto comprido de um imperador que vivia bêbado e tentava morrer, sem conseguir. Pesa como um dragão.'],
+ ['casacoforte','Casaco do Homem Mais Forte do Mundo','cor','l',{pw:.1,sea:.08,heal:1},{cp:'manto',cc:'#efe9dc',ct:'#7a3a8a'},'Casaco de capitão jogado nos ombros de um velho imperador de bigode branco, que chamava a tripulação de filhos.'],
+ ['capaalmirante','Capa de Almirante','cor','l',{pw:.08,sea:.06,fear:.06},{cp:'manto',cc:'#f4f4f6',ct:'#c9a640',tp:'#2a2a30'},'O casaco dos almirantes da Marinha. Quem usava congelava, queimava ou virava luz, dependendo de qual era.',0,'mar'],
+ ['vestidobolinhas','Vestido de Bolinhas da Imperatriz','cor','l',{heal:3,pw:.06},{tp:'#e86fa8',ou:0},'Rosa com bolinhas brancas. A dona trocava a vida dos outros por anos de vida.'],
+ ['casacorei','Casaco do Rei dos Piratas','cor','m',{pw:.1,sea:.1,fear:.08,loot:.08},{cp:'manto',cc:'#9b2020',ct:'#ffcf3a'},'Casaco vermelho de capitão, com botões de ouro. Foi o último a ver o tesouro do fim do mar.'],
+ // acessórios
+ ['argola','Brinco de argola','ace','c',{loot:.03},{},'Ouro fino. Dizem que paga o próprio enterro.',30],
+ ['pulseira','Pulseira de corda','ace','c',{dodge:.01,flee:.03},{},'Trançada por uma criança do cais. Dá sorte.',20],
+ ['luneta','Luneta de bolso','ace','c',{flee:.05},{},'Vê a fera antes da fera ver você.',80],
+ ['oculosprot','Óculos de proteção','ace','b',{fog:.06},{ol:'gog'},'Lente grossa contra fumaça de pólvora.',160],
+ ['dentetub','Colar de dente de tubarão','ace','b',{sea:.04},{},'Um dente do tamanho de uma mão. O tubarão não precisou mais.',140],
+ ['bussolabolso','Bússola de bolso','ace','b',{sp:.1},{},'Pequena, mas não mente.',200],
+ ['pa','Pá dobrável','ace','b',{dig:2},{},'Cabe na mochila e abre buraco em qualquer praia.',120],
+ ['oculosatirador','Óculos do Atirador de Mil Histórias','ace','r',{fog:.12,flee:.05},{ol:'gog'},'Óculos de atirador com lentes de aumento. O dono contava mentiras que viravam verdade.'],
+ ['faixaverde','Faixa de Cintura Verde','ace','r',{esp:.08,heal:1},{},'Faixa de lã na barriga. Espadachim de verdade não sente frio.'],
+ ['luvasferro','Luvas de Ferro do Lutador','ace','r',{pw:.06},{},'Luvas com placas de ferro nos nós dos dedos. Pra quem resolve tudo no braço.'],
+ ['contasmonge','Colar de Contas do Monge','ace','r',{heal:1,dodge:.03},{},'Contas grandes de madeira. Quem reza nelas ouve a voz de quem vai atacar.'],
+ ['oculosrosa','Óculos Escuros Cor-de-Rosa','ace','l',{dodge:.05,fear:.05,pw:.03},{ol:'oc',oc:'#f07ab8'},'Aro fino e lente cor-de-rosa. Ninguém nunca viu os olhos de quem usava.'],
+ ['grilhao','Grilhão Partido de Pedra Abissal','ace','l',{jail:.006,fear:.04},{},'Pedaço de algema de pedra do mar, quebrado na fuga mais famosa da Fossa Negra.'],
+ ['bussolaeterna','Bússola Eterna do Fim do Mar','ace','m',{sp:.25,flee:.1,loot:.1},{},'A agulha aponta sempre pra última ilha. Quem a carrega nunca se perde, nem quando quer.'],
+];
+const VS={};for(const e of VSL)VS[e[0]]={id:e[0],n:e[1],s:e[2],g:e[3],st:e[4],v:e[5]||{},d:e[6],p:e[7]||0,src:e[8]||''};
+// o que os imperadores costumam largar quando caem
+const VSIMP=['mantofera','chapeuvivo','casacoforte','capanegra','vestidobolinhas','tricescuro'];
+const vsPreco=id=>{const e=VS[id];return e.p||({c:50,b:200,r:3000+strH(id)%3000,l:70000+strH(id)%60000,m:600000+strH(id)%200000})[e.g]};
+const VSW={pw:10,sea:5,esp:6,fog:6,dodge:8,heal:2,loot:4,fear:4,flee:3,jail:300,sp:3,storm:-3,dig:1};
+const vsScore=id=>{const e=VS[id];if(!e)return 0;let v=0;for(const k in e.st)v+=(VSW[k]||0)*e.st[k];return v};
+const VSBMAX=16,ESBMAX=10,FOBMAX=10,ARBMAX=4;
+const eqIds=a=>a&&a.eq?['cab','cor','ace'].map(k=>a.eq[k]).filter(id=>id&&VS[id]):[];
+function eqV(a,k){let v=0;for(const id of eqIds(a))v+=VS[id].st[k]||0;return v}
+function eqGv(eq){const o={};for(const s of ['cor','cab','ace']){const id=eq&&eq[s];if(id&&VS[id])Object.assign(o,VS[id].v)}return Object.keys(o).length?o:null}
+const vsStT=st=>Object.entries(st).map(([k,v])=>(k==='storm'?(v<0?'−':'+')+Math.round(Math.abs(v)*100)+'% ':k==='heal'||k==='dig'?'+'+v+' ':k==='jail'?'+'+(v*1000).toFixed(0)+'‰ ':'+'+Math.round(v*100)+'% ')+VSTN[k]).join(' · ');
+function eqSum(a){const o={};for(const id of eqIds(a))for(const k in VS[id].st)o[k]=Math.round(((o[k]||0)+VS[id].st[k])*1000)/1000;return o}
 const BOSSES=[
  {k:'caranguejo',n:'Caranguejo Colossal',z:['ne','se'],hp:900,min:2,atk:14,fr:'tartaruga'},
  {k:'serpente',n:'Serpente das Profundezas',z:['eq','ba'],hp:1400,min:3,atk:18,fr:'moreia'},
@@ -957,7 +1056,7 @@ function clean(uid,d){
   hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1500,0)])):{},naufr:num(d.naufr,0,1e5,0),
   it:d.it&&typeof d.it==='object'?Object.fromEntries(Object.keys(ITENS).map(k=>[k,num(d.it[k],0,99,0)])):{},
   fruta:d.fruta&&FR[FR[d.fruta.id]?d.fruta.id:FRMIG[d.fruta.id]]?{id:FR[d.fruta.id]?d.fruta.id:FRMIG[d.fruta.id],t:num(d.fruta.t,0,1e15,0),aw:!!d.fruta.aw,rv:d.fruta.rv?1:0,m:num(d.fruta.m,0,1e6,0)}:null,
-  bau:Array.isArray(d.bau)?d.bau.slice(0,3).filter(b=>b&&FR[b.id]).map(b=>({id:b.id,t:num(b.t,0,1e15,0)})):[],nk:num(d.nk,0,1e9,0),exec:num(d.exec,0,1e9,0),conv:num(d.conv,0,1,0),pT:num(d.pT,0,1e9,0),nkC:num(d.nkC,0,1e4,0),arrests:num(d.arrests,0,1e6,0),bwl:str(d.bwl,80),ttl:str(d.ttl,24),ofV:d.ofV?1:0,fb:d.fb&&Number.isFinite(+d.fb.id)?{id:+d.fb.id,n:str(d.fb.n,60)}:null,arma:d.arma&&ARMM[d.arma.ar]?{n:str(d.arma.n,40),ar:d.arma.ar}:null,esp:Array.isArray(d.esp)?d.esp.slice(0,3).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],espB:Array.isArray(d.espB)?d.espB.slice(0,6).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fog:Array.isArray(d.fog)?d.fog.slice(0,2).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fogB:Array.isArray(d.fogB)?d.fogB.slice(0,6).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],pby:str(d.pby,40),b1:num(d.b1,0,1e7,0),prim:num(d.prim,0,1e4,0),hunt:num(d.hunt,0,1e14,0),capMax:num(d.capMax,0,1e12,0),capMaxN:str(d.capMaxN,40),
+  bau:Array.isArray(d.bau)?d.bau.slice(0,3).filter(b=>b&&FR[b.id]).map(b=>({id:b.id,t:num(b.t,0,1e15,0)})):[],nk:num(d.nk,0,1e9,0),exec:num(d.exec,0,1e9,0),conv:num(d.conv,0,1,0),pT:num(d.pT,0,1e9,0),nkC:num(d.nkC,0,1e4,0),arrests:num(d.arrests,0,1e6,0),bwl:str(d.bwl,80),ttl:str(d.ttl,24),ofV:d.ofV?1:0,fb:d.fb&&Number.isFinite(+d.fb.id)?{id:+d.fb.id,n:str(d.fb.n,60)}:null,arma:d.arma&&ARMM[d.arma.ar]?{n:str(d.arma.n,40),ar:d.arma.ar}:null,esp:Array.isArray(d.esp)?d.esp.slice(0,3).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],espB:Array.isArray(d.espB)?d.espB.slice(0,ESBMAX).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fog:Array.isArray(d.fog)?d.fog.slice(0,2).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fogB:Array.isArray(d.fogB)?d.fogB.slice(0,FOBMAX).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],armaB:Array.isArray(d.armaB)?d.armaB.slice(0,ARBMAX).filter(a=>a&&ARMM[a.ar]).map(a=>({n:str(a.n,40),ar:a.ar})):[],eq:(()=>{const e=d.eq&&typeof d.eq==='object'?d.eq:{};const o={};for(const s of ['cab','cor','ace'])o[s]=typeof e[s]==='string'&&VS[e[s]]&&VS[e[s]].s===s?e[s]:null;return o})(),vsB:Array.isArray(d.vsB)?d.vsB.slice(0,VSBMAX).filter(e=>e&&VS[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],eqA:d.eqA?1:0,spx:d.spx&&ES[d.spx.id]?{t:num(d.spx.t,0,1e9,0),id:d.spx.id}:null,pby:str(d.pby,40),b1:num(d.b1,0,1e7,0),prim:num(d.prim,0,1e4,0),hunt:num(d.hunt,0,1e14,0),capMax:num(d.capMax,0,1e12,0),capMaxN:str(d.capMaxN,40),
   caps:Array.isArray(d.caps)?d.caps.slice(0,6).filter(c=>c&&typeof c==='object').map(c=>({n:str(c.n,40),b:num(c.b,0,1e12,0),lk:c.lk&&typeof c.lk==='object'?lkClean(c.lk):null})):[],
   arW:d.arW&&typeof d.arW==='object'?{w:num(d.arW.w,0,1e6,0),n:num(d.arW.n,0,1e5,0),b:num(d.arW.b,0,1e12,0),bn:str(d.arW.bn,40)}:null,
   vis:Array.isArray(d.vis)?d.vis.slice(0,300).map(v=>num(v,0,500,0)):[],
@@ -970,7 +1069,7 @@ function clean(uid,d){
   cv:Array.isArray(d.cv)?d.cv.slice(0,3).filter(c=>c&&typeof c==='object'&&Array.isArray(c.L)).map(c=>({i:str(c.i,24),t:num(c.t,0,1e9,0),w:num(c.w,0,500,0),a:str(c.a,16),b:str(c.b,40),u:typeof c.u==='string'?c.u.slice(0,64):null,k:num(c.k,-1,20,-1),tp:str(c.tp,10),fg:str(c.fg,16)||null,q:num(c.q,0,4294967296,0),s:str(c.s,140),m:str(c.m,80),da:num(c.da,-60,60,0),L:c.L.slice(0,8).filter(l=>Array.isArray(l)).map(l=>[l[0]?1:0,str(l[1],160)])})):[],
   seen:num(d.seen,0,1e15,0),born:num(d.born,0,1e15,0),fr:Array.isArray(d.fr)?d.fr.filter(x=>typeof x==='string').slice(0,60):[],
   news:Array.isArray(d.news)?d.news.slice(0,30).filter(e=>e&&typeof e==='object').map(e=>({t:num(e.t,0,1e9,0),txt:str(e.txt,260),imp:num(e.imp,0,3,0),to:typeof e.to==='string'?e.to:null,k:str(e.k,10),w:!!e.w,d:num(e.d,0,100,0),r:num(e.r,0,1e6,0),p:!!e.p,j:num(e.j,0,1e5,0),c:typeof e.c==='string'?e.c:null,al:alC(e.al),a:typeof e.a==='string'?e.a.slice(0,40):null,m:e.m?1:0,es:typeof e.es==='string'&&ES[e.es]?e.es:null,fg:typeof e.fg==='string'&&AF[e.fg]?e.fg:null})):[]};
- o.look=lkClean(L,o.g);
+ o.look=lkClean(L,o.g);{const gv=eqGv(o.eq);if(gv)o.look.gv=gv}
  return o;
 }
 const anchored=d=>Date.now()-d.seen>ANCORA;
@@ -1177,7 +1276,7 @@ function bossNow(){
 function fruitOwners(){return fruitOwnersP()}
 
 /* ---------------- PODER E LUTA ---------------- */
-const fMult=a=>a.fruta&&FR[a.fruta.id]?RAR[FR[a.fruta.id].rar].m+(a.fruta.aw?.3:0)+msLv(a)*.025+(a.nk&&a.nk>gnow()?.8:0):1;
+const fMult=a=>a.fruta&&FR[a.fruta.id]?RAR[FR[a.fruta.id].rar].m+(a.fruta.aw?.3:0)+msB(a)+(a.nk&&a.nk>gnow()?.8:0):1;
 // habilidade: 0 a 10, cresce devagar com a prática (nível 10 pede 1.200 pontos)
 const hl=(a,k)=>{const v=a&&a.hab?a.hab[k]||0:0;return Math.min(10,Math.floor(Math.sqrt(v/12)))};
 const estilo=a=>({capo:'luta',peix:'lamina',atir:'mira'})[a.of]||(a.esp&&a.esp.length?'lamina':a.fog&&a.fog.length?'mira':a.tr[0]>=6?'luta':a.tr[3]>=6?'mira':'lamina');
@@ -1185,7 +1284,7 @@ function power(a,ctx){
  let f=fMult(a);if(ctx&&ctx.mar&&f>1)f=1+(f-1)*.7;if(ctx&&(ctx.pedra||ctx.nul))f=1;else f*=LGv(a,'pw',1)*(ctx&&ctx.mar?LGv(a,'sea',1):1);
  const it=a.it||{};const melee=Math.max(hl(a,'luta'),hl(a,'lamina')),com=ctx&&ctx.mar?Math.max(hl(a,'mira'),melee*.8):Math.max(melee,hl(a,'mira')*.8);
  let c=ctx&&ctx.crew&&a.fb&&!a.crew?1.12:1;if(ctx&&ctx.crew&&a.crew){const ci=crewInfo(a.crew);if(ci)c=ci.mult*(1+.05*['capo','peix','atir'].filter(k=>ci.has[k]).length)}
- return(8+a.lvl*6)*(1+((a.tr||[5])[0]-5)*.04)*f*(1+com*.03)*c*(['capo','peix','atir'].includes(a.of)?1.15:1)*(it.peixeira?1.1:1)*armM(a,ctx)*tmPow(a)*(.45+.55*a.hp/100);
+ return(8+a.lvl*6)*(1+((a.tr||[5])[0]-5)*.04)*f*(1+com*.03)*c*(['capo','peix','atir'].includes(a.of)?1.15:1)*(it.peixeira?1.1:1)*armM(a,ctx)*tmPow(a)*(1+eqV(a,'pw'))*(ctx&&ctx.mar?1+eqV(a,'sea'):1)*(.45+.55*a.hp/100);
 }
 const roll=()=>1+(R()*.8-.4);
 
@@ -1637,7 +1736,8 @@ function lookOf(seed,g){const r=mkS('lk'+seed);g=g||(r()<.5?'f':'m');
 
 /* ---------- maestria da fruta: quanto mais usa, mais golpes ---------- */
 const MAEST=[3,6,9];
-const msLv=a=>a&&a.fruta?Math.min(10,Math.floor(Math.sqrt((a.fruta.m||0)/8))):0; // 800 pontos = maestria 10
+const msLv=a=>a&&a.fruta?Math.floor(Math.sqrt((a.fruta.m||0)/8)):0; // 800 pontos = maestria 10; depois continua, cada vez mais devagar
+const msB=a=>{const m=msLv(a);return m<=10?m*.025:.25+(m-10)*.01};
 function golpes(id){const f=FR[id];if(!f)return[];
  if(id==='rubber')return['Pistola de Borracha','Metralhadora de Borracha','Bazuca de Borracha'];
  if(LG[id]){const t=LG[id].t;return[`Punho de ${t}`,`Chuva de ${t}`,`Mar de ${t}`]}
@@ -1647,7 +1747,7 @@ function golpes(id){const f=FR[id];if(!f)return[];
 const golpesDe=a=>{const g=golpes(a.fruta&&a.fruta.id),m=msLv(a);return g.filter((x,k)=>m>=MAEST[k])};
 function maestria(n){if(!P||!P.fruta)return;const a=msLv(P);P.fruta.m=(P.fruta.m||0)+n;const b=msLv(P);
  if(b>a){const g=golpes(P.fruta.id);const k=MAEST.findIndex(v=>v>a&&v<=b);
-  if(k>=0)pub(`${nm(P)} dominou um golpe novo da fruta ${FR[P.fruta.id].n}: “${g[k]}”. Maestria ${b}.`,b>=9?2:1);else diary(`A fruta ${FR[P.fruta.id].n} obedece melhor agora. Maestria ${b}.`)}}
+  if(k>=0)pub(`${nm(P)} dominou um golpe novo da fruta ${FR[P.fruta.id].n}: “${g[k]}”. Maestria ${b}.`,b>=9?2:1);else if(b>10&&b%5===0)pub(`${nm(P)} chegou à maestria ${b} da fruta ${FR[P.fruta.id].n}. Ninguém sabe onde isso para.`,b>=20?2:1);else diary(`A fruta ${FR[P.fruta.id].n} obedece melhor agora. Maestria ${b}.`)}}
 // frase de golpe na luta: o que a fruta faz e, com maestria, o golpe com nome
 function frLine(a){const g=golpesDe(a);if(g.length&&chance(.5))return pick([`Soltou o “${pick(g)}”.`,`Gritou “${pick(g)}!” e o chão tremeu.`,`Usou o “${pick(g)}” e acabou com a conversa.`]);const w=frW(a);if(w)return pick(w);
  if(a.fruta&&a.fruta.id==='rubber')return pick(['Esticou o braço até o outro lado do cais e voltou com o soco.','Levou uma bala no peito… e a bala voltou.','Virou um balão de borracha e quicou por cima de todo mundo.']);return null}
@@ -1703,7 +1803,7 @@ function socorro(t,por){const isl=I[P.isl],C=[];
  return false}
 function quaseMorte(t,por,como,pc){
  if(!P||P.st==='morto')return true;if(!chance(pc*(awayOn()?.5:1)))return false;
- if(P.fruta&&P.fruta.id==='rubber'&&!nikaOn(P)&&chance(.04+msLv(P)*.009)){nikaWake(t,por);return false}
+ if(P.fruta&&P.fruta.id==='rubber'&&!nikaOn(P)&&chance(.04+Math.min(10,msLv(P))*.009)){nikaWake(t,por);return false}
  if(reviver(t,por))return false;
  const s=(P.tm||[]).filter(m=>m.a>=70&&m.le>=7).sort((a,b)=>b.a-a.a)[0];
  if(s&&chance(.55)){tmMorre(s,`se jogou na frente de ${nm(P)} e levou o golpe de ${por} no lugar`,1);P.hp=Math.max(P.hp,8);return false}
@@ -1727,7 +1827,7 @@ function execHora(t){if(!P.exec)return false;
  if(t<P.exec){const leal=(P.tm||[]).filter(m=>m.le>=6&&m.a>=55);if(leal.length&&chance(.004*leal.length)){const m=pick(leal);P.exec=0;P.st='terra';P.crimes+=5;P.fame+=20;P.last=t;feito(4e7+P.lvl*P.lvl*1e5,'escapar da execução');
    pub(`RESGATE! ${m.n} invadiu o Presídio da Fossa Negra e tirou ${nm(P)} da forca na véspera da execução.`,3);m.a=Math.min(100,m.a+15);if(chance(.3))tmMorre(m,'ficou pra trás segurando os guardas no portão do presídio',1);return true}return false}
  P.exec=0;
- if(P.fruta&&P.fruta.id==='rubber'&&chance(.05+msLv(P)*.01)){nikaWake(t,'a Marinha');P.st='terra';P.crimes+=10;P.last=t;feito(1e8,'quebrar as correntes no dia da própria execução');pub(`${nm(P)} quebrou as correntes no dia da execução e saiu rindo pelo portão da Fossa Negra.`,3);return true}
+ if(P.fruta&&P.fruta.id==='rubber'&&chance(.05+Math.min(10,msLv(P))*.01)){nikaWake(t,'a Marinha');P.st='terra';P.crimes+=10;P.last=t;feito(1e8,'quebrar as correntes no dia da própria execução');pub(`${nm(P)} quebrou as correntes no dia da execução e saiu rindo pelo portão da Fossa Negra.`,3);return true}
  if(reviver(t,'a forca da Marinha')){P.st='terra';P.crimes+=10;P.last=t;pub(`A Marinha enterrou ${nm(P)} no pátio da Fossa Negra. Na manhã seguinte, a cova estava vazia.`,3);return true}
  morrer(t,'a Marinha',`Foi ${G(P,'executado','executada')} pela Marinha no Presídio da Fossa Negra, diante de uma multidão.`);return true}
 
@@ -1990,7 +2090,7 @@ const espFl=(k,c)=>!!k&&k.ids.some(id=>ES[id].fl.includes(c));
 const espDf=a=>{const k=espKit(a);if(!k)return fogDf(a);let d=0;for(const id of k.ids){const e=ES[id];if(e.fl.includes('r')||e.tp==='florete')d+=.05;if(e.fl.includes('h'))d+=.1}return Math.min(.18,d)+fogDf(a)};
 const espWk=a=>{const k=espKit(a);if(!k)return fogWk(a);let w=0;for(const id of k.ids){if(ES[id].fl.includes('f'))w+=.08;if(ES[id].fl.includes('v'))w+=.06}return Math.min(.14,w)+fogWk(a)};
 // força que a arma dá: a melhor entre a arma de fogo/porrete e as espadas, com um pouquinho a mais pra quem tem as duas
-function armM(a,ctx){const g=a.arma&&ARMM[a.arma.ar]?ARMM[a.arma.ar]:1;const k=espKit(a),q=fogKit(a);const m=k?k.m*(ctx&&ctx.mar?k.sea:1):1,f=q?q.m*(ctx&&ctx.mar?q.sea:1):1;
+function armM(a,ctx){const g=a.arma&&ARMM[a.arma.ar]?ARMM[a.arma.ar]:1;const k=espKit(a),q=fogKit(a);const m=k?k.m*(ctx&&ctx.mar?k.sea:1)*(1+eqV(a,'esp')):1,f=q?q.m*(ctx&&ctx.mar?q.sea:1)*(1+eqV(a,'fog')):1;
  // espada numa mão e pistola na outra: o jeito mais velho de ser pirata
  return Math.max(g,m,f)+((g>1)+(m>1)+(f>1)>=2?.03:0)+(k&&q&&!k.big&&k.n===1&&q.st==='p1'?.03:0)}
 const figEspM=x=>{const k=x.esp&&x.esp.length?espKitL(x.esp,clamp(Math.floor(x.lvl/6),0,10),null,x.f.q):null;return k?k.m:1};
@@ -2022,17 +2122,20 @@ const espTag=id=>{const e=ES[id];return`<b style="color:${EGR[e.g].c}">${esc(e.n
 const espGr=id=>{const e=ES[id];return e.g==='c'?ETP[e.tp].n:EGR[e.g].n+' · '+ETP[e.tp].n};
 
 // o pirata arruma as espadas sozinho: as três que mais servem vão na cintura, o resto no baú (até 6); o que sobra vende
-function espArruma(){P.esp=P.esp||[];P.espB=P.espB||[];const sk=hl(P,'lamina');const all=[...P.esp,...P.espB].filter(e=>ES[e.id]);
- const seen=new Set(),U=[];for(const e of all){if(espUni(e.id)&&seen.has(e.id))continue;seen.add(e.id);U.push(e)}
- const v=e=>espVal(e.id,sk);U.sort((a,b)=>v(b)-v(a));
- // leva primeiro a melhor; se a melhor for grande, ainda leva duas leves pra trocar de estilo quando quiser
- const car=[];for(const e of U){if(car.length>=3)break;if(espSz(e.id)===2&&car.some(c=>espSz(c.id)===2))continue;car.push(e)}
- const rest=U.filter(e=>!car.includes(e));P.esp=car;P.espB=rest.slice(0,6);
- for(const e of rest.slice(6)){const g=Math.round(espPreco(e.id)*.35);P.gold+=g;diary(`Vendeu ${ES[e.id].n} por ${fmt(g)} dobrões. Não cabia mais nada no baú.`)}}
+function espArruma(){P.esp=P.esp||[];P.espB=P.espB||[];const sk=hl(P,'lamina');
+ const seen=new Set(),dd=L=>L.filter(e=>{if(!ES[e.id]||espUni(e.id)&&seen.has(e.id))return false;seen.add(e.id);return true});
+ let car=dd(P.esp),rest=dd(P.espB);
+ if(P.eqA){// o jogador deixou: leva a melhor; se for grande, ainda duas leves
+  const v=e=>espVal(e.id,sk);const U=[...car,...rest].sort((a,b)=>v(b)-v(a));car=[];
+  for(const e of U){if(car.length>=3)break;if(espSz(e.id)===2&&car.some(c=>espSz(c.id)===2))continue;car.push(e)}rest=U.filter(e=>!car.includes(e))}
+ else{const ok=[];for(const e of car){if(ok.length>=3||espSz(e.id)===2&&ok.some(c=>espSz(c.id)===2))rest.unshift(e);else ok.push(e)}car=ok}
+ if(rest.length>ESBMAX)rest.sort((a,b)=>espPreco(b.id)-espPreco(a.id));
+ P.esp=car;P.espB=rest.slice(0,ESBMAX);
+ for(const e of rest.slice(ESBMAX)){const g=Math.round(espPreco(e.id)*.35);P.gold+=g;diary(`Vendeu ${ES[e.id].n} por ${fmt(g)} dobrões. Não cabia mais nada no baú.`)}}
 function espTem(id){return[...(P.esp||[]),...(P.espB||[])].some(e=>e.id===id)}
 // ganhar uma espada: tt é a hora em que ela passou pra cá (quem tomou de alguém herda a vez de dono)
 function espGive(id,tt){if(!ES[id]||!P)return false;if(espUni(id)){if(espTem(id))return false;const o=espOwners()[id];if(o&&o.uid!==P.uid&&tt==null)return false}
- P.esp=P.esp||[];P.esp.push({id,t:tt!=null?tt:Date.now()});EOWc=null;FIGNC=null;espArruma();if(ES[id].g!=='c')feitoEsp(id);return true}
+ P.esp=P.esp||[];P.espB=P.espB||[];const nv={id,t:tt!=null?tt:Date.now()};if(P.eqA||!P.esp.length)P.esp.push(nv);else{P.espB.push(nv);diary(`${ES[id].n} foi pro baú. Pra usar, é só equipar.`)}EOWc=null;FIGNC=null;espArruma();if(ES[id].g!=='c')feitoEsp(id);return true}
 function espTira(id){const n=(P.esp||[]).length+(P.espB||[]).length;P.esp=(P.esp||[]).filter(e=>e.id!==id);P.espB=(P.espB||[]).filter(e=>e.id!==id);EOWc=null;FIGNC=null;if(n!==P.esp.length+P.espB.length)espArruma();}
 const espMelhor=ids=>{ids=(ids||[]).filter(id=>ES[id]);if(!ids.length)return null;return ids.slice().sort((a,b)=>ES[b].m-ES[a].m)[0]};
 function feitoEsp(id){const e=ES[id];if(e.g==='s'||e.g==='o'){P.fame+=e.g==='s'?20:8;marco(gnow(),`${nm(P)} agora carrega ${e.n}, ${EGR[e.g].p.toLowerCase()}.`,e.g==='s'?3:2)}}
@@ -2113,7 +2216,7 @@ function espBox(a,me){const k=espKit(a);if(!k)return me?`<p class="mut" style="m
   ${bau.length?`<small>No baú: ${bau.map(id=>esc(ES[id].n)).join(', ')}</small>`:''}</div>`}
 function espPfLine(a){const k=espKit(a);if(!k)return'';const gk=k.big?'g':k.n;return`<p style="margin:6px 0"><b>Espadas:</b> ${espIds(a).map(espTag).join(', ')} <span class="mut">· luta com ${esc(ESTN[gk].toLowerCase())}</span></p>`}
 function espBauHTML(){const L=[...(P.esp||[]).map(e=>[e.id,1]),...(P.espB||[]).map(e=>[e.id,0])];if(!L.length)return`<p class="mut">Nenhuma espada. ${esc(P.n)} compra no ferreiro, acha cavando ou toma de quem derrubar.</p>`;
- return`<div class="bzG">${L.map(([id,c])=>{const e=ES[id];return`<div class="bzI">${espPic(id,1.4)}<b style="color:${EGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(espGr(id)))} · ${c?'na cintura':'guardada'}${e.fl?' · '+[...e.fl].map(x=>ic(EFL[x][0])+' '+EFL[x][1]).join(' · '):''}</small></div>`}).join('')}</div>`}
+ const ro=readOnly?'disabled':'';return`<div class="bzG">${L.map(([id,c])=>{const e=ES[id];return`<div class="bzI${c?' on':''}">${espPic(id,1.4)}<b style="color:${EGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(espGr(id)))} · ${c?'<b class="eqOn">na cintura</b>':'guardada'}${e.fl?' · '+[...e.fl].map(x=>ic(EFL[x][0])+' '+EFL[x][1]).join(' · '):''}${ESPEC[id]?' · golpe especial: '+esc(ESPEC[id].n):''}</small><div class="row" style="margin-top:6px">${c?`<button class="btn sm" data-gu="esp:${id}" ${ro}>Guardar</button>`:`<button class="btn sm" data-eq="esp:${id}" ${ro}>Equipar</button><button class="btn sm" data-vd="esp:${id}" ${ro}>Vender ${fmt(Math.round(espPreco(id)*.35))}</button>`}</div></div>`}).join('')}</div><p class="mut" style="font-size:13px">Até 3 na cintura (só uma grande). Com 2 ou 3 leves e mão boa, luta com duas ou três.</p>`}
 // o que se diz da espada de uma figura do mar
 function espFigHTML(x,viu){if(!x||!x.esp||!x.esp.length)return'';const k=espKitL(x.esp,clamp(Math.floor(x.lvl/6),0,10),null,x.f.q);const gk=k.big?'g':k.n;
  const nm_=x.esp.map(id=>`<b style="color:${EGR[ES[id].g].c}">${esc(ES[id].n)}</b>${ES[id].g!=='c'?` <small class="mut">(${esc(EGR[ES[id].g].n)})</small>`:''}`).join(', ');
@@ -2469,15 +2572,18 @@ const fogTag=id=>{const e=AF[id];return`<b style="color:${AGR[e.g].c}">${esc(e.n
 const fogGr=id=>{const e=AF[id];return e.g==='c'?AFT[e.tp].n:AGR[e.g].n+' · '+AFT[e.tp].n};
 const fogFlT=e=>e.fl?' · '+[...e.fl].map(c=>ic(AFL[c][0])+' '+esc(AFL[c][1])).join(' · '):'';
 // o pirata arruma sozinho: as duas que mais servem vão no corpo (só uma longa ou pesada), o resto no baú (até 6); o que sobra vende
-function fogArruma(){P.fog=P.fog||[];P.fogB=P.fogB||[];const sk=hl(P,'mira');const all=[...P.fog,...P.fogB].filter(e=>AF[e.id]);
- const seen=new Set(),U=[];for(const e of all){if(fogUni(e.id)&&seen.has(e.id))continue;seen.add(e.id);U.push(e)}
- const v=e=>fogVal(e.id,sk);U.sort((a,b)=>v(b)-v(a));
- const car=[];for(const e of U){if(car.length>=2)break;if(fogSz(e.id)>1&&car.some(c=>fogSz(c.id)>1))continue;car.push(e)}
- const rest=U.filter(e=>!car.includes(e));P.fog=car;P.fogB=rest.slice(0,6);
- for(const e of rest.slice(6)){const g=Math.round(fogPreco(e.id)*.35);P.gold+=g;diary(`Vendeu ${AF[e.id].n} por ${fmt(g)} dobrões. Não cabia mais nada no baú.`)}}
+function fogArruma(){P.fog=P.fog||[];P.fogB=P.fogB||[];const sk=hl(P,'mira');
+ const seen=new Set(),dd=L=>L.filter(e=>{if(!AF[e.id]||fogUni(e.id)&&seen.has(e.id))return false;seen.add(e.id);return true});
+ let car=dd(P.fog),rest=dd(P.fogB);
+ if(P.eqA){const v=e=>fogVal(e.id,sk);const U=[...car,...rest].sort((a,b)=>v(b)-v(a));car=[];
+  for(const e of U){if(car.length>=2)break;if(fogSz(e.id)>1&&car.some(c=>fogSz(c.id)>1))continue;car.push(e)}rest=U.filter(e=>!car.includes(e))}
+ else{const ok=[];for(const e of car){if(ok.length>=2||fogSz(e.id)>1&&ok.some(c=>fogSz(c.id)>1))rest.unshift(e);else ok.push(e)}car=ok}
+ if(rest.length>FOBMAX)rest.sort((a,b)=>fogPreco(b.id)-fogPreco(a.id));
+ P.fog=car;P.fogB=rest.slice(0,FOBMAX);
+ for(const e of rest.slice(FOBMAX)){const g=Math.round(fogPreco(e.id)*.35);P.gold+=g;diary(`Vendeu ${AF[e.id].n} por ${fmt(g)} dobrões. Não cabia mais nada no baú.`)}}
 function fogTem(id){return[...(P.fog||[]),...(P.fogB||[])].some(e=>e.id===id)}
 function fogGive(id,tt){if(!AF[id]||!P)return false;if(fogUni(id)){if(fogTem(id))return false;const o=fogOwners()[id];if(o&&o.uid!==P.uid&&tt==null)return false}
- P.fog=P.fog||[];P.fog.push({id,t:tt!=null?tt:Date.now()});FOWc=null;FIGNC=null;fogArruma();if(AF[id].g==='l'||AF[id].g==='f'){P.fame+=AF[id].g==='l'?15:6;marco(gnow(),`${nm(P)} agora carrega ${AF[id].n}, arma ${AGR[AF[id].g].n.toLowerCase()}.`,AF[id].g==='l'?3:2)}return true}
+ P.fog=P.fog||[];P.fogB=P.fogB||[];const nv={id,t:tt!=null?tt:Date.now()};if(P.eqA||!P.fog.length)P.fog.push(nv);else{P.fogB.push(nv);diary(`${AF[id].n} foi pro baú. Pra usar, é só equipar.`)}FOWc=null;FIGNC=null;fogArruma();if(AF[id].g==='l'||AF[id].g==='f'){P.fame+=AF[id].g==='l'?15:6;marco(gnow(),`${nm(P)} agora carrega ${AF[id].n}, arma ${AGR[AF[id].g].n.toLowerCase()}.`,AF[id].g==='l'?3:2)}return true}
 function fogTira(id){const n=(P.fog||[]).length+(P.fogB||[]).length;P.fog=(P.fog||[]).filter(e=>e.id!==id);P.fogB=(P.fogB||[]).filter(e=>e.id!==id);FOWc=null;FIGNC=null;if(n!==P.fog.length+P.fogB.length)fogArruma()}
 const fogMelhor=ids=>{ids=(ids||[]).filter(id=>AF[id]);if(!ids.length)return null;return ids.slice().sort((a,b)=>AF[b].m-AF[a].m)[0]};
 // falas da arma: algumas armas têm a sua
@@ -2749,7 +2855,7 @@ function fogBox(a,me){const k=fogKit(a);if(!k)return me?`<p class="mut" style="m
   ${bau.length?`<small>No baú: ${bau.map(id=>esc(AF[id].n)).join(', ')}</small>`:''}</div>`}
 function fogPfLine(a){const k=fogKit(a);if(!k)return'';return`<p style="margin:6px 0"><b>Armas de fogo:</b> ${fogIds(a).map(fogTag).join(', ')} <span class="mut">· atira com ${esc(FSTN[k.st].toLowerCase())}</span></p>`}
 function fogBauHTML(){const L=[...(P.fog||[]).map(e=>[e.id,1]),...(P.fogB||[]).map(e=>[e.id,0])];if(!L.length)return`<p class="mut">Nenhuma arma de fogo. ${esc(P.n)} compra no armeiro, acha por aí ou toma de quem derrubar.</p>`;
- return`<div class="bzG">${L.map(([id,c])=>{const e=AF[id];return`<div class="bzI">${fogPic(id,1.5)}<b style="color:${AGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(fogGr(id)))} · ${c?(fogSz(id)>1?'nas costas':'na cintura'):'guardada'}${fogFlT(e)}</small></div>`}).join('')}</div>`}
+ const ro=readOnly?'disabled':'';return`<div class="bzG">${L.map(([id,c])=>{const e=AF[id];return`<div class="bzI${c?' on':''}">${fogPic(id,1.5)}<b style="color:${AGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(fogGr(id)))} · ${c?`<b class="eqOn">${fogSz(id)>1?'nas costas':'na cintura'}</b>`:'guardada'}${fogFlT(e)}</small><div class="row" style="margin-top:6px">${c?`<button class="btn sm" data-gu="fog:${id}" ${ro}>Guardar</button>`:`<button class="btn sm" data-eq="fog:${id}" ${ro}>Equipar</button><button class="btn sm" data-vd="fog:${id}" ${ro}>Vender ${fmt(Math.round(fogPreco(id)*.35))}</button>`}</div></div>`}).join('')}</div><p class="mut" style="font-size:13px">Até 2 no corpo (só uma longa ou pesada).</p>`}
 function fogFigHTML(x,viu){if(!x||!x.fog||!x.fog.length)return'';const k=fogKitL(x.fog,clamp(Math.floor(x.lvl/6),0,10),null,x.f.q);
  const nm_=x.fog.map(id=>`<b style="color:${AGR[AF[id].g].c}">${esc(AF[id].n)}</b>${AF[id].g!=='c'?` <small class="mut">(${esc(AGR[AF[id].g].n.toLowerCase())})</small>`:''}`).join(', ');
  return`<div class="rum"><small>ARMAS DE FOGO</small><p>${viu?`${ic('gun')} Atira com ${nm_}, de ${esc(FSTN[k.st].toLowerCase())}. <span class="mut">Você viu de perto.</span>`:`${ic('gun')} Dizem que anda com ${nm_}.`}</p></div>`}
@@ -2878,7 +2984,7 @@ function noChao(t,x){const f=x.f,isl=I[P.isl];const tr=P.tr;
  const furia=(tr[0]-5)*.025+(tr[1]-5)*.015-(tr[2]-5)*.02;
  const pMata=LAW(P.fac)?0:clamp(.02+furia+(x.fr?.08+tr[1]*.012:0)+(JEITO[f.jeito].c<=-2?.05:0),0,.4);
  if(chance(pMata)){figMark(f,'morto',t);P.crimes+=3;P.fame+=Math.max(2,Math.round(x.lvl/3));feito(x.lvl*x.lvl*1.2e5+(x.b||0)*.3+(f.imp?5e8:0),`matar ${f.n}`);
-  let extra='';if(f.ar!=='comum'&&(!P.arma||ARMM[f.ar]>ARMM[P.arma.ar])){P.arma={n:f.arma,ar:f.ar};extra+=` Ficou com ${f.arma}.`}
+  let extra='';if(f.ar!=='comum'&&(!P.arma||ARMM[f.ar]>ARMM[P.arma.ar])){armaGanha({n:f.arma,ar:f.ar});extra+=` Ficou com ${f.arma}.`}
   {const eb=espMelhor(x.esp);if(eb&&espGive(eb))extra+=` Pegou ${ES[eb].n} do chão.`}
   {const fb=fogMelhor(x.fog);if(fb&&fogGive(fb))extra+=` Ficou com ${AF[fb].n}.`}
   pub(`${nm(P)} derrubou ${f.n} em ${isl.n} e não deixou levantar. ${f.g==='f'?'Ela':'Ele'} não volta mais.${extra}`,f.imp||x.lvl>=40?3:2);
@@ -2886,7 +2992,7 @@ function noChao(t,x){const f=x.f,isl=I[P.isl];const tr=P.tr;
  if(chance(clamp(.45+(tr[4]-5)*.06+(tr[3]-5)*.03,.15,.9))){let what='';
   const eb=espMelhor(x.esp),fb=fogMelhor(x.fog);if(eb&&chance({s:.22,o:.3,r:.45,w:.55,c:.35}[ES[eb].g])&&!espTem(eb)&&espGive(eb)){what=ES[eb].n;if(espUni(eb))pub(`${nm(P)} tomou ${ES[eb].n}, ${EGR[ES[eb].g].n}, de ${f.n} em ${isl.n}.`,ES[eb].g==='s'||ES[eb].g==='o'?3:2)}
   else if(fb&&chance({l:.22,f:.32,b:.45,c:.4}[AF[fb].g])&&!fogTem(fb)&&fogGive(fb)){what=AF[fb].n;if(fogUni(fb))pub(`${nm(P)} tomou ${AF[fb].n}, arma ${AGR[AF[fb].g].n.toLowerCase()}, de ${f.n} em ${isl.n}.`,AF[fb].g==='l'?3:2)}
-  else if(f.ar!=='comum'&&chance(f.ar==='lend'?.35:.55)&&(!P.arma||ARMM[f.ar]>=ARMM[P.arma.ar])){P.arma={n:f.arma,ar:f.ar};what=f.arma}
+  else if(f.ar!=='comum'&&chance(f.ar==='lend'?.35:.55)&&(!P.arma||ARMM[f.ar]>=ARMM[P.arma.ar])){armaGanha({n:f.arma,ar:f.ar});what=f.arma}
   else{const g=ri(15,40)+x.lvl*ri(3,8);P.gold+=g;what=fmt(g)+' dobrões'}
   diary(`${f.n} ficou no chão, tont${f.g==='f'?'a':'o'}. ${nm(P)} revirou os bolsos e levou ${what}.`);if(f.ar!=='comum'&&what===f.arma)pub(`${nm(P)} tomou ${f.arma} de ${f.n} em ${isl.n}.`,1)}
  return false}
@@ -2896,16 +3002,16 @@ function maoLeve(t){if(P.st!=='terra'||LAW(P.fac)||P.conv)return;const L=figsAt(
  const ok=chance(clamp(.08+(P.tr[3]-5)*.05+(P.of==='masc'?.06:0)-(x.lvl-P.lvl)*.01,.02,.4));
  if(ok){const el=(x.esp||[]).filter(id=>espSz(id)===1&&!espTem(id));if(el.length&&chance(.25)){const id=el[Math.floor(R()*el.length)];if(espGive(id)){P.crimes++;pub(`Ninguém viu nada: ${ES[id].n} sumiu da bainha de ${f.n} em ${I[P.isl].n}. Dizem que foi ${nm(P)}.`,espUni(id)?2:1);return}}
   {const fl_=(x.fog||[]).filter(id=>fogSz(id)===1&&!fogTem(id));if(fl_.length&&chance(.25)){const id=fl_[Math.floor(R()*fl_.length)];if(fogGive(id)){P.crimes++;pub(`Ninguém viu nada: ${AF[id].n} sumiu da cintura de ${f.n} em ${I[P.isl].n}. Dizem que foi ${nm(P)}.`,fogUni(id)?2:1);return}}}
-  if(f.ar!=='comum'&&chance(.3)&&(!P.arma||ARMM[f.ar]>=ARMM[P.arma.ar])){P.arma={n:f.arma,ar:f.ar};pub(`Ninguém viu nada: ${f.arma} sumiu da cintura de ${f.n} em ${I[P.isl].n}. Dizem que foi ${nm(P)}.`,1)}
+  if(f.ar!=='comum'&&chance(.3)&&(!P.arma||ARMM[f.ar]>=ARMM[P.arma.ar])){armaGanha({n:f.arma,ar:f.ar});pub(`Ninguém viu nada: ${f.arma} sumiu da cintura de ${f.n} em ${I[P.isl].n}. Dizem que foi ${nm(P)}.`,1)}
   else{const g=ri(8,30)+x.lvl*2;P.gold+=g;diary(`${nm(P)} esbarrou em ${f.n} no cais e saiu com ${fmt(g)} dobrões a mais. Nem percebeu.`)}P.crimes++;return}
  diary(`${nm(P)} tentou meter a mão no bolso de ${f.n}. Foi pego no flagra.`);figLuta(t,x,'briga')}
 function figLuta(t,x,ctx){const f=x.f,J=JEITO[f.jeito],isl=I[P.isl];
- const pp=power(P,{crew:1,pedra:false,nul:x.fr&&LG[x.fr]&&LG[x.fr].nul})*roll(),fp=figPow(x,fogPedra(P))*roll()*(1-espWk(P));const won=pp>=fp;treino(estilo(P),3);maestria(2);lutaFx(won);espFx(won);fogFx(won);
+ const pp=power(P,{crew:1,pedra:false,nul:x.fr&&LG[x.fr]&&LG[x.fr].nul})*roll()*spM(P),fp=figPow(x,fogPedra(P))*roll()*(1-espWk(P));const won=pp>=fp;treino(estilo(P),3);maestria(2);lutaFx(won);espFx(won);fogFx(won);
  const q=live?posOf(P):null;P.cb={t,k:'n',vs:null,n:f.n,w:won?1:0,x:q?q.x:isl.x,y:q?q.y:isl.y,lv:x.lvl,g:f.k==='mar'?1:0,fg:f.id};P.ac={k:'briga',t,d:CBD};
  const r=relGet('f'+f.id,f.n,{k:'f'});r.lf=won?1:-1;r.lw=isl.n;
  const fl=frLine(P);if(fl&&chance(.6))diary(fl);
  const arm=f.ar!=='comum'?` com ${f.arma.toLowerCase().startsWith('par')?'o '+f.arma.toLowerCase():(/^(Pistola|Lança|Machadinha|Corrente|Clava)/.test(f.arma)?'a ':'o ')+f.arma}`:'',armd=f.ar!=='comum'?` (armad${f.g==='f'?'a':'o'} com ${f.arma})`:'';const frt=x.fr?` e o poder da ${FR[x.fr].n}`:'';
- if(won){P.xp+=10+x.lvl*2;P.fame+=Math.max(1,Math.round(x.lvl/5));P.hp=Math.max(5,P.hp-ri(8,25));P.last=t;tmLuta(true);
+ if(won){P.xp+=10+x.lvl*2;P.fame+=Math.max(1,Math.round(x.lvl/5));P.hp=Math.max(5,P.hp-ri(8,25));P.last=t;tmLuta(true);vsDropTry(x);
   if(ctx!=='captura'&&noChao(t,x))return;
   if(ctx==='captura'){figMark(f,'preso',t);capRec(f.n+(f.ep?' “'+f.ep+'”':''),x.b,f.lk);const g=P.fac==='cac'?Math.round(x.b/5000):Math.round(x.b/20000);P.gold+=g;P.arrests=(P.arrests||0)+1;
    pub(`${nm(P)} prendeu o pirata ${f.n} em ${isl.n}${x.b?`, recompensa de ${money(x.b)}`:''}.${g?` Ganhou ${fmt(g)} dobrões.`:''}`,x.b>3e7?2:1)}
@@ -3155,6 +3261,7 @@ function explorar(t){
  if(over>2&&chance(.1+Math.min(.2,over*.015))){hazard(isl,over);return}
  if(isl.lenda&&chance(.002)){P.gold+=20000;P.fame+=50;P.last=t;pub(`LENDA! ${nm(P)} achou o tesouro escondido no Último Horizonte.`,3);return}
  if(chance(DROP.explorar)){findFruit(t,'explorando '+isl.n);return}
+ if(chance(.025)){vsAchar(`achou largado em ${isl.n}`,chance(.25)?'b':'c');return}
  const r=R();
  if(r<.12){const g=Math.round(ri(2,20)*zm);P.gold+=g;diary(`Achou ${g} dobrões jogados no mato de ${isl.n}.`)}
  else if(r<.17){const k=pick(['ferrugem','bugiganga']);guarda(k);diary(`Achou ${k==='ferrugem'?'uma espada enferrujada':'uma bugiganga velha'} largada em ${isl.n}.`)}
@@ -3194,9 +3301,10 @@ function cavar(t){
  else if(r<.945){const k=pick(['ferrugem','quebrada','bugiganga','bugiganga']);guarda(k);diary(`Desenterrou ${k==='ferrugem'?'uma espada enferrujada':k==='quebrada'?'um sabre quebrado, sem ponta':pick(['um sino enferrujado','uma fivela de bota','uma moeda furada'])} em ${isl.n}. Não presta, mas dá pra vender.`)}
  else if(r<.975){if(chance(.5)){guarda('joia');diary(`A pá bateu em algo que brilhou: um anel de ouro antigo, em ${isl.n}!`)}else{const g=Math.round(ri(40,160)*dz*(1+e*.06));P.gold+=g;P.xp+=8;diary(`A pá bateu em madeira: um baú pequeno com ${g} dobrões em ${isl.n}!`)}}
  else if(r<.992){if(!P.it.mapa&&chance(.4)){P.it.mapa=1;P.mapaF=chance(.25)?1:0;diary(`Cavando em ${isl.n}, achou um mapa enrolado num cano de couro.`)}else{guarda('idolo');P.xp+=12;diary(`Desenterrou um ídolo de pedra antigo em ${isl.n}. Alguém vai pagar caro por isso.`)}}
+ else if(chance(.3)&&vsAchar(`desenterrou em ${isl.n}`,chance(.15)?'l':'r')){P.xp+=15}
  else if(chance(.6)&&espAchar(`enterrada em ${isl.n}`)){P.xp+=15}
  else if(chance(.45)&&fogAchar(`debaixo da terra em ${isl.n}`)){P.xp+=15}
- else{const ar=chance(.15)?'lend':'rara';const L=ARMAS[ar];const n=L[Math.floor(R()*L.length)];if(!P.arma||ARMM[ar]>ARMM[P.arma.ar]){P.arma={n,ar};pub(`${nm(P)} desenterrou ${n} em ${isl.n}. Ainda corta.`,ar==='lend'?2:1)}else{guarda('joia');diary(`Achou uma arma velha em ${isl.n}, pior que a ${G(P,'dele','dela')}. Ficou com o cabo de ouro pra vender.`)}}
+ else{const ar=chance(.15)?'lend':'rara';const L=ARMAS[ar];const n=L[Math.floor(R()*L.length)];if(!P.arma||ARMM[ar]>ARMM[P.arma.ar]){armaGanha({n,ar});pub(`${nm(P)} desenterrou ${n} em ${isl.n}. Ainda corta.`,ar==='lend'?2:1)}else{guarda('joia');diary(`Achou uma arma velha em ${isl.n}, pior que a ${G(P,'dele','dela')}. Ficou com o cabo de ouro pra vender.`)}}
 }
 function findFruit(t,onde){
  if(awayOn()){diary(`Ouviu falar de uma fruta esquisita ${onde}… mas sem você por perto, nem foi atrás.`);return}
@@ -3256,7 +3364,7 @@ function briga(t){
 // luta contra outro jogador: eu calculo, aplico o meu lado e publico o resultado para o outro aplicar o dele
 function fightP(o,t,ctx){
  const pd=P.it.pedra>0||fogPedra(P),od=o.it&&o.it.pedra>0||fogPedra(o);
- const pa=power(P,{pedra:od,nul:LGv(o,'nul',0)})*roll()*(1-(pd?0:LGv(o,'weak',0)))*(1-espWk(o)),pb=power(o,{pedra:pd,nul:LGv(P,'nul',0)})*roll()*(1-(od?0:LGv(P,'weak',0)))*(1-espWk(P));const won=pa>=pb;treino(estilo(P),3);espFx(won);fogFx(won);
+ const pa=power(P,{pedra:od,nul:LGv(o,'nul',0)})*roll()*spM(P)*(1-(pd?0:LGv(o,'weak',0)))*(1-espWk(o)),pb=power(o,{pedra:pd,nul:LGv(P,'nul',0)})*roll()*spM(o)*(1-(od?0:LGv(P,'weak',0)))*(1-espWk(P));const won=pa>=pb;treino(estilo(P),3);espFx(won);fogFx(won);
  const dodge=Math.min(.8,(od||LGv(o,'nul',0)?0:LGv(P,'dodge',0))+espDf(P)),odg=Math.min(.8,(pd||LGv(P,'nul',0)?0:LGv(o,'dodge',0))+espDf(o));
  const where=isleName(P.isl);const dTo=Math.round((won?ri(30,65):ri(5,25))*(1-odg*.7)),dMe=Math.round((won?ri(5,25):ri(30,65))*(1-dodge*.7));
  P.hp=Math.max(1,P.hp-dMe);P.last=t;
@@ -3273,7 +3381,7 @@ function fightP(o,t,ctx){
  else{if(won&&OUT(P.fac)){P.crimes+=2;if(LAW(o.fac))feito(2e6+o.lvl*o.lvl*4e4,`derrotar ${FAC[o.fac].n==='Marinha'?'o marinheiro':'o caçador'} ${nm(o)}`)}txt=`${nm(w)} deu uma surra em ${nm(l)} em ${where}.`}
  const big=w.lvl>=15||l.lvl>=15||l.bounty>5e7;maestria(2);if(P.fruta&&(won||dodge)&&chance(.6)){const l=frLine(P);if(l)diary(l)}
  relFight(o,won,where);
- let ga=null,km=0,es=null,fg=null;if(won&&OUT(P.fac)&&!p){if(o.arma&&ARMM[o.arma.ar]&&chance(.3)&&(!P.arma||ARMM[o.arma.ar]>=ARMM[P.arma.ar])){P.arma={n:cut(o.arma.n,40),ar:o.arma.ar};ga=P.arma.n;txt+=` Ficou com ${ga}.`}
+ let ga=null,km=0,es=null,fg=null;if(won&&OUT(P.fac)&&!p){if(o.arma&&ARMM[o.arma.ar]&&chance(.3)&&(!P.arma||ARMM[o.arma.ar]>=ARMM[P.arma.ar])){armaGanha({n:cut(o.arma.n,40),ar:o.arma.ar});ga=P.arma.n;txt+=` Ficou com ${ga}.`}
   {const ob=espMelhor(espIds(o));const oe=ob&&(o.esp||[]).find(x=>x.id===ob);if(ob&&chance(ES[ob].g==='c'?.35:.22)&&!espTem(ob)&&espGive(ob,espUni(ob)?Math.max(0,(oe.t||Date.now())-1):null)){es=ob;txt+=` E tomou ${ES[ob].n} da mão ${G(o,'dele','dela')}.`}}
   if(!es){const fb=fogMelhor(fogIds(o));const fe=fb&&(o.fog||[]).find(x=>x.id===fb);if(fb&&chance(AF[fb].g==='c'?.35:.22)&&!fogTem(fb)&&fogGive(fb,fogUni(fb)?Math.max(0,(fe.t||Date.now())-1):null)){fg=fb;txt+=` E tomou ${AF[fb].n} ${G(o,'dele','dela')}.`}}
   if((o.hp||100)-dTo<=12&&chance(clamp(.01+(P.tr[0]-5)*.012+(P.tr[1]-5)*.006-(P.tr[2]-5)*.01,0,.08))){km=1;P.crimes+=3;feito(2e7+(o.bounty||0)*.3,`acabar com ${nm(o)}`);txt+=` E não deixou ${G(o,'ele','ela')} levantar.`}}
@@ -3283,10 +3391,11 @@ const NPCF={gua:['um marinheiro','uma patrulha da Marinha','um sargento da Marin
 // os bandidos e guardas de cada ilha têm o nível do perigo dela
 function fightNPC(t){
  const isl=I[P.isl];
+ {const fe=eqV(P,'fear');if(fe&&chance(fe)){const it=VS[eqIds(P).sort((a,b)=>(VS[b].st.fear||0)-(VS[a].st.fear||0))[0]];P.xp+=3;P.ac={k:'briga',t,d:20};diary(`Um ${pick(['bandido','valentão','arruaceiro'])} de ${isl.n} viu ${nm(P)} chegando com ${it.n} e achou melhor sumir no beco.`);return}}
  if((zoOf(P)||paOf(P))&&chance(LGv(P,'fear',0))){const z=ZO[zoOf(P)],q=pick(['bandido','valentão','arruaceiro','pirata sem nome']);P.xp+=4;P.ac={k:'briga',t,d:30};maestria(1);diary(z?`Virou ${z.t} só de aviso e o ${q} de ${isl.n} saiu correndo sem nem tentar.`:`Mostrou só um pouquinho do poder da ${FR[P.fruta.id].n} e o ${q} de ${isl.n} desistiu da briga na hora.`);return}const lawHere=isl.base||(isl.npc&&isl.npc.lado==='lei');
  const vsGuard=OUT(P.fac)&&(lawHere||EVG?chance(.75):chance(.3));
  const foe=vsGuard?pick(NPCF.gua):pick(NPCF.bad);const fl=clamp(Math.round(isl.dg+ri(-2,2)+(lawHere?2:0)),1,80);
- const fp=(8+fl*6)*roll()*(1-LGv(P,'weak',0))*(1-espWk(P)),pp=power(P)*roll();const won=pp>=fp;treino(estilo(P),ri(1,3));lutaFx(won);espFx(won);fogFx(won);const dodge=Math.min(.8,LGv(P,'dodge',0)+espDf(P));if(P.fruta){maestria(1);if(chance(.5)){const l=frLine(P);if(l)diary(l)}}
+ const fp=(8+fl*6)*roll()*(1-LGv(P,'weak',0))*(1-espWk(P)),pp=power(P)*roll()*spM(P);const won=pp>=fp;treino(estilo(P),ri(1,3));lutaFx(won);espFx(won);fogFx(won);const dodge=Math.min(.8,LGv(P,'dodge',0)+espDf(P));if(P.fruta){maestria(1);if(chance(.5)){const l=frLine(P);if(l)diary(l)}}
  {const q=live?posOf(P):null;P.cb={t,k:'n',vs:null,n:foe,w:won?1:0,x:q?q.x:isl.x,y:q?q.y:isl.y,lv:fl,g:vsGuard?1:0};P.ac={k:'briga',t,d:CBD}}
  if(won){P.xp+=Math.round((10+fl*2)*(fl<P.lvl-4?.5:1));P.fame+=chance(.3)?1:0;P.hp=Math.max(5,P.hp-Math.round(ri(5,20)*(1-dodge*.7)));const g=ri(5,30)*(1+isl.dg/5)*LGv(P,'loot',1)|0;P.gold+=g;
   if(vsGuard){P.crimes+=2;P.last=t;if(fl>=8)feito(fl*fl*1.5e4,`enfrentar a Marinha em ${isl.n}`)}else if(OUT(P.fac)){P.crimes++;P.last=t}
@@ -3345,6 +3454,7 @@ function comprar(){
  const isl=I[P.isl];if(!isl.npc||isl.npc.k!=='loja')return;
  if(chance(.55)&&espCompra(isl))return;
  if(chance(.5)&&fogCompra(isl))return;
+ if(chance(.35)&&vsCompra(isl))return;
  const opts=Object.entries(ITENS).filter(([k,it])=>!it.venda&&(!it.ab||isl.z==='ab')&&(it.stack?P.it[k]<3:!P.it[k])&&P.gold>=it.p*(P.tr[4]>=7?2:1.3)&&!(k==='saveiro'&&(P.crew||!OUT(P.fac))));
  if(!opts.length){if(chance(.4))diary(`Olhou as prateleiras de ${isl.npc.n} e saiu sem nada.`);return}
  const [k,it]=W8('comprar')?opts.sort((a,b)=>b[1].p-a[1].p)[0]:pick(opts);
@@ -3414,7 +3524,7 @@ function maremoto(t,dz){
 function feraLuta(t,n,ml,caca){
  const flee=clamp(.12+hl(P,'nav')*.03+(P.of==='nav'?.2:perk('nav')?.12:0)+(P.tr[3]-5)*.03-(P.tr[0]-5)*.02+LGv(P,'flee',0)+(LGv(P,'fly',0)?.15:0),.05,.85);
  if(!caca&&ml>P.lvl+1&&chance(flee)){treino('nav',2);P.xp+=4;diary(`${umx(n)==='uma'?'Uma':'Um'} ${n} de nível ${ml} subiu do fundo do mar. ${nm(P)} fugiu a todo pano.`);return}
- const pp=power(P,{mar:1,crew:1})*roll(),fp=(8+ml*6)*1.3*roll();treino(estilo(P)==='mira'?'mira':estilo(P),2);
+ const pp=power(P,{mar:1,crew:1})*roll()*spM(P),fp=(8+ml*6)*1.3*roll();treino(estilo(P)==='mira'?'mira':estilo(P),2);
  P.cb={t,k:'f',vs:null,n,w:pp>=fp?1:0,x:0,y:0,lv:ml,g:0};
  if(P.fruta){maestria(2);if(chance(.5)){const l=frLine(P);if(l)diary(l)}}
  if(pp>=fp){const dif=Math.max(0,ml-P.lvl);const g=Math.round(ri(10,40)*(1+ml/4)*(caca?2.5+dif*.4:1));P.gold+=g;P.xp+=(15+ml*3)*(caca?2:1);P.fame+=Math.max(1,Math.round(ml/5))*(caca?3:1);P.hp=Math.max(1,P.hp-ri(5,25));P.last=t;
@@ -3482,7 +3592,7 @@ function bossHour(t){
  if(P.isl===b.isl){if(P.hp<25||P.conv)return;
   if(over>4&&!W8('chefe')&&P.tr[0]<8&&chance(.6)){if(chance(.2))diary(`Viu ${b.b.n} de longe e achou melhor não chegar perto.`);return}
   P.cb={t,k:'b',vs:null,n:b.b.n,w:1,x:0,y:0,lv:b.b.min,g:0};maestria(3);
-  const d=Math.round(power(P,{crew:1})*roll()*3);P.boss=P.boss&&P.boss.id===b.inst?P.boss:{id:b.inst,dmg:0,got:0};P.boss.dmg+=d;treino(estilo(P),2);
+  const d=Math.round(power(P,{crew:1})*roll()*spM(P)*3);P.boss=P.boss&&P.boss.id===b.inst?P.boss:{id:b.inst,dmg:0,got:0};P.boss.dmg+=d;treino(estilo(P),2);
   const hit=Math.round(b.b.atk*(1+Math.max(0,over)*.18)*(P.it.patua?.8:1)*(1-hl(P,'sobrev')*.02)*(1-LGv(P,'dodge',0)*.5)*roll());P.xp+=Math.round(d/4);
   if(P.hp-hit<=0){P.hp=1;tmLuta(false,true,b.b.n);if(quaseMorte(t,b.b.n,`Foi ${G(P,'devorado','devorada')} por ${b.b.n} em ${isleName(b.isl)}.`,over>3?.08:.03))return;if(nikaOn(P)){pub(`${nm(P)}, desperto, deu um soco que mandou ${b.b.n} de volta pro fundo.`,2);P.boss.dmg+=d*4;return}const lost=Math.round(P.gold*.2);P.gold-=lost;pub(`${b.b.n} massacrou ${nm(P)} em ${isleName(b.isl)}.${lost?' '+G(P,'Ele','Ela')+' acordou na praia sem '+fmt(lost)+' dobrões.':''}`,1);return}
   P.hp-=hit;diary(`Lutou contra ${b.b.n} e arrancou ${d} de vida dele (-${hit} de saúde).`);
@@ -3534,6 +3644,7 @@ function applyIncoming(){
  for(const d of OTH.values()){if(d.mar!==P.mar)continue;for(const e of d.news){if(e.to!==P.uid||e.t<=t0)continue;mx=Math.max(mx,e.t);
   if(e.k==='luta'){P.hp=Math.max(1,P.hp-e.d);relFight(d,!e.w,isleName(P.isl));if(e.w&&e.a&&P.arma&&P.arma.n===e.a){P.arma=null;diary(`${nm(d)} levou ${e.a} enquanto ${nm(P)} estava no chão.`)}if(e.w&&e.es&&ES[e.es]&&espTem(e.es)){espTira(e.es);diary(`${nm(d)} arrancou ${ES[e.es].n} da mão de ${nm(P)}.`)}if(e.w&&e.fg&&AF[e.fg]&&fogTem(e.fg)){fogTira(e.fg);diary(`${nm(d)} levou ${AF[e.fg].n} de ${nm(P)}.`)}if(e.w&&e.m&&P.st!=='morto'&&quaseMorte(e.t,nm(d),`Foi ${G(P,'morto','morta')} por ${nm(d)} em ${isleName(P.isl)}. Ficou no chão e não levantou mais.`,.6)){P.apl=Math.max(P.apl||0,e.t);return}if(e.w){if(e.r)P.gold=Math.max(0,P.gold-e.r);if(e.p&&P.st!=='preso'){arrest(e.t,e.j||2880,nm(d));diary(`${nm(d)} derrotou ${nm(P)} e levou pro Presídio da Fossa Negra.`)}else diary(`Apanhou de ${nm(d)}${e.r?' e perdeu '+fmt(e.r)+' dobrões':''}.`)}
    else{P.xp+=10+d.lvl*2;P.fame+=Math.max(1,Math.round(d.lvl/4));if(e.r)P.gold+=e.r;if(e.p){P.fame+=2}diary(`${nm(d)} veio pra cima e levou a pior.`)}}
+  else if(e.k==='presente'&&e.c&&e.c.startsWith('v:')&&VS[e.c.slice(2)]){const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+15,-100,100);r.m='deu '+VS[e.c.slice(2)].n+' de presente';vsGive(e.c.slice(2),`presente de ${nm(d)}`);if(live)toast(`${nm(d)} mandou um presente!`,'gift')}
   else if(e.k==='presente'&&ITENS[e.c]&&e.c!=='saveiro'){P.it[e.c]=Math.min(9,(P.it[e.c]||0)+1);const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+12,-100,100);r.m='deu '+ITENS[e.c].n.toLowerCase()+' de presente';diary(`${nm(d)} deu ${ITENS[e.c].n.toLowerCase()} de presente pra ${nm(P)}.`);if(live)toast(`${nm(d)} mandou um presente!`,'gift')}
   else if(e.k==='amigo'){if(!P.fr.includes(d.uid)){P.fr.push(d.uid);if(P.fr.length>60)P.fr.shift()}}
   else if(e.k==='convite'&&!P.crew&&P.st!=='preso'&&e.c===d.uid&&d.crew===d.uid&&d.cap)inboxAdd({k:'convite',u:d.uid,t:gnow()},d);
@@ -3909,14 +4020,15 @@ function mercadoSpr(o){return mkSpr('me'+o.w,o.w*8,o.h*8+4,(p,rc)=>{const pw=o.w
 function quadroSpr(){return mkSpr('qd',8,12,(p,rc)=>{rc(1,6,1,6,'#5a3a1e');rc(6,6,1,6,'#5a3a1e');rc(0,0,8,7,'#8a5a2b');rc(1,1,6,5,'#a8743c');rc(2,2,2,2,'#f6efe0');rc(5,1,1,3,'#f6efe0');rc(4,4,2,1,'#f6efe0')})}
 function boatSpr(){return mkSpr('bt',14,6,(p,rc)=>{rc(1,1,12,1,'#8a5a2b');rc(2,2,10,2,'#6b3f1f');rc(3,4,8,1,'#4a2a14');rc(6,0,1,1,'#3d2412')})}
 const HCOL={couro:1};
-function personSpr(L,fr,uni){const hs=L.hs!=null?L.hs:(L.g==='f'?1:0),ou=L.ou||0;const key='p'+L.skin+'.'+L.hair+L.hat+L.hatC+L.top+L.mark+(L.mark2||'')+fr+(uni||'')+'.'+hs+ou;
+function personSpr(L,fr,uni){L=uni?L:lkFx(L);const hs=L.hs!=null?L.hs:(L.g==='f'?1:0),ou=L.ou||0;const key='p'+L.skin+'.'+L.hair+L.hat+L.hatC+L.top+L.mark+(L.mark2||'')+fr+(uni||'')+'.'+hs+ou+(L.cp?L.cp+L.cc+L.ct:'')+(L.ol?L.ol+L.oc:'')+(L.hb||'');
  return mkSpr(key,8,12,(p,rc)=>{const sk=SKIN[L.skin]||SKIN[2],hr=HAIR[L.hair]||HAIR[0],hc=uni==='mar'?'#f2f4f8':(L.hatC||'#c0392b'),tp=uni==='mar'?'#f2f4f8':(L.top||'#2f6fd0'),pt=uni==='mar'?'#2f4f9a':'#2b2d3a',dk='#16161c';
   if(fr===0){rc(2,9,2,2,pt);rc(4,9,2,2,pt);rc(2,11,2,1,dk);rc(4,11,2,1,dk)}
   else if(fr===1){rc(1,9,2,2,pt);rc(5,9,2,1,pt);rc(1,11,2,1,dk);rc(5,10,2,1,dk)}
   else{rc(2,9,2,1,pt);rc(4,9,2,2,pt);rc(2,10,2,1,dk);rc(4,11,2,1,dk)}
   rc(2,6,4,3,tp);rc(1,6,1,2,tp);rc(6,6,1,2,tp);p(1,8,sk);p(6,8,sk);rc(2,8,4,1,uni==='mar'?'#2f4f9a':'#3a2a1a');if(uni==='mar')rc(3,6,2,1,'#2f4f9a');
   if(!uni){if(ou===1){rc(3,6,2,2,'#ece5d6')}else if(ou===2){rc(2,9,1,1,tp);rc(5,9,1,1,tp);p(2,7,'#ffcf3a');p(5,7,'#ffcf3a')}else if(ou===3){rc(1,6,1,2,sk);rc(6,6,1,2,sk)}}
-  rc(2,2,4,4,sk);p(3,4,dk);p(5,4,dk);
+  if(L.cp&&!uni){const c=L.cc||'#efe9dc';rc(1,6,1,4,c);rc(6,6,1,4,c);p(0,7,c);p(7,7,c);p(0,8,c);p(7,8,c);if(L.cp==='plumas'){rc(1,5,2,1,L.ct||c);rc(5,5,2,1,L.ct||c)}}
+  rc(2,2,4,4,sk);p(3,4,dk);p(5,4,dk);if(L.ol==='oc'){rc(2,4,4,1,'#141418');p(3,4,L.oc||'#555');p(5,4,L.oc||'#555')}
   if(hs===3)rc(3,1,2,2,hr);else if(hs===5){rc(1,1,6,2,hr);p(0,2,hr);p(7,2,hr);p(1,3,hr);p(6,3,hr);p(1,4,hr);p(6,4,hr)}else if(hs!==4){rc(2,2,4,1,hr);p(1,3,hr);p(6,3,hr);p(1,4,hr);if(hs===1){rc(1,5,1,2,hr);rc(6,4,1,3,hr)}if(hs===2){p(7,3,hr);rc(7,4,1,2,hr)}if(hs===6)rc(3,0,2,2,hr)}
   for(const m of [L.mark,L.mark2]){if(m==='barba')rc(2,5,4,1,hr);if(m==='bigode')rc(3,5,2,1,hr);if(m==='tapaolho'){p(3,4,'#000');rc(2,3,4,1,'#000')}if(m==='cicatriz'||m==='corte')p(5,3,'#c0392b');if(m==='brinco')p(6,4,'#ffcf3a')}
   const H_=uni==='mar'?'bone':L.hat;
@@ -3926,6 +4038,11 @@ function personSpr(L,fr,uni){const hs=L.hs!=null?L.hs:(L.g==='f'?1:0),ou=L.ou||0
   else if(H_==='tricorne'){rc(1,1,6,1,hc);p(1,0,hc);rc(3,0,2,1,hc);p(6,0,hc)}
   else if(H_==='bone'){rc(2,1,4,2,hc);rc(1,2,1,1,hc);if(uni==='mar')rc(2,2,5,1,'#2f4f9a')}
   else if(H_==='turbante'){rc(2,0,4,3,hc);rc(3,1,2,1,'#ffffff')}
+  else if(H_==='palha'){rc(0,1,8,1,hc);rc(2,0,4,1,hc);rc(3,1,2,1,L.hb||'#8b5a2b')}
+  else if(H_==='pluma'){rc(0,1,8,1,hc);rc(2,0,4,1,hc);p(6,0,'#f4f1ea');p(7,0,'#f4f1ea')}
+  else if(H_==='cowboy'){rc(0,1,8,1,hc);rc(2,0,4,1,hc);p(3,0,'#3a6fd8');p(4,0,'#3a6fd8')}
+  else if(H_==='cartola'||H_==='gorromed'){rc(2,0,4,2,hc);rc(1,1,6,1,hc);p(3,0,H_==='gorromed'?'#f4f1ea':'#2f6fd0')}
+  else if(H_==='bicorne'){rc(0,1,8,1,hc);rc(2,0,4,1,hc);p(0,1,'#ffcf3a');p(7,1,'#ffcf3a')}
   else if(hs!==4&&hs!==3&&hs!==5)rc(2,1,4,2,hr)})}
 function shipSpr(kind,stripe,flag){const key='s'+kind+stripe+flag;
  return mkSpr(key,34,28,(p,rc)=>{const ghost=kind==='f';const hull=ghost?'#3e5a4c':kind==='g'?'#3a3f4a':'#6b3f1f',hullD=ghost?'#2b4036':kind==='g'?'#272b33':'#4a2a14',trim=kind==='g'?'#e6e8ee':ghost?'#7fb89a':'#a8743c',sail=ghost?'#a6d8bf':kind==='m'?'#f6f1e2':'#efe2c0';
@@ -5276,12 +5393,15 @@ function draw(){
    if(p.fight&&p.fight.role==='atk'){const c=p.fight.c,e=gt0-c.t;
     if(c.k==='n'){const fgo=c.fg&&figById(c.fg);const lk=fgo?fgo.lk:c.q?lookOf(c.q):npcFoeLook(c);if(e>=18&&c.w)drawLying(lk,c.x+.75,c.y,c.g?'mar':'');else{const o=e>=3&&e<18?cbOff(c,'def'):{dx:0,dy:0};drawPerson(lk,c.x+.75-o.dx,c.y+o.dy,1,-1,c.g?'mar':'',3)}}
     const [MX,MY]=w2s(c.x,c.y),[AX]=w2s(c.x-.75,c.y),[BX]=w2s(c.x+.75,c.y);FXL.push(()=>fightFx(MX,MY,z,e,now,strH(d.uid)+c.t,e>=18?(c.w?AX:BX):null,e>=18?(c.w?BX:AX):null,c))}
-   if(p.fight&&lgOf(d)&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);const lg=lgOf(d);FXL.push(()=>lgAttack(cx,lg,AX,AY,BX,BY,Math.max(z,5)*1.25,((now/1300)+(p.fight.role==='def'?.5:0))%1,now/1000,strH(d.uid)%97))}
-   if(p.fight&&!zf&&paOf(d)&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);const pk=paOf(d);FXL.push(()=>paAttack(cx,pk,AX,AY,BX,BY,Math.max(z,5)*1.25,((now/1300)+(p.fight.role==='def'?.5:0))%1,now/1000,strH(d.uid)%97,d.fruta.aw))}
-   if(p.fight&&!zf&&d.fruta&&d.fruta.id==='rubber'&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y-.8),[BX,BY]=w2s(ox,c.y-.8);FXL.push(()=>rubberArm(cx,AX,AY,BX,BY,z,((now/900)+(p.fight.role==='def'?.5:0))%1,d.look.skin))}
-   if(p.fight&&!zf&&!lgOf(d)&&!paOf(d)&&!(d.fruta&&d.fruta.id==='rubber')&&(d.esp&&d.esp.length||d.fog&&d.fog.length)&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);const ek=espKit(d),fk=fogKit(d),cy_=Math.floor((now/1200)+(p.fight.role==='def'?.5:0)),useF=fk&&(!ek||cy_%2===1);
-    // quem tem espada e arma de fogo alterna: um golpe, um tiro
-    if(useF)FXL.push(()=>fogAttack(cx,fk,AX,AY,BX,BY,Math.max(z,5)*1.1,((now/1200)+(p.fight.role==='def'?.5:0))%1,now/1000,strH(d.uid)%97));else FXL.push(()=>espAttack(cx,ek,AX,AY,BX,BY,Math.max(z,5)*1.1,((now/1200)+(p.fight.role==='def'?.5:0))%1,now/1000,strH(d.uid)%97))}
+   if(p.fight&&!zf&&gt0-p.fight.c.t>=3&&gt0-p.fight.c.t<18){const c=p.fight.c,e=gt0-c.t,dfp=p.fight.role==='def'?.5:0,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);
+    // cada golpe é uma escolha: o normal é mão, espada ou tiro; a fruta só de vez em quando, mais quando a luta aperta
+    const lg=lgOf(d),pk=paOf(d),rb=d.fruta&&d.fruta.id==='rubber',ek=espKit(d),fk=fogKit(d),cyc=Math.floor(now/1300+dfp),ph=(now/1300+dfp)%1,h=strH(d.uid+':'+cyc)%100,sd=strH(d.uid)%97,S=Math.max(z,5)*1.25;
+    const need=e>=11||(p.fight.role==='atk'?!c.w:c.w),fr=(lg||pk||rb)&&(!(ek||fk)||h<(need?55:22));
+    if(fr){if(lg)FXL.push(()=>lgAttack(cx,lg,AX,AY,BX,BY,S,ph,now/1000,sd));else if(pk)FXL.push(()=>paAttack(cx,pk,AX,AY,BX,BY,S,ph,now/1000,sd,d.fruta.aw));else{const [RX,RY]=w2s(p.x,p.y-.8),[QX,QY]=w2s(ox,c.y-.8);FXL.push(()=>rubberArm(cx,RX,RY,QX,QY,z,ph,d.look.skin))}}
+    else if(ek||fk){const sp=ek&&espSpecK(ek);
+     if(sp&&h>=88){if(sp.vx[0]==='lg')FXL.push(()=>lgAttack(cx,sp.vx[1],AX,AY,BX,BY,S,ph,now/1000,sd));else FXL.push(()=>paAttack(cx,sp.vx[1],AX,AY,BX,BY,S,ph,now/1000,sd))}
+     // quem tem espada e arma de fogo alterna: um golpe, um tiro
+     else if(fk&&(!ek||cyc%2===1))FXL.push(()=>fogAttack(cx,fk,AX,AY,BX,BY,Math.max(z,5)*1.1,ph,now/1000,sd));else FXL.push(()=>espAttack(cx,ek,AX,AY,BX,BY,Math.max(z,5)*1.1,ph,now/1000,sd))}}
    if(zf){const c=p.fight.c,ox=p.fight.role==='atk'?c.x+.75:c.x-.75;const [AX,AY]=w2s(p.x,p.y),[BX,BY]=w2s(ox,c.y);FXL.push(()=>zoAttack(cx,zk,AX,AY,BX,BY,z,((now/1300)+(p.fight.role==='def'?.5:0))%1,now/1000))}
    const [X,Y]=w2s(p.x,p.y);HIT.push({x:X,y:Y-z*.75,r:Math.max(10,z*.8),uid:d.uid});dots.push({d,x:X,y:Y-(zf?z*2.6*zoSize(zk):z*1.55)})});
   else{const [X,Y]=w2s(p.x,p.y);dots.push({d,x:X,y:Y,dot:1})}}
@@ -5438,8 +5558,9 @@ function openIsle(id){const box=$('#isle');if(id==='me'&&(!P||P.mar!==MAR||P.st=
  box.hidden=false}
 function openLoja(id){const i=I[id];if(!i||!i.npc)return;let h;
  if(i.npc.k==='loja')h=`<h2>${ic('cart',24)} ${esc(i.npc.n)}</h2><div class="list">${Object.values(ITENS).filter(it=>!it.venda&&(!it.ab||i.z==='ab')).map(it=>`<div class="it" style="cursor:default"><span class="nm"><b>${esc(it.n)}</b><small>${esc(it.d)}</small></span><span class="r">${it.p} dob.</span></div>`).join('')}</div>${(()=>{const L=espLoja(i);return L.length?`<h3 class="sec">${ic('swords')} Espadas</h3><div class="list">${L.map(id=>{const e=ES[id];return`<div class="it" style="cursor:default;border-left:3px solid ${EGR[e.g].c}"><span class="nm">${espPic(id,1.4)}<b style="color:${EGR[e.g].c}">${esc(e.n)}</b><small>${esc(cap1(espGr(id)))}${e.fl?' · '+[...e.fl].map(c=>EFL[c][1]).join(', '):''}. ${esc(e.d)}</small></span><span class="r">${fmt(espPreco(id))} dob.</span></div>`}).join('')}</div><p class="mut" style="font-size:13px">As espadas comuns o ferreiro sempre tem. As de grau aparecem às vezes e mudam toda semana. Quem decide se compra é o pirata.</p>`:''})()}${fogLojaHTML(i)}<p class="mut" style="font-size:13px">Quem compra é o seu pirata, quando passar por aqui e tiver dobrões. Peça “ir às compras”.</p>`;
+ if(i.npc.k==='loja')h+=vsLojaHTML(i);
  else h=`<h2>${ic('scroll',24)} Serviços de ${esc(i.npc.n)}</h2><div class="list">${missionsAt(id).map(m=>`<div class="it" style="cursor:default"><span class="nm"><b>${esc(m.txt)}</b><small>${m.lado==='lei'?'só para a lei · ':m.lado==='fora'?'só para fora-da-lei · ':''}${m.xp} de experiência</small></span><span class="r">${m.g} dob.</span></div>`).join('')}</div><p class="mut" style="font-size:13px">A lista muda a cada hora. Peça “pegar um serviço” quando seu pirata estiver aqui.</p>`;
- modal(h+`<div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div>`);$('#okc').onclick=closeModal}
+ modal(h+`<div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div>`);$('#okc').onclick=closeModal;$('#mbox').onclick=e=>{const x=e.target.closest('[data-vbuy]');if(x)vsBuy(x.dataset.vbuy,id)}}
 // conquistas e título, iguais pra jogador de qualquer lado
 function conquistas(a){const L=[];const fr=a.fruta&&FR[a.fruta.id];
  if(a.bounty>=1e9)L.push(['crown','Um bilhão na cabeça']);else if(a.bounty>=1e8)L.push(['skull','Cem milhões na cabeça']);else if(a.bounty>0)L.push(['target','Primeiro cartaz']);
@@ -5473,7 +5594,8 @@ function alvoAqui(al){if(!P||P.st!=='terra')return false;const t=gnow();
  if(al.t==='p'){const d=byUid(al.uid);return!!d&&d.st==='terra'&&d.isl===P.isl&&!(d.via&&t<d.via.t1)}
  if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);return!!x&&x.st==='ok'&&x.isl===P.isl}
  if(al.t==='m')return al.isl===P.isl;return false}
-const giftList=()=>P?Object.keys(ITENS).filter(k=>k!=='saveiro'&&(P.it[k]||0)>0):[];
+const giftList=()=>P?[...Object.keys(ITENS).filter(k=>k!=='saveiro'&&(P.it[k]||0)>0),...new Set((P.vsB||[]).map(e=>'v:'+e.id))]:[];
+const gName=k=>k&&k.startsWith('v:')?(VS[k.slice(2)]||{n:'uma peça'}).n:ITENS[k]?ITENS[k].n:'um item';
 function pfActs(al,nome){if(!P||readOnly)return'';const aqui=alvoAqui(al),bloq=P.st==='preso'||P.st==='morto';const why=bloq?`${P.n} não pode agora.`:!aqui?`${P.n} não está na mesma ilha.`:'';
  const gl=giftList();
  return actBtns([['falar',ic('chat')+' Falar','',bloq||!aqui,why],['brigar',ic('swords')+' Brigar','red',bloq||!aqui,why],['presente',ic('gift')+' Dar item','',bloq||!aqui||!gl.length,why||(!gl.length?'Nada no baú pra dar.':'')],
@@ -5489,7 +5611,7 @@ function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{const fx=e.target.clos
  if(x.id==='pfWh'){PBACK=null;closeModal();whPop(true);return}
  if(x.dataset.gift){acao('presente',al,nome,x.dataset.gift);return}
  const k=x.dataset.pa;if(k==='presente'){const gl=giftList();const box=$('#pfGift');if(box){box.hidden=!box.hidden;return}
-  b.querySelector('.pfAct').insertAdjacentHTML('afterend',`<div id="pfGift" class="pfGift"><small class="mut">O que ${esc(P.n)} vai dar pra ${esc(nome)}?</small><div class="row">${gl.map(k=>`<button class="btn" data-gift="${k}">${ic(ITI[k]||'gift')} ${esc(ITENS[k].n)}${P.it[k]>1?' ×'+P.it[k]:''}</button>`).join('')}</div></div>`);return}
+  b.querySelector('.pfAct').insertAdjacentHTML('afterend',`<div id="pfGift" class="pfGift"><small class="mut">O que ${esc(P.n)} vai dar pra ${esc(nome)}?</small><div class="row">${gl.map(k=>`<button class="btn" data-gift="${k}">${ic(k.startsWith('v:')?VSLOT[VS[k.slice(2)].s].i:ITI[k]||'gift')} ${esc(gName(k))}${!k.startsWith('v:')&&P.it[k]>1?' ×'+P.it[k]:''}</button>`).join('')}</div></div>`);return}
  if(k==='amigo'){store.amPedir(al.uid);x.disabled=true;x.textContent='Pedido enviado';return}
  if(k==='amok'){store.amAceitar(al.uid);x.disabled=true;x.innerHTML=ic('heart_green')+' Amigos';return}
  if(k==='ir'){PBACK=null;closeModal();whisper('rumo',al.isl);toast(P.st==='mar'?`${P.n} levantou âncora!`:`${P.n} não quis ir agora.`);if(P.st==='mar')follow=true;return}
@@ -5502,7 +5624,7 @@ function acao(op,al,nome,item){if(!P||readOnly||P.st==='preso'||P.st==='morto')r
  let p=clamp(.35+P.tr[7]*.05+P.tr[2]*.03,.15,.9);
  if(op==='brigar')p=clamp(p+(P.tr[0]-5)*.07,.08,.95);if(op==='falar')p=clamp(p+(P.tr[6]-5)*.05+.1,.1,.95);if(op==='presente')p=clamp(p+(5-P.tr[4])*.06,.05,.95);
  const rel=P.rel&&P.rel[al.t==='p'?al.uid:al.t==='f'?'f'+al.id:'m'+al.mid];if(rel){if(op==='brigar')p=clamp(p-rel.a/250,.05,.95);else p=clamp(p+rel.a/250,.05,.95)}
- const ok=R()<p;const w={falar:'ir falar com '+nome,brigar:'brigar com '+nome,presente:'dar '+(ITENS[item]?ITENS[item].n.toLowerCase():'um item')+' pra '+nome}[op];
+ const ok=R()<p;const w={falar:'ir falar com '+nome,brigar:'brigar com '+nome,presente:'dar '+gName(item).toLowerCase()+' pra '+nome}[op];
  diary(`Você sussurrou: ${w}. ${ok?nm(P)+' topou. “'+pick(op==='brigar'?['Tava querendo isso faz tempo.','Segura meu chapéu.','Bora resolver isso.']:op==='presente'?['Boa, vai que vira amizade.','Tá bom, tá bom…','Gostei da ideia.']:['Vou lá ver qual é.','Boa, faz tempo que não converso.','Já é.'])+'”':nm(P)+' não quis. “'+pick(op==='brigar'?['Não vale a pena.','Hoje não, tô cansad'+G(P,'o','a')+'.','Briga sem motivo? Tô fora.']:op==='presente'?['Dar? O que é meu é meu.','Nem conheço direito.','Outro dia.']:['Agora não.','Não tô a fim de papo.','Depois, quem sabe.'])+'”'}`);
  if(!ok){toast(`${P.n} não quis.`);PBACK=null;closeModal();persist();flush(true);dirty=true;return}
  P.cvT=0;const isl=I[P.isl];
@@ -5510,6 +5632,10 @@ function acao(op,al,nome,item){if(!P||readOnly||P.st==='preso'||P.st==='morto')r
  if(op==='brigar'){P.ac=null;if(al.t==='p'){const d=byUid(al.uid);if(d)fightP(d,t,'sussurro')}
   else if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);if(x){relGet('f'+x.f.id,x.f.n,{k:'f',role:FK[x.f.k].n,isl:P.isl}).a-=15;figLuta(t,x,x.f.k==='pir'?(LAW(P.fac)?'captura':'saque'):'briga')}}
   else{const m=moradores(isl)[al.ix];if(m){const r=relGet('m'+m.id,m.n,{k:'m',isl:isl.id,role:m.role});r.a=clamp(r.a-20,-100,100);r.lf=1;pub(`${nm(P)} arrumou briga com ${m.n}, ${m.role} de ${isl.n}.`,0);cvBrawl(t,cvM(m))}}}
+ if(op==='presente'&&item&&item.startsWith('v:')){const id=item.slice(2),k=(P.vsB||[]).findIndex(e=>e.id===id);if(k>=0&&VS[id]){P.vsB.splice(k,1);const nn=VS[id].n,v=clamp(Math.round(6+Math.sqrt(vsPreco(id))*.5),6,40);
+  if(al.t==='p'){const d=byUid(al.uid);if(d){const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+Math.round(v*.8),-100,100);r.m='ganhou '+nn;pub(`${nm(P)} deu ${nn} pra ${nm(d)} em ${isl.n}.`,0,{to:d.uid,k:'presente',c:item})}}
+  else if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);if(x){const r=relGet('f'+x.f.id,x.f.n,{k:'f',role:FK[x.f.k].n,isl:P.isl});r.a=clamp(r.a+v,-100,100);r.m='ganhou '+nn;diary(`Deu ${nn} pra ${x.f.n}. ${itReac(v,x.f.g==='f'?'a':'o')}`)}}
+  else{const m=moradores(isl)[al.ix];if(m){const r=relGet('m'+m.id,m.n,{k:'m',isl:isl.id,role:m.role});r.a=clamp(r.a+v,-100,100);r.m='ganhou '+nn;if(r.lf)r.lf=0;diary(`Deu ${nn} pra ${m.n}, ${m.role} de ${isl.n}. ${itReac(v,m.g==='f'?'a':'o')}`)}}}}
  if(op==='presente'&&ITENS[item]&&(P.it[item]||0)>0){P.it[item]--;const nn=ITENS[item].n.toLowerCase();
   if(al.t==='p'){const d=byUid(al.uid);if(d){const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+Math.round(itRel(item,'pir')*.8),-100,100);r.m='ganhou '+nn;pub(`${nm(P)} deu ${nn} pra ${nm(d)} em ${isl.n}.`,0,{to:d.uid,k:'presente',c:item})}}
   else if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);if(x){const r=relGet('f'+x.f.id,x.f.n,{k:'f',role:FK[x.f.k].n,isl:P.isl});const v=itRel(item,x.f.k);r.a=clamp(r.a+v,-100,100);r.m='ganhou '+nn;diary(`Deu ${nn} pra ${x.f.n}. ${itReac(v,x.f.g==='f'?'a':'o')}`)}}
@@ -5539,7 +5665,7 @@ function openPerfil(uid,back){PBACK=back||null;const me=P&&P.uid===uid;const a=m
  <div class="seals">${so?`<span>${ic(SOI[so.k])} ${esc(so.n)}</span>`:''}${sealsOf(a).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
  ${a.bounty?`<div class="pfBox"><small>RECOMPENSA</small><b class="slab" style="font-size:20px">${fmt(a.bounty)} ${ic('coin')}</b>${a.bwl?`<small>Último cartaz: por ${esc(a.bwl)}.</small>`:''}</div>`:''}
  ${a.arrests?`<p class="mut" style="margin:6px 0;font-size:14px">${ic('chains')} ${a.arrests} pris${a.arrests>1?'ões':'ão'}${a.capMax?` · maior captura: ${esc(a.capMaxN||'?')} (${money(a.capMax)})`:''}</p>`:''}
- ${me?(fr?`<p style="margin:6px 0"><b>Fruta:</b> <span style="color:${RAR[fr.rar].c}">${esc(fr.n)}</span>${!frKnown(a.fruta.id)?' · poder ainda desconhecido':' · maestria '+msLv(a)+'/10'}${golpesDe(a).length?' · '+esc(golpesDe(a).join(', ')):''}</p>`:''):rumHTML(a.uid,a.arma?a.arma.n:fogIds(a).length?AF[fogIds(a)[0]].n:(a.it&&a.it.peixeira?ITENS.peixeira.n:'')||'',a.arma?a.arma.ar:fogIds(a).length?({l:'lend',f:'rara',b:'rara',c:'comum'})[AF[fogIds(a)[0]].g]:'comum',a.fruta&&a.fruta.id,!!(r&&r.lf))}${espPfLine(a)}${fogPfLine(a)}
+ ${me?(fr?`<p style="margin:6px 0"><b>Fruta:</b> <span style="color:${RAR[fr.rar].c}">${esc(fr.n)}</span>${!frKnown(a.fruta.id)?' · poder ainda desconhecido':' · maestria '+msLv(a)}${golpesDe(a).length?' · '+esc(golpesDe(a).join(', ')):''}</p>`:''):rumHTML(a.uid,a.arma?a.arma.n:fogIds(a).length?AF[fogIds(a)[0]].n:(a.it&&a.it.peixeira?ITENS.peixeira.n:'')||'',a.arma?a.arma.ar:fogIds(a).length?({l:'lend',f:'rara',b:'rara',c:'comum'})[AF[fogIds(a)[0]].g]:'comum',a.fruta&&a.fruta.id,!!(r&&r.lf))}${espPfLine(a)}${fogPfLine(a)}
  ${r?`<p class="mut" style="margin:6px 0">Com ${esc(P.n)}: <b style="color:var(--ink)">${esc(relTxt(r.a))}</b>${r.m?' · '+esc(r.m):''}.</p>`:''}
  ${crHTML(a)}
  <h3 class="sec">Conquistas</h3>${cq.length?`<div class="seals">${cq.map(([i,n])=>`<span>${ic(i)} ${esc(n)}</span>`).join('')}</div>`:'<p class="mut">Nada ainda. O mar é grande.</p>'}
@@ -5653,7 +5779,7 @@ function renderEdit(){const L=ed.look,t=ed.tab;const left=P.ttlT?Math.ceil((P.tt
   if(x.dataset.sug!==undefined){ed.ttl=x.dataset.sug;renderEdit();return}
   if(x.id==='edS')saveEdit()}}
 function saveEdit(){const t=ed.tab;
- if(t==='look'){P.look=lkClean(Object.assign({},ed.look,{g:P.g}),P.g);diary('Mudou o visual. No cais, metade nem reconheceu.');toast('Visual novo salvo!')}
+ if(t==='look'){P.look=lkClean(Object.assign({},ed.look,{g:P.g}),P.g);eqLook();diary('Mudou o visual. No cais, metade nem reconheceu.');toast('Visual novo salvo!')}
  if(t==='nome'){const n=(ed.n||'').replace(/[<>"`]/g,'').replace(/\s+/g,' ').trim().slice(0,16);if(n.length<2){toast('O nome precisa de pelo menos 2 letras.');return}
   if(P.nmC||n===P.n){closeModal();return}const old=nm(P);P.n=n;P.nmC=Date.now();pub(`${old} agora atende por ${nm(P)}.`,1);toast(`Agora é ${P.n}. Pra sempre.`)}
  if(t==='ttl'){if(P.ttlT&&Date.now()-P.ttlT<TTLD)return;const v=(ed.ttl||'').replace(/[<>"`«»]/g,'').replace(/\s+/g,' ').trim().slice(0,24);if(v===(P.ttl||'')){closeModal();return}
@@ -5695,16 +5821,129 @@ function awayAgain(){let h=null;try{h=localStorage.getItem('eraPiratas-fora')}ca
  sel='me';openIsle('me');toast('Ainda não tem resumo guardado: aqui está o diário.')}
 
 /* ---------- baú: dobrões, armas, itens e frutas ---------- */
+/* ---------- equipamento: só vale o que está equipado; o resto fica no baú pra testar ---------- */
+function eqLook(){if(!P||!P.look)return;const g=eqGv(P.eq);if(g)P.look.gv=g;else delete P.look.gv;FIGNC=null}
+function vsGive(id,src){if(!P||!VS[id])return false;P.eq=P.eq||{};P.vsB=P.vsB||[];const e=VS[id];let vest=false;
+ if(!P.eq[e.s]){P.eq[e.s]=id;vest=true}
+ else if(P.eqA&&vsScore(id)>vsScore(P.eq[e.s])){P.vsB.push({id:P.eq[e.s],t:Date.now()});P.eq[e.s]=id;vest=true}
+ else P.vsB.push({id,t:Date.now()});
+ if(vest)eqLook();
+ diary(`${e.n}: ${src}. ${vest?'Já está usando.':'Está no baú, esperando você equipar.'}`);
+ if(P.vsB.length>VSBMAX){P.vsB.sort((a,b)=>vsPreco(b.id)-vsPreco(a.id));const v=P.vsB.pop();const g=Math.round(vsPreco(v.id)*.35);P.gold+=g;diary(`Vendeu ${VS[v.id].n} por ${fmt(g)} dobrões: não cabia mais nada no baú.`)}
+ if(e.g==='l'||e.g==='m'){P.fame+=e.g==='m'?15:6;marco(gnow(),`${nm(P)} agora tem ${e.n}, peça ${VGR[e.g].n.toLowerCase()}.`,e.g==='m'?3:2)}
+ if(live)dirty=true;return true}
+function vsAchar(src,g){const L=VSL.filter(e=>e[3]===g&&!e[8]).map(e=>e[0]);if(!L.length)return false;return vsGive(pick(L),src)}
+// o que cai de quem o pirata derruba: imperador larga a peça dele; os fortes, coisa rara
+function vsDrop(x){const f=x.f,h=f.q>>>0;
+ if(f.imp)return chance(.3)?VSIMP[h%VSIMP.length]:null;
+ let g=null;if(x.lvl>=45&&chance(.08))g=chance(.15)?'m':'l';else if(x.lvl>=22&&chance(.1))g='r';else if(x.lvl>=8&&chance(.08))g='b';else if(chance(.05))g='c';
+ if(!g)return null;let L=VSL.filter(e=>e[3]===g&&(!e[8]||e[8]===f.k)).map(e=>e[0]);if(!L.length)return null;
+ const mar=L.filter(id=>VS[id].src==='mar');if(f.k==='mar'&&mar.length&&chance(.6))L=mar;
+ return L[Math.floor(R()*L.length)]}
+function vsDropTry(x){const id=vsDrop(x);if(id)vsGive(id,`tomou de ${x.f.n}`)}
+function vsLoja(isl){if(!isl||!isl.npc||isl.npc.k!=='loja')return[];const wk=Math.floor(gnow()/(1440*7)),r=mkS('vloja'+MAR+':'+isl.id+':'+wk);
+ const by=g=>VSL.filter(e=>e[3]===g&&!e[8]).map(e=>e[0]);const C=by('c'),B=by('b'),Rr=by('r');const L=new Set();
+ for(let k=0;k<3;k++)L.add(C[Math.floor(r()*C.length)]);for(let k=0;k<2;k++)if(r()<.6)L.add(B[Math.floor(r()*B.length)]);
+ if((isl.hub||isl.z==='ne'||isl.z==='se'||isl.z==='ab')&&r()<.35)L.add(Rr[Math.floor(r()*Rr.length)]);return[...L]}
+// o pirata compra roupa sozinho se melhora o que veste (e se não é pão-duro)
+function vsCompra(isl){const L=vsLoja(isl).filter(id=>!vsTem(id)&&P.gold>=vsPreco(id)*(P.tr[4]>=7?1.8:1.2));
+ const ok=L.filter(id=>{const cur=P.eq&&P.eq[VS[id].s];return!cur||vsScore(id)>vsScore(cur)+.05});if(!ok.length)return false;
+ const id=pick(ok);P.gold-=vsPreco(id);vsGive(id,`comprou em ${isl.npc.n}`);return true}
+function vsTem(id){return!!P&&(eqIds(P).includes(id)||(P.vsB||[]).some(e=>e.id===id))}
+function vsEquip(i){const b=(P.vsB||[])[i];if(!b||!VS[b.id])return;P.eq=P.eq||{};const s=VS[b.id].s;P.vsB.splice(i,1);if(P.eq[s])P.vsB.push({id:P.eq[s],t:Date.now()});P.eq[s]=b.id;eqLook()}
+function vsGuardar(s){const id=P.eq&&P.eq[s];if(!id||(P.vsB||[]).length>=VSBMAX)return false;P.vsB.push({id,t:Date.now()});P.eq[s]=null;eqLook();return true}
+function vsVender(i){const b=(P.vsB||[])[i];if(!b)return 0;const g=Math.round(vsPreco(b.id)*.4);P.vsB.splice(i,1);P.gold+=g;diary(`Vendeu ${VS[b.id].n} por ${fmt(g)} dobrões.`);return g}
+// arma de mão (porrete, arpão, machadinha…): uma na mão, até 4 no baú
+function armaGanha(a){P.armaB=P.armaB||[];if(!P.arma){P.arma=a;return}
+ if(P.eqA){P.armaB.unshift(P.arma);P.arma=a}else{P.armaB.unshift(a);diary(`${a.n} foi pro baú. Pra usar, é só equipar.`)}
+ if(P.armaB.length>ARBMAX){P.armaB.sort((x,y)=>ARMM[y.ar]-ARMM[x.ar]);const v=P.armaB.pop();P.gold+=({lend:400,rara:60})[v.ar]||10}}
+// espadas e armas de fogo: equipar e guardar
+function espEquip(id){P.espB=P.espB||[];P.esp=P.esp||[];const i=P.espB.findIndex(e=>e.id===id);if(i<0)return;const e=P.espB.splice(i,1)[0];
+ if(espSz(id)===2){const big=P.esp.find(c=>espSz(c.id)===2);if(big){P.esp=P.esp.filter(c=>c!==big);P.espB.push(big)}}
+ if(P.esp.length>=3)P.espB.push(P.esp.pop());P.esp.push(e);EOWc=null;FIGNC=null}
+function espGuardar(id){const i=(P.esp||[]).findIndex(e=>e.id===id);if(i<0||(P.espB||[]).length>=ESBMAX)return false;P.espB.push(P.esp.splice(i,1)[0]);FIGNC=null;return true}
+function fogEquip(id){P.fogB=P.fogB||[];P.fog=P.fog||[];const i=P.fogB.findIndex(e=>e.id===id);if(i<0)return;const e=P.fogB.splice(i,1)[0];
+ if(fogSz(id)>1){const big=P.fog.find(c=>fogSz(c.id)>1);if(big){P.fog=P.fog.filter(c=>c!==big);P.fogB.push(big)}}
+ if(P.fog.length>=2)P.fogB.push(P.fog.pop());P.fog.push(e);FOWc=null;FIGNC=null}
+function fogGuardar(id){const i=(P.fog||[]).findIndex(e=>e.id===id);if(i<0||(P.fogB||[]).length>=FOBMAX)return false;P.fogB.push(P.fog.splice(i,1)[0]);FIGNC=null;return true}
+
+/* golpes especiais de espada: as lendárias (e as de quem tinha fruta) soltam de vez em quando, nunca toda hora */
+const ESPEC={
+ murakumogiri:{n:'Tremor do Mar',vx:['pa','quake'],m:1.3,d:'O golpe rachou o ar como vidro e o chão tremeu feito terremoto.'},
+ yoru:{n:'Corte Negro',vx:['lg','dark'],m:1.28,d:'Um corte tão grande que partiu o horizonte em dois.'},
+ habakiri:{n:'Corte Mais Rápido que a Chuva',vx:['lg','light'],m:1.22,d:'A lâmina passou antes da gota cair.'},
+ ace:{n:'Partida Divina',vx:['lg','light'],m:1.3,d:'Um golpe só, com a força de quem chegou ao fim do mar. O céu se abriu.'},
+ gryphon:{n:'Golpe do Rei',vx:['pa','calm'],m:1.25,d:'Antes do corte, a vontade do golpe derrubou metade dos que estavam olhando.'},
+ kagutsuchi:{n:'Lâmina do Vulcão',vx:['lg','flame'],m:1.22,d:'A lâmina abriu uma fenda de fogo no chão.'},
+ raijinmaru:{n:'Corte do Trovão',vx:['lg','thunder'],m:1.22,d:'O céu roncou e um raio desceu junto com a espada.'},
+ watatsumi:{n:'Fúria do Deus do Mar',vx:['pa','bubble'],m:1.2,d:'A água subiu do chão e engoliu o inimigo.'},
+ hakuryu:{n:'Rugido do Dragão Branco',vx:['lg','snow'],m:1.2,d:'O corte soltou um vento branco que gelou o cais.'},
+ yamikiri:{n:'Corta-Escuridão',vx:['lg','dark'],m:1.2,d:'A lâmina negra engoliu a luz e cortou no escuro.'},
+ tenro:{n:'Mordida do Lobo do Céu',vx:['pa','blade'],m:1.2,d:'Cem cortes num piscar de olhos.'},
+ shiranui:{n:'Fogo-Fantasma',vx:['lg','ice'],m:1.2,d:'Um frio de morte subiu pela lâmina e congelou o inimigo.'},
+ enma:{n:'Inferno de Enma',vx:['lg','magma'],m:1.25,d:'A espada puxou a força de dentro e soltou num corte que queimou até o fogo.'},
+ shusui:{n:'Corte do Dragão Negro',vx:['lg','dark'],m:1.2,d:'A lâmina negra rugiu como um dragão.'},
+ kikoku:{n:'Sala: Amputar',vx:['pa','op'],m:1.2,d:'O ar virou uma sala azul e o inimigo saiu em pedaços, sem sangue.'},
+ soulsolid:{n:'Canção do Frio da Alma',vx:['lg','ice'],m:1.15,d:'Uma música triste e o inimigo ficou coberto de gelo.'},
+ durandal:{n:'Corte do Cavaleiro Branco',vx:['pa','blade'],m:1.15,d:'Um corte reto e brilhante, de herói de história.'},
+ kitsunebi:{n:'Fogo-de-Raposa',vx:['lg','flame'],m:1.15,d:'Chamas azuis cortaram o fogo do inimigo ao meio.'},
+ tempestade:{n:'Para-Raios',vx:['lg','thunder'],m:1.15,d:'O espadão chamou um raio e jogou em cima do inimigo.'},
+ kurenai:{n:'Brasa Carmesim',vx:['lg','flame'],m:1.12,d:'A lâmina ficou vermelha e deixou o ar pegando fogo.'},
+};
+const espSpecK=k=>{if(!k)return null;for(const id of k.ids)if(ESPEC[id])return Object.assign({id},ESPEC[id]);return null};
+// na hora da luta: às vezes o golpe especial sai (mais com mão boa na espada)
+function spM(a){const s=espSpecK(espKit(a));if(!s||!chance(.12+hl(a,'lamina')*.008))return 1;
+ if(a===P){P.spx={t:gnow(),id:s.id};diary(`“${s.n}!” ${s.d} (${ES[s.id].n})`)}return s.m}
+
+/* tela de equipamento, dentro do baú */
+function vsPic(id){const e=VS[id];if(!e)return'';if(Object.keys(e.v).length&&P)return`<span class="vsAv">${avatar(Object.assign({},P.look,{gv:e.v}),44)}</span>`;return`<span class="vsAv vsI">${ic(VSLOT[e.s].i,32)}</span>`}
+function eqHTML(){const ro=readOnly?'disabled':'';const S=eqSum(P);const k=espKit(P),q=fogKit(P);
+ const slot=s=>{const id=P.eq&&P.eq[s],e=id&&VS[id];return e?`<div class="eqS" style="--gc:${VGR[e.g].c}">${vsPic(id)}<div><small>${esc(VSLOT[s].n)} · ${esc(VGR[e.g].n)}</small><b style="color:${VGR[e.g].c}">${esc(e.n)}</b><small>${esc(vsStT(e.st))}</small></div><button class="btn sm" data-gu="v:${s}" ${ro}>Guardar</button></div>`
+  :`<div class="eqS vazio"><span class="vsAv vsI">${ic(VSLOT[s].i,32)}</span><div><small>${esc(VSLOT[s].n)}</small><b class="mut">Vazio</b></div></div>`};
+ const arma=P.arma?`<div class="eqS" style="--gc:${ARMC[P.arma.ar]}"><span class="vsAv vsI">${ic('swords',32)}</span><div><small>Arma de mão</small><b style="color:${ARMC[P.arma.ar]}">${esc(P.arma.n)}</b><small>+${Math.round((ARMM[P.arma.ar]-1)*100)}% de força</small></div><button class="btn sm" data-gu="ar" ${ro}>Guardar</button></div>`:`<div class="eqS vazio"><span class="vsAv vsI">${ic('swords',32)}</span><div><small>Arma de mão</small><b class="mut">Vazia</b></div></div>`;
+ const bon=Object.keys(S).length?vsStT(S):'nenhum';
+ return`<p class="mut" style="margin-top:0;font-size:14px">Só vale na luta o que está equipado. Guarde e troque à vontade pra testar o que combina melhor.</p>
+ <div class="eqG">${slot('cab')}${slot('cor')}${slot('ace')}${arma}</div>
+ <div class="eqT"><b>Bônus das roupas:</b> ${esc(bon)}<br><b>Estilo de luta:</b> ${k?esc(ESTN[k.big?'g':k.n])+(espSpecK(k)?' · golpe especial: '+esc(espSpecK(k).n):''):'sem espada'}${q?' · '+esc(FSTN[q.st]):''}</div>
+ <label class="eqA"><input type="checkbox" id="eqA" ${P.eqA?'checked':''} ${ro}> Deixar ${esc(P.n)} trocar sozinh${G(P,'o','a')} pelo melhor que achar</label>`}
+function vsBauHTML(){const L=P.vsB||[];const ro=readOnly?'disabled':'';if(!L.length)return`<p class="mut">Nada guardado. Roupas e acessórios aparecem em lojas, cavando, explorando ou no corpo de quem ${esc(P.n)} derruba.</p>`;
+ return`<div class="bzG">${L.map((b,i)=>{const e=VS[b.id];return`<div class="bzI" style="border-left:3px solid ${VGR[e.g].c}">${vsPic(b.id)}<b style="color:${VGR[e.g].c}">${esc(e.n)}</b><small>${esc(VSLOT[e.s].n)} · ${esc(VGR[e.g].n)} · ${esc(vsStT(e.st))}</small><small class="mut">${esc(e.d)}</small><div class="row" style="margin-top:6px"><button class="btn sm" data-eq="v:${i}" ${ro}>Equipar</button><button class="btn sm" data-vd="v:${i}" ${ro}>Vender ${fmt(Math.round(vsPreco(b.id)*.4))}</button></div></div>`}).join('')}</div>`}
+function armaBauHTML(){const L=P.armaB||[];const ro=readOnly?'disabled':'';if(!L.length)return'';
+ return`<h3 class="sec">Armas de mão guardadas</h3><div class="bzG">${L.map((a,i)=>`<div class="bzI"><span>${ic('swords',32)}</span><b style="color:${ARMC[a.ar]}">${esc(a.n)}</b><small>+${Math.round((ARMM[a.ar]-1)*100)}% de força</small><div class="row" style="margin-top:6px"><button class="btn sm" data-eq="ar:${i}" ${ro}>Equipar</button></div></div>`).join('')}</div>`}
+// cliques da tela de equipamento; devolve true se tratou
+function eqClick(x){if(readOnly||!P)return false;const eq=x.dataset.eq,gu=x.dataset.gu,vd=x.dataset.vd;if(!eq&&!gu&&!vd)return false;let msg='';
+ if(eq){const [t,v]=eq.split(':');
+  if(t==='v'){const b=P.vsB[+v];if(b){vsEquip(+v);msg=`${P.n} vestiu ${VS[b.id].n}.`}}
+  if(t==='esp'&&ES[v]){espEquip(v);msg=`${ES[v].n} na cintura.`}
+  if(t==='fog'&&AF[v]){fogEquip(v);msg=`${AF[v].n} equipada.`}
+  if(t==='ar'){const a=(P.armaB||[])[+v];if(a){P.armaB.splice(+v,1);if(P.arma)P.armaB.unshift(P.arma);P.arma=a;msg=`${a.n} na mão.`}}}
+ if(gu){const [t,v]=gu.split(':');let ok=true;
+  if(t==='v')ok=vsGuardar(v);if(t==='esp')ok=espGuardar(v);if(t==='fog')ok=fogGuardar(v);
+  if(t==='ar'){P.armaB=P.armaB||[];if(P.armaB.length>=ARBMAX)ok=false;else{P.armaB.unshift(P.arma);P.arma=null}}
+  msg=ok?'Guardado no baú.':'O baú está cheio.'}
+ if(vd){const [t,v]=vd.split(':');
+  if(t==='v'){const g=vsVender(+v);msg=`Vendido por ${fmt(g)} dobrões.`}
+  if(t==='esp'&&ES[v]){const g=Math.round(espPreco(v)*.35);espTira(v);P.gold+=g;diary(`Vendeu ${ES[v].n} por ${fmt(g)} dobrões.`);msg=`Vendida por ${fmt(g)} dobrões.`}
+  if(t==='fog'&&AF[v]){const g=Math.round(fogPreco(v)*.35);fogTira(v);P.gold+=g;diary(`Vendeu ${AF[v].n} por ${fmt(g)} dobrões.`);msg=`Vendida por ${fmt(g)} dobrões.`}}
+ persist();flush(true);dirty=true;const sc=$('#mbox').scrollTop;openBau();$('#mbox').scrollTop=sc;if(msg)toast(msg);return true}
+// loja: roupas que dá pra comprar na hora (o pirata precisa estar na ilha)
+function vsLojaHTML(i){const L=vsLoja(i);if(!L.length)return'';const aqui=P&&!readOnly&&P.st==='terra'&&P.isl===i.id;
+ return`<h3 class="sec">${ic('crown')} Roupas e acessórios</h3><div class="list">${L.map(id=>{const e=VS[id],pr=vsPreco(id);return`<div class="it" style="cursor:default;border-left:3px solid ${VGR[e.g].c}"><span class="nm">${vsPic(id)}<b style="color:${VGR[e.g].c}">${esc(e.n)}</b><small>${esc(VSLOT[e.s].n)} · ${esc(vsStT(e.st))}. ${esc(e.d)}</small></span><span class="r">${fmt(pr)} dob.${aqui?`<br><button class="btn sm" data-vbuy="${id}" ${P.gold<pr?'disabled':''}>Comprar</button>`:''}</span></div>`}).join('')}</div>${aqui?'':`<p class="mut" style="font-size:13px">Pra comprar na hora, ${P?esc(P.n):'o pirata'} precisa estar nesta ilha.</p>`}`}
+function vsBuy(id,isl){if(!P||readOnly||!VS[id]||P.st!=='terra'||P.isl!==isl)return;const pr=vsPreco(id);if(P.gold<pr){toast('Não tem dobrão pra isso.');return}
+ P.gold-=pr;vsGive(id,`comprou em ${I[isl].npc.n}`);persist();flush(true);dirty=true;toast(`Comprou ${VS[id].n}!`);openLoja(isl)}
 function openBau(back){if(!P)return;PBACK=null;const its=Object.keys(ITENS).filter(k=>(P.it[k]||0)>0);const own=fruitOwners();
  modal(`<button class="x" id="bzX" aria-label="Fechar"><i class="ic ic-close"></i></button><div class="crTop"><small>BAÚ DE ${esc(P.n.toUpperCase())}</small><h2>${ic('chest',24)} Baú</h2></div>
  <div class="stats"><div><small>Dobrões</small><b>${ic('coin')} ${fmt(P.gold)}</b></div><div><small>Objetos</small><b>${its.reduce((s,k)=>s+P.it[k],0)}</b></div><div><small>Frutas guardadas</small><b>${(P.bau||[]).length}/${BAUMAX}</b></div></div>
- <h3 class="sec">Armas e objetos</h3>${P.arma?`<div class="bzI wide"><span>${ic('swords',32)}</span><b style="color:${ARMC[P.arma.ar]}">${esc(P.arma.n)}</b><small>Arma ${P.arma.ar==='lend'?'lendária':P.arma.ar==='rara'?'rara':'comum'} na cintura · +${Math.round((ARMM[P.arma.ar]-1)*100)}% de força</small></div>`:''}${its.length?`<div class="bzG">${its.map(k=>`<div class="bzI"><span>${ic(ITI[k]||'gift',32)}</span><b>${esc(ITENS[k].n)}${P.it[k]>1?' ×'+P.it[k]:''}</b><small>${esc(ITENS[k].d)}</small></div>`).join('')}</div>`:`<p class="mut">Nada ainda. ${esc(P.n)} compra nas lojas, acha explorando ou ganha de presente.</p>`}
+ <h3 class="sec">Equipamento</h3>${eqHTML()}
+ <h3 class="sec">Roupas e acessórios guardados</h3>${vsBauHTML()}
  <h3 class="sec">Espadas</h3>${espBauHTML()}
- <h3 class="sec">Armas de fogo</h3>${fogBauHTML()}
- <h3 class="sec">Fruta no corpo</h3>${P.fruta&&FR[P.fruta.id]?`<div class="bzI wide"><span>${ic('fruit',32)}</span><b style="color:${RAR[FR[P.fruta.id].rar].c}">${esc(FR[P.fruta.id].n)}</b><small>${frKnown(P.fruta.id)?esc(FR[P.fruta.id].d)+' · maestria '+msLv(P)+'/10':'Ainda não sabe o que ela faz. Só numa briga pra descobrir.'}</small></div>`:'<p class="mut">Nenhuma. Ainda.</p>'}
+ <h3 class="sec">Armas de fogo</h3>${fogBauHTML()}${armaBauHTML()}
+ <h3 class="sec">Objetos</h3>${its.length?`<div class="bzG">${its.map(k=>`<div class="bzI"><span>${ic(ITI[k]||'gift',32)}</span><b>${esc(ITENS[k].n)}${P.it[k]>1?' ×'+P.it[k]:''}</b><small>${esc(ITENS[k].d)}</small></div>`).join('')}</div>`:`<p class="mut">Nada ainda. ${esc(P.n)} compra nas lojas, acha explorando ou ganha de presente.</p>`}
+ <h3 class="sec">Fruta no corpo</h3>${P.fruta&&FR[P.fruta.id]?`<div class="bzI wide"><span>${ic('fruit',32)}</span><b style="color:${RAR[FR[P.fruta.id].rar].c}">${esc(FR[P.fruta.id].n)}</b><small>${frKnown(P.fruta.id)?esc(FR[P.fruta.id].d)+' · maestria '+msLv(P):'Ainda não sabe o que ela faz. Só numa briga pra descobrir.'}</small></div>`:'<p class="mut">Nenhuma. Ainda.</p>'}
  <h3 class="sec">Frutas guardadas</h3>${(P.bau||[]).length?`<div class="bzG">${P.bau.map((b,k)=>{const f=FR[b.id];return`<div class="bzI"><span>${ic('fruit',32)}</span><b style="color:${RAR[f.rar].c}">${esc(f.n)}</b><small>${esc(RAR[f.rar].n)} · ${frKnown(b.id)?esc(f.d):'o que ela faz, ninguém sabe'}</small><div class="row" style="margin-top:6px"><button class="btn" data-bz="comer" data-i="${k}" ${readOnly?'disabled':''}>${ic('face_yum')} Sugerir comer</button><button class="btn" data-bz="largar" data-i="${k}" ${readOnly?'disabled':''}>${ic('wave')} Largar</button></div></div>`}).join('')}</div>`:'<p class="mut">O baú de frutas está vazio.</p>'}
  <div class="nav"><span></span><button class="btn gold" id="bzOk">Fechar</button></div>`,'wide');
- $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.id==='bzX'||x.id==='bzOk'){closeModal();return}
+ {const cb=$('#eqA');if(cb)cb.onchange=()=>{P.eqA=cb.checked?1:0;if(P.eqA){espArruma();fogArruma();for(const s of ['cab','cor','ace']){const b=(P.vsB||[]).map((e,i)=>[e,i]).filter(([e])=>VS[e.id].s===s).sort((x,y)=>vsScore(y[0].id)-vsScore(x[0].id))[0];if(b&&vsScore(b[0].id)>vsScore(P.eq&&P.eq[s]))vsEquip(b[1])}}persist();flush(true);dirty=true;const sc=$('#mbox').scrollTop;openBau();$('#mbox').scrollTop=sc;toast(P.eqA?`${P.n} vai escolher sozinh${G(P,'o','a')}.`:'Agora quem escolhe é você.')}}
+ $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.id==='bzX'||x.id==='bzOk'){closeModal();return}if(eqClick(x))return;
   if(x.dataset.a){openPerfil(x.dataset.a,()=>openBau());return}
   if(x.dataset.bz==='comer'){const i=+x.dataset.i;const ok=R()<clamp(.35+P.tr[7]*.05+P.tr[1]*.03,.15,.9);if(ok){comerBau(i);toast(`${P.n} comeu!`)}else{diary(`Você sussurrou pra comer a fruta do baú. ${nm(P)} não quis: “Ainda não.”`);toast(`${P.n} não quis.`)}persist();flush(true);openBau();return}
   if(x.dataset.bz==='largar'){const i=+x.dataset.i;const b=P.bau[i];if(b&&confirm(`Largar a ${FR[b.id].n} no mar? Alguém vai achar.`)){P.bau.splice(i,1);diary(`Jogou a ${FR[b.id].n} no mar.`);persist();flush(true);openBau()}return}}}
@@ -5874,7 +6113,7 @@ function ficha(a,full){
  <div class="seals">${sealsOf(a).map(s=>`<span>${esc(s)}</span>`).join('')}${a.ofV&&of?`<span>${ic(OFIC[a.of])} ${esc(of.n)}</span>`:''}${a.fb?`<span>${ic('flag')} ${esc(a.fb.n)}</span>`:''}</div>
  ${habBox(a)}
  ${!full&&c&&c.cap?crewBox(c):''}
- ${fr?`<div class="enc" style="--rc:${RAR[fr.rar].c}"><b>${esc(fr.n)}</b> <span class="rar">${RAR[fr.rar].n}${a.fruta.aw?' · despertado':''} · maestria ${msLv(a)}/10</span><br><small>${esc(fr.d)}</small>${(()=>{const g=golpes(a.fruta.id),m=msLv(a);return`<div class="golpes">${g.map((x,k)=>`<span class="${m>=MAEST[k]?'on':''}">${ic(m>=MAEST[k]?'swords':'lock')} ${esc(x)}${m>=MAEST[k]?'':' · maestria '+MAEST[k]}</span>`).join('')}</div>`})()}${frTags(a.fruta)}${a.nk&&a.nk>gnow()?'<div class="nika">'+ic('drum')+' O tambor da libertação está tocando: Deus do Sol desperto!</div>':''}</div>`:''}
+ ${fr?`<div class="enc" style="--rc:${RAR[fr.rar].c}"><b>${esc(fr.n)}</b> <span class="rar">${RAR[fr.rar].n}${a.fruta.aw?' · despertado':''} · maestria ${msLv(a)}</span><br><small>${esc(fr.d)}</small>${(()=>{const g=golpes(a.fruta.id),m=msLv(a);return`<div class="golpes">${g.map((x,k)=>`<span class="${m>=MAEST[k]?'on':''}">${ic(m>=MAEST[k]?'swords':'lock')} ${esc(x)}${m>=MAEST[k]?'':' · maestria '+MAEST[k]}</span>`).join('')}</div>`})()}${frTags(a.fruta)}${a.nk&&a.nk>gnow()?'<div class="nika">'+ic('drum')+' O tambor da libertação está tocando: Deus do Sol desperto!</div>':''}</div>`:''}
  ${espBox(a,a===P)}
  ${fogBox(a,a===P)}
  ${!full?tmSec(a):''}
@@ -6209,7 +6448,7 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');con
  if(!t)return;
  tab=t.dataset.t;view=null;renderDrawer();$('#dbody').scrollTop=0});
 
-function modal(html,cls){const b=$('#mbox');b.onclick=null;b.className='box'+(cls?' '+cls:'');b.innerHTML=html;$('#modal').hidden=false}
+function modal(html,cls){const b=$('#mbox');b.onclick=null;b.className='box'+(cls?' '+cls:'');b.innerHTML=html;b.scrollTop=0;$('#modal').hidden=false}
 function closeModal(){$('#modal').hidden=true}
 // o apelido só chega quando o pirata fica conhecido (primeiro cartaz de PROCURA-SE ou fama)
 // prévia do poder de uma fruta (aba Frutas)
