@@ -121,6 +121,7 @@ h3.sec{font-size:16px;margin:18px 0 8px;color:var(--gold)}
 .reply{background:var(--pan2);border-radius:10px;padding:10px;margin-top:10px;font-style:italic}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .obr{display:grid;grid-template-columns:1fr 70px 38px;gap:8px;align-items:center;margin:6px 0}.obr b{display:block;font-size:14px}.obr small{opacity:.8;font-size:12px}.obr i{height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.obr i u{display:block;height:100%;background:#e0a030}.obr span{font-size:12px;text-align:right}
+.mjR{align-items:center}.vdR.mjR>span.lkAv{flex:none}.vdR.mjR>.vdN{flex:1;min-width:0}.mjR .vdN small{padding-left:0}.mjR>.btn{flex:none}.mjB{color:#ffb86b;font-size:12px}
 .clFala{font-style:italic;color:#d9b8ff;margin:4px 0 10px;font-size:14.5px}
 .ljBolsa{font-size:14px;margin:-4px 0 10px;color:#cfe0f5}.ljD{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--lc);border-radius:12px;background:rgba(8,24,44,.55);margin-bottom:6px}.ljDp{flex:0 0 auto;min-width:86px;display:flex;justify-content:center}.ljDt{flex:1;min-width:0}.ljDt b{font-size:17px;display:block}.ljDt small{opacity:.8}.ljDt p{margin:6px 0;font-size:14px}.ljDb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ljPr{font-weight:800;color:#ffcf3a}.ljWhy{display:block;margin-top:4px;color:#ff9a8a}.ljG{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.ljC{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.12);border-bottom:3px solid var(--lc);background:rgba(8,24,44,.45);color:inherit;cursor:pointer;text-align:center;font:inherit;min-height:44px}.ljC b{font-size:12.5px;line-height:1.2}.ljC span{font-size:12px;color:#ffcf3a}.ljC.on{outline:2px solid var(--lc);background:rgba(40,70,110,.6)}.ljIc{display:inline-flex}.ljMis{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,207,58,.1);border:1px solid rgba(255,207,58,.4);margin-bottom:10px;font-size:14px}.ljMis span{flex:1}
 .it{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid rgba(31,68,112,.5);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
@@ -1107,7 +1108,7 @@ function clean(uid,d){
   boss:d.boss&&typeof d.boss==='object'?{id:num(d.boss.id,0,1e9,-1),dmg:num(d.boss.dmg,0,1e9,0)}:null,
   cv:Array.isArray(d.cv)?d.cv.slice(0,3).filter(c=>c&&typeof c==='object'&&Array.isArray(c.L)).map(c=>({i:str(c.i,24),t:num(c.t,0,1e9,0),w:num(c.w,0,500,0),a:str(c.a,16),b:str(c.b,40),u:typeof c.u==='string'?c.u.slice(0,64):null,k:num(c.k,-1,20,-1),tp:str(c.tp,10),fg:str(c.fg,16)||null,q:num(c.q,0,4294967296,0),s:str(c.s,140),m:str(c.m,80),da:num(c.da,-60,60,0),L:c.L.slice(0,8).filter(l=>Array.isArray(l)).map(l=>[l[0]?1:0,str(l[1],160)])})):[],
   seen:num(d.seen,0,1e15,0),born:num(d.born,0,1e15,0),fr:Array.isArray(d.fr)?d.fr.filter(x=>typeof x==='string').slice(0,60):[],
-  news:Array.isArray(d.news)?d.news.slice(0,30).filter(e=>e&&typeof e==='object').map(e=>({t:num(e.t,0,1e9,0),txt:str(e.txt,260),imp:num(e.imp,0,3,0),to:typeof e.to==='string'?e.to:null,k:str(e.k,10),w:!!e.w,d:num(e.d,0,100,0),r:num(e.r,0,1e6,0),p:!!e.p,j:num(e.j,0,1e5,0),c:typeof e.c==='string'?e.c:null,al:alC(e.al),a:typeof e.a==='string'?e.a.slice(0,40):null,m:e.m?1:0,es:typeof e.es==='string'&&ES[e.es]?e.es:null,fg:typeof e.fg==='string'&&AF[e.fg]?e.fg:null})):[]};
+  news:Array.isArray(d.news)?d.news.slice(0,30).filter(e=>e&&typeof e==='object').map(e=>({t:num(e.t,0,1e9,0),txt:str(e.txt,260),imp:num(e.imp,0,3,0),to:typeof e.to==='string'?e.to:null,k:str(e.k,10),w:!!e.w,d:num(e.d,0,100,0),r:num(e.r,0,1e6,0),p:!!e.p,j:num(e.j,0,1e5,0),c:typeof e.c==='string'?e.c:null,al:alC(e.al),a:typeof e.a==='string'?e.a.slice(0,40):null,m:e.m?1:0,nc:typeof e.nc==='string'?e.nc.slice(0,128):null,nn:typeof e.nn==='string'?e.nn.slice(0,40):null,de:typeof e.de==='string'?e.de.slice(0,40):null,rm:typeof e.rm==='string'?e.rm.slice(0,60):null,es:typeof e.es==='string'&&ES[e.es]?e.es:null,fg:typeof e.fg==='string'&&AF[e.fg]?e.fg:null})):[]};
  o.look=lkClean(L,o.g);{const gv=eqGv(o.eq);if(gv)o.look.gv=gv}
  return o;
 }
@@ -1351,15 +1352,30 @@ const alOf=a=>{const c=capOf(a);return c&&c.cap&&c.cap.al?c.cap.al:null};
 function ally(a,b){if(a.crew&&a.crew===b.crew)return true;const x=alOf(a),y=alOf(b);return!!(x&&y&&x.id===y.id)}
 const grpN=f=>FAC[f].grp.toLowerCase();
 const grpA=f=>FAC[f].grp==='Grupo'?'o':'a';
-function joinCrew(d){if(P.fb){diary(`${nm(P)} deixou o ${P.fb.n} pra seguir ${d.cap.n}.`);P.fb=null}P.crew=d.uid;if(P.fac==='pov')P.fac=d.fac;const o=OFI.find(x=>x.k===P.of);pub(`${nm(P)} entrou para ${d.cap.n}${o?' como '+o.n.toLowerCase():''}.`,1,{to:d.uid,k:'entrou'})}
+function joinCrew(d,de){if(P.fb){diary(`${nm(P)} deixou o ${P.fb.n} pra seguir ${d.cap.n}.`);P.fb=null}P.crew=d.uid;if(P.fac==='pov')P.fac=d.fac;const o=OFI.find(x=>x.k===P.of);pub(`${nm(P)} entrou para ${d.cap.n}${o?' como '+o.n.toLowerCase():''}.`,1,{to:d.uid,k:'entrou',de:de||''})}
+// o capitão que perdeu alguém pra outra tripulação: pode ficar furioso, chateado ou nem ligar
+function capReage(d,nc,nn){const t=gnow();const r=relGet(d.uid,nm(d),{k:'p'});const r0=r.a;const amigo=r0>=35;
+ const ira=clamp(.3+(P.tr[0]-5)*.05-(P.tr[6]-5)*.03+(P.tr[2]-5)*.04+(amigo?.15:0)-animoK()*.1,.05,.9),q=R();
+ const rc=nc?relGet(nc.uid,nm(nc),{k:'p'}):null;let tx;
+ if(q<ira*.5){r.a=Math.min(clamp(r.a-ri(30,50),-100,100),-45);r.m='largou a tripulação pra ir com outro';if(rc){rc.a=Math.min(clamp(rc.a-ri(25,40),-100,100),-40);rc.m=`roubou ${d.n} da tripulação`;rc.lt=t;relAfter(rc,null)}anima(-10);
+  tx=`${nm(P)} ficou furios${G(P,'o','a')}: ${nm(d)} largou a tripulação pra ir com ${nn||'outra capitania'}. “${pick(['Isso não vai ficar assim.','Traidor. Da próxima vez que eu te vir, a gente acerta.','Quem pula do meu barco não volta inteiro.'])}”`;pub(tx,1)}
+ else if(q<ira){r.a=clamp(r.a-ri(10,22),-100,100);r.m='largou a tripulação';if(rc){rc.a=clamp(rc.a-ri(5,12),-100,100);rc.lt=t}anima(-4);
+  tx=`${nm(d)} foi pra ${nn||'outra tripulação'}. ${nm(P)} ficou chatead${G(P,'o','a')}. “${pick(['Depois de tudo que a gente passou…','Pode ir. Mas não esqueço.','Tá bom. Cada um sabe de si.'])}”`;diary(tx)}
+ else{r.a=clamp(r.a-ri(0,4),-100,100);tx=`${nm(d)} foi pra ${nn||'outra tripulação'}. ${nm(P)} deu de ombros. “${pick(['Boa viagem.','Mar grande, cada um no seu barco.','Quem quer ir, vai.'])}”`;diary(tx)}
+ r.lt=t;relAfter(r,null);if(live)toast(`${d.n} trocou de tripulação.`)}
 function inboxAdd(it,d){P.inbox=P.inbox||[];if(P.inbox.some(x=>x.k===it.k&&x.u===it.u))return;P.inbox.push(it);if(P.inbox.length>8)P.inbox.shift();
- diary(it.k==='convite'?`Chegou um convite de ${nm(d)} pra entrar em ${d.cap.n}.`:`${d.cap.n} propôs uma aliança: ${it.al.n}.`);if(live&&!readOnly)toast(it.k==='convite'?`Convite: ${d.cap.n} quer ${P.n} a bordo!`:`Proposta de aliança de ${d.cap.n}!`)}
+ const atual=P.crew&&capOf(P)&&capOf(P).cap?capOf(P).cap.n:P.fb?P.fb.n:null;
+ diary(it.k==='convite'?`Chegou um convite de ${nm(d)} pra entrar em ${d.cap.n}${atual?` (largando ${atual})`:''}.`:`${d.cap.n} propôs uma aliança: ${it.al.n}.`);if(live&&!readOnly)toast(it.k==='convite'?`Convite: ${d.cap.n} quer ${P.n} a bordo!`:`Proposta de aliança de ${d.cap.n}!`)}
 // convites e propostas esperam umas horas pela sua resposta; depois o próprio pirata decide
 function resolveInbox(ix,yes,me){
  const it=(P.inbox||[])[ix];if(!it)return;P.inbox.splice(ix,1);const d=byUid(it.u);
  if(!d||d.crew!==d.uid||!d.cap){diary('Um convite chegou tarde: quem chamou já não tem tripulação.');persist();return}
  const quem=me?'Você':nm(P);
- if(it.k==='convite'){if(P.crew)return;if(yes)joinCrew(d);else diary(`${nm(d)} chamou pra entrar em ${d.cap.n}. ${quem} disse que não.`)}
+ if(it.k==='convite'){if(P.crew===P.uid||P.crew===d.uid)return;
+  if(yes){const oc=P.crew?capOf(P):null,de=oc&&oc.cap?oc.cap.n:P.fb?P.fb.n:'';
+   if(P.crew){const ocu=P.crew;leaveCrew('trocou por '+d.cap.n);const r=relGet(ocu,oc?nm(oc):'',{k:'p'});r.a=clamp(r.a-10,-100,100);r.m='largou a tripulação dele';pub(`${nm(P)} largou ${de} e foi pra ${d.cap.n}.`,1,{to:ocu,k:'trocou',nc:d.uid,nn:d.cap.n})}
+   joinCrew(d,de)}
+  else{const m=pick(P.crew?['Meu lugar é aqui.','Não largo meu capitão.','Quem sabe outro dia.','Tô bem onde estou.']:['Ainda não.','Prefiro navegar sozinho.','Não é a minha praia.']);pub(`${nm(P)} recusou o convite pra ${d.cap.n}${me?'':'. “'+m+'”'}`,0,{to:d.uid,k:'recusou',rm:me?'':m})}}
  else if(it.k==='alianca'){if(P.crew!==P.uid||!P.cap)return;
   if(yes){P.cap.al=it.al;P.alp=null;pub(`${P.cap.n} e ${d.cap.n} fecharam uma aliança: ${it.al.n}.`,2,{to:d.uid,k:'aliou',al:it.al})}
   else diary(`${d.cap.n} propôs uma aliança. ${quem} recusou.`)}
@@ -1368,9 +1384,10 @@ function resolveInbox(ix,yes,me){
 function decideInbox(t){
  if(!P.inbox||!P.inbox.length)return;
  for(let k=P.inbox.length-1;k>=0;k--){const it=P.inbox[k];if(t-it.t<8*60)continue;const d=byUid(it.u);if(!d){P.inbox.splice(k,1);continue}
-  if(it.k==='convite'&&P.fb&&chance(.6)){P.inbox.splice(k,1);diary(`${nm(d)} chamou ${nm(P)} pra outra tripulação, mas ${nm(P)} já navega com ${P.fb.n}.`);continue}
-  let p;if(it.k==='convite'){const ci=crewInfo(d.uid);const fills=ci&&PIL.some(([,ks,n_])=>ci.miss.includes(n_)&&ks.includes(P.of));
-   p=.3+P.tr[6]*.04+P.tr[2]*.03+(P.fr.includes(d.uid)?.2:0)-(P.tr[1]>=8?.2:0)+hl(d,'labia')*.02+(fills?.1:0)+(ci&&ci.harm>=70?.1:0)}
+  let p;if(it.k==='convite'){const ci=crewInfo(d.uid);const fills=ci&&PIL.some(([,ks,n_])=>ci.miss.includes(n_)&&ks.includes(P.of));const ra=P.rel&&P.rel[d.uid]?P.rel[d.uid].a:0;
+   p=.3+P.tr[6]*.04+P.tr[2]*.03+(P.fr.includes(d.uid)?.2:0)+ra/250-(P.tr[1]>=8?.2:0)+hl(d,'labia')*.02+(fills?.1:0)+(ci&&ci.harm>=70?.1:0);
+   // já tem tripulação: o quanto gosta da de agora pesa contra; tripulação maior e capitão mais forte pesam a favor
+   if(P.crew||P.fb){const oc=P.crew?crewInfo(P.crew):null,cc=P.crew?byUid(P.crew):null;p=(p-P.tr[2]*.03-(P.rel&&P.rel[d.uid]&&P.rel[d.uid].c?0:.12))*(1-apego())*.85+(oc&&ci&&ci.n>oc.n?.06:0)+(cc&&d.lvl>cc.lvl+3?.06:0)-(P.tr[2]>=8?.1:0)}}
   else p=.25+P.tr[6]*.03+P.tr[2]*.02+(P.fr.includes(d.uid)?.25:0)+(OUT(P.fac)===OUT(d.fac)?.15:-.35);
   resolveInbox(k,chance(p),false)}
 }
@@ -1378,8 +1395,13 @@ function fundar(n,col){
  if(!P||P.crew||P.fb||P.lvl<5||P.st==='preso')return false;if(!P.it.saveiro){if(P.gold<200)return false;P.gold-=200;P.it.saveiro=1}
  P.crew=P.uid;P.cap={n:n.slice(0,40),col};P.alp=null;
  pub(`${nm(P)} fundou ${grpA(P.fac)} ${grpN(P.fac)} ${P.cap.n} em ${isleName(P.st==='mar'&&P.via?P.via.to:P.isl)}.`,P.lvl>=10?2:1);return true}
-function convidar(o){if(!P||P.crew!==P.uid||!P.cap||o.crew)return;P.sent=P.sent||{};P.sent['c'+o.uid]=Date.now();
- pub(`${nm(P)} chamou ${nm(o)} pra entrar em ${P.cap.n}.`,0,{to:o.uid,k:'convite',c:P.uid})}
+// pode chamar quem navega sozinho e quem já está em outra tripulação (capitão não larga o próprio barco)
+const convidavel=o=>!!o&&o.uid!==P.uid&&o.crew!==P.uid&&!(o.crew&&o.crew===o.uid);
+function convidar(o){if(!P||P.crew!==P.uid||!P.cap||!convidavel(o))return;P.sent=P.sent||{};P.sent['c'+o.uid]=Date.now();const oc=o.crew?capOf(o):null;
+ pub(oc&&oc.cap?`${nm(P)} chamou ${nm(o)}, d${grpA(oc.fac)} ${grpN(oc.fac)} ${oc.cap.n}, pra trocar de tripulação e entrar em ${P.cap.n}.`:`${nm(P)} chamou ${nm(o)} pra entrar em ${P.cap.n}.`,0,{to:o.uid,k:'convite',c:P.uid})}
+// quanto o pirata está preso à tripulação de agora (0 = nada, 1 = não larga de jeito nenhum)
+function apego(){if(P.fb)return .45;if(!P.crew||P.crew===P.uid)return 0;const c=byUid(P.crew);const r=P.rel&&P.rel[P.crew];const ci=crewInfo(P.crew);
+ return clamp(.25+(P.tr[2]-5)*.06+(r?r.a/100*.35:0)+(ci&&ci.harm>=70?.12:ci&&ci.harm<35?-.15:0)+(c&&c.imd===P.uid?.15:0),0,.95)}
 function proporAlianca(o,nome){if(!P||P.crew!==P.uid||!P.cap||!o.cap||o.crew!==o.uid)return;
  const al=P.cap.al||P.alp||(P.alp={id:P.uid.slice(0,12)+'-'+Date.now().toString(36),n:(nome||'Aliança '+pick(ALN)).slice(0,40),col:P.cap.col});
  P.sent=P.sent||{};P.sent['a'+o.uid]=Date.now();pub(`${P.cap.n} propôs uma aliança a ${o.cap.n}: ${al.n}.`,1,{to:o.uid,k:'alianca',al,c:P.uid})}
@@ -1983,7 +2005,7 @@ const TMEMO=a=>a>=85?'face_love':a>=65?'face_happy':a>=45?'face_smile':a>=25?'fa
 function tmNovo(t,tag){const s=Math.floor(R()*1e9);const r=mkS('tm'+s);const g=r()<.5?'f':'m';const NS=g==='f'?NF:NM;
  const of=pick(OFI).k;return{i:s.toString(36),q:s,n:NS[Math.floor(r()*NS.length)]+(r()<.4?' “'+pick(WN_E)+'”':''),g,of,le:Math.round(clamp(2+r()*9-(tag==='ladino'?3:0),0,10)),
   co:Math.round(r()*10),ga:Math.round(r()*10),a:45+Math.round(r()*20),lvl:Math.max(1,P.lvl-ri(1,4)),t,am:null}}
-function recrutar(t){if(P.st!=='terra'||(P.tm||[]).length>=tmMax()||P.fac==='pov')return false;P.tm=P.tm||[];
+function recrutar(t){if(P.st!=='terra'||(P.tm||[]).length>=tmMax()||!podeTm())return false;P.tm=P.tm||[];
  const m=tmNovo(t);if(P.tm.length&&chance(.5))m.am=pick(P.tm).i;
  const ofn=(OFI.find(o=>o.k===m.of)||{n:'marujo'}).n.toLowerCase();
  const L=[[0,pick(['Ei, você aí. Tá procurando barco?','Preciso de gente boa a bordo. Topa?','Vi você no cais. Sabe se virar no mar?'])],
@@ -1992,6 +2014,55 @@ function recrutar(t){if(P.st!=='terra'||(P.tm||[]).length>=tmMax()||P.fac==='pov
   [1,m.le>=7?pick(['Então tá. Daqui eu não saio mais.','Fechado. Conta comigo.']):m.le<=3?pick(['Hm. Tá. Por enquanto.','Se der ouro, eu fico.']):pick(['Bora ver no que dá.','Combinado.'])]];
  cvFig(t,{n:m.n,q:m.q,u:null},L,`chamou ${m.n} pra navegar junto`,5);
  P.tm.push(m);pub(`${nm(P)} recrutou ${m.n} (${ofn}) em ${isleName(P.isl)}.`,0);return true}
+/* ---------- chamar gente pra tripulação (NPCs) ----------
+ Em cada ilha, a cada dia de jogo, tem gente procurando barco. Uns estão soltos; outros já navegam num bando
+ e só largam se valer a pena. Quem é chamado pode aceitar ou recusar; e o capitão que perde gente pode não gostar. */
+const podeTm=()=>!!P&&(P.fac!=='pov'||P.crew===P.uid);
+const bndLado=()=>OUT(P.fac)?'pir':P.fac==='gua'?'mar':P.fac==='can'?'rev':'pir';
+function marujosAqui(isl,t){const d=dayOf(t),k=bndLado();const r=mkS('mj'+MAR+':'+isl.id+':'+d+':'+k);const n=2+Math.floor(r()*3),out=[];
+ const B=bandos().L.filter(b=>b.k===k&&!b.imp);
+ for(let j=0;j<n;j++){const q=Math.floor(r()*1e9),g=r()<.5?'f':'m',NS=g==='f'?NF:NM;const of=OFI[Math.floor(r()*OFI.length)].k;
+  const lvl=Math.max(1,Math.round((isl.dg||1)+r()*6-3));const bnd=r()<.4&&B.length?B[Math.floor(r()*B.length)].id:null;
+  out.push({i:'mj'+isl.id+'.'+d+'.'+j,q,n:NS[Math.floor(r()*NS.length)]+(r()<.3?' “'+WN_E[Math.floor(r()*WN_E.length)]+'”':''),g,of,
+   le:Math.round(2+r()*8),co:Math.round(r()*10),ga:Math.round(r()*10),lvl,bnd})}
+ return out}
+const mjCap=(c,t)=>{if(c.bnd==null)return null;const b=bandos().L[c.bnd];if(!b)return null;const f=figGen(b.cap,figG(b.cap,t));return figSt(f,t)==='morto'?null:{b,f}};
+// a chance de topar: fama e força de quem chama, o que falta a bordo, ouro, e o quanto gosta do bando de agora
+function mjChance(c,t){const ci=myCrew();const fills=ci&&PIL.some(([,ks,n_])=>ci.miss.includes(n_)&&ks.includes(c.of));const many=(P.tm||[]).filter(m=>m.of===c.of).length+(ci&&ci.has[c.of]||0)>=2;
+ let p=.34+(P.tr[6]-5)*.03+hl(P,'labia')*.02+animoK()*.08+(P.fame>=50?.08:0)+(fills?.12:0)-(many?.15:0)+clamp((P.lvl-c.lvl)*.02,-.25,.15)+(P.gold>=200?.05:-.1)+(P.crew===P.uid?.05:0);
+ const bc=mjCap(c,t);if(bc){p-=.12+c.le*.03;if(bc.f.lvl>P.lvl*1.5)p-=.1}
+ return clamp(p,.03,.8)}
+function mjPode(c,t){if(!P||readOnly)return'Só o dono do pirata chama gente.';if(P.st!=='terra')return`${P.n} precisa estar em terra.`;if(!podeTm())return'Quem é do povo só chama gente depois de fundar o próprio grupo.';
+ if((P.tm||[]).length>=tmMax())return`Não cabe mais ninguém: ${tmMax()} companheiros no nível ${P.lvl}.`;if((P.tm||[]).some(m=>m.i===c.i))return'Já está a bordo.';
+ const no=P.mjNo&&P.mjNo[c.i];if(no&&t-no<24*60)return'Já disse que não.';return''}
+function mjChamar(c){const t=gnow();const why=mjPode(c,t);if(why){toast(why);return}P.mjNo=P.mjNo||{};const bc=mjCap(c,t);const ofn=(OFI.find(o=>o.k===c.of)||{n:'marujo'}).n.toLowerCase();
+ const ok=chance(mjChance(c,t));
+ if(!ok){P.mjNo[c.i]=t;const ks=Object.keys(P.mjNo);if(ks.length>30)delete P.mjNo[ks[0]];
+  const fala=bc?pick([`Meu capitão é ${bc.f.n}. Não largo ${bc.b.n} por qualquer um.`,`${bc.f.n} me mata se eu sair.`,'Tô bem onde estou.',`Pagam melhor n${bc.b.k==='pir'?'o':'a'} ${bc.b.n}.`]):pick(['Não te conheço o bastante.','Seu barco é pequeno demais pra mim.','Hoje não. Quem sabe outro dia.','Já ouvi falar de você. Não gostei.','Sem ouro, sem marujo.']);
+  diary(`${nm(P)} chamou ${c.n} (${ofn}) pra navegar junto. “${fala}” Recusou.`);persist();flush(true);dirty=true;return{ok:false,fala}}
+ const m={i:c.i,q:c.q,n:c.n,g:c.g,of:c.of,le:c.le,co:c.co,ga:c.ga,a:50+ri(0,15),lvl:Math.max(1,Math.min(P.lvl+2,c.lvl)),t,am:null};P.tm=P.tm||[];P.tm.push(m);
+ let ex='';
+ if(bc){m.de=bc.b.n;ex=` Largou ${bc.b.n}, de ${bc.f.n}.`;ex+=' '+mjCapReage(bc,c,t)}
+ pub(`${nm(P)} chamou ${c.n} (${ofn}) em ${isleName(P.isl)}, e ${G(c,'ele','ela')} aceitou.${ex}`,bc?1:0);persist();flush(true);dirty=true;return{ok:true}}
+// o capitão NPC que perdeu o marujo: furioso, chateado ou tanto faz, conforme o jeito
+function mjCapReage(bc,c,t){const f=bc.f;const key='f'+f.id;const r=relGet(key,f.n,{k:'f',role:fkO(f).n,isl:P.isl});
+ const ira=clamp(.3+({cruel:.4,frio:.25,fanatico:.2,ganancioso:.15,honrado:.1,justo:0,brincalhao:-.15,bondoso:-.25,preguicoso:-.15,covarde:-.2}[f.jeito]||0)+c.le*.02,.05,.9),q=R();r.lt=t;
+ if(q<ira*.5){r.a=Math.min(clamp(r.a-ri(30,50),-100,100),-45);r.m=`você tirou ${c.n} do bando`;relAfter(r,null);P.vgF={id:f.id,t};anima(-3);
+  return`${f.n} ficou furios${G(f,'o','a')} e jurou cobrar a conta.`}
+ if(q<ira){r.a=clamp(r.a-ri(10,25),-100,100);r.m=`você tirou ${c.n} do bando`;relAfter(r,null);return`${f.n} não gostou nada.`}
+ r.a=clamp(r.a-ri(0,3),-100,100);return`${f.n} deu de ombros: “Marujo que pula de barco não me faz falta.”`}
+function openRecruta(){if(!P)return;const t=gnow(),i=I[P.isl];const L=P.st==='terra'&&i?marujosAqui(i,t):[];const n=(P.tm||[]).length;
+ const row=c=>{const of=OFI.find(o=>o.k===c.of)||{n:'marujo'};const bc=mjCap(c,t);const why=mjPode(c,t);const a=(P.tm||[]).some(m=>m.i===c.i);const pc=Math.round(mjChance(c,t)*100);
+  return`<div class="vdR mjR"><span class="lkAv">${avatar(lookOf(c.q,c.g),40)}</span><span class="vdN"><b>${esc(c.n)}</b> <small>${ic(OFIC[c.of])} ${esc(of.n)} · nível ${c.lvl} · ${esc(LEAL(c.le))}</small>
+   <small class="${bc?'mjB':'mut'}">${bc?`${ic(bndIco(bc.b))} Navega n${bc.b.k==='pir'?'o':'a'} ${esc(bc.b.n)}, de ${esc(bc.f.n)}`:'Sem barco, procurando tripulação'}</small></span>
+   ${a?'<span class="mut">a bordo</span>':`<button class="btn sm gold" data-mjc="${esc(c.i)}" ${why?`disabled title="${esc(why)}"`:''}>${why==='Já disse que não.'?'Recusou':'Chamar'}</button>`}</div>`};
+ modal(`<button class="x" id="mjx" aria-label="Fechar"><i class="ic ic-close"></i></button><h2>${ic('anchor',24)} Gente procurando barco</h2>
+ <p class="mut" style="font-size:13.5px;margin-top:4px">${i&&P.st==='terra'?`Em ${esc(i.n)} hoje. Muda todo dia de jogo e de ilha pra ilha.`:`${esc(P.n)} precisa estar em terra.`} Companheiros: <b>${n}</b> de ${tmMax()}.</p>
+ <div class="vdL">${L.map(row).join('')||'<p class="mut">Ninguém por aqui.</p>'}</div>
+ <p class="mut" style="font-size:12.5px">Quem é chamado pode aceitar ou recusar, e quem recusou não volta atrás no mesmo dia. Quem já navega num bando só larga se valer a pena, e o capitão dele pode não gostar.</p>
+ <div class="nav"><span></span><button class="btn gold" id="mjok">Fechar</button></div>`);
+ $('#mjx').onclick=closeModal;$('#mjok').onclick=closeModal;
+ document.querySelectorAll('[data-mjc]').forEach(b=>b.onclick=()=>{const c=L.find(x=>x.i===b.dataset.mjc);if(!c)return;const r=mjChamar(c);if(r)toast(r.ok?`${c.n} aceitou!`:`${c.n} recusou: “${r.fala}”`);openRecruta();renderDrawer()})}
 function tmMorre(m,como,sac){P.tm=(P.tm||[]).filter(x=>x!==m);P.lost=[{n:m.n,como:cut(como,120),t:gnow(),sac:sac?1:0},...(P.lost||[])].slice(0,10);
  pub(sac?`SACRIFÍCIO! ${m.n} ${como}. ${nm(P)} está viv${G(P,'o','a')} por causa disso.`:`${m.n}, da tripulação de ${nm(P)}, ${como}.`,sac?2:1);
  for(const o of P.tm){o.a=clamp(o.a-(sac?4:10),0,100);if(o.am===m.i||m.am===o.i){o.a=clamp(o.a-20,0,100);
@@ -3136,7 +3207,8 @@ function figEncontro(t,want){if(P.st!=='terra'||cbOn(P,t))return;const L=figsAt(
  const x=want?L.find(y=>y.f.id===want):pick(cand);if(!x)return;const f=x.f,J=JEITO[f.jeito];const key='f'+f.id;const r=relGet(key,f.n,{k:'f',role:fkO(f).n,isl:P.isl});r.c++;r.lt=t;
  const B={n:f.n,fg:f.id};const me=nm(P);
  let L2,s,da=0,luta=null;const cn=corN(P);
- if(corOn(P)&&f.k==='mar'){L2=[[1,pick([`Carta em dia? Então segue. Mas sem bagunça no meu porto.`,`O Governo diz que você é ${G(P,'aliado','aliada')}. Eu digo que tô de olho.`,`${cn} no meu cais. Tudo bem. Hoje.`])],[0,pick(['A carta tá no bolso. Quer ler?','Fica tranquilo, marinheiro. Hoje eu trabalho pro seu patrão.','Relaxa. Tô do lado de vocês. No papel.'])]];s=`${f.n} da Marinha deixou ${me} passar: carta de corso em dia`;da=2}
+ if(P.vgF&&P.vgF.id===f.id&&r.a<=-30){P.vgF=null;L2=[[1,pick(['Achei você. Ninguém tira gente do meu barco e sai andando.','Lembra de mim? Você levou um dos meus.','Vim buscar o que é meu. E cobrar o resto.'])],[0,pick(['Foi por vontade própria!','Vem cobrar, então.','Ele escolheu. Aceita.'])]];s=`${f.n} veio cobrar ${me} por ter tirado gente do bando`;da=-6;luta='saque'}
+ else if(corOn(P)&&f.k==='mar'){L2=[[1,pick([`Carta em dia? Então segue. Mas sem bagunça no meu porto.`,`O Governo diz que você é ${G(P,'aliado','aliada')}. Eu digo que tô de olho.`,`${cn} no meu cais. Tudo bem. Hoje.`])],[0,pick(['A carta tá no bolso. Quer ler?','Fica tranquilo, marinheiro. Hoje eu trabalho pro seu patrão.','Relaxa. Tô do lado de vocês. No papel.'])]];s=`${f.n} da Marinha deixou ${me} passar: carta de corso em dia`;da=2}
  else if(corF(f,t)&&law){L2=[[1,pick(['Carta do Governo Central. Pode guardar essas algemas.','Eu e você trabalhamos pro mesmo patrão. Não esquece disso.','Meu cartaz tá congelado. Procura outro pra pendurar na parede.'])],[0,pick(['Por enquanto.','Carta de corso não dura pra sempre.','Um dia o Governo cansa de você.'])]];s=`${f.n}, ${G(f,'corsário','corsária')} do Governo, mostrou a carta pra ${me}`;da=-2}
  else if(corF(f,t)&&corOn(P)){L2=[[1,pick(['Mais uma carta do Governo no mesmo porto. Que coisa.','Corsário com corsário não briga. Pelo menos não na frente da Marinha.','Quanto o Governo te tirou essa semana? De mim levou o dobro.'])],[0,pick(['Melhor nem contar.','Cada um na sua rota.','Um dia a gente acerta as contas.'])]];s=`${me} trocou umas palavras com ${f.n}, outr${G(f,'o','a')} ${G(f,'corsário','corsária')}`;da=3}
  else if(corF(f,t)&&out){if(P.bounty>0&&(J.c<=0||chance(.45))&&P.bounty>=Math.min(5e6,x.lvl*x.lvl*2e3)){L2=[[1,pick(['O Governo me paga pra limpar o mar de gente como você.','Carta de corso no bolso, seu cartaz na mão. Dia bom.','Nada pessoal. O Governo pede, eu entrego.'])],[0,pick(['Cão do Governo!','Vem buscar, se tiver coragem.','Carta nenhuma vai te salvar de mim.'])]];s=`${f.n}, ${G(f,'corsário','corsária')} do Mar, veio atrás de ${me}`;da=-10;luta='saque'}
@@ -3380,9 +3452,10 @@ function figCard(x){const f=x.f,J=JEITO[f.jeito];
 function figBox(){const t=gnow();const L=figsNow(t);const pir=L.filter(x=>x.f.k==='pir').sort((a,b)=>b.b-a.b).slice(0,10),law=L.filter(x=>x.f.k!=='pir').sort((a,b)=>b.lvl-a.lvl).slice(0,8);
  return`<h3 class="sec">Piratas do mar (NPC)</h3><p class="mut" style="margin-top:0;font-size:14px">Gente que vive aqui com nome, jeito e cartaz próprio. A recompensa cresce com o tempo. Toque pra ver a ficha.</p><div class="figs">${pir.map(figCard).join('')}</div>
  <h3 class="sec">Marinha e caçadores</h3><div class="figs">${law.map(figCard).join('')}</div>`}
-function tmSec(a){const L=a.tm||[];const me=a===P;if(!L.length&&!(me&&P.lost&&P.lost.length))return me&&P.fac!=='pov'?`<h3 class="sec">Companheiros</h3><p class="mut" style="margin-top:0;font-size:14px">Ninguém a bordo ainda. ${esc(P.n)} chama gente nas tavernas quando sobe de nível (até ${tmMax()}).</p>`:'';
+function tmSec(a){const L=a.tm||[];const me=a===P;if(!L.length&&!(me&&P.lost&&P.lost.length))return me&&podeTm()?`<h3 class="sec">Companheiros</h3><p class="mut" style="margin-top:0;font-size:14px">Ninguém a bordo ainda. Cabem até ${tmMax()} no nível ${P.lvl}.</p>${readOnly?'':`<button class="btn gold" data-recruta="1">${ic('anchor')} Chamar gente</button>`}`:'';
  return`<h3 class="sec">Companheiros</h3>${me?`<p class="mut" style="margin-top:0;font-size:14px">Cada um tem o seu jeito. Quem é fiel pode dar a vida pelo capitão; quem não confia em ninguém pode trair. Perder alguém mexe com os outros.</p>`:''}
- <div class="rels">${L.map(m=>`<div class="rel"><span class="re">${ic(TMEMO(m.a),24)}</span><span class="rn"><b>${esc(m.n)}</b><small class="mut">${ic(OFIC[m.of])} ${esc((OFI.find(o=>o.k===m.of)||{n:''}).n)} · nível ${m.lvl} · ${esc(LEAL(m.le))}</small></span><span class="rb"><i style="width:${Math.max(4,m.a)}%;background:${m.a>=45?'#4cd07d':'#e5a43b'}"></i></span></div>`).join('')}</div>
+ <div class="rels">${L.map(m=>`<div class="rel"><span class="re">${ic(TMEMO(m.a),24)}</span><span class="rn"><b>${esc(m.n)}</b><small class="mut">${ic(OFIC[m.of])} ${esc((OFI.find(o=>o.k===m.of)||{n:''}).n)} · nível ${m.lvl} · ${esc(LEAL(m.le))}${m.de?' · veio d'+esc(m.de.startsWith('Esquadrão')?'o ':m.de.startsWith('Célula')?'a ':'o ')+esc(m.de):''}</small></span><span class="rb"><i style="width:${Math.max(4,m.a)}%;background:${m.a>=45?'#4cd07d':'#e5a43b'}"></i></span></div>`).join('')}</div>
+ ${me&&!readOnly&&podeTm()?`<div class="row" style="margin-top:8px"><button class="btn gold" data-recruta="1" ${L.length>=tmMax()?'disabled':''}>${ic('anchor')} ${L.length>=tmMax()?'Sem vaga ('+tmMax()+')':'Chamar gente'}</button></div>`:''}
  ${me&&P.lost&&P.lost.length?`<p class="mut" style="font-size:13px;margin-top:10px">Perdidos: ${P.lost.map(x=>`${ic(x.sac?'candle':'cross')} ${esc(x.n)} (${esc(x.como)})`).join(' · ')}</p>`:''}`}
 function bauSec(){if(!P.bau||!P.bau.length)return'';return`<h3 class="sec">Baú de frutas</h3><div class="list">${P.bau.map((b,k)=>{const f=FR[b.id];return`<div class="it" style="cursor:default"><span class="nm"><b style="color:${RAR[f.rar].c}">${esc(f.n)}</b><small>${esc(RAR[f.rar].n)} · ${frKnown(b.id)?esc(f.d):'o que ela faz, ninguém sabe'}</small></span></div>`}).join('')}</div><p class="mut" style="font-size:13px">Comer outra fruta troca o poder: o antigo volta pro mar. ${esc(P.n)} decide sozinh${G(P,'o','a')} — ou você sussurra.</p>`}
 function deadSec(){const d=P.dead;return`<div class="rip">${myPoster({t:'MORTO',por:'por '+d.por})}<p class="mut">Nível ${d.lvl}${d.b?' · recompensa de '+money(d.b):''} · morreu no dia ${d.dia}, ${esc(d.onde)}</p><p>${esc(d.como)}</p><button class="btn gold" id="ripNew2">Criar outro pirata</button></div>`}
@@ -3610,6 +3683,8 @@ function hour(t){
  if(P.st!=='terra')return;
  evHour(t);if(P.st!=='terra')return;
  const night=h>=22||h<6;
+ if(P.vgF&&t-P.vgF.t>10*1440)P.vgF=null;
+ if(P.vgF&&!night&&!cbOn(P,t)&&figsAt(P.isl,t).some(x=>x.f.id===P.vgF.id)&&chance(.3))figEncontro(t,P.vgF.id);
  if(!night&&!cbOn(P,t)){if(chance(.03))moradorAto(t);situAto(t);if(P.st==='terra'&&!(P.cv&&P.cv[0]&&t<P.cv[0].t+P.cv[0].L.length*CVLD)&&!P.conv&&chance(live?.07:.04))figEncontro(t)}
  if(P.st!=='terra')return;
  const foc=P.wh&&P.wh.ok&&t<P.wh.until;
@@ -3855,11 +3930,11 @@ function fofoca(t){const isl=I[P.isl];const ps=here();if(ps.length&&chance(.5)){
  treino('labia',1);P.xp+=2}
 function taverna(t){
  P.xp+=2;treino('labia',1);const isl=I[P.isl];const o=pick(here());
- if((P.tm||[]).length<tmMax()&&P.fac!=='pov'&&chance(.06+P.tr[6]*.008)&&recrutar(t))return;
+ if((P.tm||[]).length<tmMax()&&podeTm()&&chance(.06+P.tr[6]*.008)&&recrutar(t))return;
  if(chance(.55)){const cv=cvTry(t,o||null);if(cv&&(cv.tp==='briga'||cv.tp==='cartaz')&&cbOn(P,cv.t+cv.L.length*CVLD))return}
  if(o){
   if(!P.fr.includes(o.uid)&&chance(.35+P.tr[6]*.04+hl(P,'labia')*.02+(perk('sanf')?.1:0))){P.fr.push(o.uid);if(P.fr.length>60)P.fr.shift();pub(`${nm(P)} e ${nm(o)} viraram amigos na taverna de ${isl.n}.`,0,{to:o.uid,k:'amigo'})}
-  if(P.crew===P.uid&&P.cap&&!o.crew&&(OUT(P.fac)?o.fac!=='gua':o.fac===P.fac)&&o.lvl<=P.lvl+3&&crewSize(P.uid)<crewMax(P)&&!sentRecently('c',o.uid)){
+  if(P.crew===P.uid&&P.cap&&convidavel(o)&&(!o.crew||chance(.25))&&(OUT(P.fac)?o.fac!=='gua':o.fac===P.fac)&&o.lvl<=P.lvl+3&&crewSize(P.uid)<crewMax(P)&&!sentRecently('c',o.uid)){
    // a capitania procura quem cobre o que falta a bordo
    const ci=crewInfo(P.uid);const fills=ci&&PIL.some(([,ks,n_])=>ci.miss.includes(n_)&&ks.includes(o.of));const many=ci&&(ci.has[o.of]||0)>=2;
    if(chance(.4*(fills?1.6:1)*(many?.4:1)))convidar(o)}
@@ -4234,7 +4309,10 @@ function applyIncoming(){
   else if(e.k==='presente'&&ITENS[e.c]&&e.c!=='saveiro'){P.it[e.c]=Math.min(9,(P.it[e.c]||0)+1);const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+12,-100,100);r.m='deu '+ITENS[e.c].n.toLowerCase()+' de presente';diary(`${nm(d)} deu ${ITENS[e.c].n.toLowerCase()} de presente pra ${nm(P)}.`);if(live)toast(`${nm(d)} mandou um presente!`,'gift')}
   else if(e.k==='amigo'){if(!P.fr.includes(d.uid)){P.fr.push(d.uid);if(P.fr.length>60)P.fr.shift()}}
   else if(e.k==='imediato'&&P.crew===d.uid&&d.imd===P.uid){diary(`${nm(d)} nomeou ${nm(P)} ${G(P,'imediato','imediata')} d${grpA(d.fac)} ${grpN(d.fac).toLowerCase()} ${d.cap?d.cap.n:''}.`);if(live)toast(`${P.n} agora é ${G(P,'imediato','imediata')}!`,'anchor')}
-  else if(e.k==='convite'&&!P.crew&&P.st!=='preso'&&e.c===d.uid&&d.crew===d.uid&&d.cap)inboxAdd({k:'convite',u:d.uid,t:gnow()},d);
+  else if(e.k==='convite'&&P.st!=='preso'&&e.c===d.uid&&d.crew===d.uid&&d.cap&&P.crew!==d.uid){if(P.crew===P.uid)diary(`${nm(d)} chamou ${nm(P)} pra ${d.cap.n}. Mas quem é capit${G(P,'ão','ã')} não larga o próprio barco.`);else inboxAdd({k:'convite',u:d.uid,t:gnow(),tr:P.crew?P.crew:P.fb?'f':null},d)}
+  else if(e.k==='recusou'&&P.crew===P.uid){const r=relGet(d.uid,nm(d),{k:'p'});r.lt=gnow();diary(`${nm(d)} recusou o convite pra ${P.cap?P.cap.n:'a tripulação'}${e.rm?': “'+e.rm+'”':'.'}`);if(live)toast(`${d.n} recusou o convite.`)}
+  else if(e.k==='entrou'&&P.crew===P.uid){diary(`${nm(d)} aceitou e entrou em ${P.cap?P.cap.n:'sua tripulação'}${e.de?`, largando ${e.de}`:''}.`);if(live)toast(`${d.n} entrou na tripulação!`,'anchor')}
+  else if(e.k==='trocou'&&P.crew===P.uid&&e.nc)capReage(d,byUid(e.nc),e.nn);
   else if(e.k==='alianca'&&P.crew===P.uid&&P.cap&&e.al&&d.crew===d.uid&&d.cap&&!(P.cap.al&&P.cap.al.id===e.al.id))inboxAdd({k:'alianca',u:d.uid,t:gnow(),al:e.al},d);
   else if(e.k==='aliou'&&P.crew===P.uid&&P.cap&&e.al){P.cap.al=e.al;P.alp=null;diary(`${d.cap?d.cap.n:nm(d)} aceitou: agora vocês navegam juntos na ${e.al.n}.`)}}
   // conversa que outro pirata puxou com o meu
@@ -7083,6 +7161,7 @@ $('#dbody').addEventListener('click',e=>{
  const imb=e.target.closest('[data-imd]');if(imb&&P&&!readOnly){const o=byUid(imb.dataset.imd);if(o){nomearImd(o);flush(true);toast(`${o.n} agora é ${G(o,'imediato','imediata')}.`)}renderDrawer();return}
  const alb=e.target.closest('[data-ali]');if(alb&&P){const o=byUid(alb.dataset.ali);if(o)openAli(o);return}
  if(e.target.closest('#fundarBtn')){openFundar();return}
+ if(e.target.closest('[data-recruta]')){openRecruta();return}
  if(e.target.closest('#sairCrew')){sairCrew();return}
  if(e.target.closest('#sairFb')){sairFb();return}
  if(e.target.closest('#sairAli')){sairAlianca();persist();flush(true);renderDrawer();return}
@@ -7102,7 +7181,7 @@ function crewBox(c){const ci=crewInfo(c.uid);if(!ci||!c.cap)return'';const al=c.
 const habBox=a=>`<div class="habs">${HAB.map(h=>{const l=hlR(a,h.k),v=(a.hab&&a.hab[h.k])||0,lo=hlPts(l),hi=hlPts(l+1);return`<div title="${esc(h.n)}"><span>${ic(h.i)} ${esc(h.n)}</span><b>${l}</b><i><u style="width:${clamp((v-lo)/(hi-lo)*100,0,100)}%"></u></i></div>`}).join('')}</div>`;
 function socialActs(a){
  if(!P||a===P||readOnly||P.mar!==a.mar||P.crew!==P.uid||!P.cap)return'';const out=[];
- if(!a.crew&&!anchored(a)&&a.st!=='preso')out.push(sentRecently('c',a.uid)?'<button class="btn" disabled>Convite enviado</button>':crewSize(P.uid)>=crewMax(P)?`<button class="btn" disabled>Tripulação cheia (${crewMax(P)})</button>`:`<button class="btn gold" data-conv="${esc(a.uid)}">Convidar pra ${esc(P.cap.n)}</button>`);
+ if(convidavel(a)&&!anchored(a)&&a.st!=='preso'){const oc=a.crew?capOf(a):null;out.push(sentRecently('c',a.uid)?'<button class="btn" disabled>Convite enviado</button>':crewSize(P.uid)>=crewMax(P)?`<button class="btn" disabled>Tripulação cheia (${crewMax(P)})</button>`:`<button class="btn gold" data-conv="${esc(a.uid)}">${oc&&oc.cap?`Chamar pra trocar ${esc(oc.cap.n)} por ${esc(P.cap.n)}`:`Convidar pra ${esc(P.cap.n)}`}</button>`)}
  if(a.crew===P.uid&&OUT(P.fac))out.push(P.imd===a.uid?`<button class="btn" disabled>${G(a,'Imediato','Imediata')} d${grpA(P.fac)} ${esc(grpN(P.fac).toLowerCase())}</button>`:`<button class="btn gold" data-imd="${esc(a.uid)}">Nomear ${G(a,'imediato','imediata')}</button>`);
  if(a.crew===a.uid&&a.cap&&!ally(P,a))out.push(sentRecently('a',a.uid)?'<button class="btn" disabled>Proposta enviada</button>':`<button class="btn" data-ali="${esc(a.uid)}">Propor aliança</button>`);
  return out.join('')}
@@ -7397,8 +7476,8 @@ function renderDrawer(){
   <details><summary>Frutas Malditas</summary><p>São ${FRUTAS.length} frutas, em três famílias: <b>Logia</b> (vira um elemento), <b>Paramecia</b> (poder estranho no corpo) e <b>Zoan</b> (vira bicho). Quem come ganha o poder e nunca mais consegue nadar. Cada fruta tem um dono só por mar.</p><p>Logia: o golpe comum atravessa o corpo (menos contra Pedra Abissal e Dark-Dark), e cada uma tem seu jeito fora da luta. Zoan: o pirata se transforma na briga; as antigas são força bruta, as míticas são as mais raras.</p><p><b>Maestria:</b> quanto mais usa, mais a fruta rende; golpes novos nas maestrias 3, 6 e 9, sem teto depois da 10.</p><p><b>Baú:</b> guarda até 3 frutas. Comer outra troca o poder, e o antigo volta pro mar. A fruta só se perde de vez quando o pirata <b>morre</b>.</p><p><b>Rubber-Rubber</b> estica o corpo de borracha. Dizem que, à beira da morte, um tambor pode tocar no peito de quem comeu e ele levanta como o <b>Deus do Sol</b>. É raro e não se escolhe.</p></details>
   <details><summary>Marinha, caçadores e piratas NPC</summary><p>Cada mar tem dezenas de figuras com nome, nível, arma e jeito próprio: oficial que deixa passar e oficial que não perdoa, caçador que só vai atrás de cartaz gordo, pirata que paga rum e pirata que saqueia. Algumas comeram fruta. Inimigo cruel ou frio pode matar quem já está caído. Morreu, acabou: a fruta e o baú voltam pro mar e você cria outro pirata.</p></details>
   <details><summary>Ilhas e moradores</summary><p>Cada ilha passa por fases: seca, praga, peixe sumido, governador tirano, revolta, eleição, crise, febre, onda de crimes, festa ou comércio em alta. A fase muda o que o pirata faz lá e vira assunto. A maioria dos moradores é gente boa, mas tem quem bata carteira ou entregue pirata pra Marinha.</p></details>
-  <details><summary>Companheiros</summary><p>O pirata chama gente nas tavernas pra navegar junto (um no começo, mais a cada 4 níveis, até 6). Cada um tem ofício, lealdade e afeto pelo capitão: o fiel pode se sacrificar, o desconfiado pode trair, o magoado abandona.</p></details>
-  <details><summary>Tripulação, funções e harmonia</summary><p>A partir do nível 5, com uma chalupa ou 200 dobrões, dá pra fundar uma tripulação e convidar outros piratas; quem é convidado aceita ou recusa, e, se o jogador não responder, o pirata decide. Cada um entra com o seu ofício. A <b>harmonia</b> sobe quando a tripulação cobre combate, navegação, medicina, cozinha e carpintaria com gente variada. Harmonia alta deixa a tripulação mais forte; baixa faz gente ir embora.</p></details>
+  <details><summary>Companheiros</summary><p>São marujos NPC que navegam junto: um no começo, mais um a cada 4 níveis, até 6. Em terra, <b>Chamar gente</b> mostra quem procura barco na ilha naquele dia. O marujo aceita ou recusa conforme o ofício que falta a bordo, o ouro, a fama e o jeito do pirata; quem recusou não volta atrás no mesmo dia. Quem já navega num bando cobra mais pra largar, e o capitão dele pode dar de ombros, ficar chateado ou ficar furioso e vir cobrar depois. Cada companheiro tem ofício, lealdade e afeto pelo capitão: o fiel pode se sacrificar, o desconfiado pode trair, o magoado abandona.</p></details>
+  <details><summary>Tripulação, funções e harmonia</summary><p>A partir do nível 5, com uma chalupa ou 200 dobrões, dá pra fundar uma tripulação e convidar outros piratas; quem é convidado aceita ou recusa, e, se o jogador não responder, o pirata decide. Dá pra chamar quem já está noutra tripulação (capitão não larga o próprio barco). Quem gosta do capitão de agora quase nunca troca; quem não se dá com ele troca mais. Se trocar, o capitão antigo pode deixar pra lá, ficar chateado ou virar rival dos dois. Cada um entra com o seu ofício. A <b>harmonia</b> sobe quando a tripulação cobre combate, navegação, medicina, cozinha e carpintaria com gente variada. Harmonia alta deixa a tripulação mais forte; baixa faz gente ir embora.</p></details>
   <details><summary>Alianças</summary><p>Duas capitanias podem formar uma aliança. Aliados não brigam entre si e aparecem juntos no ranking; outras tripulações podem entrar depois.</p></details>
   <details><summary>Com o jogo fechado</summary><p>O pirata continua vivendo no <b>modo calmo</b>: faz bem menos coisas, só viaja pra onde aguenta, não sai atrás de fruta e tem um limite de níveis, ouro e fama por ausência. Brigas com outros jogadores só acontecem com ele acordado. Depois de 36 horas sem entrar ele lança âncora e some do mapa até você voltar. Um dia de jogo dura 12 minutos.</p></details>
   <details><summary>Eventos do mar</summary><p>De tempos em tempos começa um acontecimento que todo o mar vê junto: <b>Festa no porto</b>, <b>Cerco da Marinha</b>, <b>Maré de Ouro</b>, <b>a Grande Tormenta</b> e a <b>Fruta à deriva</b> (o primeiro a pescar fica com ela). O evento aparece no Jornal e no mapa.</p></details>
@@ -7411,11 +7490,12 @@ function renderDrawer(){
  b.innerHTML=h;
 }
 function inboxBox(){if(readOnly)return'';return(P.inbox||[]).map(it=>{const d=byUid(it.u);if(!d||!d.cap)return'';const left=Math.max(1,Math.ceil((8*60-(gnow()-it.t))/RATE/60));
- return`<div class="inb"><b>${it.k==='convite'?`${ic('mail')} ${esc(nm(d))} chamou ${esc(P.n)} pra ${esc(d.cap.n)}`:`${ic('handshake')} ${esc(d.cap.n)} propõe a ${esc(it.al.n)}`}</b><small class="mut">${it.k==='convite'?esc(crewHint(d))+(()=>{const ci=crewInfo(d.uid),pl=PIL.find(([,ks])=>ks.includes(P.of));return ci&&pl&&ci.miss.includes(pl[2])?` ${esc(P.n)} cobriria o posto de ${pl[2].toLowerCase()}.`:''})():'Aliados não brigam entre si e aparecem juntos no ranking.'} Se você não responder em ${left} min, ${esc(P.n)} decide ${G(P,'sozinho','sozinha')}.</small><div class="row"><button class="btn gold" data-inb="${it.k}|${esc(it.u)}" data-yes="1">Aceitar</button><button class="btn" data-inb="${it.k}|${esc(it.u)}" data-yes="0">Recusar</button></div></div>`}).join('')}
+ const atual=it.k==='convite'&&P.crew&&P.crew!==P.uid&&capOf(P)&&capOf(P).cap?capOf(P).cap.n:it.k==='convite'&&P.fb?P.fb.n:null;
+ return`<div class="inb"><b>${it.k==='convite'?`${ic('mail')} ${esc(nm(d))} chamou ${esc(P.n)} pra ${esc(d.cap.n)}${atual?` <span class="mut">(trocando ${esc(atual)})</span>`:''}`:`${ic('handshake')} ${esc(d.cap.n)} propõe a ${esc(it.al.n)}`}</b><small class="mut">${it.k==='convite'?esc(crewHint(d))+(()=>{const ci=crewInfo(d.uid),pl=PIL.find(([,ks])=>ks.includes(P.of));return ci&&pl&&ci.miss.includes(pl[2])?` ${esc(P.n)} cobriria o posto de ${pl[2].toLowerCase()}.`:''})():'Aliados não brigam entre si e aparecem juntos no ranking.'} ${atual?` Trocar de tripulação pode deixar a capitania de agora com raiva.`:''} Se você não responder em ${left} min, ${esc(P.n)} decide ${G(P,'sozinho','sozinha')}.</small><div class="row"><button class="btn gold" data-inb="${it.k}|${esc(it.u)}" data-yes="1">Aceitar</button><button class="btn" data-inb="${it.k}|${esc(it.u)}" data-yes="0">Recusar</button></div></div>`}).join('')}
 function myCrewSec(){
  if(P.crew){const c=capOf(P);if(!c||!c.cap)return'';const cap=P.crew===P.uid;
-  return`<h3 class="sec">${cap?'Sua '+esc(grpN(P.fac)):'Tripulação'}</h3>${crewBox(c)}<p class="mut" style="font-size:13px;margin:4px 0 8px">${cap?`Cada um tem uma função: o ofício. Quanto mais postos cobertos e mais variada a gente a bordo, maior a harmonia e mais forte a tripulação no mar. Pode ter vários do mesmo tipo, mas a harmonia cai. Pra chamar alguém, abra a ficha da pessoa (no ranking ou tocando nela no mapa). Pra se aliar a outra tripulação, abra a ficha da capitania dela.`:'Quem decide o rumo é a capitania. Você segue junto.'}</p>
-  <div class="row">${cap&&P.cap.al?'<button class="btn" id="sairAli">Sair da aliança</button>':''}<button class="btn red" id="sairCrew">${cap?'Desfazer '+grpA(P.fac)+' '+esc(grpN(P.fac)):'Sair da tripulação'}</button></div>`}
+  return`<h3 class="sec">${cap?'Sua '+esc(grpN(P.fac)):'Tripulação'}</h3>${crewBox(c)}<p class="mut" style="font-size:13px;margin:4px 0 8px">${cap?`Cada um tem uma função: o ofício. Quanto mais postos cobertos e mais variada a gente a bordo, maior a harmonia e mais forte a tripulação no mar. Pode ter vários do mesmo tipo, mas a harmonia cai. Jogadores são chamados pela ficha (até quem já está em outra tripulação); NPCs, em Chamar gente. Aliança se propõe na ficha da outra capitania.`:'Quem decide o rumo é a capitania. Você segue junto.'}</p>
+  <div class="row">${cap&&!readOnly?`<button class="btn gold" data-recruta="1">${ic('anchor')} Chamar gente</button>`:''}${cap&&P.cap.al?'<button class="btn" id="sairAli">Sair da aliança</button>':''}<button class="btn red" id="sairCrew">${cap?'Desfazer '+grpA(P.fac)+' '+esc(grpN(P.fac)):'Sair da tripulação'}</button></div>`}
  const nv=P.lvl>=5&&!P.fb;const can=nv&&(P.it.saveiro||P.gold>=200);
  return`<h3 class="sec">Tripulação</h3><p class="mut" style="margin-top:0;font-size:14px">${esc(P.n)} navega ${G(P,'sozinho','sozinha')}. Ter tripulação não é obrigatório, mas no mar faz diferença: navegador desvia de tempestade, médico salva náufrago, carpinteiro segura o barco.</p><button class="btn gold" id="fundarBtn" ${can&&P.st!=='preso'&&!readOnly?'':'disabled'}>Fundar ${grpA(P.fac)==='o'?'meu':'minha'} ${esc(grpN(P.fac))}${P.it.saveiro?'':' (200 dobrões)'}</button>${can?'':`<p class="mut" style="font-size:13px">${P.fb?`${esc(P.n)} já navega com ${esc(P.fb.n)}.`:!nv?`Só dá pra fundar a partir do nível 5. ${esc(P.n)} está no nível ${P.lvl}.`:`Precisa de uma chalupa ou 200 dobrões. ${esc(P.n)} tem ${fmt(P.gold)}.`}</p>`}${P.fb?`<button class="btn red" id="sairFb" ${P.st==='preso'||readOnly?'disabled':''}>Pedir pra sair de ${esc(P.fb.n)}</button>`:''}`}
 function openFundar(){
