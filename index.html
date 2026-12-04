@@ -355,6 +355,7 @@ h2 .ic.s24,h3 .ic{vertical-align:-4px}
 .lkC:hover{background:rgba(255,255,255,.06)}.lkT{display:flex;flex-direction:column;min-width:0}.lkT small:first-child{color:var(--lc);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.lkT b{font-size:15px;line-height:1.2}.lkT small.mut{font-size:12px}
 .lkAv{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#0c2140;line-height:0}.lkAv svg{display:block}
 .lkG{margin:6px 0}.lkG summary{cursor:pointer;font-weight:800;padding:6px 0}.lkG .rel[data-a],.lkG .rel[data-mor],.lkG .rel[data-fig]{cursor:pointer}
+#acct .acX{position:absolute;top:8px;right:8px;z-index:2}#acct .acH{padding-right:34px}
 </style>
 </head>
 <body>
@@ -5860,7 +5861,7 @@ const mask=e=>{const m=/^(.)[^@]*(@.*)$/.exec(e||'');return m?m[1]+'•••'+m
 function acctPop(){const el=$('#acct');if(!el.hidden){el.hidden=true;return}const u=store.user;const prov=u&&u.app_metadata&&u.app_metadata.provider==='google'?'Google':'e-mail';
  const nOn=(AM||[]).filter(r=>r.ok).map(r=>byUid(amOther(r))).filter(d=>d&&!anchored(d)&&d.mar===MAR).length,nF=(AM||[]).filter(r=>r.ok).length;
  const nBau=P?Object.keys(ITENS).reduce((s,k)=>s+(P.it[k]||0),0)+(P.bau||[]).length:0;
- el.innerHTML=`<div class="acH"><span class="acC">${esc(((P&&P.n)||'?')[0].toUpperCase())}</span><div><b>${esc(P?P.n:'Sem pirata')}</b><small>${store.mode==='solo'?'Jogo só neste navegador':u&&!u.is_anonymous?esc(mask(u.email))+' · '+prov:'Conta deste aparelho'}</small></div></div>
+ el.innerHTML=`<button class="x acX" data-ac="x" aria-label="Fechar"><i class="ic ic-close"></i></button><div class="acH"><span class="acC">${esc(((P&&P.n)||'?')[0].toUpperCase())}</span><div><b>${esc(P?P.n:'Sem pirata')}</b><small>${store.mode==='solo'?'Jogo só neste navegador':u&&!u.is_anonymous?esc(mask(u.email))+' · '+prov:'Conta deste aparelho'}</small></div></div>
  ${P?`<small class="acS">SEU PIRATA</small><button class="acI" data-ac="pf"><span>${avatar(P.look,34)}</span><span><b>${esc(nm(P))}</b><small>${esc(facLbl(P))}</small></span></button>
  <button class="acI" data-ac="fora"><span>${ic('book',24)}</span><span><b>Enquanto você estava fora</b><small>o último resumo</small></span></button>
  <button class="acI" data-ac="amigos"><span>${ic('crew',24)}</span><span><b>Seus amigos</b><small>${nF?nOn+' no mar agora · '+nF+' no total':'ninguém ainda'}</small></span></button>
@@ -6012,8 +6013,8 @@ function openDrawer(t){const d=$('#drawer');if(t){tab=t;view=null}d.classList.re
 function barSync(){const d=$('#drawer'),sh=d.classList.contains('shut');document.querySelectorAll('#bar [data-o]').forEach(b=>b.classList.toggle('on',!sh&&b.dataset.o===tab))}
 document.addEventListener('pointerdown',e=>{const a=$('#acct');if(a.hidden)return;if(e.target.closest('#acct,#meBtn'))return;a.hidden=true},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#acct').hidden)$('#acct').hidden=true});
-$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#acct').hidden=true;
- if(b.id==='meBtn'){acctPop();return}
+$('#bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='meBtn'){acctPop();return}$('#acct').hidden=true;
  const o=b.dataset.o;if(o==='mural'){openMural();return}if(o==='bau'){if(P)openBau();else toast('Sem pirata, sem baú.');return}
  const d=$('#drawer');if(!d.classList.contains('shut')&&tab===o){d.classList.add('shut');barSync();return}openDrawer(o)});
 $('#dX').onclick=()=>{$('#drawer').classList.add('shut');barSync()};
