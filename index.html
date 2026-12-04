@@ -269,6 +269,7 @@ summary{font-weight:800;cursor:pointer}
 .coachOn{outline:2px solid var(--gold)!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,200,61,.18),0 0 30px rgba(255,200,61,.35)!important;border-radius:14px}
 @keyframes coIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sent{text-align:center;padding:6px 4px}.sent>small{color:var(--gold);font-weight:900;letter-spacing:.12em;font-size:11px}.sAv{width:96px;height:96px;margin:12px auto 8px;border-radius:14px;overflow:hidden;border:3px solid #3a4a60;filter:grayscale(.35);position:relative}.sAv:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(20,24,32,.75) 13px 17px)}.sN{display:block;font:22px "Alfa Slab One"}.sB{color:var(--mut);font-size:13px;margin-top:2px}.sV{display:inline-block;margin:14px 0 8px;padding:8px 18px;border:3px double currentColor;border-radius:8px;font:26px "Alfa Slab One";text-transform:uppercase;letter-spacing:.04em;color:#ffc83d;transform:rotate(-2deg)}.sent.perp .sV,.sent.exec .sV{color:#ff6b5e}.sent p{margin:4px 0 0;font-size:15px}
+.cro{position:relative;margin:6px 0 10px;padding-left:4px}.cro:before{content:"";position:absolute;left:17px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),rgba(255,200,61,.15))}.crI{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;position:relative}.crD{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pan2);border:2px solid var(--line);font-size:14px;z-index:1}.crI.i2 .crD{border-color:var(--gold)}.crI.i3 .crD{border-color:#ff6b5e;box-shadow:0 0 10px rgba(255,107,94,.45)}.crI small{color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.04em}.crI p{margin:1px 0 0;font-size:14px;line-height:1.4}.crI.i3 p{font-weight:700}
 .pfAct{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pfAct .btn{min-height:40px}
 .pfGift{background:var(--pan2);border:1px dashed var(--gold2);border-radius:12px;padding:10px;margin-top:8px}.pfGift .row{margin-top:6px}
 .frBig{font-size:64px;line-height:1;filter:drop-shadow(0 0 14px var(--rc));margin:4px 0}
@@ -796,7 +797,7 @@ function clean(uid,d){
  const o={uid,mar:num(d.mar,1,5,1),n:str(d.n,16)||'?',ep:str(d.ep,22)||null,fk:d.fk?1:0,g:d.g==='f'?'f':'m',fac:FAC[d.fac]?d.fac:'pov',
   lvl:num(d.lvl,1,99,1),hp:num(d.hp,0,100,100),gold:num(d.gold,0,1e9,0),fame:num(d.fame,0,1e6,0),bounty:num(d.bounty,0,1e12,0),bday:num(d.bday,0,1e7,0),crimes:num(d.crimes,0,1e6,0),
   tr:Array.isArray(d.tr)&&d.tr.length===8?d.tr.map(v=>num(v,0,10,5)):[5,5,5,5,5,5,5,5],of:str(d.of,8),dr:str(d.dr,12),
-  st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),perp:num(d.perp,0,1,0),
+  st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),perp:num(d.perp,0,1,0),cr:Array.isArray(d.cr)?d.cr.slice(0,30).filter(c=>c&&typeof c==='object').map(c=>({t:num(c.t,0,1e9,0),tx:str(c.tx,200),i:num(c.i,0,3,0)})):[],
   via:d.via&&typeof d.via==='object'?{from:num(d.via.from,0,500,0),to:num(d.via.to,0,500,0),t0:num(d.via.t0,0,1e9,0),t1:num(d.via.t1,0,1e9,0)}:null,
   crew:typeof d.crew==='string'?d.crew.slice(0,128):null,cap:d.cap&&typeof d.cap==='object'?{n:str(d.cap.n,40),col:/^#[0-9a-f]{6}$/i.test(d.cap.col)?d.cap.col:'#888888',al:alC(d.cap.al)}:null,
   hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1500,0)])):{},naufr:num(d.naufr,0,1e5,0),
@@ -1084,7 +1085,15 @@ const sentRecently=(k,u)=>!!(P&&P.sent&&Date.now()-(P.sent[k+u]||0)<10*60e3);
 
 /* ---------------- DIÁRIO E NOTÍCIAS ---------------- */
 function diary(txt){if(!P)return;P.dia.unshift({t:SIMT!=null?SIMT:gnow(),txt,w:P.st==='mar'?-1:P.isl});if(P.dia.length>90)P.dia.length=90;persist();dirty=true}
-function pub(txt,imp,extra){if(!P)return;const e=Object.assign({t:SIMT!=null?SIMT:gnow(),txt,imp:imp||0},extra||{});P.news.unshift(e);if(P.news.length>25)P.news.length=25;diary(txt)}
+// a história do pirata em capítulos: os grandes momentos ficam guardados no perfil
+const CRK=/chama .+ de “|primeir[oa] a pisar|subiu para o nível 5\.|comeu a |aceitou\.$|fundou|Sentença do Tribunal|PRISÃO PERPÉTUA|FUGA!|RESGATE!|ATAQUE À FOSSA/;
+function marco(t,txt,imp){P.cr=P.cr||[];const tx=cut(txt,200);if(P.cr.some(c=>c.tx===tx))return;
+ if(/primeir[oa] a pisar/.test(tx)&&P.cr.filter(c=>/primeir[oa] a pisar/.test(c.tx)).length>=3)return;
+ P.cr.unshift({t:Math.round(t),tx,i:Math.min(3,imp)});if(P.cr.length>30)P.cr.length=30}
+const crIco=tx=>/desenterrou|baú|tesouro/.test(tx)?'💰':/não volta mais|não deixou levantar/.test(tx)?'☠️':/Sentença|PERPÉTUA|preso|presa|Fossa/.test(tx)&&!/FUGA|RESGATE|ATAQUE/.test(tx)?'⛓':/FUGA|RESGATE|ATAQUE|escapou|fugiu/.test(tx)?'🔓':/nível/.test(tx)?'⭐':/comeu/.test(tx)?'🍈':/pisar/.test(tx)?'🧭':/chama .+ de/.test(tx)?'✒️':/bando|Bando|tripulação|fundou|aceitou/.test(tx)?'🏴‍☠️':/morreu|matou|acabou com|morto/.test(tx)?'☠️':/cartaz|recompensa|Cartaz/.test(tx)?'📜':/fera|Kraken|Leviat|monstro|Rei Marinho/.test(tx)?'🐙':'⚓';
+function crHTML(a){const L=(a.cr||[]).slice().sort((x,y)=>x.t-y.t);if(!L.length)return'';const sh=L.slice(-10);
+ return`<h3 class="sec">📖 A história de ${esc(a.n)}</h3><div class="cro">${L.length>sh.length?`<p class="mut" style="margin:0 0 6px;font-size:12px">… e mais ${L.length-sh.length} capítulo${L.length-sh.length>1?'s':''} antes.</p>`:''}${sh.map((c,k)=>`<div class="crI i${c.i||0}"><span class="crD">${crIco(c.tx)}</span><div><small>Capítulo ${L.length-sh.length+k+1} · Dia ${dayOf(c.t)}</small><p>${esc(c.tx)}</p></div></div>`).join('')}</div>`}
+function pub(txt,imp,extra){if(!P)return;const e=Object.assign({t:SIMT!=null?SIMT:gnow(),txt,imp:imp||0},extra||{});if((imp||0)>=2||CRK.test(txt))marco(e.t,txt,imp||0);P.news.unshift(e);if(P.news.length>25)P.news.length=25;diary(txt)}
 function treino(k,n){if(!P)return;if(!P.hab)P.hab={};const b=hl(P,k);P.hab[k]=Math.min(1500,(P.hab[k]||0)+n);const a=hl(P,k);
  if(a>b){const h=HAB.find(x=>x.k===k);if(a>=10)pub(`${nm(P)} virou ${G(P,'mestre','mestra')} em ${h.n.toLowerCase()}.`,2);else diary(`${h.i} Ficou melhor em ${h.n.toLowerCase()}: agora está no nível ${a}.`)}}
 
@@ -1334,14 +1343,71 @@ function cvPapo(X){const {A,B,t,isl,r}=X;const L=[];
  else{L.push([1,`Dizem que você é d${G(A,'os','as')} fortes. É verdade?`]);L.push([0,pick(['Um pouco.','Treino todo dia.','Pergunta pros que brigaram comigo.'])])}
  if(chance(.5))L.push([pick([0,1]),pick(['Bom papo.','Hahaha. Pois é.','O mar é assim mesmo.'])]);
  return{tp:'papo',L,da,s:{tempo:'falaram do tempo',ilha:`falaram de ${isl.n}`,comida:'falaram de comida',sonho:'falaram de sonhos',musica:'cantaram juntos',lembra:`lembraram ${r&&r.m}`,mar:'trocaram histórias de mar',forte:'falaram de força'}[sub],m}}
-const CVT={situ:X=>cvSitu(X),evento:cvEvento,noticia:cvNoticia,cartaz:cvCartaz,fruta:cvFruta,bando:cvBando,dica:cvDica,troca:cvTroca,ajuda:cvAjuda,briga:cvBriga,papo:cvPapo};
+// ---- assuntos novos: Imperadores, boatos, Fossa Negra, achados e lendas ----
+function cvImperio(X){const {A,B,t}=X;const E=bandos().L.filter(b=>b.imp);if(!E.length)return null;const b=pick(E);const c=bndMembros(b,t).find(f=>f.cap);if(!c)return null;
+ const x=figsNow(t).find(y=>y.f.id===c.id);const onde=x&&x.st==='ok'?isleName(x.isl):null;const fala=B.npc?1:0,S=fala?A:B,L=[];const imp=G(c,'o Imperador','a Imperadora');
+ L.push([fala,pick([`Dizem que ${c.n} ${onde?`foi vist${oa(c)} perto de ${onde}`:'sumiu do mapa faz dias'}. E ${b.n} não anda longe.`,`Sabia que ${c.n} é ${G(c,'um','uma')} dos Quatro Imperadores? Manda no ${b.n} inteiro.`,x&&x.b?`O cartaz de ${c.n} já passa de ${money(x.b)}. Gente assim não morre de velhice.`:`Ninguém sabe quanto vale a cabeça de ${c.n}. Ninguém nunca chegou perto.`])]);
+ let da=3,m='';
+ if(fora(S)&&VAL(S)>=7){L.push([1-fala,pick([`Um dia eu tiro esse trono de ${G(c,'dele','dela')}.`,`Imperador${G(c,'','a')} é só quem ainda não perdeu.`,'Quero ver de perto. Bem de perto.'])]);L.push([fala,pick(['Você é doido. Gosto disso.','Me chama pra assistir. De longe.','Vou rezar por você.'])]);da=5;if(!fala)m='falou que vai desafiar '+imp+' '+c.n}
+ else if(legal(S))L.push([1-fala,pick([`A Marinha vai pegar ${c.n} um dia. Escreve o que eu tô dizendo.`,'Tudo tem fim. Até Imperador.','Enquanto não pegam, o povo paga.'])]);
+ else if(VAL(S)<=3)L.push([1-fala,pick([`Deus me livre cruzar com ${c.n}.`,'Muda de assunto, vai. Me deu arrepio.','Se aparecer aqui, eu me escondo no barril.'])]);
+ else L.push([1-fala,pick(['Melhor ficar longe daquele mar.','O Novo Mundo engole quem não está pronto.','Dizem que até o mar abre caminho pro navio deles.'])]);
+ return{tp:'imperio',L,da,m,s:`falaram de ${c.n}, ${imp} do Mar`}}
+function cvRumor(X){const {A,B,t,isl}=X;const L0=figsNow(t).filter(x=>x.st==='ok'&&I[x.isl]&&I[x.isl].z===isl.z&&(x.f.arma||x.fr));if(!L0.length)return null;const x=pick(L0),f=x.f;
+ const a=rumArma(f.id,f.arma,f.ar),fr=rumFruta(f.id,x.fr);const fala=B.npc?1:0,S=fala?A:B,L=[];let txt;
+ if(a&&(!fr||!fr.n||chance(.55)))txt=pick([`Ouvi dizer que ${f.n} anda com ${a.n}.`,`Tão dizendo no cais que ${f.n} carrega ${a.n}. Será?`]);
+ else if(fr&&fr.n&&FR[fr.n])txt=pick([`Dizem que ${f.n} comeu a ${FR[fr.n].n}.`,`Juram que ${f.n} comeu a ${FR[fr.n].n}. Eu não juro nada.`]);
+ else if(fr)txt=`Dizem que ${f.n} comeu uma fruta maldita. Ninguém sabe qual.`;else return null;
+ L.push([fala,txt]);
+ const lend=a&&a.ar==='lend';
+ L.push([1-fala,GAN(S)>=6&&lend?pick([`Uma arma dessas vale um navio inteiro.`,`Se for verdade, ${G(f,'ele','ela')} dorme com um olho aberto.`]):VAL(S)>=7?pick(['Quero ver isso com meus próprios olhos.',`Arma não briga sozinha. Quero ver ${f.n} sem ela.`]):pick(['Boato de cais. Metade é invenção.','Quem contou ouviu de quem ouviu de alguém.','Pode ser. Pode não ser.'])]);
+ if(chance(.5))L.push([fala,pick(['Eu só repito o que escutei.','Não fui eu que te contei, hein.','Vale o que pesa.'])]);
+ return{tp:'rumor',L,da:2,s:`trocaram boatos sobre ${f.n}`}}
+function cvFossa(X){const {A,B,t}=X;const cand=[];
+ for(const d of everyone())for(const e of d.news||[])if(t-e.t<2880&&e.t<=t&&/Fossa Negra|PERPÉTUA|RESGATE/.test(e.txt))cand.push(e.txt);
+ const fala=B.npc?1:0,S=fala?A:B,L=[];
+ L.push([fala,cand.length?`Ouviu essa? ${cut(pick(cand),110)}`:pick(['Dizem que no fundo da Fossa Negra tem gente que não vê o sol faz vinte anos.','Contam que a Fossa Negra tem seis andares. Ninguém que desceu até o último voltou pra contar.','Um primo meu foi guarda na Fossa Negra. Pediu pra sair depois de um mês. Não fala do que viu.'])]);
+ if(fora(S)&&VAL(S)>=6)L.push([1-fala,pick(['Se um dia me pegarem, quero ver segurar.','Parede nenhuma segura quem tem amigo do lado de fora.','Já pensei em como fugiria de lá. Mais de uma vez.'])]);
+ else if(legal(S))L.push([1-fala,pick(['Lugar certo pra essa gente.','A lei é a lei.','Quem planta crime colhe cela.'])]);
+ else if(LEA(S)>=7)L.push([1-fala,pick(['Se pegarem um amigo meu, eu entro lá e tiro.','Prisão não separa quem é de verdade.'])]);
+ else L.push([1-fala,pick(['Credo. Muda de assunto.','Prefiro nem imaginar.','O mar é grande pra não ter que ir parar lá.'])]);
+ return{tp:'fossa',L,da:2,s:'falaram da Fossa Negra'}}
+const ACHK=['idolo','joia','bugiganga','ferrugem','quebrada'];
+function cvAchado(X){const {B}=X;if(!B.npc)return null;const k=ACHK.find(k=>P.it[k]>0);if(!k)return null;const it=ITENS[k],L=[];
+ L.push([0,pick([`Olha o que eu achei cavando: ${it.n.toLowerCase()}.`,`Desenterrei isso aqui. ${it.n}. Vale alguma coisa?`])]);
+ const compra=B.k==='ferr'&&it.lixo||B.k==='vid'&&k==='idolo'||['merc','cont'].includes(B.k);
+ if(B.k==='velh'||B.k==='faro'){L.push([1,pick([`Já vi uma dessas. Era de um bando que afundou aqui perto faz quarenta anos.`,`Guarda isso. Coisa enterrada tem dono, mesmo que o dono esteja no fundo do mar.`,`Isso aí tem história. Nem toda história é boa.`])]);return{tp:'achado',L,da:4,s:`mostrou ${it.n.toLowerCase()} pra ${B.n}`}}
+ if(!compra){L.push([1,pick(['Bonito. Mas eu não entendo dessas coisas.','Leva no ferreiro, ou no mercador.','Eu não pagaria nada. Mas eu sou pão-dura de nascença.'])]);return{tp:'achado',L,da:2,s:`mostrou ${it.n.toLowerCase()} pra ${B.n}`}}
+ const mult=(B.k==='ferr'&&it.lixo?1.4:B.k==='vid'&&k==='idolo'?1.5:1)*(.85+R()*.35)*(B.k==='cont'?.8:1),pr=Math.max(2,Math.round(it.p*mult));
+ L.push([1,B.k==='vid'?`Esse ídolo… não devia estar com você. Te dou ${fmt(pr)} dobrões e a gente esquece isso.`:B.k==='ferr'?`Ferro ainda presta. Te dou ${fmt(pr)} dobrões.`:`Te pago ${fmt(pr)} dobrões, sem pergunta.`]);
+ const aceita=GAN(X.A)<=6||pr>=it.p;
+ L.push([0,aceita?pick(['Fechado.','Negócio feito.','Tá na mão.']):pick(['Vale mais que isso. Fica pra próxima.','Nem pensar.'])]);
+ return{tp:'achado',L,da:aceita?4:0,s:aceita?`vendeu ${it.n.toLowerCase()} pra ${B.n} por ${fmt(pr)} dobrões`:`mostrou ${it.n.toLowerCase()} pra ${B.n}`,fx:aceita?()=>{if(P.it[k]>0){P.it[k]--;P.gold+=pr}}:null}}
+const LENDAS=[i=>`Contam que um capitão sem nome enterrou o ouro de três navios aqui em ${i.n}, e morreu antes de voltar.`,
+ i=>`Nas noites sem lua, dizem que um navio fantasma passa rente a ${i.n} e acende uma lanterna verde.`,
+ i=>`O primeiro farol de ${i.n} foi aceso por uma menina que esperava o pai voltar do mar. Ele nunca voltou. Ela também nunca apagou o farol.`,
+ i=>`Tem uma caverna do outro lado da ilha onde o eco responde com outra voz.`,
+ i=>`Meu avô dizia que o mar em volta de ${i.n} era doce, até o dia em que um rei do mar chorou aqui.`,
+ i=>`Dizem que quem bebe da fonte velha de ${i.n} nunca mais se perde no mar.`,
+ i=>`Teve um tempo em que ${i.n} era base de pirata. Os túneis ainda estão aí, debaixo das casas.`,
+ i=>`Uma vez por ano o mar recua e aparece uma escada de pedra que desce pro fundo. Ninguém desce.`];
+function cvLenda(X){const {A,B,isl}=X;if(!B.npc||!['velh','faro','vid','tav','pesc'].includes(B.k))return null;const L=[];
+ L.push([0,pick(['Essa ilha tem alguma história?','Me conta alguma coisa daqui que ninguém conta.','O que os velhos falam dessa ilha?'])]);
+ L.push([1,pick(LENDAS)(isl)]);
+ const sab=['saber','explorar','hybrasil'].includes(A.dr);
+ L.push([0,sab?pick(['Eu preciso ver isso.','Isso vai pro meu diário. Palavra por palavra.','E alguém já foi atrás?']):pick(['História boa.','Você inventou isso agora.','Arrepiei.'])]);
+ const mapa=chance(sab?.18:.07)&&(P.it.mapa||0)<3;
+ if(mapa)L.push([1,pick(['Tó. Esse mapa era do meu avô. Nunca tive coragem de seguir.','Leva isso. Eu já tô velh'+oa(B)+' pra correr atrás de lenda.'])]);
+ return{tp:'lenda',L,da:mapa?6:4,s:mapa?`ganhou um mapa de ${B.n} depois de ouvir uma lenda`:`ouviu uma lenda de ${isl.n} contada por ${B.n}`,fx:mapa?()=>{P.it.mapa=(P.it.mapa||0)+1}:null}}
+const CVT={situ:X=>cvSitu(X),evento:cvEvento,noticia:cvNoticia,cartaz:cvCartaz,fruta:cvFruta,bando:cvBando,dica:cvDica,troca:cvTroca,ajuda:cvAjuda,briga:cvBriga,papo:cvPapo,imperio:cvImperio,rumor:cvRumor,fossa:cvFossa,achado:cvAchado,lenda:cvLenda};
 // o pirata puxa conversa: com o jogador o (se tiver) ou com um morador da ilha
 function cvTry(t,o,mor){
  if(!P||P.st!=='terra'||cbOn(P,t))return null;const gap=live?50:awayOn()?720:300;if(P.cvT&&t-P.cvT<gap)return null;
  const isl=I[P.isl];if(!isl)return null;const B=o?cvP(o):cvM(mor||pick(moradores(isl)));const key=B.u||'m'+B.m.id;const r=P.rel&&P.rel[key];
  const A=cvP(P);const X={A,B,isl,t,r,ra:r?r.a:0};const ev=seaEvent(t);
  const w={papo:2,situ:B.npc&&situ(isl,t).k!=='paz'?2.5:0,evento:ev?3:0,noticia:1.3,cartaz:A.b>0||(!B.npc&&B.b>0&&legal(A))?4:0,fruta:A.fr||B.fr?1.6:.5,bando:B.npc?(P.crew?0:.4):1.6,dica:B.npc?1.5:0,
-  troca:B.npc&&['merc','cont','ferr','tav'].includes(B.k)?1.3:0,ajuda:B.npc?.7:0,briga:r&&r.lf?2:VAL(A)>=7&&REB(A)>=5?1.2:0};
+  troca:B.npc&&['merc','cont','ferr','tav'].includes(B.k)?1.3:0,ajuda:B.npc?.7:0,briga:r&&r.lf?2:VAL(A)>=7&&REB(A)>=5?1.2:0,
+  imperio:1,rumor:1.2,fossa:.7,achado:B.npc&&ACHK.some(k=>P.it[k]>0)?2.5:0,lenda:B.npc&&['velh','faro','vid','tav','pesc'].includes(B.k)?1.5:0};
  let res=null;for(let k=0;k<6&&!res;k++){const tp=pickW(w);w[tp]=0;res=CVT[tp](X)}if(!res)res=cvPapo(X);
  const tense=res.tp==='cartaz'||res.tp==='briga';
  const L=[[0,cvAbre(A,B,r,isl)]];if(!tense||B.npc&&res.L[0][0]===0)L.push([1,cvResp(A,B,r)]);L.push(...res.L);
@@ -1883,6 +1949,8 @@ function hour(t){
  if(!P.fk&&(P.bounty>0||P.fame>=20)){P.fk=1;diary(`Agora o mar conhece o nome de ${P.n}. ${P.ep?'E o apelido “'+P.ep+'” pegou.':'Já dá pra ganhar um apelido.'}`);if(!P.ep)P.epAsk=1;dirty=true}
  if(live)applyIncoming();
  if(P.st!=='preso'&&(P.perp||P.resg)){P.perp=0;P.resg=null}
+ // ninguém fica de bobeira na ilha do presídio depois de sair: um bote leva até a ilha mais perto
+ if(P.st==='terra'&&I[P.isl]&&I[P.isl].prisao){const pr=I[P.isl];let nb=null,bd=1e9;for(const i of I){if(i.prisao||i.base)continue;const d=wdist(i.x,i.y,pr.x,pr.y);if(d<bd){bd=d;nb=i}}if(nb){P.isl=nb.id;P.via=null;if(!P.vis.includes(nb.id))P.vis.push(nb.id);diary(`Um bote de pescador levou ${nm(P)} da Fossa Negra até ${nb.n}.`)}}
  if(P.st==='preso'){if(execHora(t))return;if(P.perp&&resgHora(t))return;if(t>=P.jail){P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} cumpriu a pena e saiu do Presídio da Fossa Negra.${b0>0?` A dívida com a lei foi paga: o cartaz caiu pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
   // fiança: quem tem ouro e não é pão-duro pode pagar e sair antes (menos quem vai ser executado)
   const fi=fianca(P);if(!P.exec&&!P.perp&&P.gold>=fi&&chance(.02+(10-P.tr[4])*.006)){P.gold-=fi;P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} pagou ${fmt(fi)} dobrões de fiança e saiu da Fossa Negra.${b0>0?` O cartaz baixou pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
@@ -4124,7 +4192,9 @@ function pfActs(al,nome){if(!P||readOnly)return'';const aqui=alvoAqui(al),bloq=P
  return actBtns([['falar','💬 Falar','',bloq||!aqui,why],['brigar','⚔️ Brigar','red',bloq||!aqui,why],['presente','🎁 Dar item','',bloq||!aqui||!gl.length,why||(!gl.length?'Nada no baú pra dar.':'')],
   al.t==='p'&&amOK()?(()=>{const st=amSt(al.uid);return st==='ok'?['x','💚 Amigos','',1]:st==='enviado'?['x','Pedido enviado','',1]:st==='recebido'?['amok','✔ Aceitar amizade','gold']:['amigo','➕ Adicionar amigo','']})():null,
   !aqui&&!bloq&&al.t!=='p'&&(al.isl!=null)?['ir','⛵ Ir até lá','']:null])+(aqui||bloq?'':`<p class="mut" style="font-size:13px;margin:6px 0 0">Pra falar, brigar ou dar um item, ${esc(P.n)} precisa estar na mesma ilha que ${esc(nome)}.</p>`)}
-function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{const fx=e.target.closest('[data-figx]');if(fx){const bk=PBACK;openFig(fx.dataset.figx,()=>al.t==='f'?openFig(al.id,bk):null);return}const x=e.target.closest('[data-pa],[data-gift],#okc,#pfMore,#pfMap,#pfEd,#pfWh');if(!x)return;
+function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{const fx=e.target.closest('[data-figx]');if(fx){const bk=PBACK;openFig(fx.dataset.figx,()=>al.t==='f'?openFig(al.id,bk):null);return}
+ const cvb=e.target.closest('[data-conv]');if(cvb&&P){const o=byUid(cvb.dataset.conv);if(o){convidar(o);persist();flush(true);toast(`Convite enviado pra ${o.n}. Agora é com ${G(o,'ele','ela')}.`);openPerfil(o.uid,PBACK)}return}
+ const alb=e.target.closest('[data-ali]');if(alb&&P){const o=byUid(alb.dataset.ali);if(o){closeModal();openAli(o)}return}const x=e.target.closest('[data-pa],[data-gift],#okc,#pfMore,#pfMap,#pfEd,#pfWh');if(!x)return;
  if(x.id==='okc'){if(PBACK){const f=PBACK;PBACK=null;f()}else closeModal();return}
  if(x.id==='pfMore'){PBACK=null;closeModal();showAgent(al.uid);return}
  if(x.id==='pfMap'){PBACK=null;closeModal();verNoMapa(al);return}
@@ -4184,8 +4254,9 @@ function openPerfil(uid,back){PBACK=back||null;const me=P&&P.uid===uid;const a=m
  ${a.arrests?`<p class="mut" style="margin:6px 0;font-size:14px">⛓ ${a.arrests} pris${a.arrests>1?'ões':'ão'}${a.capMax?` · maior captura: ${esc(a.capMaxN||'?')} (${money(a.capMax)})`:''}</p>`:''}
  ${me?(fr?`<p style="margin:6px 0"><b>Fruta:</b> <span style="color:${RAR[fr.rar].c}">${esc(fr.n)}</span>${!frKnown(a.fruta.id)?' · poder ainda desconhecido':' · maestria '+msLv(a)+'/10'}${golpesDe(a).length?' · '+esc(golpesDe(a).join(', ')):''}</p>`:''):rumHTML(a.uid,a.arma?a.arma.n:(a.it&&(a.it.bacamarte?ITENS.bacamarte.n:a.it.peixeira?ITENS.peixeira.n:''))||'',a.arma?a.arma.ar:(a.it&&a.it.bacamarte)?'rara':'comum',a.fruta&&a.fruta.id,!!(r&&r.lf))}
  ${r?`<p class="mut" style="margin:6px 0">Com ${esc(P.n)}: <b style="color:var(--ink)">${esc(relTxt(r.a))}</b>${r.m?' · '+esc(r.m):''}.</p>`:''}
+ ${crHTML(a)}
  <h3 class="sec">Conquistas</h3>${cq.length?`<div class="seals">${cq.map(([i,n])=>`<span>${i} ${esc(n)}</span>`).join('')}</div>`:'<p class="mut">Nada ainda. O mar é grande.</p>'}
- ${me?`<div class="pfAct"><button class="btn gold" id="pfWh">✨ Sussurrar</button><button class="btn" id="pfEd">✏️ Editar</button><button class="btn" id="pfMap">📍 Ver no mapa</button></div>`:pfActs({t:'p',uid:a.uid},a.n)+`<div class="pfAct"><button class="btn" id="pfMap">📍 Ver no mapa</button><button class="btn" id="pfMore">📰 No jornal</button></div>`}
+ ${me?`<div class="pfAct"><button class="btn gold" id="pfWh">✨ Sussurrar</button><button class="btn" id="pfEd">✏️ Editar</button><button class="btn" id="pfMap">📍 Ver no mapa</button></div>`:pfActs({t:'p',uid:a.uid},a.n)+`<div class="pfAct">${socialActs(a)}<button class="btn" id="pfMap">📍 Ver no mapa</button><button class="btn" id="pfMore">📰 No jornal</button></div>`}
  <div class="nav"><span></span><button class="btn gold" id="okc">${PBACK?'← Voltar':'Fechar'}</button></div></div>`);
  pfWire({t:'p',uid:a.uid},a.n)}
 // a ficha de uma figura do mar (NPC com nome)
