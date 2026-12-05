@@ -3632,8 +3632,7 @@ function dnProt(o){const t=gnow(),isl=I[P.isl];
  if(o.k==='p'){const d=byUid(o.uid);if(!d)return null;const L=here().filter(y=>y.uid!==d.uid&&ally(y,d));return L.length&&chance(.7)?{t:'p',uid:L[0].uid,n:nm(L[0])}:null}
  return null}
 function dnSet(t,o){if(!live||readOnly||MOTOR||!P||P.st!=='terra'||P.dn)return false;const c=P.cb,isl=I[P.isl];
- P.dn=Object.assign({t,isl:P.isl,x:Math.round(((c&&c.x!=null?c.x:isl.x)+2.4)*10)/10,y:Math.round(((c&&c.y!=null?c.y:isl.y)+1.1)*10)/10},o);P.dn.pr=dnProt(P.dn);dirty=true;
- toast(`${cap1(P.dn.n)} ficou no chão, ${G(P.dn,'tonto','tonta')}. Toque ${G(P.dn,'nele','nela')} pra decidir.`,'zzz');return true}
+ P.dn=Object.assign({t,isl:P.isl,x:Math.round(((c&&c.x!=null?c.x:isl.x)+2.4)*10)/10,y:Math.round(((c&&c.y!=null?c.y:isl.y)+1.1)*10)/10},o);P.dn.pr=dnProt(P.dn);dirty=true;return true}
 // toque em quem está no chão: as escolhas (ou os bolsos, se já estava revirando)
 function dnToque(){if(!P||!P.dn||readOnly)return;if(P.dn.f)bolsoModal(dnAl(P.dn),true);else dnModal()}
 const dnEh=(k,id)=>!!(P&&P.dn&&P.dn.k===k&&P.dn.id===id&&P.st==='terra'&&P.isl===P.dn.isl);
