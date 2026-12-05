@@ -79,6 +79,9 @@ Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele
 - **Feras na praia:** às vezes uma fera sobe na costa de uma ilha e dá para enfrentar em terra.
 - **Pescaria:** sussurre Pescar e, se o pirata topar, abre o minigame de acertar o verde, com fôlego que cansa e volta com descanso.
 - **Enciclopédia:** onde cai cada material e com que chance, chefões e passivas.
+- **Serviços em etapas:** histórias com mistério, pistas em várias ilhas, brigas e escolhas no lugar de serviços genéricos.
+- **Mundo que não para:** piratas de amigos fora do jogo continuam vivendo (andam, exploram, navegam) e as figuras viajam de barco.
+- **Painel do pirata enxuto:** detalhes e explicações ficam na ficha; barco só no carpinteiro da cidade.
 - **Mão leve:** raramente o pirata tenta furtar alguém sem ser visto, e fica melhor nisso com a habilidade furto.
 - **Cavar:** quase sempre não sai nada. Às vezes umas moedas, uma arma enferrujada ou uma espada quebrada (vende como tralha, o ferreiro paga melhor), e raramente um anel, um ídolo antigo ou um mapa. O pirata vende sozinho o que acha quando passa por ilha com loja, mercador ou ferreiro.
 - **Sentença do Tribunal:** quando o pirata é preso, o Tribunal dá a sentença e o jogador sempre recebe o aviso (uma tela de sentença, mais o diário): **dias de cela**, **execução** ou, rarissimamente, **prisão perpétua**. Perpétua só acontece com cartaz gigantesco (a partir de 500 milhões, e fica mais provável acima de 1 bilhão).
