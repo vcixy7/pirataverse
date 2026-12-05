@@ -1159,7 +1159,9 @@ function clean(uid,d){
  return o;
 }
 const anchored=d=>Date.now()-d.seen>ANCORA;
-const alive=()=>[...OTH.values()].filter(d=>d.mar===MAR&&!anchored(d));
+// pirata de outro jogador que estava navegando e já chegou no tempo do jogo (o dono está fora e ninguém marcou a chegada ainda)
+function chegadas(){const t=gnow();for(const d of OTH.values())if(d.st==='mar'&&d.via&&d.via.to!=null&&d.via.t1!=null&&t>=d.via.t1&&I[d.via.to]){d.st='terra';d.isl=d.via.to;d.via=null}}
+const alive=()=>{chegadas();return[...OTH.values()].filter(d=>d.mar===MAR&&!anchored(d))};
 const everyone=()=>{const a=alive();if(P&&P.mar===MAR&&!readOnly)a.push(P);else if(P&&P.mar===MAR&&!a.some(x=>x.uid===P.uid))a.push(P);return a};
 const byUid=u=>u===(P&&P.uid)?P:OTH.get(u);
 
@@ -7526,7 +7528,7 @@ function nextRank(a){const r=FAC[a.fac].ranks,cur=rankF(a);const fe=a.g==='f';co
 const attrBars=L=>`<div class="habs">${L.map(([i,n,v])=>`<div><span>${ic(i)} ${esc(n)}</span><b>${v}</b><i><u style="width:${Math.min(100,v*10)}%"></u></i></div>`).join('')}</div>`;
 const actBtns=L=>`<div class="pfAct">${L.filter(Boolean).map(([id,lab,cl,dis,ttl])=>`<button class="btn ${cl||''}" data-pa="${id}" ${dis?'disabled':''} ${ttl?`title="${esc(ttl)}"`:''}>${lab}</button>`).join('')}</div>`;
 // onde o alvo está, e se o meu pirata está na mesma ilha
-function alvoAqui(al){if(!P||P.st!=='terra')return false;const t=gnow();
+function alvoAqui(al){if(!P||P.st!=='terra')return false;const t=gnow();chegadas();
  if(al.t==='p'){const d=byUid(al.uid);return!!d&&d.st==='terra'&&d.isl===P.isl&&!(d.via&&t<d.via.t1)}
  if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);return!!x&&x.st==='ok'&&x.isl===P.isl}
  if(al.t==='m')return al.isl===P.isl;return false}
