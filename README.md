@@ -77,7 +77,7 @@ Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele
 - **Sussurro na hora:** se o pirata topa, larga tudo e faz; no mar, vai à ilha mais perto.
 - **Lutas de chefão:** orbes, crises e o Devorador viram luta golpe a golpe, com replay no Baú.
 - **Feras na praia:** às vezes uma fera sobe na costa de uma ilha e dá para enfrentar em terra.
-- **Pescaria:** minigame de acertar o verde, com fôlego que cansa e volta com descanso.
+- **Pescaria:** sussurre Pescar e, se o pirata topar, abre o minigame de acertar o verde, com fôlego que cansa e volta com descanso.
 - **Enciclopédia:** onde cai cada material e com que chance, chefões e passivas.
 - **Mão leve:** raramente o pirata tenta furtar alguém sem ser visto, e fica melhor nisso com a habilidade furto.
 - **Cavar:** quase sempre não sai nada. Às vezes umas moedas, uma arma enferrujada ou uma espada quebrada (vende como tralha, o ferreiro paga melhor), e raramente um anel, um ídolo antigo ou um mapa. O pirata vende sozinho o que acha quando passa por ilha com loja, mercador ou ferreiro.

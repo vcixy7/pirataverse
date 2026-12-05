@@ -271,7 +271,7 @@ summary{font-weight:800;cursor:pointer}
 #me small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #me .meDia{align-self:start;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);font-size:18px}
 #me .meL{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px;font-weight:800;color:var(--mut)}#me .meL .bar{margin:0}#me .meL .bar i{background:linear-gradient(90deg,#1fae9b,#5fd1c1)}
-#me .meA{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.meA .btn .ic{margin-right:-1px}@media(max-width:600px){.meA .btn{font-size:12.5px;padding:6px 4px}.meA .btn .ic{display:none}}#me .meA .btn{min-height:40px;padding:6px 8px;font-size:14px}#me .meA .btn.on{border-color:#5fd1c1;color:#5fd1c1}
+#me .meA{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.meA .btn .ic{margin-right:-1px}@media(max-width:600px){.meA .btn{font-size:12.5px;padding:6px 4px}.meA .btn .ic{display:none}}#me .meA .btn{min-height:40px;padding:6px 8px;font-size:14px}#me .meA .btn.on{border-color:#5fd1c1;color:#5fd1c1}
 #whPop,#acct{position:fixed;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px;z-index:12;box-shadow:0 10px 40px rgba(0,0,0,.55)}
 #whPop{left:10px;bottom:calc(var(--meh,0px) + 20px);width:min(372px,calc(100vw - 20px));max-height:60vh;overflow-y:auto}
 #acct{top:66px;right:10px;width:min(330px,calc(100vw - 20px));display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 80px);overflow-y:auto}
@@ -5733,7 +5733,7 @@ function whisper(k,arg){
  if(no)p*=.35;
  // mandar pra um lugar muito acima do nível dá medo: quanto mais perigoso, menos chance de topar
  if(k==='rumo'&&I[arg]&&(P.st==='terra'||P.st==='mar')){const risk=tripDg(P.st==='mar'&&P.via?P.via.from:P.isl,arg)-(P.lvl+dangerTol());if(risk>0){p*=clamp(1-risk*.07,.25,1);medo=true}}
- const ok=R()<p;
+ const ok=R()<p;let pjAbre=0;
  if(ok)delete P.whNo[wk];else P.whNo[wk]={n:no?2:1,t};
  P.wh={k,until:t+12*60,ok,t};const w=k==='rumo'&&I[arg]?'navegar até '+I[arg].n:WHIS.find(x=>x.k===k).n.toLowerCase();
  diary(`Você sussurrou: ${w}. ${ok?nm(P)+' gostou da ideia. “'+pick(['Boa ideia. Bora.','É, faz sentido.','Tava pensando nisso mesmo.','Já é!','E por que não?'])+'”':nm(P)+(no?' já tinha dito que não e ficou irritad'+G(P,'o','a')+' com a insistência. “':' fez que não ouviu. “')+pick(no?['Eu disse NÃO.','De novo isso?','Me deixa em paz.']:medo?['Lá? Agora? Sei não…','Tô com um pressentimento ruim.','Outro dia, quem sabe.']:['Hoje não.','Sei não…','Deixa pra amanhã.','Tô em outra.','Quem manda aqui sou eu.'])+'”'}`);
@@ -5741,9 +5741,13 @@ function whisper(k,arg){
   if(k==='viajar'||k==='rumo'){
    if(k==='viajar'&&P.casco!=null&&P.casco<15)diary(`O barco está aos pedaços (casco ${Math.round(P.casco)}%). Sem conserto, ${nm(P)} não sai do porto.`);
    else if(P.st==='terra'||k==='rumo'&&P.st==='mar'&&P.via)whRun(k,arg,t)}
+  else if(k==='pescar'&&pjUI()){if(P.st==='terra')whRun('pescar','pj',t);else P.whQ=null;pjAbre=1}
   else whFaz(k,arg,t)}
  persist();flush(true);dirty=true;renderDrawer();
+ if(pjAbre)setTimeout(openPesca,40);
 }
+// pescaria na mão: só quando o pirata topa o sussurro de pescar, com você olhando
+function pjUI(){return live&&!readOnly&&!MOTOR&&!document.hidden&&!P.prA&&!cbOn(P,gnow())&&(P.st==='mar'||P.st==='terra'&&!!(I[P.isl].coast||[]).length)}
 
 // sussurro aceito: larga o que estiver fazendo e vai fazer agora. No mar, vira o leme pra ilha mais perto e faz assim que pisar em terra
 const WHMAR=['descansar','cuidado','chefe','bau'];
@@ -5783,7 +5787,7 @@ function whRun(k,arg,t){const capt0=()=>!(P.crew&&P.crew!==P.uid);
    else{const alvo=I.filter(i=>i.id!==P.isl&&!i.prisao&&ok2(i)&&tripDg(P.isl,i.id)<=P.lvl+dangerTol()).sort((a,b)=>Math.hypot(wdx(a.x,I[P.isl].x),a.y-I[P.isl].y)-Math.hypot(wdx(b.x,I[P.isl].x),b.y-I[P.isl].y))[0];
     if(alvo){P.whQ={k,arg,t};go(alvo.id,`Aqui não tem ${k==='missao'?'quadro de serviços':'loja'}.`)}else diary('Não achou nenhuma ilha por perto com isso.')}}
   if(k==='cavar')cavar(t);
-  if(k==='pescar'&&P.st==='terra'&&I[P.isl].coast.length)pescaAto(t);
+  if(k==='pescar'&&arg!=='pj'&&P.st==='terra'&&I[P.isl].coast.length)pescaAto(t);
   if(k==='chefe'&&P.st==='terra'&&praia(I[P.isl],t)&&praia(I[P.isl],t).vivo){feraTerra(t,I[P.isl],praia(I[P.isl],t))}
   else if(k==='chefe'){const b=bossNow();if(b.active&&!b.dead&&P.st==='terra'&&b.isl!==P.isl&&capt0())go(b.isl,`Foi atrás de ${b.b.n}.`);else{bossHour(t);impHour(t)}}
   if(k==='bau'&&P.bau&&P.bau.length){const rk=id=>['rara','epica','lend','mit'].indexOf(FR[id].rar);comerBau(P.bau.reduce((b,x,j)=>rk(x.id)>rk(P.bau[b].id)?j:b,0))}
@@ -8375,17 +8379,16 @@ function meCard(){const el=$('#me');if(!P||P.mar!==MAR){if(!el.hidden){el.hidden
   <small>${esc(meLoc(a))}</small></div>
  <button class="meDia" id="meDia" title="Diário e o que acontece na ilha" aria-label="Diário">${ic('scroll')}</button>
  <div class="meL"><span>Nível ${a.lvl}</span><span class="bar"><i style="width:${pc}%"></i></span><span>${pc}%</span></div>
- <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button><button class="btn" id="meP" ${a.st==='morto'||a.st==='preso'?'disabled':''}>${ic('fishing')} Pescar</button><button class="btn" id="meE">${ic('quill')} Editar</button></div>`;
+ <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button></div>`;
  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}if(el.hidden){el.hidden=false}meH()}
 function meH(){const el=$('#me');const hh=el.hidden?0:el.getBoundingClientRect().height;document.documentElement.style.setProperty('--meh',Math.round(hh)+'px')}
 $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!P)return;
  if(x.id==='meAv'){openPerfil(P.uid);return}
  if(x.id==='meDia'){const isl=$('#isle');if(!isl.hidden&&sel==='me'){isl.hidden=true;sel=null}else{sel='me';openIsle('me')}return}
  if(x.id==='meF'){if(follow){follow=false}else{if(GL.M){glOff();fit()}follow=true;const p=posOf(P);if(p)animZoom(p.x,p.y,Math.max(cam.z,14))}meCard();return}
- if(readOnly&&(x.id==='meW'||x.id==='meE'||x.id==='meP')){roModal();return}
- if(x.id==='meP'){openPesca();return}
+ if(readOnly&&x.id==='meW'){roModal();return}
  if(x.id==='meW'){whPop();return}
- if(x.id==='meE'){openEdit('look');return}});
+ });
 // menu de sussurro em cima do cartão
 function whPop(force){const el=$('#whPop');if(!force&&!el.hidden){el.hidden=true;return}if(!P)return;if(readOnly){el.hidden=true;roModal();return}
  const wh=P.wh&&gnow()<P.wh.until?`<p class="mut" style="margin:0 0 8px;font-size:13px">${P.wh.ok?'Focado em':'Você pediu'} <b style="color:var(--ink)">${esc((WHIS.find(x=>x.k===P.wh.k)||{n:'navegar'}).n.toLowerCase())}</b> até ${hhmm(P.wh.until)}${P.wh.ok?'.':' — e não quis saber.'}</p>`:'';
@@ -9153,7 +9156,7 @@ function renderDrawer(){
   <details><summary>Ferreiro, aulas e balcões</summary><p>Cada morador tem o seu balcão: toque nele e use o botão dourado. O <b>ferreiro</b> afia o arsenal (+3% de força por nível, até +10) e forja espada com material. Velho marinheiro, guarda, contrabandista, cartógrafo e outros dão <b>aulas</b>: uma por perícia por dia. O carpinteiro naval leva ao <b>estaleiro</b>. O <b>coveiro</b> troca dez ossos por uma noite no cemitério, e de lá sai de tudo.</p></details>
   <details><summary>Marcas: passivas, bênçãos e maldições</summary><p>Todo pirata nasce com uma marca boa e, às vezes, uma ruim (braço de ferro, pé-frio, enjoo do mar…). Outras se conquistam: voltar da beira da morte, derrubar dez feras, apanhar demais, ser preso três vezes. <b>Bênção e maldição</b> só vêm de seres antigos: a Baleia de Estrelas, o Olho Sem Pálpebra, a Velha da Maré Negra e o Devorador de Estrelas. Aparecem muito raramente no mar, de noite, ou quando alguém ergue o Cálice sem fundo. As marcas ficam na ficha do pirata.</p></details>
   <details><summary>Crises de ilha e a capital</summary><p>Algumas ilhas vivem um problema grande: um <b>rei tirano</b> com guarda própria, uma <b>seca</b> (explore para achar pistas da causa: um barão que represou o rio ou uma nascente quebrada que se conserta com engrenagens e orvalho) ou um <b>mercado de gente</b>. Quem resolve ganha ouro, fama e a marca de Libertador, e a ilha fica livre para todos por um bom tempo. Libertos às vezes entram na tripulação. Piratas de bom coração vão atrás dessas ilhas sozinhos. A <b>Cidade da Bússola</b> virou a grande capital: palácio, torres e ruas a perder de vista.</p></details>
-  <details><summary>Sussurros, lutas, pesca e enciclopédia</summary><p>Quando seu pirata aceita um <b>sussurro</b>, ele larga o que estava fazendo e vai na hora. No mar, ele pesca do barco ou segue até a ilha mais perto e faz lá. Invocar um <b>chefão</b> com orbe, enfrentar uma crise ou uma <b>fera na praia</b> abre uma luta de verdade, golpe a golpe, até alguém cair; as últimas ficam no Baú para rever. O botão <b>Pescar</b> abre a pescaria: acerte a barra no verde para puxar, peixes raros pedem mais puxadas, e cada lance gasta fôlego. A <b>Enciclopédia</b> (no menu da conta) lista onde cai cada material, com chances, os chefões e todas as marcas.</p></details>
+  <details><summary>Sussurros, lutas, pesca e enciclopédia</summary><p>Quando seu pirata aceita um <b>sussurro</b>, ele larga o que estava fazendo e vai na hora. No mar, ele pesca do barco ou segue até a ilha mais perto e faz lá. Invocar um <b>chefão</b> com orbe, enfrentar uma crise ou uma <b>fera na praia</b> abre uma luta de verdade, golpe a golpe, até alguém cair; as últimas ficam no Baú para rever. Sussurre <b>Pescar</b>: se o pirata topar, abre a pescaria: acerte a barra no verde para puxar, peixes raros pedem mais puxadas, e cada lance gasta fôlego. A <b>Enciclopédia</b> (no menu da conta) lista onde cai cada material, com chances, os chefões e todas as marcas.</p></details>
   <details><summary>No chão e furto</summary><p>Quem perde uma briga fica deitado no mapa, tonto, com estrelinhas na cabeça. <b>Toque nele</b> e escolha: <b>Acabar</b> (morre e nunca mais aparece; é crime), <b>Furtar</b> (abre os bolsos) ou <b>Deixar</b>. Se você não escolher logo, o pirata decide sozinho. Se alguém do lado do caído estiver perto, entra na frente e tem briga antes.</p><p>Dá pra furtar acordado também, pelo botão <b>Furtar</b> da ficha. Cada coisa no bolso tem a sua chance: dobrões são fáceis, coisa rara é difícil. No chão, é quase certo. Errar acordado pode dar flagra, e flagra vira briga. A habilidade <b>furto</b> sobe com a prática.</p><p>Figura derrotada vai embora da ilha por uns dias. Morador morto não volta: dias depois chega gente nova pro lugar.</p></details>
   <details><summary>Mares de jogo</summary><p>Cada mar de jogo, escolhido no topo da tela, tem o seu próprio mapa e a sua própria gente. Uns são mais duros que outros: só navegando pra saber.</p></details>
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, fraco e com 60 dobrões. Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo e ninguém avisa. Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos; a Rota Dourada é brava; o Novo Mundo, do outro lado da Muralha Carmesim, é quase mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35 (25 pra quem sonha com ela).</p></details>
