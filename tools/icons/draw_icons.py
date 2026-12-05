@@ -4,7 +4,7 @@ import os,sys
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 from palette import PAL
-from icons_c import I
+from icons_d import I
 ROOT=os.path.abspath(os.path.join(HERE,'..','..'));OUT=os.path.join(ROOT,'assets','icons')
 N=16;OUTL=PAL['k']
 def render(rows):
