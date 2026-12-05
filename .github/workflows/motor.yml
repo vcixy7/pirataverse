@@ -1,0 +1,33 @@
+# Servidor vivo: de meia em meia hora avança todos os piratas, mesmo com o jogo fechado.
+# Precisa de dois segredos do repositório (Settings > Secrets and variables > Actions):
+#   SUPABASE_URL e SUPABASE_SECRET_KEY. Passo a passo em docs/SERVIDOR-VIVO.md.
+name: Motor (servidor vivo)
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: motor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar
+        run: npm install --prefix motor --no-audit --no-fund --silent
+      - name: Avançar os piratas
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node motor/motor.mjs

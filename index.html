@@ -1096,6 +1096,8 @@ let P=null;           // meu pirata (estado com autoridade, só eu escrevo)
 let OTH=new Map();    // uid -> documento dos outros jogadores
 let SESS=(()=>{let s=null;try{s=sessionStorage.getItem('eraSess')}catch(e){}if(!s){s=Math.random().toString(36).slice(2);try{sessionStorage.setItem('eraSess',s)}catch(e){}}return s})(); // recarregar a mesma aba não conta como outro aparelho
 let readOnly=false;
+// motor: o servidor vivo roda o próprio jogo sem tela e avança os piratas de todo mundo (ver motor/)
+const MOTOR=/[?&]motor=1(&|$)/.test(location.search);
 const facN=a=>a.g==='f'?FACF[a.fac]:FAC[a.fac].n;
 const FACJ=(f,g)=>({cor:g==='f'?'virou pirata':'virou pirata',gua:'entrou para a Marinha',can:'entrou para o Exército Revolucionário',cac:g==='f'?'virou caçadora de recompensas':'virou caçador de recompensas',pov:'largou tudo e virou gente comum'})[f];
 const FACF={cor:'Pirata',gua:'Marinha',can:'Revolucionária',cac:'Caçadora de Recompensas',pov:'Cidadã'};
@@ -1249,7 +1251,7 @@ let wDirty=false,writing=false,lastW=0;
 const persist=()=>{wDirty=true};
 async function flush(force){
  if(!P||readOnly||!wDirty||writing)return;if(!force&&Date.now()-lastW<6000)return;
- writing=true;wDirty=false;lastW=Date.now();P.seen=Date.now();P.sess=SESS;
+ writing=true;wDirty=false;lastW=Date.now();P.seen=Date.now();P.sess=SESS;P.donoT=Date.now();P.vt=gnow();
  try{await store.set(P,force);if(store.saveErr){store.saveErr='';store.err='';dirty=true}}catch(e){wDirty=true;if(store.mode==='sb'){const m=dbMsg(e);if(store.err!==m){store.err=store.saveErr=m;dirty=true;console.error(e)}}if(e&&e.code==='invalid_argument'){readOnly=true;toast('Você só pode assistir este mar: peça ao dono para te convidar como Editor.')}}
  writing=false;
 }
@@ -4182,7 +4184,7 @@ function step(){
  // avança hora a hora até agora; acima de 36 h fora, o pirata lança âncora e o resto do tempo não conta
  const nowH=Math.floor(gnow()/60);if(P.tk==null)P.tk=nowH;
  if(nowH-P.tk>36*60*RATE){P.tk=nowH-36*60*RATE;diary(`${nm(P)} lançou âncora e esperou você voltar.`)}
- if(nowH-P.tk>12&&!AW)awayStart(nowH-P.tk);
+ if(nowH-P.tk>12&&!AW&&!MOTOR)awayStart(nowH-P.tk);
  let n=0;while(P.tk<nowH&&n<5000){P.tk++;n++;live=nowH-P.tk<=10;SIMT=live?null:P.tk*60;hour(P.tk*60);if(AW&&!live)awayHour()}
  SIMT=null;live=true;if(AW&&nowH-P.tk<=10)awayEnd();if(n)persist();
 }
@@ -8395,7 +8397,7 @@ function renderDrawer(){
   <details><summary>Evolução</summary><p>Tudo evolui sozinho, e a ficha mostra onde cada coisa está.</p><p><b>Patamar:</b> nos níveis 5, 10, 15, 20, 30, 40, 50, 60 e 70 o pirata sobe de patamar (de Maré Baixa a Lenda do Mar) e escolhe, pelo jeito dele, um traço: Punho Pesado, Casca Grossa, Aprende Rápido, Pé Ligeiro, Voz de Comando, Nome que Corre ou Lugar a Bordo. Cada um junta até três vezes.</p><p><b>Grau de luta:</b> cada vitória contra quem dava trabalho conta. Com 8, 25, 60, 130 e 260 o pirata vira Lutador, Duelista, Veterano, Mestre de Combate e Lenda Viva, fica mais forte e aprende um golpe com nome só dele, que às vezes sai no meio da briga e aparece no mapa.</p><p><b>Companheiros:</b> quem vence brigas ao lado do capitão vira Calejado, Braço Direito e Lenda do Convés, cada vez mais forte.</p><p><b>Era do mar:</b> o mundo também anda, igual pra todo mundo: Mar Calmo, Era dos Novatos, Era dos Cartazes, Grande Era dos Piratas, Era da Guerra e Era das Lendas. Cada era traz mais eventos e cartazes mais caros, e o jornal avisa quando muda.</p><p>Quem sobe de nível, de patamar ou de grau brilha no mapa, e todo mundo vê.</p></details>
   <details><summary>Territórios</summary><p>Capitão pirata ou revolucionário, a partir do nível 8, pode fincar a bandeira da tripulação numa ilha (sussurro <b>Fincar a bandeira</b>, ou por conta própria, se for ambicioso). Antes, briga com quem defende: a milícia do governador, a guarda que outro capitão deixou ou o bando dono da ilha. Ganhou, a ilha é da tripulação.</p><p>Todo amanhecer cada ilha paga tributo ao capitão, e quem é da tripulação leva uma parte. Uma tripulação segura até ${TERRMAX} ilhas. Vale a última bandeira fincada: outro capitão pode tomar a ilha, a Marinha às vezes desembarca pra arrancar a bandeira (se o capitão estiver lá, briga), e o bando dono volta pra buscar o que era dele.</p><p>Os Imperadores têm ilhas no Novo Mundo, e alguns bandos grandes têm uma ilha nos mares azuis. Prisões, bases da Marinha e lugares de lenda não aceitam bandeira. A ilha mostra de quem é no painel e com uma bandeirinha no nome, no mapa.</p></details>
   <details><summary>Alianças</summary><p>Duas capitanias podem formar uma aliança. Aliados não brigam entre si e aparecem juntos no ranking; outras tripulações podem entrar depois.</p></details>
-  <details><summary>Com o jogo fechado</summary><p>O pirata continua vivendo no <b>modo calmo</b>: faz bem menos coisas, só viaja pra onde aguenta, não sai atrás de fruta e tem um limite de níveis, ouro e fama por ausência. Brigas com outros jogadores só acontecem com ele acordado. Depois de 36 horas sem entrar ele lança âncora e some do mapa até você voltar. Um dia de jogo dura 12 minutos.</p></details>
+  <details><summary>Com o jogo fechado</summary><p>Com o <b>servidor vivo</b> ligado, o pirata vive normal, de meia em meia hora, mesmo com o jogo fechado, e ao voltar você vê o que ele aprontou. Se você passa 30 dias sem entrar, ele espera. Sem o servidor vivo, o pirata segue no <b>modo calmo</b>: faz bem menos coisas, só viaja pra onde aguenta, não sai atrás de fruta e tem um limite de níveis, ouro e fama por ausência. Brigas com outros jogadores só acontecem com ele acordado. Depois de 36 horas sem entrar ele lança âncora e some do mapa até você voltar. Um dia de jogo dura 12 minutos.</p></details>
   <details><summary>Eventos do mar</summary><p>De tempos em tempos começa um acontecimento que todo o mar vê junto: <b>Festa no porto</b>, <b>Cerco da Marinha</b>, <b>Maré de Ouro</b>, <b>a Grande Tormenta</b>, a <b>Fruta à deriva</b> (o primeiro a pescar fica com ela) e o <b>Torneio do Coliseu</b>: quatro lutas seguidas, um contra um, sem tripulação e sem fuga; a final pode ser contra a figura mais forte da ilha, e o primeiro campeão leva ouro, fama e às vezes uma fruta. O evento aparece no Jornal e no mapa.</p></details>
   <details><summary>Amigos entre jogadores</summary><p>Amigos aparecem em verde no mapa, dá pra ver quem está jogando e onde, e os piratas de dois amigos nunca brigam entre si.</p></details>
   <details><summary>O planeta</summary><p>O mapa é um planeta: quem sai por um lado volta pelo outro, e de longe ele vira um globo. A <b>Muralha Carmesim</b> dá a volta de polo a polo e, com a faixa do equador, divide o mundo em quatro mares azuis. A faixa do equador é a <b>Rota Dourada</b> de um lado da Muralha e o <b>Novo Mundo</b> do outro. Entre a faixa e os mares fica o <b>Cinturão Calmo</b>, sem vento e cheio de feras.</p><p>Pra entrar na Rota Dourada o barco sobe o <b>Monte das Correntes</b>; pra chegar ao Novo Mundo, passa pela <b>Passagem do Farol</b>, a única fenda na Muralha.</p></details>
@@ -8517,7 +8519,7 @@ const roBox=()=>`<div class="reply" style="font-style:normal;margin:8px 0">${roM
 function roModal(){modal(`<button class="x" id="rox" aria-label="Fechar"><i class="ic ic-close"></i></button><h2>${ic('lock',24)} Só assistindo</h2>${roBox()}<div class="nav"><span></span><button class="btn" id="rook">Fechar</button></div>`);
  $('#rox').onclick=closeModal;$('#rook').onclick=closeModal;const tb=$('#mbox [data-take]');if(tb)tb.onclick=async()=>{closeModal();await takeOver()}}
 // a outra aba fechou ou o aparelho dormiu: depois de um tempo sem sinal dela, o pirata volta a viver aqui
-function roCheck(){if(!P||!readOnly||store.canWrite===false)return;const r=mineRemote||P;if(r.sess===SESS||Date.now()-(r.seen||0)>200e3){takeOver(true);toast('A outra aba parou de comandar. Seu pirata voltou a viver aqui.')}}
+function roCheck(){if(!P||!readOnly||store.canWrite===false)return;const r=mineRemote||P;if(r.sess===SESS||r.sess==='motor'||Date.now()-(r.seen||0)>200e3){takeOver(true);toast('A outra aba parou de comandar. Seu pirata voltou a viver aqui.')}}
 setInterval(roCheck,20e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roCheck()});
 
 let cr;
@@ -8670,7 +8672,7 @@ function normalize(p){
 }
 function catchUp(){
  if(!P||readOnly||P.mar!==MAR)return;
- const before=(P.tk||0)*60,gap=gnow()-before;
+ const before=Math.min((P.tk||0)*60,P.vt||Infinity),gap=gnow()-before;
  AWS=null;step();
  if(gap>120){const n=P.dia.filter(e=>e.t>before).slice(0,14);if(n.length)showAway(n,gap)}
 }
@@ -8680,7 +8682,8 @@ function onRows(rows){
  for(const [id,d] of rows){if(id===store.uid){mineRemote=d;continue}const c=clean(id,d);if(c)m.set(id,c)}
  OTH=m;
  // outra aba ou aparelho assumiu o meu pirata
- if(P&&mineRemote&&mineRemote.sess&&mineRemote.sess!==SESS&&(mineRemote.seen||0)>lastW+2000&&!readOnly){readOnly=true;const keep=P.dia;P=normalize(JSON.parse(JSON.stringify(mineRemote)));if(!P.dia.length)P.dia=keep;toast('Seu pirata foi aberto em outro lugar. Aqui ficou só pra assistir.')}
+ if(P&&!readOnly&&mineRemote&&mineRemote.sess==='motor'&&(mineRemote.tk||0)>(P.tk||0)+1)motorSync();
+ else if(P&&mineRemote&&mineRemote.sess&&mineRemote.sess!==SESS&&mineRemote.sess!=='motor'&&(mineRemote.seen||0)>lastW+2000&&!readOnly){readOnly=true;const keep=P.dia;P=normalize(JSON.parse(JSON.stringify(mineRemote)));if(!P.dia.length)P.dia=keep;toast('Seu pirata foi aberto em outro lugar. Aqui ficou só pra assistir.')}
  else if(P&&readOnly&&mineRemote&&!mineRemote.gone){const keep=P.dia;P=normalize(JSON.parse(JSON.stringify(mineRemote)));if(!P.dia.length)P.dia=keep}
  if(P&&!mineRemote&&store.shared&&!writing&&Date.now()-lastW>15000&&lastW){} // sem doc remoto: será recriado no próximo flush
  // convites, propostas e brigas chegam na hora (se o pirata já está em dia com o relógio)
@@ -8775,7 +8778,7 @@ let last=performance.now(),uiT=0;
 let wnLast=-1,amT=0,hidAt=0,evSeen;
 function loop(now){
  const dt0=(now-last)/1000,dt=Math.min(.25,dt0);last=now;perfTick(dt0);
- if(P&&!readOnly&&P.mar===MAR)step();
+ if(P&&!readOnly&&P.mar===MAR&&!MSYNC)step();
  stepAnim();draw();
  uiT+=dt;if(uiT>.5){uiT=0;const t=gnow();$('#clock').textContent=`Dia ${dayOf(t)} · ${hhmm(t)}`;
   const n=everyone().filter(d=>d.st!=='morto').length;$('#pop').textContent=store.mode==='solo'?'modo solo':`${n} pirata${n===1?'':'s'} neste mar`;
@@ -8787,10 +8790,10 @@ function loop(now){
   if(dirty)renderDrawer();meCard();barAv();if(P&&P.st==='morto'){P.frP=null;P.epAsk=null;if(P.sen)P.sen.v=1}else if(P&&!readOnly&&P.mar===MAR){if(P.frP&&$('#modal').hidden)frModal();if(P.corC&&$('#modal').hidden&&!P.frP&&Date.now()-CORLV>90000)corModal();if(P.sen&&!P.sen.v&&$('#modal').hidden)sentModal();if(P.epAsk&&$('#modal').hidden)openApelido()}
   CH.poll+=.5;if(CH.poll>=(tab==='conversa'&&!$('#drawer').classList.contains('shut')?4:15)){CH.poll=0;chLoad()}
   if(sel!=null&&!$('#isle').hidden)openIsle(sel);if(!isleAuto&&P&&P.mar===MAR&&P.st!=='morto'){isleAuto=1;if(innerWidth>760&&sel==null)openIsle('me')}}
- flush();
+ if(!MSYNC)flush();
  requestAnimationFrame(loop);
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();flush(true)}else{last=performance.now();catchUp();dirty=true;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();flush(true)}else{last=performance.now();if(store.mode==='sb'&&P&&!readOnly&&hidAt&&Date.now()-hidAt>4*60e3)motorSync();else catchUp();dirty=true;
   // celular dorme e a conexão morre calada: depois de 1 minuto fora, reconecta e recarrega o mar
   if(store.mode==='sb'&&hidAt&&Date.now()-hidAt>60e3){store.listen(onRows);if(amOK())store.amLoad()}}});
 addEventListener('pagehide',()=>flush(true));
@@ -8800,7 +8803,32 @@ ms.value=MAR;ms.onchange=()=>{location.hash='mar-'+ms.value};
 addEventListener('hashchange',()=>{if(amFromHash()){if(amOK())amPending();else toast('Crie seu pirata e o pedido de amizade sai na hora.');return}const m=marFromHash();if(m===MAR)return;flush(true);MAR=m;ms.value=MAR;sel=null;view=null;$('#isle').hidden=true;genWorld(MAR*1013);buildOff();fit();catchUp();updFollow();renderDrawer();if(store.mode==='sb'){OTH=new Map();store.listen(onRows)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden&&!$('#mbox').dataset.lock)closeModal()});
 
+// a aba ficou parada e o servidor vivo seguiu com o pirata: pega o estado dele em vez de refazer o tempo
+let MSYNC=false;
+async function motorSync(){if(MSYNC||store.mode!=='sb'||!P)return;MSYNC=true;
+ try{const m=await store.getMine();if(m&&m.n&&m.sess==='motor'&&(m.tk||0)>(P.tk||0)&&!readOnly){const vt=P.vt;P=normalize(m);if(vt&&!(P.vt>vt))P.vt=vt;mineRemote=null}}catch(e){console.error(e)}
+ MSYNC=false;catchUp();dirty=true}
+/* ---------------- MOTOR (servidor vivo) ----------------
+ O worker (motor/motor.mjs) abre esta página com ?motor=1, sem tela, e manda as fichas de um mar.
+ Cada pirata é avançado até agora, um por vez, vendo os outros já atualizados. Quem grava no banco é o worker. */
+function motorRun(o){
+ if(MAR!==o.mar||!I.length){MAR=o.mar;genWorld(MAR*1013);buildOff()}
+ const rows=(o.rows||[]).filter(r=>r&&r.data&&r.data.n&&!r.data.gone);const out=[];
+ OTH=new Map();for(const r of rows){const c=clean(r.id,r.data);if(c)OTH.set(r.id,c)}
+ for(const r of rows){if(!r.go)continue;
+  const back=OTH.get(r.id);
+  try{store.uid=r.id;OTH.delete(r.id);EOWc=null;FOWc=null;CIc.clear();FIGNC=null;TMC=null;LASTG=null;AW=null;AWS=null;readOnly=false;live=true;SIMT=null;
+   P=normalize(JSON.parse(JSON.stringify(Object.assign({},r.data,{dia:Array.isArray(r.dia)?r.dia:[]}))));const tk0=P.tk;
+   step();
+   if(P.tk===tk0){if(back)OTH.set(r.id,back);continue}
+   P.sess='motor';P.seen=Date.now();
+   const {dia,...pub}=JSON.parse(JSON.stringify(P));
+   out.push({id:r.id,data:pub,dia:(dia||[]).slice(0,90),h:P.tk-(tk0||P.tk)});
+   const c=clean(r.id,pub);if(c)OTH.set(r.id,c)}
+  catch(e){out.push({id:r.id,err:String(e&&e.stack||e).slice(0,600)});if(back)OTH.set(r.id,back)}}
+ P=null;live=true;SIMT=null;return out}
 async function boot(){
+ if(MOTOR){genWorld(MAR*1013);resize();buildOff();window.__motor={run:o=>motorRun(o),RATE};return}
  amFromHash();
  genWorld(MAR*1013);resize();buildOff();fit();updFollow();renderDrawer();requestAnimationFrame(loop);
  $('#pop').textContent='conectando ao mar…';
@@ -8809,7 +8837,7 @@ async function boot(){
  let mine=null;try{mine=await store.getMine()}catch(e){console.error(e);if(store.mode==='sb'){store.err=dbMsg(e);dirty=true}}
  if(mine&&mine.n){P=normalize(mine);
   if(P.mar!==MAR){if(!/^#mar-/.test(location.hash)){MAR=P.mar;ms.value=MAR;genWorld(MAR*1013);buildOff();fit();if(store.mode==='sb')store.listen(onRows)}}
-  if(P.sess&&P.sess!==SESS&&Date.now()-(P.seen||0)<90e3)readOnly=true;else{readOnly=false;catchUp();persist()}}
+  if(P.sess&&P.sess!==SESS&&P.sess!=='motor'&&Date.now()-(P.seen||0)<90e3)readOnly=true;else{readOnly=false;catchUp();persist()}}
  if(!P&&readOnly===false&&store.shared&&store.canWrite===false)readOnly=true;
  updFollow();dirty=true;renderDrawer();
  if(P&&P.mar===MAR){const p=posOf(P);if(p){follow=true;animZoom(p.x,p.y,14)}}
@@ -8828,7 +8856,7 @@ async function boot(){
   if(document.hidden){if(P)try{persist();flush(true)}catch(e){}location.reload();return}
   const b=document.createElement('div');b.className='upd';b.innerHTML=`<span>${ic('ship')} Saiu uma versão nova do jogo.</span><button class="btn gold sm" id="updB">Atualizar</button>`;document.body.appendChild(b);
   $('#updB').onclick=()=>{if(P)try{persist();flush(true)}catch(e){}setTimeout(()=>location.reload(),400)}}catch(e){}};
- setTimeout(ver,20000);setInterval(ver,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver()})})();
+ if(MOTOR)return;setTimeout(ver,20000);setInterval(ver,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver()})})();
 window.__jogo={cv:{cvTry:(t,o)=>cvTry(t,o),moradores:i=>moradores(i),cvOn:(d,t)=>cvOn(d,t),CVLD},gnow:()=>gnow(),zo:{ZO,zoSpr:(i,f)=>zoSpr(i,f),drawZoan:(...a)=>drawZoan(...a),zoAura:(...a)=>zoAura(...a),zoAttack:(...a)=>zoAttack(...a)},dpr:()=>DPR,glPick:(x,y)=>glPick(x,y),camCenter:()=>({x:wrapX(cam.x+vw/2/cam.z),y:cam.y+vh/2/cam.z,z:cam.z}),ev:{now:()=>seaEvent(gnow()),at:s=>evAt(s),next:()=>nextEvent(gnow()),hour:t=>evHour(t),EVS},am:{get AM(){return AM},get AMP(){return AMP}},GL,avatar:(L,s)=>avatar(L,s),mon:{get MSPEC(){return MSPEC},monFrames:id=>monFrames(id)},get P(){return P},get OTH(){return OTH},get store(){return store},get I(){return I},look:(x,y,z)=>{anim=null;follow=false;cam.z=z;cam.x=x-vw/2/z;cam.y=y-vh/2/z},persist:()=>persist(),flush:f=>flush(f),get FER(){return FER},storms:t=>storms(t),sim:{step:()=>step(),setLive:v=>{live=v},hour:t=>hour(t),seaHour:t=>seaHour(t),cavar:t=>cavar(t),feraLuta:(t,n,l)=>feraLuta(t,n,l),naufragio:(t,w)=>naufragio(t,w),go:(to,w)=>go(to,w),crewInfo:c=>crewInfo(c),fundar:(n,c)=>fundar(n,c),tripDg:(a,b)=>tripDg(a,b),xMarks:()=>xMarks(),render:()=>renderDrawer(),surf:(t,b)=>surfNow(t,b),merchants:()=>merchants(),seaDg:(x,y)=>seaDg(x,y),zoneAt:(x,y)=>zoneAt(x,y),pathOf:(a,b)=>pathOf(a,b),seaPos:(v,t)=>seaPos(v,t),boss:()=>bossNow(),hydra:()=>hydraFrames().map(c=>c.toDataURL())},get cam(){return cam},get T(){return T},get OWN(){return OWN}}; // para testes e depuração no console
 boot();
 }

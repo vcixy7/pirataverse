@@ -1,0 +1,8 @@
+{
+  "name": "era-dos-piratas-motor",
+  "private": true,
+  "type": "module",
+  "description": "Servidor vivo: avança os piratas de todo mundo de tempos em tempos.",
+  "scripts": { "start": "node motor.mjs" },
+  "dependencies": { "playwright-core": "^1.49.0" }
+}
