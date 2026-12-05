@@ -1643,16 +1643,18 @@ const relBar=(a,big)=>`<span class="rb${big?' rbB':''}" title="${esc(relTxt(a))}
 const relEmo=a=>a>=45?'heart_green':a>=15?'face_smile':a<=-45?'face_angry':a<=-15?'face_annoyed':'face_neutral';
 
 /* abertura */
+// falas de conversa: evita repetir as últimas que já saíram
+const RECL=[];function pickV(a){if(!Array.isArray(a)||!a.length||typeof a[0]!=='string')return pick(a);const f=a.filter(x=>!RECL.includes(x));const x=pick(f.length?f:a);RECL.push(x);if(RECL.length>80)RECL.shift();return x}
 function cvAbre(A,B,r,isl){const n=B.n;
- if(B.npc){if(r&&r.a>=40)return pick([`${n}! Que saudade!`,`Minha pessoa preferida de ${isl.n}!`,`${n}, guardou um lugar pra mim?`]);
-  if(r&&r.a<=-30)return pick([`…Bom dia, ${n}.`,`De novo você, ${n}.`]);
-  return pick([`Bom dia, ${n}!`,`E aí, ${n}, como vão as coisas?`,'Opa, tudo bem por aqui?',`Licença, ${G(B,'senhor','senhora')}.`])}
- if(r&&r.a>=40)return pick([`${n}! Senta aqui, faz tempo!`,`Olha quem apareceu! ${n}, ${G(B,'meu amigo','minha amiga')}!`,`${n}, você por aqui de novo? Isso pede um rum.`]);
- if(r&&r.a<=-40)return pick([`Ora, ora… ${n}.`,`De todos os cais do mar, você tinha que estar justo nesse, ${n}?`,`${n}. Ainda respirando, pelo visto.`]);
- if(r&&r.c)return pick([`${n}, né? A gente já se viu por aí.`,`E aí, ${n}. Tudo certo?`]);
- if(SOC(A)>=7)return pick([`Opa! Nunca te vi em ${isl.n}. Me chamo ${A.n}.`,`Bom dia, ${G(B,'marujo','marujinha')}! ${A.n}, prazer.`,'Ei, você! Tem cara de quem tem história pra contar.']);
- if(VAL(A)>=7&&SOC(A)<=4)return pick(['Tá olhando o quê?','Esse lugar é meu. Mas pode sentar.']);
- return pick(['Ô de casa. Tudo bem por aqui?','Boa tarde. Calor, hein?','Licença. Esse banco tá livre?'])}
+ if(B.npc){if(r&&r.a>=40)return pickV([`${n}! Que saudade!`,`Minha pessoa preferida de ${isl.n}!`,`${n}, guardou um lugar pra mim?`]);
+  if(r&&r.a<=-30)return pickV([`…Bom dia, ${n}.`,`De novo você, ${n}.`]);
+  return pickV([`Bom dia, ${n}!`,`E aí, ${n}, como vão as coisas?`,'Opa, tudo bem por aqui?',`Licença, ${G(B,'senhor','senhora')}.`])}
+ if(r&&r.a>=40)return pickV([`${n}! Senta aqui, faz tempo!`,`Olha quem apareceu! ${n}, ${G(B,'meu amigo','minha amiga')}!`,`${n}, você por aqui de novo? Isso pede um rum.`]);
+ if(r&&r.a<=-40)return pickV([`Ora, ora… ${n}.`,`De todos os cais do mar, você tinha que estar justo nesse, ${n}?`,`${n}. Ainda respirando, pelo visto.`]);
+ if(r&&r.c)return pickV(r.c>=3?[`${n}! Já virou costume a gente se esbarrar.`,`De novo você, ${n}? Assim vou achar que tá me seguindo.`,`${n}, conta aí, o que aconteceu desde a última vez?`,`Opa, ${n}. Sentei aqui esperando alguém conhecido e apareceu você.`,`E aí, ${n}, o mar te tratou bem hoje?`,`${n}! Tava pensando em você agora mesmo.`,`Olha ${n} aí. Bora prosear?`]:[`${n}, né? A gente já se viu por aí.`,`E aí, ${n}. Tudo certo?`,`${n}! Lembra de mim? A gente conversou outro dia.`,`Ei, ${n}! Que bom te ver de novo.`,`${n}, você ainda por ${isl.n}?`]);
+ if(SOC(A)>=7)return pickV([`Opa! Nunca te vi em ${isl.n}. Me chamo ${A.n}.`,`Bom dia, ${G(B,'marujo','marujinha')}! ${A.n}, prazer.`,'Ei, você! Tem cara de quem tem história pra contar.']);
+ if(VAL(A)>=7&&SOC(A)<=4)return pickV(['Tá olhando o quê?','Esse lugar é meu. Mas pode sentar.']);
+ return pickV(['Ô de casa. Tudo bem por aqui?','Boa tarde. Calor, hein?','Licença. Esse banco tá livre?'])}
 const NPCOI={
  tav:A=>[`Mais um rum, ${A.n}?`,'Chegou quem faltava! O de sempre?',`Limpa as botas antes de entrar, ${G(A,'moço','moça')}.`],
  pesc:A=>['O mar tá pra peixe hoje.',`Cuidado com a rede, ${G(A,'rapaz','moça')}!`,'Três dias sem pegar nada. Três!'],
@@ -1685,224 +1687,228 @@ const NPCOI={
  prof:A=>[`Sabe ler, ${A.n}? Posso ensinar.`,'As crianças só querem saber de pirata.','Conhecimento não afunda.'],
  barb:A=>['Senta. Barba, cabelo e as notícias do dia.','Tem gente que entra aqui e sai irreconhecível.','Navalha afiada, mão firme.']};
 function cvResp(A,B,r){
- if(B.npc){if(B.h<.25&&!(r&&r.a>=30))return pick(['Hmpf. Fala logo.','Hoje não tô pra conversa.','O que é que você quer?']);return pick(NPCOI[B.k](A))}
- if(r&&r.a>=40)return pick(['Quem é vivo sempre aparece!',`${A.n}! Senta, que hoje eu pago.`,'Saudade de você, sabia?']);
- if(r&&r.a<=-40)return pick(['De novo você?','Não começa.','Fala logo o que você quer.']);
- if(SOC(B)>=6)return pick([`Prazer! ${B.n}.`,'Opa! Senta aí.','E aí! Novidade?']);
- if(VAL(B)>=7&&SOC(B)<=4)return pick(['Hmpf.','O que você quer?',`Tô ocupad${oa(B)}. Fala rápido.`]);
- return pick(['Tudo certo.','Tudo indo.',`Oi. Eu sou ${B.n}.`])}
+ if(B.npc){if(B.h<.25&&!(r&&r.a>=30))return pickV(['Hmpf. Fala logo.','Hoje não tô pra conversa.','O que é que você quer?']);return pickV(NPCOI[B.k](A))}
+ if(r&&r.a>=40)return pickV(['Quem é vivo sempre aparece!',`${A.n}! Senta, que hoje eu pago.`,'Saudade de você, sabia?']);
+ if(r&&r.a<=-40)return pickV(['De novo você?','Não começa.','Fala logo o que você quer.']);
+ const jaViu=r&&r.c>=1;
+ if(jaViu){if(r.a>=15)return pickV([`${A.n}! De novo por aqui?`,'Opa, olha você aí!','Chegou na hora certa. Tava sem ninguém pra prosear.',`Fala, ${A.n}! Quais as novas?`,'Senta aí, o banco é seu.','Ah, você! Bom te ver.','Sabia que ia te achar por aqui.','Chegou quem faltava!']);
+  if(VAL(B)>=7&&SOC(B)<=4)return pickV(['Você de novo.','Hmpf. Fala.','Tô ouvindo.','Se for rápido, tudo bem.','Hm. Que foi agora?']);
+  return pickV(['E aí, tudo certo?','Opa, de novo a gente!','Fala aí.','Tudo indo, e você?','Olha só quem voltou.',`Oi, ${A.n}.`,'Mais uma rodada de conversa?','Diz aí, o que manda?','Bom te ver de novo.','Pode falar, tô sem pressa.'])}
+ if(SOC(B)>=6)return pickV([`Prazer! ${B.n}.`,`${B.n}, prazer. E você é ${A.n}, né? Já ouvi falar.`,'Opa! Senta aí.','E aí! Novidade?','Chega mais, que aqui tem lugar.',`Muito prazer, ${A.n}.`]);
+ if(VAL(B)>=7&&SOC(B)<=4)return pickV(['Hmpf.','O que você quer?',`Tô ocupad${oa(B)}. Fala rápido.`,'Não te conheço. Ainda.','Diz logo.']);
+ return pickV(['Tudo certo.','Tudo indo.',`Oi. Eu sou ${B.n}.`,`${B.n}. Prazer.`,'Opa, boa tarde.','Tudo bem por aqui. E aí?'])}
 
 /* assuntos: cada um devolve as falas e o que muda */
 function cvEvento(X){const {A,B,isl,t}=X;const e=seaEvent(t);if(!e)return null;const here=e.isl===isl.id,zone=e.z===isl.z;if(!here&&!zone&&e.isl==null)return null;
  const lugar=e.isl!=null?I[e.isl].n:ZONES[e.z].n,em=e.isl!=null?'em '+lugar:'no '+lugar;const L=[];
  if(e.k==='festa'){
-  L.push([0,here?pick(['Que festa, hein? Nem o taverneiro lembra quando começou.','Ouviu a música? A ilha inteira tá na rua.','Essa festa vai até amanhã. Bora?']):pick([`Tá sabendo da festa ${em}?`,`Dizem que a festa ${em} tá daquelas.`])]);
-  if(amigavel(B,X.ra)){L.push([1,pick(['Já tô com o pé na pista!','Se tiver queda de braço, eu tô dentro.','Música boa e rum de graça? Me acha lá.',`Só se você dançar comigo, ${A.n}.`])]);L.push([0,pick(['Fechado!','Então vamos!','Hahaha, combinado.'])]);
+  L.push([0,here?pickV(['Que festa, hein? Nem o taverneiro lembra quando começou.','Ouviu a música? A ilha inteira tá na rua.','Essa festa vai até amanhã. Bora?']):pickV([`Tá sabendo da festa ${em}?`,`Dizem que a festa ${em} tá daquelas.`])]);
+  if(amigavel(B,X.ra)){L.push([1,pickV(['Já tô com o pé na pista!','Se tiver queda de braço, eu tô dentro.','Música boa e rum de graça? Me acha lá.',`Só se você dançar comigo, ${A.n}.`])]);L.push([0,pickV(['Fechado!','Então vamos!','Hahaha, combinado.'])]);
    return{tp:'evento',L,da:8,s:`falaram da festa ${em}`,m:`a festa ${em}`,fx:here?null:()=>{if(chance(.4))P.dica={k:'festa',isl:e.isl,until:e.t1,why:`${B.n} animou ${nm(P)} pra festa.`}}}}
-  L.push([1,pick(['Festa é barulho e briga no fim.','Prefiro meu canto.','Da última vez acordei sem as botas.'])]);L.push([0,pick(['Você que sabe.','Que chato!','Mais rum pra mim, então.'])]);
+  L.push([1,pickV(['Festa é barulho e briga no fim.','Prefiro meu canto.','Da última vez acordei sem as botas.'])]);L.push([0,pickV(['Você que sabe.','Que chato!','Mais rum pra mim, então.'])]);
   return{tp:'evento',L,da:1,s:`falaram da festa ${em}`}}
  if(e.k==='marinha'){const zn=ZONES[e.z].n;let da=2;
-  L.push([0,fora(A)?pick([`A Marinha fechou o ${zn}. Tão revistando até barco de pesca.`,'Viu quantos navios da Marinha no porto?','A Marinha tá cercando tudo. Tem cheiro de confusão.']):pick([`A frota chegou. Hoje fora-da-lei não dorme sossegado no ${zn}.`,'Ronda dobrada essa semana.'])]);
-  if(legal(B)&&fora(A)){L.push([1,pick(['E vão achar muita coisa, eu aposto.','Quem não deve não teme.',`Tô de olho em você também, ${A.n}.`])]);L.push([0,pick(['Ninguém aqui deve nada… muito.','Calma, eu só tô tomando sol.'])]);da=-6}
-  else if(fora(B)&&legal(A)){L.push([1,pick(['Tá me olhando por quê?','A Marinha só sabe cercar. Pegar que é bom…'])]);L.push([0,pick(['Por enquanto.','Anda na linha que você não tem problema.'])]);da=-6}
-  else if(fora(B)&&fora(A)){L.push([1,pick(['Bando de engomadinho. Fica esperto.','Se apertar, conheço uma enseada escondida.','Deixa eles. Daqui a dois dias vão embora.'])]);L.push([0,pick(['Valeu pelo aviso.','Fico te devendo essa.'])]);da=6}
-  else L.push([1,pick(['Pelo menos o cais fica calmo.','Eu só quero vender meu peixe em paz.','Pra mim tanto faz, mas assusta a freguesia.'])]);
+  L.push([0,fora(A)?pickV([`A Marinha fechou o ${zn}. Tão revistando até barco de pesca.`,'Viu quantos navios da Marinha no porto?','A Marinha tá cercando tudo. Tem cheiro de confusão.']):pickV([`A frota chegou. Hoje fora-da-lei não dorme sossegado no ${zn}.`,'Ronda dobrada essa semana.'])]);
+  if(legal(B)&&fora(A)){L.push([1,pickV(['E vão achar muita coisa, eu aposto.','Quem não deve não teme.',`Tô de olho em você também, ${A.n}.`])]);L.push([0,pickV(['Ninguém aqui deve nada… muito.','Calma, eu só tô tomando sol.'])]);da=-6}
+  else if(fora(B)&&legal(A)){L.push([1,pickV(['Tá me olhando por quê?','A Marinha só sabe cercar. Pegar que é bom…'])]);L.push([0,pickV(['Por enquanto.','Anda na linha que você não tem problema.'])]);da=-6}
+  else if(fora(B)&&fora(A)){L.push([1,pickV(['Bando de engomadinho. Fica esperto.','Se apertar, conheço uma enseada escondida.','Deixa eles. Daqui a dois dias vão embora.'])]);L.push([0,pickV(['Valeu pelo aviso.','Fico te devendo essa.'])]);da=6}
+  else L.push([1,pickV(['Pelo menos o cais fica calmo.','Eu só quero vender meu peixe em paz.','Pra mim tanto faz, mas assusta a freguesia.'])]);
   return{tp:'evento',L,da,s:'falaram do cerco da Marinha'}}
- if(e.k==='ouro'){L.push([0,pick([`Maré de Ouro no ${ZONES[e.z].n}! A praia tá cheia de moeda.`,'Você viu? A água baixou e tem moeda brilhando na areia.'])]);
-  L.push([1,GAN(B)>=6?pick(['Por que você acha que eu tô com essa pá?','Fala baixo! Senão todo mundo aparece.']):pick(['Ouro da maré volta pra maré.','Já catei umas. Pode ficar com o resto.'])]);
-  L.push([0,pick(['Então é cada um com a sua pá.','Bora cavar antes da maré voltar.'])]);return{tp:'evento',L,da:4,s:'falaram da Maré de Ouro',fx:()=>{P.dica={k:'x',isl:isl.id,until:e.t1,why:''}}}}
- if(e.k==='tormenta'){L.push([0,pick(['A Grande Tormenta tá passando. Ninguém zarpa hoje.','Esse céu… a tormenta vai chegar aqui.'])]);
-  L.push([1,B.of==='nav'||(!B.npc&&hl(B.d,'nav')>=4)?pick(['Já atravessei pior. Mas não muito pior.','Tormenta se vence com vela baixa e reza alta.']):pick(['Vou amarrar meu barco duas vezes.','O velho do farol disse que vai durar dois dias.','Meu joelho já tinha avisado.'])]);
+ if(e.k==='ouro'){L.push([0,pickV([`Maré de Ouro no ${ZONES[e.z].n}! A praia tá cheia de moeda.`,'Você viu? A água baixou e tem moeda brilhando na areia.'])]);
+  L.push([1,GAN(B)>=6?pickV(['Por que você acha que eu tô com essa pá?','Fala baixo! Senão todo mundo aparece.']):pickV(['Ouro da maré volta pra maré.','Já catei umas. Pode ficar com o resto.'])]);
+  L.push([0,pickV(['Então é cada um com a sua pá.','Bora cavar antes da maré voltar.'])]);return{tp:'evento',L,da:4,s:'falaram da Maré de Ouro',fx:()=>{P.dica={k:'x',isl:isl.id,until:e.t1,why:''}}}}
+ if(e.k==='tormenta'){L.push([0,pickV(['A Grande Tormenta tá passando. Ninguém zarpa hoje.','Esse céu… a tormenta vai chegar aqui.'])]);
+  L.push([1,B.of==='nav'||(!B.npc&&hl(B.d,'nav')>=4)?pickV(['Já atravessei pior. Mas não muito pior.','Tormenta se vence com vela baixa e reza alta.']):pickV(['Vou amarrar meu barco duas vezes.','O velho do farol disse que vai durar dois dias.','Meu joelho já tinha avisado.'])]);
   return{tp:'evento',L,da:3,s:'falaram da Grande Tormenta'}}
- if(e.k==='fruta'){L.push([0,pick([`Disseram que tem uma fruta maldita boiando perto de ${lugar}.`,'Uma fruta maldita à deriva. Imagina achar uma dessas.'])]);
-  L.push([1,GAN(B)>=6?pick(['Se eu achar, vendo pelo preço de uma ilha.','Já tô com a rede pronta.']):B.fr?'Uma já me basta. Nunca mais nadei.':pick(['E nunca mais nadar? Deus me livre.','Fruta maldita tem nome de maldita por um motivo.'])]);
-  L.push([0,pick(['Eu comeria sem pensar.','Eu só queria ver de perto.','Quem achar primeiro, leva.'])]);
+ if(e.k==='fruta'){L.push([0,pickV([`Disseram que tem uma fruta maldita boiando perto de ${lugar}.`,'Uma fruta maldita à deriva. Imagina achar uma dessas.'])]);
+  L.push([1,GAN(B)>=6?pickV(['Se eu achar, vendo pelo preço de uma ilha.','Já tô com a rede pronta.']):B.fr?'Uma já me basta. Nunca mais nadei.':pickV(['E nunca mais nadar? Deus me livre.','Fruta maldita tem nome de maldita por um motivo.'])]);
+  L.push([0,pickV(['Eu comeria sem pensar.','Eu só queria ver de perto.','Quem achar primeiro, leva.'])]);
   return{tp:'evento',L,da:3,s:'falaram da fruta à deriva',m:'a conversa sobre a fruta à deriva',fx:e.isl===isl.id?null:()=>{if(chance(.4))P.dica={k:'fruta',isl:e.isl,until:e.t1,why:`A conversa com ${B.n} não saiu da cabeça: foi atrás da fruta à deriva.`}}}}
  return null}
 function cvNoticia(X){const {B,t}=X;const cand=[];
  for(const d of everyone()){if(d.uid===P.uid)continue;for(const e of d.news)if(t-e.t<1440&&e.t<=t&&e.imp>=1)cand.push({e,d})}
  for(const e of worldNews(t))if(t-e.t<1440&&e.imp>=1)cand.push({e,d:null});
- if(!cand.length)return null;const {e,d}=pick(cand);const txt=cut(e.txt,120);const L=[];let da=2;
- L.push([0,pick([`Viu essa? “${txt}”`,`Tá no jornal: ${txt}`,`Ouvi no cais: ${txt}`])]);
- if(d&&B.u===d.uid){L.push([1,pick(['Pois é, fui eu. Não precisa espalhar.','Saiu até no jornal? Hahaha.','Metade é mentira. A outra metade foi pior.'])]);L.push([0,pick([`Você é doid${oa(B)}!`,'Respeito.','Me conta essa história direito.'])]);da=6}
+ if(!cand.length)return null;const {e,d}=pickV(cand);const txt=cut(e.txt,120);const L=[];let da=2;
+ L.push([0,pickV([`Viu essa? “${txt}”`,`Tá no jornal: ${txt}`,`Ouvi no cais: ${txt}`])]);
+ if(d&&B.u===d.uid){L.push([1,pickV(['Pois é, fui eu. Não precisa espalhar.','Saiu até no jornal? Hahaha.','Metade é mentira. A outra metade foi pior.'])]);L.push([0,pickV([`Você é doid${oa(B)}!`,'Respeito.','Me conta essa história direito.'])]);da=6}
  else if(d&&B.d&&(B.d.fr||[]).includes(d.uid))L.push([1,`${d.n} é gente boa. Mexeu com ${G(d,'ele','ela')}, mexeu comigo.`]);
- else if(/prend|Presídio|Fossa/.test(e.txt))L.push([1,legal(B)?pick(['Lugar de fora-da-lei é na Fossa Negra.','Mais um. Bom trabalho da Marinha.']):pick(['Coitado. Ninguém merece a Fossa Negra.','Daqui a pouco foge. Sempre foge.'])]);
- else if(/cartaz|PROCURA/.test(e.txt))L.push([1,B.fac==='cac'||GAN(B)>=7?pick(['Quanto tá valendo? Hmm…','Anota aí: esse vai ser meu.']):pick(['Cartaz só serve pra embrulhar peixe.','Um dia ainda saio num desses.'])]);
- else if(/monstro|Kraken|Serpente|fera|afundou|Moreia|Polvo|Tubarão|sombra/.test(e.txt))L.push([1,pick(['Eu é que não saio pro mar essa semana.','O mar tá com fome.','Meu primo viu esse bicho. Nunca mais pescou.'])]);
- else if(/fruta/.test(e.txt))L.push([1,pick(['Fruta maldita de novo? Esse mar tá enfeitiçado.','Queria ver uma dessas de perto.'])]);
- else if(/festa|Festa|Casamento/.test(e.txt))L.push([1,pick(['E ninguém me chamou!','Eu fui! Quer dizer, acho que fui.'])]);
- else L.push([1,pick(['Esse mar tá cada dia mais doido.','Não acredito numa palavra desse jornal.','Eu sabia que isso ia acontecer.','Hahaha! Essa eu queria ter visto.','E eu aqui, pescando sardinha.'])]);
- if(L.length<3&&chance(.6))L.push([0,pick(['Amanhã tem mais.','Pois é.','É o que eu digo.','O mar não para.'])]);
+ else if(/prend|Presídio|Fossa/.test(e.txt))L.push([1,legal(B)?pickV(['Lugar de fora-da-lei é na Fossa Negra.','Mais um. Bom trabalho da Marinha.']):pickV(['Coitado. Ninguém merece a Fossa Negra.','Daqui a pouco foge. Sempre foge.'])]);
+ else if(/cartaz|PROCURA/.test(e.txt))L.push([1,B.fac==='cac'||GAN(B)>=7?pickV(['Quanto tá valendo? Hmm…','Anota aí: esse vai ser meu.']):pickV(['Cartaz só serve pra embrulhar peixe.','Um dia ainda saio num desses.'])]);
+ else if(/monstro|Kraken|Serpente|fera|afundou|Moreia|Polvo|Tubarão|sombra/.test(e.txt))L.push([1,pickV(['Eu é que não saio pro mar essa semana.','O mar tá com fome.','Meu primo viu esse bicho. Nunca mais pescou.'])]);
+ else if(/fruta/.test(e.txt))L.push([1,pickV(['Fruta maldita de novo? Esse mar tá enfeitiçado.','Queria ver uma dessas de perto.'])]);
+ else if(/festa|Festa|Casamento/.test(e.txt))L.push([1,pickV(['E ninguém me chamou!','Eu fui! Quer dizer, acho que fui.'])]);
+ else L.push([1,pickV(['Esse mar tá cada dia mais doido.','Não acredito numa palavra desse jornal.','Eu sabia que isso ia acontecer.','Hahaha! Essa eu queria ter visto.','E eu aqui, pescando sardinha.'])]);
+ if(L.length<3&&chance(.6))L.push([0,pickV(['Amanhã tem mais.','Pois é.','É o que eu digo.','O mar não para.'])]);
  return{tp:'noticia',L,da,s:`comentaram a notícia: ${cut(e.txt,70)}`}}
 function cvCartaz(X){const {A,B,t,isl}=X;const L=[];
  if(!B.npc&&B.b>0&&legal(A)&&!ally(P,B.d)){
-  L.push([0,pick([`${B.full}. ${money(B.b)} de recompensa. Você vem comigo.`,'Eu conheço essa cara. Tá pregada no quadro da Marinha.',`${money(B.b)} de recompensa. Hoje é meu dia de sorte.`])]);
-  if(VAL(B)>=6){L.push([1,pick(['Tenta.','Vem buscar, então.','Muita gente tentou. Tá todo mundo no fundo do mar.'])]);return{tp:'cartaz',L,da:-20,s:`${A.n} quis prender ${B.n}`,m:`o cartaz em ${isl.n}`,x:'briga'}}
-  L.push([1,pick(['Hoje não, tô de folga.','Deve ser meu primo. A gente é bem parecido.','Me pega na saída.'])]);L.push([0,pick(['Isso não acaba aqui.','Vou ficar de olho.'])]);
+  L.push([0,pickV([`${B.full}. ${money(B.b)} de recompensa. Você vem comigo.`,'Eu conheço essa cara. Tá pregada no quadro da Marinha.',`${money(B.b)} de recompensa. Hoje é meu dia de sorte.`])]);
+  if(VAL(B)>=6){L.push([1,pickV(['Tenta.','Vem buscar, então.','Muita gente tentou. Tá todo mundo no fundo do mar.'])]);return{tp:'cartaz',L,da:-20,s:`${A.n} quis prender ${B.n}`,m:`o cartaz em ${isl.n}`,x:'briga'}}
+  L.push([1,pickV(['Hoje não, tô de folga.','Deve ser meu primo. A gente é bem parecido.','Me pega na saída.'])]);L.push([0,pickV(['Isso não acaba aqui.','Vou ficar de olho.'])]);
   return{tp:'cartaz',L,da:-12,s:`${B.n} escapou de ${A.n} na conversa`,m:`o cartaz em ${isl.n}`}}
  if(A.b<=0)return null;
- if(B.npc&&B.k==='cri'){L.push([1,pick([`Você é ${A.n} do cartaz?! ${money(A.b)}!`,'Eu tenho seu cartaz pregado na parede!'])]);
-  if(SOC(A)>=5){L.push([0,pick(['Sou eu mesmo. Mas não conta pra Marinha.','Fala baixo! Toma uma moeda pra ficar quieto.'])]);L.push([1,'Uau! Quando eu crescer quero ser igual!']);
+ if(B.npc&&B.k==='cri'){L.push([1,pickV([`Você é ${A.n} do cartaz?! ${money(A.b)}!`,'Eu tenho seu cartaz pregado na parede!'])]);
+  if(SOC(A)>=5){L.push([0,pickV(['Sou eu mesmo. Mas não conta pra Marinha.','Fala baixo! Toma uma moeda pra ficar quieto.'])]);L.push([1,'Uau! Quando eu crescer quero ser igual!']);
    return{tp:'cartaz',L,da:12,s:`uma criança reconheceu o cartaz de ${A.n}`,m:'o autógrafo no cais',fx:()=>{P.fame+=1}}}
-  L.push([0,pick(['Some daqui, pirralho.','Não sou eu. Vai brincar.'])]);return{tp:'cartaz',L,da:-6,s:`${A.n} espantou uma criança que pediu autógrafo`}}
+  L.push([0,pickV(['Some daqui, pirralho.','Não sou eu. Vai brincar.'])]);return{tp:'cartaz',L,da:-6,s:`${A.n} espantou uma criança que pediu autógrafo`}}
  if(B.npc&&B.k==='guar'||!B.npc&&legal(B)&&!ally(P,B.d)){
-  L.push([1,pick([`Espera… você não é ${A.full}? ${money(A.b)} de recompensa.`,'Essa cara não me é estranha. Já vi num cartaz.','Parado aí. Eu te conheço do quadro da Marinha.'])]);
-  if(VAL(A)>=7){L.push([0,pick(['Sou. E daí?','Vem buscar, então.','Se quiser o dinheiro, vai ter que suar.'])]);return{tp:'cartaz',L,da:-20,s:`${B.n} reconheceu ${A.n} pelo cartaz e deu briga`,m:`a briga do cartaz em ${isl.n}`,x:'briga'}}
-  if(B.npc&&P.gold>=40&&GAN(A)<=6){const g=Math.min(P.gold,ri(20,60));L.push([0,pick([`Que cartaz? Toma aqui ${g} dobrões pro seu café.`,`Deve ser engano. Aliás, caiu essa bolsinha do seu bolso: ${g} dobrões.`])]);
-   L.push([1,pick(['Hmm. Deve ser engano mesmo. Circulando.','Não vi nada. Some da minha frente.'])]);return{tp:'cartaz',L,da:-2,s:`${A.n} subornou ${B.n}`,fx:()=>{P.gold=Math.max(0,P.gold-g)}}}
-  L.push([0,pick(['Tá me confundindo. Eu sou pescador.','Que cartaz? Nunca vi.','Deve ser meu irmão gêmeo.'])]);L.push([1,pick(['Sei… Vou ficar de olho.','Não sai da ilha que eu vou conferir.'])]);
+  L.push([1,pickV([`Espera… você não é ${A.full}? ${money(A.b)} de recompensa.`,'Essa cara não me é estranha. Já vi num cartaz.','Parado aí. Eu te conheço do quadro da Marinha.'])]);
+  if(VAL(A)>=7){L.push([0,pickV(['Sou. E daí?','Vem buscar, então.','Se quiser o dinheiro, vai ter que suar.'])]);return{tp:'cartaz',L,da:-20,s:`${B.n} reconheceu ${A.n} pelo cartaz e deu briga`,m:`a briga do cartaz em ${isl.n}`,x:'briga'}}
+  if(B.npc&&P.gold>=40&&GAN(A)<=6){const g=Math.min(P.gold,ri(20,60));L.push([0,pickV([`Que cartaz? Toma aqui ${g} dobrões pro seu café.`,`Deve ser engano. Aliás, caiu essa bolsinha do seu bolso: ${g} dobrões.`])]);
+   L.push([1,pickV(['Hmm. Deve ser engano mesmo. Circulando.','Não vi nada. Some da minha frente.'])]);return{tp:'cartaz',L,da:-2,s:`${A.n} subornou ${B.n}`,fx:()=>{P.gold=Math.max(0,P.gold-g)}}}
+  L.push([0,pickV(['Tá me confundindo. Eu sou pescador.','Que cartaz? Nunca vi.','Deve ser meu irmão gêmeo.'])]);L.push([1,pickV(['Sei… Vou ficar de olho.','Não sai da ilha que eu vou conferir.'])]);
   return{tp:'cartaz',L,da:-8,s:`${B.n} desconfiou de ${A.n} por causa do cartaz`,fx:()=>{const f=cvFuga();if(f&&chance(.6))P.dica={k:'fuga',isl:f,until:t+300,why:`Achou melhor sumir antes que ${B.n} conferisse o cartaz.`}}}}
- if(!B.npc&&fora(B)){L.push([1,pick([`${money(A.b)}, hein? Tô quase te alcançando.`,'Vi seu cartaz. Saiu feio no desenho.','Seu cartaz tá no cais inteiro. Que fama!'])]);L.push([0,pick(['Inveja é feio.','Um dia o seu chega lá.','Fama dá trabalho, viu.'])]);
+ if(!B.npc&&fora(B)){L.push([1,pickV([`${money(A.b)}, hein? Tô quase te alcançando.`,'Vi seu cartaz. Saiu feio no desenho.','Seu cartaz tá no cais inteiro. Que fama!'])]);L.push([0,pickV(['Inveja é feio.','Um dia o seu chega lá.','Fama dá trabalho, viu.'])]);
   return{tp:'cartaz',L,da:3,s:`falaram do cartaz de ${A.n}`}}
  return null}
-function cvFuga(){const c=I.filter(i=>i.id!==P.isl&&!i.prisao&&!i.lenda&&!i.base&&i.dg<=P.lvl+1&&wdist(i.x,i.y,I[P.isl].x,I[P.isl].y)<750);return c.length?pick(c).id:null}
+function cvFuga(){const c=I.filter(i=>i.id!==P.isl&&!i.prisao&&!i.lenda&&!i.base&&i.dg<=P.lvl+1&&wdist(i.x,i.y,I[P.isl].x,I[P.isl].y)<750);return c.length?pickV(c).id:null}
 function cvFruta(X){const {A,B}=X;const L=[];
  if(A.fr){const f=FR[A.fr],z=ZO[A.fr];
-  L.push([1,pick([`É verdade que você comeu a ${f.n}?`,'Me disseram que você tem fruta maldita. É verdade?','Você é daqueles que não sabem nadar, né?'])]);
-  L.push([0,z?pick([`É. Às vezes eu viro ${z.t} sem querer quando fico com raiva.`,`Comi. Agora eu viro ${z.t}. Quer ver?`]):pick([`${f.n}. Quer ver? Mas fica longe.`,'É. Desde então nunca mais entrei no mar.','Comi. O gosto era horrível.'])]);
-  if(legal(B)&&fora(A)){L.push([1,pick(['Fruta maldita na mão de fora-da-lei é encrenca.','A Marinha ia adorar saber disso.'])]);return{tp:'fruta',L,da:-4,s:`${B.n} desconfiou da fruta de ${A.n}`}}
-  L.push([1,SOC(B)>=5||B.npc?pick(['Que inveja!','Uau. Me mostra um dia!','Eu teria medo.','Valeu a pena não nadar mais?']):pick(['Hmpf. Força emprestada.','Fruta não ganha briga sozinha.'])]);
-  if(chance(.6))L.push([0,pick(['Valeu cada mordida.','Um dia eu te mostro.','Às vezes me arrependo. Às vezes.'])]);
+  L.push([1,pickV([`É verdade que você comeu a ${f.n}?`,'Me disseram que você tem fruta maldita. É verdade?','Você é daqueles que não sabem nadar, né?'])]);
+  L.push([0,z?pickV([`É. Às vezes eu viro ${z.t} sem querer quando fico com raiva.`,`Comi. Agora eu viro ${z.t}. Quer ver?`]):pickV([`${f.n}. Quer ver? Mas fica longe.`,'É. Desde então nunca mais entrei no mar.','Comi. O gosto era horrível.'])]);
+  if(legal(B)&&fora(A)){L.push([1,pickV(['Fruta maldita na mão de fora-da-lei é encrenca.','A Marinha ia adorar saber disso.'])]);return{tp:'fruta',L,da:-4,s:`${B.n} desconfiou da fruta de ${A.n}`}}
+  L.push([1,SOC(B)>=5||B.npc?pickV(['Que inveja!','Uau. Me mostra um dia!','Eu teria medo.','Valeu a pena não nadar mais?']):pickV(['Hmpf. Força emprestada.','Fruta não ganha briga sozinha.'])]);
+  if(chance(.6))L.push([0,pickV(['Valeu cada mordida.','Um dia eu te mostro.','Às vezes me arrependo. Às vezes.'])]);
   return{tp:'fruta',L,da:4,s:`falaram da ${f.n} de ${A.n}`,m:`a conversa sobre a ${f.n}`}}
- if(B.fr){const f=FR[B.fr],z=ZO[B.fr];L.push([0,z?`Você vira ${z.t} mesmo?`:pick([`Dizem que você comeu a ${f.n}. É verdade?`,`Você comeu a ${f.n}?`])]);
-  L.push([1,z?pick(['Viro. Quer ver? Melhor não.',`Viro ${z.t}. Mas só quando precisa.`]):pick(['É verdade. Mas não espalha.','Comi. Agora o mar me odeia.'])]);
-  L.push([0,VAL(A)>=7?pick(['Um dia eu quero ver isso numa briga.','Não me assusta.']):pick(['Que medo!','Incrível.','Vou ficar do seu lado, então.'])]);
+ if(B.fr){const f=FR[B.fr],z=ZO[B.fr];L.push([0,z?`Você vira ${z.t} mesmo?`:pickV([`Dizem que você comeu a ${f.n}. É verdade?`,`Você comeu a ${f.n}?`])]);
+  L.push([1,z?pickV(['Viro. Quer ver? Melhor não.',`Viro ${z.t}. Mas só quando precisa.`]):pickV(['É verdade. Mas não espalha.','Comi. Agora o mar me odeia.'])]);
+  L.push([0,VAL(A)>=7?pickV(['Um dia eu quero ver isso numa briga.','Não me assusta.']):pickV(['Que medo!','Incrível.','Vou ficar do seu lado, então.'])]);
   return{tp:'fruta',L,da:VAL(A)>=7?-2:5,s:`falaram da ${f.n} de ${B.n}`}}
- L.push([0,pick(['Se você achasse uma fruta maldita, comeria?','Já pensou ter um poder de fruta maldita?','Dizem que tem gente que vira bicho depois de comer fruta maldita. Você comeria uma?'])]);
- L.push([1,GAN(B)>=7||B.tr[1]>=7?pick(['Na hora! Com casca e tudo.','Comia e vendia o caroço.']):pick(['E nunca mais nadar? Nem pensar.','Prefiro meu rum.','Minha vó dizia que dá azar.'])]);
- L.push([0,pick(['Eu comeria.','Eu pensaria bem.','Eu também não sei.'])]);return{tp:'fruta',L,da:3,s:'falaram de frutas malditas'}}
+ L.push([0,pickV(['Se você achasse uma fruta maldita, comeria?','Já pensou ter um poder de fruta maldita?','Dizem que tem gente que vira bicho depois de comer fruta maldita. Você comeria uma?'])]);
+ L.push([1,GAN(B)>=7||B.tr[1]>=7?pickV(['Na hora! Com casca e tudo.','Comia e vendia o caroço.']):pickV(['E nunca mais nadar? Nem pensar.','Prefiro meu rum.','Minha vó dizia que dá azar.'])]);
+ L.push([0,pickV(['Eu comeria.','Eu pensaria bem.','Eu também não sei.'])]);return{tp:'fruta',L,da:3,s:'falaram de frutas malditas'}}
 function cvBando(X){const {A,B}=X;const L=[];const capA=P.crew?capOf(P):null;
  if(!B.npc){const bd=B.d;
   if(P.crew&&P.crew===bd.crew){const nmc=capA&&capA.cap?capA.cap.n:'a tripulação';
-   L.push([0,P.crew===P.uid?pick([`Tô pensando em levar ${nmc} pra mais longe. Você topa?`,'Quero mais gente a bordo. Conhece alguém?']):pick([`Pra onde ${nmc} vai depois daqui?`,`O que você acha do rumo d${capA?G(capA,'o','a'):'o'} ${capA?capA.n:'capitão'}?`])]);
-   L.push([1,LEA(B)>=6?pick(['Pra onde a gente for, eu vou.','Confio de olho fechado.',`Com ${nmc} eu vou até o Novo Mundo.`]):pick(['Às vezes acho que a gente tá sem rumo.','Tô cansad'+oa(B)+' de comer peixe seco a bordo.','Se pagassem melhor eu reclamava menos.'])]);
-   L.push([0,pick(['Unidos ninguém afunda.','Vai melhorar, você vai ver.','Hahaha. Peixe seco é a vida.'])]);return{tp:'bando',L,da:LEA(B)>=6?7:2,s:'papo de tripulação',m:`a conversa a bordo de ${nmc}`}}
+   L.push([0,P.crew===P.uid?pickV([`Tô pensando em levar ${nmc} pra mais longe. Você topa?`,'Quero mais gente a bordo. Conhece alguém?']):pickV([`Pra onde ${nmc} vai depois daqui?`,`O que você acha do rumo d${capA?G(capA,'o','a'):'o'} ${capA?capA.n:'capitão'}?`])]);
+   L.push([1,LEA(B)>=6?pickV(['Pra onde a gente for, eu vou.','Confio de olho fechado.',`Com ${nmc} eu vou até o Novo Mundo.`]):pickV(['Às vezes acho que a gente tá sem rumo.','Tô cansad'+oa(B)+' de comer peixe seco a bordo.','Se pagassem melhor eu reclamava menos.'])]);
+   L.push([0,pickV(['Unidos ninguém afunda.','Vai melhorar, você vai ver.','Hahaha. Peixe seco é a vida.'])]);return{tp:'bando',L,da:LEA(B)>=6?7:2,s:'papo de tripulação',m:`a conversa a bordo de ${nmc}`}}
   if(P.crew===P.uid&&P.cap&&!bd.crew&&(OUT(P.fac)?bd.fac!=='gua':bd.fac===P.fac)&&crewSize(P.uid)<crewMax(P)&&!sentRecently('c',bd.uid)){
    const ci=crewInfo(P.uid);const pl=ci&&ci.miss.length?ci.miss[0].toLowerCase():null;
-   L.push([0,pick([`Tô montando ${P.cap.n}. ${pl?'Tá faltando '+pl+'. ':''}Topa entrar?`,`Você tem cara de quem precisa de um navio. ${P.cap.n} tem vaga.`])]);
-   const sim=SOC(B)+LEA(B)>=10;L.push([1,sim?pick(['Manda o convite que eu penso com carinho.','Quanto paga?… Brincadeira. Manda o convite.']):pick([`Tô bem sozinh${oa(B)}.`,'Talvez outro dia.','Não sou de seguir capitão.'])]);
+   L.push([0,pickV([`Tô montando ${P.cap.n}. ${pl?'Tá faltando '+pl+'. ':''}Topa entrar?`,`Você tem cara de quem precisa de um navio. ${P.cap.n} tem vaga.`])]);
+   const sim=SOC(B)+LEA(B)>=10;L.push([1,sim?pickV(['Manda o convite que eu penso com carinho.','Quanto paga?… Brincadeira. Manda o convite.']):pickV([`Tô bem sozinh${oa(B)}.`,'Talvez outro dia.','Não sou de seguir capitão.'])]);
    return{tp:'bando',L,da:sim?6:-1,s:`${A.n} chamou ${B.n} pra ${P.cap.n}`,x:sim?'recruta':''}}
-  if(bd.crew===bd.uid&&bd.cap&&!P.crew){L.push([1,pick([`Tô precisando de gente na ${bd.cap.n}. Você é bom de quê?`,`${bd.cap.n} tem vaga. Pensa nisso.`])]);
-   L.push([0,SOC(A)>=5?pick(['Me chama que eu vou.','Depende do rum a bordo.']):pick([`Prefiro navegar sozinh${oa(A)}.`,'Vou pensar.'])]);return{tp:'bando',L,da:4,s:`${B.n} chamou ${A.n} pra ${bd.cap.n}`}}
+  if(bd.crew===bd.uid&&bd.cap&&!P.crew){L.push([1,pickV([`Tô precisando de gente na ${bd.cap.n}. Você é bom de quê?`,`${bd.cap.n} tem vaga. Pensa nisso.`])]);
+   L.push([0,SOC(A)>=5?pickV(['Me chama que eu vou.','Depende do rum a bordo.']):pickV([`Prefiro navegar sozinh${oa(A)}.`,'Vou pensar.'])]);return{tp:'bando',L,da:4,s:`${B.n} chamou ${A.n} pra ${bd.cap.n}`}}
   if(P.crew&&bd.crew&&P.crew!==bd.crew){const cb=capOf(bd);
-   if(ally(P,bd)){L.push([0,pick(['Aliança firme, hein?','Se precisar, a gente tá junto.'])]);L.push([1,pick(['Sempre. Inimigo de um é inimigo dos dois.','Aliança é aliança.'])]);return{tp:'bando',L,da:8,s:'brindaram a aliança'}}
-   L.push([0,pick([`${capA&&capA.cap?capA.cap.n:'Minha tripulação'} vai ser a maior desse mar.`,'Sua tripulação ainda navega naquela banheira?'])]);
-   L.push([1,pick(['Só se for no sonho.',`${cb&&cb.cap?cb.cap.n:'A gente'} afunda vocês num dia.`,'Fala isso no mar aberto.'])]);
+   if(ally(P,bd)){L.push([0,pickV(['Aliança firme, hein?','Se precisar, a gente tá junto.'])]);L.push([1,pickV(['Sempre. Inimigo de um é inimigo dos dois.','Aliança é aliança.'])]);return{tp:'bando',L,da:8,s:'brindaram a aliança'}}
+   L.push([0,pickV([`${capA&&capA.cap?capA.cap.n:'Minha tripulação'} vai ser a maior desse mar.`,'Sua tripulação ainda navega naquela banheira?'])]);
+   L.push([1,pickV(['Só se for no sonho.',`${cb&&cb.cap?cb.cap.n:'A gente'} afunda vocês num dia.`,'Fala isso no mar aberto.'])]);
    return{tp:'bando',L,da:-8,s:'trocaram provocações de tripulação',m:'a provocação entre as tripulações'}}}
  if(!P.crew){const q=B.npc?1:0,a=1-q,R_=B.npc?A:B;
-  L.push([q,pick(['Nunca pensou em entrar numa tripulação?','Navegar sozinho cansa, não cansa?'])]);
-  L.push([a,SOC(R_)>=6?pick(['Se aparecer uma boa, eu entro.','Tô procurando uma que tenha cozinheiro bom.']):pick(['Antes só do que mal acompanhado.','Capitão é tudo igual: manda e não rema.'])]);return{tp:'bando',L,da:3,s:'falaram de tripulações'}}
+  L.push([q,pickV(['Nunca pensou em entrar numa tripulação?','Navegar sozinho cansa, não cansa?'])]);
+  L.push([a,SOC(R_)>=6?pickV(['Se aparecer uma boa, eu entro.','Tô procurando uma que tenha cozinheiro bom.']):pickV(['Antes só do que mal acompanhado.','Capitão é tudo igual: manda e não rema.'])]);return{tp:'bando',L,da:3,s:'falaram de tripulações'}}
  return null}
 function cvDica(X){const {A,B,t,isl}=X;if(!B.npc)return null;const L=[];
  const xm=[...xMarks().keys()].filter(id=>I[id]&&id!==isl.id&&tripDg(isl.id,id)<=P.lvl+dangerTol()+1);
- if(['velh','pesc','faro','cont','carto','hist','mend'].includes(B.k)&&xm.length&&chance(.7)){const j=I[pick(xm)];
-  L.push([1,pick([`Vou te contar um segredo: tem um X marcado em ${j.n}. Eu vi com esses olhos.`,`Um pescador bêbado jurou que enterrou um baú em ${j.n}.`,`Lá do alto eu vi gente cavando em ${j.n}. Coisa boa não era.`])]);
-  L.push([0,pick(['E por que você não foi buscar?','Sério? E o que você quer em troca?'])]);
-  L.push([1,pick(['Minhas costas não aguentam mais pá.','Me traz uma moeda de lá e estamos quites.','Eu? Tenho medo de mar aberto.'])]);
+ if(['velh','pesc','faro','cont','carto','hist','mend'].includes(B.k)&&xm.length&&chance(.7)){const j=I[pickV(xm)];
+  L.push([1,pickV([`Vou te contar um segredo: tem um X marcado em ${j.n}. Eu vi com esses olhos.`,`Um pescador bêbado jurou que enterrou um baú em ${j.n}.`,`Lá do alto eu vi gente cavando em ${j.n}. Coisa boa não era.`])]);
+  L.push([0,pickV(['E por que você não foi buscar?','Sério? E o que você quer em troca?'])]);
+  L.push([1,pickV(['Minhas costas não aguentam mais pá.','Me traz uma moeda de lá e estamos quites.','Eu? Tenho medo de mar aberto.'])]);
   return{tp:'dica',L,da:6,s:`${B.n} contou de um X em ${j.n}`,m:`a dica do tesouro em ${j.n}`,fx:()=>{P.dica={k:'x',isl:j.id,until:t+1200,why:`Foi atrás da dica de ${B.n}, ${B.m.role} de ${isl.n}.`}}}}
- if(xMarks().has(isl.id)&&!dugToday(isl.id)&&chance(.6)){L.push([1,pick(['Viu o X vermelho perto da trilha? Ninguém cavou ainda.','Hoje cedo apareceu uma marca na areia. Coisa de mapa antigo.'])]);
-  L.push([0,pick(['Onde? Me mostra!','Então hoje eu cavo.'])]);return{tp:'dica',L,da:5,s:`${B.n} mostrou um X na ilha`,fx:()=>{P.dica={k:'x',isl:isl.id,until:t+600,why:''}}}}
- {const m=impNow();if(m.active&&!m.dead)L.push([2,pick([`${m.e.n} aportou em ${isleName(m.isl)}. Metade da ilha fugiu de barco.`,`Dizem que ${m.e.n} está sentad${G(m.e,'o','a')} no cais de ${isleName(m.isl)}, esperando alguém com coragem.`])])}
- const b=bossNow();if(b.active&&!b.dead){L.push([1,pick([`${b.b.n} tá rondando ${isleName(b.isl)}. Os barcos voltaram pela metade.`,`Ouvi o urro d${/Serpente|Hidra/.test(b.b.n)?'a':'o'} ${b.b.n} essa noite. Vem de ${isleName(b.isl)}.`])]);
-  L.push([0,P.lvl>=b.b.min&&VAL(A)>=6?pick(['Então é pra lá que eu vou.','Quero ver esse bicho de perto.']):pick(['Passo longe.','Deus me livre.'])]);return{tp:'dica',L,da:3,s:`${B.n} avisou do monstro`}}
- if(B.k==='vid'){L.push([1,pick(['Vejo ouro… e uma briga antes dele.','Vejo um navio negro no seu caminho. Cuidado.','O mar vai te devolver uma coisa que você perdeu.','Uma amizade nova vai mudar seu rumo.','Fuja de quem sorri demais.','Seu nome vai estar no jornal antes da lua cheia.'])]);
-  L.push([0,pick(['E isso é bom ou ruim?','Quanto eu te devo?','Você diz isso pra todo mundo.'])]);L.push([1,pick(['O mar não explica. Só avisa.','Cinco dobrões. As cartas não trabalham de graça.','Só pra quem precisa ouvir.'])]);
+ if(xMarks().has(isl.id)&&!dugToday(isl.id)&&chance(.6)){L.push([1,pickV(['Viu o X vermelho perto da trilha? Ninguém cavou ainda.','Hoje cedo apareceu uma marca na areia. Coisa de mapa antigo.'])]);
+  L.push([0,pickV(['Onde? Me mostra!','Então hoje eu cavo.'])]);return{tp:'dica',L,da:5,s:`${B.n} mostrou um X na ilha`,fx:()=>{P.dica={k:'x',isl:isl.id,until:t+600,why:''}}}}
+ {const m=impNow();if(m.active&&!m.dead)L.push([2,pickV([`${m.e.n} aportou em ${isleName(m.isl)}. Metade da ilha fugiu de barco.`,`Dizem que ${m.e.n} está sentad${G(m.e,'o','a')} no cais de ${isleName(m.isl)}, esperando alguém com coragem.`])])}
+ const b=bossNow();if(b.active&&!b.dead){L.push([1,pickV([`${b.b.n} tá rondando ${isleName(b.isl)}. Os barcos voltaram pela metade.`,`Ouvi o urro d${/Serpente|Hidra/.test(b.b.n)?'a':'o'} ${b.b.n} essa noite. Vem de ${isleName(b.isl)}.`])]);
+  L.push([0,P.lvl>=b.b.min&&VAL(A)>=6?pickV(['Então é pra lá que eu vou.','Quero ver esse bicho de perto.']):pickV(['Passo longe.','Deus me livre.'])]);return{tp:'dica',L,da:3,s:`${B.n} avisou do monstro`}}
+ if(B.k==='vid'){L.push([1,pickV(['Vejo ouro… e uma briga antes dele.','Vejo um navio negro no seu caminho. Cuidado.','O mar vai te devolver uma coisa que você perdeu.','Uma amizade nova vai mudar seu rumo.','Fuja de quem sorri demais.','Seu nome vai estar no jornal antes da lua cheia.'])]);
+  L.push([0,pickV(['E isso é bom ou ruim?','Quanto eu te devo?','Você diz isso pra todo mundo.'])]);L.push([1,pickV(['O mar não explica. Só avisa.','Cinco dobrões. As cartas não trabalham de graça.','Só pra quem precisa ouvir.'])]);
   return{tp:'dica',L,da:4,s:`${B.n} leu a sorte de ${A.n}`,m:'a previsão das cartas',fx:()=>{P.gold=Math.max(0,P.gold-5)}}}
  return null}
 function cvTroca(X){const {A,B}=X;if(!B.npc)return null;const L=[];
  if(B.k==='merc'||B.k==='cont'){const opts=Object.entries(ITENS).filter(([k,it])=>!it.ab&&!it.venda&&k!=='saveiro'&&(it.stack?(P.it[k]||0)<2:!P.it[k])&&P.gold>=it.p*.8);if(!opts.length)return null;
-  const [k,it]=pick(opts);const pr=Math.round(it.p*(B.k==='cont'?.6:.85)*(1-hl(P,'labia')*.02));const nn=it.n.toLowerCase();
-  L.push([1,B.k==='cont'?pick([`${it.n}. Caiu de um navio. Pra você, ${pr} dobrões.`,`Tenho ${nn} sem nota. ${pr} e ninguém precisa saber.`]):pick([`${it.n} por ${pr} dobrões. Preço de amigo.`,`Olha só: ${nn}! ${pr} e é seu.`])]);
-  if(GAN(A)<=6||pr<it.p*.7){L.push([0,pick(['Fechado.','Embrulha.','Se quebrar eu volto aqui.'])]);L.push([1,pick(['Negócio bom pros dois.','Volte sempre!','Não conta pra ninguém onde comprou.'])]);
+  const [k,it]=pickV(opts);const pr=Math.round(it.p*(B.k==='cont'?.6:.85)*(1-hl(P,'labia')*.02));const nn=it.n.toLowerCase();
+  L.push([1,B.k==='cont'?pickV([`${it.n}. Caiu de um navio. Pra você, ${pr} dobrões.`,`Tenho ${nn} sem nota. ${pr} e ninguém precisa saber.`]):pickV([`${it.n} por ${pr} dobrões. Preço de amigo.`,`Olha só: ${nn}! ${pr} e é seu.`])]);
+  if(GAN(A)<=6||pr<it.p*.7){L.push([0,pickV(['Fechado.','Embrulha.','Se quebrar eu volto aqui.'])]);L.push([1,pickV(['Negócio bom pros dois.','Volte sempre!','Não conta pra ninguém onde comprou.'])]);
    return{tp:'troca',L,da:5,s:`${A.n} comprou ${nn} de ${B.n}`,fx:()=>{if(P.gold>=pr){P.gold-=pr;P.it[k]=(P.it[k]||0)+1;if(k==='mapa')P.mapaF=chance(.3)?1:0}}}}
-  L.push([0,pick([`${Math.round(pr*.6)} e nem um a mais.`,'Tá caro. Passo.','Isso aí tá com cara de falso.'])]);L.push([1,pick(['Assim você me arruína!','Então vai embora sem.','Volta quando tiver dinheiro de gente.'])]);
+  L.push([0,pickV([`${Math.round(pr*.6)} e nem um a mais.`,'Tá caro. Passo.','Isso aí tá com cara de falso.'])]);L.push([1,pickV(['Assim você me arruína!','Então vai embora sem.','Volta quando tiver dinheiro de gente.'])]);
   return{tp:'troca',L,da:-2,s:`${A.n} pechinchou com ${B.n} e saiu sem nada`}}
- if(B.k==='ferr'&&P.gold>=8){L.push([1,pick(['Essa lâmina tá cega. Oito dobrões e eu deixo cortando vento.','Deixa eu ajeitar esse cabo. Oito dobrões.'])]);L.push([0,pick(['Pode fazer.','Faz direito, hein.'])]);L.push([1,'Pronto. Agora tá do jeito que tem que ser.']);
+ if(B.k==='ferr'&&P.gold>=8){L.push([1,pickV(['Essa lâmina tá cega. Oito dobrões e eu deixo cortando vento.','Deixa eu ajeitar esse cabo. Oito dobrões.'])]);L.push([0,pickV(['Pode fazer.','Faz direito, hein.'])]);L.push([1,'Pronto. Agora tá do jeito que tem que ser.']);
   return{tp:'troca',L,da:4,s:`${B.n} afiou a arma de ${A.n}`,fx:()=>{P.gold-=8;treino(estilo(P),2)}}}
- if(B.k==='tav'){const fiado=X.r&&X.r.a>=30;L.push([1,fiado?pick(['Essa é por conta da casa.','Pra você é de graça. Mas só essa.']):pick(['São três dobrões o rum.','Paga antes, bebe depois.'])]);L.push([0,pick(['Saúde!','Ao mar!','Desce mais uma.'])]);
+ if(B.k==='tav'){const fiado=X.r&&X.r.a>=30;L.push([1,fiado?pickV(['Essa é por conta da casa.','Pra você é de graça. Mas só essa.']):pickV(['São três dobrões o rum.','Paga antes, bebe depois.'])]);L.push([0,pickV(['Saúde!','Ao mar!','Desce mais uma.'])]);
   return{tp:'troca',L,da:fiado?3:2,s:`${A.n} tomou um rum com ${B.n}`,fx:()=>{P.hp=Math.min(100,P.hp+4);if(!fiado)P.gold=Math.max(0,P.gold-3)}}}
  return null}
 function cvAjuda(X){const {A,B}=X;if(!B.npc)return null;const P_={pesc:['Me ajuda a puxar essa rede? Tá pesada demais.','Meu barco furou. Você entende de casco?'],velh:['Me ajuda a subir essa ladeira? Os joelhos não são mais os mesmos.','Lê essa carta pra mim? Minha vista já foi.'],
   cri:['Meu gato subiu no mastro e não desce!','Uns moleques roubaram minha bola. Me ajuda?'],faro:['A lâmpada do farol queimou. Me ajuda a carregar óleo lá pra cima?'],tav:['Me ajuda a pôr um bêbado pra fora? Ele é do tamanho de uma porta.'],
   carp:['Segura essa tábua enquanto eu prego?'],pad:['Me ajuda a carregar os sacos de farinha?'],lav:['O vento levou meus lençóis pro telhado!'],sin:['A corda do sino arrebentou. Me ajuda a subir?'],jard:['Me ajuda a tirar essa pedra do canteiro?'],peix:['Me ajuda a descarregar o barco?'],papa:['Meu papagaio fugiu pro coqueiro!']}[B.k];
- if(!P_)return null;const L=[[1,pick(P_)]];
- if(A.tr[4]<=5||A.tr[2]>=6||SOC(A)>=7){L.push([0,pick(['Claro. Deixa comigo.','Bora. Rapidinho.','Só porque você pediu com jeitinho.'])]);L.push([1,pick([`Obrigad${oa(B)}! Fico te devendo essa.`,'Você é gente boa. Vou lembrar.','Se precisar de qualquer coisa nessa ilha, me procura.'])]);
+ if(!P_)return null;const L=[[1,pickV(P_)]];
+ if(A.tr[4]<=5||A.tr[2]>=6||SOC(A)>=7){L.push([0,pickV(['Claro. Deixa comigo.','Bora. Rapidinho.','Só porque você pediu com jeitinho.'])]);L.push([1,pickV([`Obrigad${oa(B)}! Fico te devendo essa.`,'Você é gente boa. Vou lembrar.','Se precisar de qualquer coisa nessa ilha, me procura.'])]);
   return{tp:'ajuda',L,da:14,s:`${A.n} ajudou ${B.full}`,m:{pesc:'a rede pesada no cais',velh:'a ajuda na ladeira',cri:'o gato no mastro',faro:'o óleo do farol',tav:'o bêbado do tamanho de uma porta',carp:'a tábua do casco',pad:'os sacos de farinha',lav:'os lençóis no telhado',sin:'a corda do sino',jard:'a pedra do canteiro',peix:'o barco descarregado',papa:'o papagaio no coqueiro'}[B.k],
    fx:()=>{P.xp+=4;treino(B.k==='tav'?'luta':'sobrev',1);if(chance(.3))P.fame+=1}}}
- L.push([0,pick(['Quanto você paga?',`Tô ocupad${oa(A)}.`,'Pede pra outro.'])]);L.push([1,pick(['Ninguém ajuda ninguém nesse cais.','Hmpf. Vou lembrar disso.','Tá bom, tá bom.'])]);return{tp:'ajuda',L,da:-8,s:`${A.n} negou ajuda a ${B.full}`}}
+ L.push([0,pickV(['Quanto você paga?',`Tô ocupad${oa(A)}.`,'Pede pra outro.'])]);L.push([1,pickV(['Ninguém ajuda ninguém nesse cais.','Hmpf. Vou lembrar disso.','Tá bom, tá bom.'])]);return{tp:'ajuda',L,da:-8,s:`${A.n} negou ajuda a ${B.full}`}}
 function cvBriga(X){const {A,B,isl,r}=X;const L=[];
  const can=B.npc?['cont','guar'].includes(B.k):(!ally(P,B.d)&&!isAmigo(B.u)&&!P.fr.includes(B.u));
  if(r&&r.lf){
-  if(r.lf<0){L.push([0,pick([`Aquela surra${r.lw?' em '+r.lw:''} não vai ficar assim, ${B.n}.`,'Ainda tô te devendo uma revanche.'])]);
-   if(VAL(B)>=5){L.push([1,pick(['Quer apanhar de novo? Fica à vontade.','Quando quiser.'])]);if(can&&!B.npc&&VAL(A)>=6&&chance(.6))return{tp:'briga',L,da:-10,s:`${A.n} cobrou revanche de ${B.n}`,x:'briga'};
+  if(r.lf<0){L.push([0,pickV([`Aquela surra${r.lw?' em '+r.lw:''} não vai ficar assim, ${B.n}.`,'Ainda tô te devendo uma revanche.'])]);
+   if(VAL(B)>=5){L.push([1,pickV(['Quer apanhar de novo? Fica à vontade.','Quando quiser.'])]);if(can&&!B.npc&&VAL(A)>=6&&chance(.6))return{tp:'briga',L,da:-10,s:`${A.n} cobrou revanche de ${B.n}`,x:'briga'};
     L.push([0,'Hoje não. Mas tá anotado.']);return{tp:'briga',L,da:-6,s:`${A.n} prometeu revanche a ${B.n}`}}
-   L.push([1,pick(['Deixa isso pra lá. Foi só uma briga.','Vamos tomar um rum e esquecer?'])]);L.push([0,SOC(A)>=5?'…Tá bom. Mas o rum é você que paga.':'Esquecer nunca. Mas o rum eu aceito.']);
+   L.push([1,pickV(['Deixa isso pra lá. Foi só uma briga.','Vamos tomar um rum e esquecer?'])]);L.push([0,SOC(A)>=5?'…Tá bom. Mas o rum é você que paga.':'Esquecer nunca. Mas o rum eu aceito.']);
    return{tp:'briga',L,da:14,s:`${A.n} e ${B.n} fizeram as pazes`,m:'as pazes depois da briga',paz:1}}
-  L.push([0,pick([`Ainda dói, ${B.n}?`,'Lembra quem ganhou da última vez?'])]);L.push([1,pick(['Sorte de principiante.','Da próxima vez você não ri.','Dói. Mas passa.'])]);return{tp:'briga',L,da:-5,s:`${A.n} provocou ${B.n} pela última briga`}}
+  L.push([0,pickV([`Ainda dói, ${B.n}?`,'Lembra quem ganhou da última vez?'])]);L.push([1,pickV(['Sorte de principiante.','Da próxima vez você não ri.','Dói. Mas passa.'])]);return{tp:'briga',L,da:-5,s:`${A.n} provocou ${B.n} pela última briga`}}
  const rival=!B.npc&&((fora(A)&&legal(B))||(legal(A)&&fora(B))||(P.crew&&B.crew&&P.crew!==B.crew&&!ally(P,B.d)));
  if(!(VAL(A)>=7&&REB(A)>=5&&(rival||B.npc&&B.k==='cont'||r&&r.a<=-30)))return null;
- L.push([0,pick(['Sai da frente.','Esse banco é meu.','Que cara feia é essa?','Ouvi dizer que você é valente. Não parece.'])]);
- if(VAL(B)>=6){L.push([1,pick(['Repete se tiver coragem.','Vem tirar, então.','Fala isso de novo, olhando no olho.'])]);
+ L.push([0,pickV(['Sai da frente.','Esse banco é meu.','Que cara feia é essa?','Ouvi dizer que você é valente. Não parece.'])]);
+ if(VAL(B)>=6){L.push([1,pickV(['Repete se tiver coragem.','Vem tirar, então.','Fala isso de novo, olhando no olho.'])]);
   if(can&&chance(.55)){L.push([0,'Com prazer.']);return{tp:'briga',L,da:-18,s:`${A.n} provocou ${B.n} e deu briga`,m:`a briga em ${isl.n}`,x:'briga'}}
-  L.push([0,pick(['Outro dia. Hoje tô sem tempo.','Tá com sorte.'])]);return{tp:'briga',L,da:-10,s:`${A.n} e ${B.n} bateram boca`,m:`o bate-boca em ${isl.n}`,boca:1}}
- L.push([1,pick(['Calma, calma. Tem lugar pra todo mundo.','Não quero confusão.','Vai procurar outro pra encher.'])]);L.push([0,pick(['Assim que eu gosto.','Hmpf.'])]);return{tp:'briga',L,da:-6,s:`${A.n} provocou ${B.n}, que não quis briga`}}
+  L.push([0,pickV(['Outro dia. Hoje tô sem tempo.','Tá com sorte.'])]);return{tp:'briga',L,da:-10,s:`${A.n} e ${B.n} bateram boca`,m:`o bate-boca em ${isl.n}`,boca:1}}
+ L.push([1,pickV(['Calma, calma. Tem lugar pra todo mundo.','Não quero confusão.','Vai procurar outro pra encher.'])]);L.push([0,pickV(['Assim que eu gosto.','Hmpf.'])]);return{tp:'briga',L,da:-6,s:`${A.n} provocou ${B.n}, que não quis briga`}}
 function cvPapo(X){const {A,B,t,isl,r}=X;const L=[];
  const sub=pickW({tempo:1,ilha:1,comida:A.of==='coz'||B.of==='coz'?2:.6,sonho:r&&r.a>=20?2:.4,musica:A.of==='sanf'||B.of==='sanf'?2:.3,lembra:r&&r.m&&r.c>=2?2.5:0,mar:1,forte:!B.npc&&A.lvl>=B.lvl+8?.8:0});
  let da=SOC(B)>=5?4:2,m='';
- if(sub==='tempo'){const wx=weatherAt(isl.x,isl.y,t);L.push([0,wx?(wx.type==='tempestade'?pick(['Que tempestade, hein? Meu chapéu voou duas vezes.','Esse vento vai arrancar as telhas.']):pick(['Essa chuva não para.','Choveu no meu rum. De novo.'])):pick(['Que sol! Dia bom pra não fazer nada.','Mar liso hoje. Dá pra ver o fundo.','Ventinho bom pra velejar.'])]);
-  L.push([1,pick(['Pois é. O mar tem humor de gato.','Amanhã vira, você vai ver.','Eu gosto assim.','Meu joelho diz que vem coisa por aí.'])])}
- else if(sub==='ilha'){L.push([0,pick([`${isl.n} é bonita, né? Penso em ficar uns dias.`,`Você é daqui de ${isl.n}?`,`O que tem de bom pra fazer em ${isl.n}?`])]);
-  L.push([1,B.npc?pick(['Nasci aqui. Melhor ilha do mar, não troco por nenhuma.','Aqui é tranquilo. Tranquilo até demais.','Cuidado com a trilha do morro. Ninguém volta igual.','O pôr do sol do cais vale a viagem.']):pick(['Tô só de passagem.','Cheguei faz pouco. Ainda não conheço ninguém.','A taverna daqui é a melhor que já vi.'])])}
- else if(sub==='comida'){L.push([0,pick(['Comi um ensopado de peixe que até agora tô sonhando.','O que tem de bom pra comer aqui?','Tô com uma fome de baleia.'])]);
-  L.push([1,pick(['O peixe frito da taverna é o melhor do mar.','Pão duro e peixe seco. Bem-vindo.','Se você cozinha, cozinha pra mim também!'])])}
+ if(sub==='tempo'){const wx=weatherAt(isl.x,isl.y,t);L.push([0,wx?(wx.type==='tempestade'?pickV(['Que tempestade, hein? Meu chapéu voou duas vezes.','Esse vento vai arrancar as telhas.']):pickV(['Essa chuva não para.','Choveu no meu rum. De novo.'])):pickV(['Que sol! Dia bom pra não fazer nada.','Mar liso hoje. Dá pra ver o fundo.','Ventinho bom pra velejar.'])]);
+  L.push([1,pickV(['Pois é. O mar tem humor de gato.','Amanhã vira, você vai ver.','Eu gosto assim.','Meu joelho diz que vem coisa por aí.'])])}
+ else if(sub==='ilha'){L.push([0,pickV([`${isl.n} é bonita, né? Penso em ficar uns dias.`,`Você é daqui de ${isl.n}?`,`O que tem de bom pra fazer em ${isl.n}?`])]);
+  L.push([1,B.npc?pickV(['Nasci aqui. Melhor ilha do mar, não troco por nenhuma.','Aqui é tranquilo. Tranquilo até demais.','Cuidado com a trilha do morro. Ninguém volta igual.','O pôr do sol do cais vale a viagem.']):pickV(['Tô só de passagem.','Cheguei faz pouco. Ainda não conheço ninguém.','A taverna daqui é a melhor que já vi.'])])}
+ else if(sub==='comida'){L.push([0,pickV(['Comi um ensopado de peixe que até agora tô sonhando.','O que tem de bom pra comer aqui?','Tô com uma fome de baleia.'])]);
+  L.push([1,pickV(['O peixe frito da taverna é o melhor do mar.','Pão duro e peixe seco. Bem-vindo.','Se você cozinha, cozinha pra mim também!'])])}
  else if(sub==='sonho'){const so=SONHOS.find(s=>s.k===P.dr);L.push([0,`Sabe o que eu quero da vida? ${so?so.say:'Ver o mundo inteiro.'}`]);
-  const sb=!B.npc&&SONHOS.find(s=>s.k===B.dr);L.push([1,sb&&chance(.6)?`Eu? ${sb.say}`:pick(['Bonito. Eu só quero dormir até tarde.','Então vai. O mar ajuda quem tem coragem.','Isso é sonho de quem nunca levou um tombo.'])]);da+=3;m='a conversa sobre sonhos'}
- else if(sub==='musica'){L.push([0,pick(['Sabe tocar alguma coisa?','Canta aquela dos marinheiros?'])]);L.push([1,pick(['Só sei bater na mesa no ritmo.','Hoo, o mar é meu lar… pronto, cantei.','Canto, mas só depois do terceiro rum.'])]);L.push([0,pick(['Hahaha! Mais uma!','Que voz!','Melhor não.'])])}
- else if(sub==='lembra'){L.push([0,`Lembra ${r.m}?`]);L.push([1,r.a>=0?pick(['Até hoje eu rio disso.','Como esquecer?','Bons tempos.']):pick(['Lembro. E não esqueço.','Não me faz lembrar.'])]);da=r.a>=0?6:-3}
- else if(sub==='mar'){L.push([0,pick(['Quantas vezes você já viu uma fera do mar de perto?','Dizem que no Novo Mundo o mar ferve.','Já foi pro Cinturão Calmo? Lá não sopra nem um ventinho.'])]);
-  L.push([1,pick(['Uma vez. Uma vez basta.','Eu fico na costa, obrigado.','O mar é bonito de longe.','Já fui. Voltei sem metade do barco.'])])}
- else{L.push([1,`Dizem que você é d${G(A,'os','as')} fortes. É verdade?`]);L.push([0,pick(['Um pouco.','Treino todo dia.','Pergunta pros que brigaram comigo.'])])}
- if(chance(.5))L.push([pick([0,1]),pick(['Bom papo.','Hahaha. Pois é.','O mar é assim mesmo.'])]);
+  const sb=!B.npc&&SONHOS.find(s=>s.k===B.dr);L.push([1,sb&&chance(.6)?`Eu? ${sb.say}`:pickV(['Bonito. Eu só quero dormir até tarde.','Então vai. O mar ajuda quem tem coragem.','Isso é sonho de quem nunca levou um tombo.'])]);da+=3;m='a conversa sobre sonhos'}
+ else if(sub==='musica'){L.push([0,pickV(['Sabe tocar alguma coisa?','Canta aquela dos marinheiros?'])]);L.push([1,pickV(['Só sei bater na mesa no ritmo.','Hoo, o mar é meu lar… pronto, cantei.','Canto, mas só depois do terceiro rum.'])]);L.push([0,pickV(['Hahaha! Mais uma!','Que voz!','Melhor não.'])])}
+ else if(sub==='lembra'){L.push([0,`Lembra ${r.m}?`]);L.push([1,r.a>=0?pickV(['Até hoje eu rio disso.','Como esquecer?','Bons tempos.']):pickV(['Lembro. E não esqueço.','Não me faz lembrar.'])]);da=r.a>=0?6:-3}
+ else if(sub==='mar'){L.push([0,pickV(['Quantas vezes você já viu uma fera do mar de perto?','Dizem que no Novo Mundo o mar ferve.','Já foi pro Cinturão Calmo? Lá não sopra nem um ventinho.'])]);
+  L.push([1,pickV(['Uma vez. Uma vez basta.','Eu fico na costa, obrigado.','O mar é bonito de longe.','Já fui. Voltei sem metade do barco.'])])}
+ else{L.push([1,`Dizem que você é d${G(A,'os','as')} fortes. É verdade?`]);L.push([0,pickV(['Um pouco.','Treino todo dia.','Pergunta pros que brigaram comigo.'])])}
+ if(chance(.5))L.push([pickV([0,1]),pickV(['Bom papo.','Hahaha. Pois é.','O mar é assim mesmo.'])]);
  return{tp:'papo',L,da,s:{tempo:'falaram do tempo',ilha:`falaram de ${isl.n}`,comida:'falaram de comida',sonho:'falaram de sonhos',musica:'cantaram juntos',lembra:`lembraram ${r&&r.m}`,mar:'trocaram histórias de mar',forte:'falaram de força'}[sub],m}}
 // ---- assuntos novos: Imperadores, boatos, Fossa Negra, achados e lendas ----
-function cvImperio(X){const {A,B,t}=X;const E=bandos().L.filter(b=>b.imp);if(!E.length)return null;const b=pick(E);const c=bndMembros(b,t).find(f=>f.cap);if(!c)return null;
+function cvImperio(X){const {A,B,t}=X;const E=bandos().L.filter(b=>b.imp);if(!E.length)return null;const b=pickV(E);const c=bndMembros(b,t).find(f=>f.cap);if(!c)return null;
  const x=figsNow(t).find(y=>y.f.id===c.id);const onde=x&&x.st==='ok'?isleName(x.isl):null;const fala=B.npc?1:0,S=fala?A:B,L=[];const imp=G(c,'o Imperador','a Imperadora');
- L.push([fala,pick([`Dizem que ${c.n} ${onde?`foi vist${oa(c)} perto de ${onde}`:'sumiu do mapa faz dias'}. E ${b.n} não anda longe.`,`Sabia que ${c.n} é ${G(c,'um','uma')} dos Quatro Imperadores? Manda no ${b.n} inteiro.`,x&&x.b?`O cartaz de ${c.n} já passa de ${money(x.b)}. Gente assim não morre de velhice.`:`Ninguém sabe quanto vale a cabeça de ${c.n}. Ninguém nunca chegou perto.`])]);
+ L.push([fala,pickV([`Dizem que ${c.n} ${onde?`foi vist${oa(c)} perto de ${onde}`:'sumiu do mapa faz dias'}. E ${b.n} não anda longe.`,`Sabia que ${c.n} é ${G(c,'um','uma')} dos Quatro Imperadores? Manda no ${b.n} inteiro.`,x&&x.b?`O cartaz de ${c.n} já passa de ${money(x.b)}. Gente assim não morre de velhice.`:`Ninguém sabe quanto vale a cabeça de ${c.n}. Ninguém nunca chegou perto.`])]);
  let da=3,m='';
- if(fora(S)&&VAL(S)>=7){L.push([1-fala,pick([`Um dia eu tiro esse trono ${G(c,'dele','dela')}.`,`Imperador${G(c,'','a')} é só quem ainda não perdeu.`,'Quero ver de perto. Bem de perto.'])]);L.push([fala,pick(['Você é doido. Gosto disso.','Me chama pra assistir. De longe.','Vou rezar por você.'])]);da=5;if(!fala)m='falou que vai desafiar '+imp+' '+c.n}
- else if(legal(S))L.push([1-fala,pick([`A Marinha vai pegar ${c.n} um dia. Escreve o que eu tô dizendo.`,'Tudo tem fim. Até Imperador.','Enquanto não pegam, o povo paga.'])]);
- else if(VAL(S)<=3)L.push([1-fala,pick([`Deus me livre cruzar com ${c.n}.`,'Muda de assunto, vai. Me deu arrepio.','Se aparecer aqui, eu me escondo no barril.'])]);
- else L.push([1-fala,pick(['Melhor ficar longe daquele mar.','O Novo Mundo engole quem não está pronto.','Dizem que até o mar abre caminho pro navio deles.'])]);
+ if(fora(S)&&VAL(S)>=7){L.push([1-fala,pickV([`Um dia eu tiro esse trono ${G(c,'dele','dela')}.`,`Imperador${G(c,'','a')} é só quem ainda não perdeu.`,'Quero ver de perto. Bem de perto.'])]);L.push([fala,pickV(['Você é doido. Gosto disso.','Me chama pra assistir. De longe.','Vou rezar por você.'])]);da=5;if(!fala)m='falou que vai desafiar '+imp+' '+c.n}
+ else if(legal(S))L.push([1-fala,pickV([`A Marinha vai pegar ${c.n} um dia. Escreve o que eu tô dizendo.`,'Tudo tem fim. Até Imperador.','Enquanto não pegam, o povo paga.'])]);
+ else if(VAL(S)<=3)L.push([1-fala,pickV([`Deus me livre cruzar com ${c.n}.`,'Muda de assunto, vai. Me deu arrepio.','Se aparecer aqui, eu me escondo no barril.'])]);
+ else L.push([1-fala,pickV(['Melhor ficar longe daquele mar.','O Novo Mundo engole quem não está pronto.','Dizem que até o mar abre caminho pro navio deles.'])]);
  return{tp:'imperio',L,da,m,s:`falaram de ${c.n}, ${imp} do Mar`}}
-function cvRumor(X){const {A,B,t,isl}=X;const L0=figsNow(t).filter(x=>x.st==='ok'&&I[x.isl]&&I[x.isl].z===isl.z&&(x.f.arma||x.fr));if(!L0.length)return null;const x=pick(L0),f=x.f;
+function cvRumor(X){const {A,B,t,isl}=X;const L0=figsNow(t).filter(x=>x.st==='ok'&&I[x.isl]&&I[x.isl].z===isl.z&&(x.f.arma||x.fr));if(!L0.length)return null;const x=pickV(L0),f=x.f;
  const a=rumArma(f.id,f.arma,f.ar),fr=rumFruta(f.id,x.fr);const fala=B.npc?1:0,S=fala?A:B,L=[];let txt;
- if(a&&(!fr||!fr.n||chance(.55)))txt=pick([`Ouvi dizer que ${f.n} anda com ${a.n}.`,`Tão dizendo no cais que ${f.n} carrega ${a.n}. Será?`]);
- else if(fr&&fr.n&&FR[fr.n])txt=pick([`Dizem que ${f.n} comeu a ${FR[fr.n].n}.`,`Juram que ${f.n} comeu a ${FR[fr.n].n}. Eu não juro nada.`]);
+ if(a&&(!fr||!fr.n||chance(.55)))txt=pickV([`Ouvi dizer que ${f.n} anda com ${a.n}.`,`Tão dizendo no cais que ${f.n} carrega ${a.n}. Será?`]);
+ else if(fr&&fr.n&&FR[fr.n])txt=pickV([`Dizem que ${f.n} comeu a ${FR[fr.n].n}.`,`Juram que ${f.n} comeu a ${FR[fr.n].n}. Eu não juro nada.`]);
  else if(fr)txt=`Dizem que ${f.n} comeu uma fruta maldita. Ninguém sabe qual.`;else return null;
  L.push([fala,txt]);
  const lend=a&&a.ar==='lend';
- L.push([1-fala,GAN(S)>=6&&lend?pick([`Uma arma dessas vale um navio inteiro.`,`Se for verdade, ${G(f,'ele','ela')} dorme com um olho aberto.`]):VAL(S)>=7?pick(['Quero ver isso com meus próprios olhos.',`Arma não briga sozinha. Quero ver ${f.n} sem ela.`]):pick(['Boato de cais. Metade é invenção.','Quem contou ouviu de quem ouviu de alguém.','Pode ser. Pode não ser.'])]);
- if(chance(.5))L.push([fala,pick(['Eu só repito o que escutei.','Não fui eu que te contei, hein.','Vale o que pesa.'])]);
+ L.push([1-fala,GAN(S)>=6&&lend?pickV([`Uma arma dessas vale um navio inteiro.`,`Se for verdade, ${G(f,'ele','ela')} dorme com um olho aberto.`]):VAL(S)>=7?pickV(['Quero ver isso com meus próprios olhos.',`Arma não briga sozinha. Quero ver ${f.n} sem ela.`]):pickV(['Boato de cais. Metade é invenção.','Quem contou ouviu de quem ouviu de alguém.','Pode ser. Pode não ser.'])]);
+ if(chance(.5))L.push([fala,pickV(['Eu só repito o que escutei.','Não fui eu que te contei, hein.','Vale o que pesa.'])]);
  return{tp:'rumor',L,da:2,s:`trocaram boatos sobre ${f.n}`}}
 function cvFossa(X){const {A,B,t}=X;const cand=[];
  for(const d of everyone())for(const e of d.news||[])if(t-e.t<2880&&e.t<=t&&/Fossa Negra|PERPÉTUA|RESGATE/.test(e.txt))cand.push(e.txt);
  const fala=B.npc?1:0,S=fala?A:B,L=[];
- L.push([fala,cand.length?`Ouviu essa? ${cut(pick(cand),110)}`:pick(['Dizem que no fundo da Fossa Negra tem gente que não vê o sol faz vinte anos.','Contam que a Fossa Negra tem seis andares. Ninguém que desceu até o último voltou pra contar.','Um primo meu foi guarda na Fossa Negra. Pediu pra sair depois de um mês. Não fala do que viu.'])]);
- if(fora(S)&&VAL(S)>=6)L.push([1-fala,pick(['Se um dia me pegarem, quero ver segurar.','Parede nenhuma segura quem tem amigo do lado de fora.','Já pensei em como fugiria de lá. Mais de uma vez.'])]);
- else if(legal(S))L.push([1-fala,pick(['Lugar certo pra essa gente.','A lei é a lei.','Quem planta crime colhe cela.'])]);
- else if(LEA(S)>=7)L.push([1-fala,pick(['Se pegarem um amigo meu, eu entro lá e tiro.','Prisão não separa quem é de verdade.'])]);
- else L.push([1-fala,pick(['Credo. Muda de assunto.','Prefiro nem imaginar.','O mar é grande pra não ter que ir parar lá.'])]);
+ L.push([fala,cand.length?`Ouviu essa? ${cut(pickV(cand),110)}`:pickV(['Dizem que no fundo da Fossa Negra tem gente que não vê o sol faz vinte anos.','Contam que a Fossa Negra tem seis andares. Ninguém que desceu até o último voltou pra contar.','Um primo meu foi guarda na Fossa Negra. Pediu pra sair depois de um mês. Não fala do que viu.'])]);
+ if(fora(S)&&VAL(S)>=6)L.push([1-fala,pickV(['Se um dia me pegarem, quero ver segurar.','Parede nenhuma segura quem tem amigo do lado de fora.','Já pensei em como fugiria de lá. Mais de uma vez.'])]);
+ else if(legal(S))L.push([1-fala,pickV(['Lugar certo pra essa gente.','A lei é a lei.','Quem planta crime colhe cela.'])]);
+ else if(LEA(S)>=7)L.push([1-fala,pickV(['Se pegarem um amigo meu, eu entro lá e tiro.','Prisão não separa quem é de verdade.'])]);
+ else L.push([1-fala,pickV(['Credo. Muda de assunto.','Prefiro nem imaginar.','O mar é grande pra não ter que ir parar lá.'])]);
  return{tp:'fossa',L,da:2,s:'falaram da Fossa Negra'}}
 const ACHK=['idolo','joia','bugiganga','ferrugem','quebrada'];
 function cvAchado(X){const {B}=X;if(!B.npc)return null;const k=ACHK.find(k=>P.it[k]>0);if(!k)return null;const it=ITENS[k],L=[];
- L.push([0,pick([`Olha o que eu achei cavando: ${it.n.toLowerCase()}.`,`Desenterrei isso aqui. ${it.n}. Vale alguma coisa?`])]);
+ L.push([0,pickV([`Olha o que eu achei cavando: ${it.n.toLowerCase()}.`,`Desenterrei isso aqui. ${it.n}. Vale alguma coisa?`])]);
  const compra=B.k==='ferr'&&it.lixo||B.k==='vid'&&k==='idolo'||['merc','cont'].includes(B.k);
- if(B.k==='velh'||B.k==='faro'){L.push([1,pick([`Já vi uma dessas. Era de um bando que afundou aqui perto faz quarenta anos.`,`Guarda isso. Coisa enterrada tem dono, mesmo que o dono esteja no fundo do mar.`,`Isso aí tem história. Nem toda história é boa.`])]);return{tp:'achado',L,da:4,s:`mostrou ${it.n.toLowerCase()} pra ${B.n}`}}
- if(!compra){L.push([1,pick(['Bonito. Mas eu não entendo dessas coisas.','Leva no ferreiro, ou no mercador.','Eu não pagaria nada. Mas eu sou pão-dura de nascença.'])]);return{tp:'achado',L,da:2,s:`mostrou ${it.n.toLowerCase()} pra ${B.n}`}}
+ if(B.k==='velh'||B.k==='faro'){L.push([1,pickV([`Já vi uma dessas. Era de um bando que afundou aqui perto faz quarenta anos.`,`Guarda isso. Coisa enterrada tem dono, mesmo que o dono esteja no fundo do mar.`,`Isso aí tem história. Nem toda história é boa.`])]);return{tp:'achado',L,da:4,s:`mostrou ${it.n.toLowerCase()} pra ${B.n}`}}
+ if(!compra){L.push([1,pickV(['Bonito. Mas eu não entendo dessas coisas.','Leva no ferreiro, ou no mercador.','Eu não pagaria nada. Mas eu sou pão-dura de nascença.'])]);return{tp:'achado',L,da:2,s:`mostrou ${it.n.toLowerCase()} pra ${B.n}`}}
  const mult=(B.k==='ferr'&&it.lixo?1.4:B.k==='vid'&&k==='idolo'?1.5:1)*(.85+R()*.35)*(B.k==='cont'?.8:1),pr=Math.max(2,Math.round(it.p*mult));
  L.push([1,B.k==='vid'?`Esse ídolo… não devia estar com você. Te dou ${fmt(pr)} dobrões e a gente esquece isso.`:B.k==='ferr'?`Ferro ainda presta. Te dou ${fmt(pr)} dobrões.`:`Te pago ${fmt(pr)} dobrões, sem pergunta.`]);
  const aceita=GAN(X.A)<=6||pr>=it.p;
- L.push([0,aceita?pick(['Fechado.','Negócio feito.','Tá na mão.']):pick(['Vale mais que isso. Fica pra próxima.','Nem pensar.'])]);
+ L.push([0,aceita?pickV(['Fechado.','Negócio feito.','Tá na mão.']):pickV(['Vale mais que isso. Fica pra próxima.','Nem pensar.'])]);
  return{tp:'achado',L,da:aceita?4:0,s:aceita?`vendeu ${it.n.toLowerCase()} pra ${B.n} por ${fmt(pr)} dobrões`:`mostrou ${it.n.toLowerCase()} pra ${B.n}`,fx:aceita?()=>{if(P.it[k]>0){P.it[k]--;P.gold+=pr}}:null}}
 const LENDAS=[i=>`Os velhos dizem que antes do Governo existia um reino chamado Aurora, e que as pedras negras são a única coisa que sobrou dele.`,
  i=>`Tem cem anos de história que ninguém sabe contar. O Século Calado. Quem pergunta demais some.`,
@@ -1917,27 +1923,28 @@ const LENDAS=[i=>`Os velhos dizem que antes do Governo existia um reino chamado 
  i=>`Teve um tempo em que ${i.n} era base de pirata. Os túneis ainda estão aí, debaixo das casas.`,
  i=>`Uma vez por ano o mar recua e aparece uma escada de pedra que desce pro fundo. Ninguém desce.`];
 function cvLenda(X){const {A,B,isl}=X;if(!B.npc||!['velh','faro','vid','tav','pesc','hist','mus','sin','carto','mend'].includes(B.k))return null;const L=[];
- L.push([0,pick(['Essa ilha tem alguma história?','Me conta alguma coisa daqui que ninguém conta.','O que os velhos falam dessa ilha?'])]);
- L.push([1,pick(LENDAS)(isl)]);
+ L.push([0,pickV(['Essa ilha tem alguma história?','Me conta alguma coisa daqui que ninguém conta.','O que os velhos falam dessa ilha?'])]);
+ L.push([1,pickV(LENDAS)(isl)]);
  const sab=['saber','explorar','hybrasil'].includes(A.dr);
- L.push([0,sab?pick(['Eu preciso ver isso.','Isso vai pro meu diário. Palavra por palavra.','E alguém já foi atrás?']):pick(['História boa.','Você inventou isso agora.','Arrepiei.'])]);
+ L.push([0,sab?pickV(['Eu preciso ver isso.','Isso vai pro meu diário. Palavra por palavra.','E alguém já foi atrás?']):pickV(['História boa.','Você inventou isso agora.','Arrepiei.'])]);
  const mapa=chance(sab?.18:.07)&&(P.it.mapa||0)<3;
- if(mapa)L.push([1,pick(['Tó. Esse mapa era do meu avô. Nunca tive coragem de seguir.','Leva isso. Eu já tô velh'+oa(B)+' pra correr atrás de lenda.'])]);
+ if(mapa)L.push([1,pickV(['Tó. Esse mapa era do meu avô. Nunca tive coragem de seguir.','Leva isso. Eu já tô velh'+oa(B)+' pra correr atrás de lenda.'])]);
  return{tp:'lenda',L,da:mapa?6:4,s:mapa?`ganhou um mapa de ${B.n} depois de ouvir uma lenda`:`ouviu uma lenda de ${isl.n} contada por ${B.n}`,fx:mapa?()=>{P.it.mapa=(P.it.mapa||0)+1}:null}}
 // fofoca sobre os Corsários do Mar
 function cvCorsario(X){const {A,B,t}=X;const S=corsarios(t);const L0=[...S.npc.filter(c=>c.x).map(c=>c.x.f),...S.ps.filter(a=>!P||a.uid!==P.uid)];if(!L0.length)return null;
- const c=pick(L0),nc=c.uid?nm(c):c.n,cn=G(c,'corsário','corsária');const fala=B.npc?1:0,Sx=fala?A:B,L=[];
- L.push([fala,pick([`Sabia que ${nc} é ${cn} do Mar? Cartaz congelado, e a Marinha nem olha.`,`Viram ${nc} entregando pirata pra Marinha. ${cap1(cn)} do Governo, né.`,`Dizem que ${nc} paga a parte do Governo toda semana. Pirata de carteirinha.`,S.livres?'Tem cadeira vazia entre os Corsários do Mar. O Governo anda procurando cartaz grande.':'As sete cadeiras dos Corsários estão ocupadas. Por enquanto.'])]);
+ const c=pickV(L0),nc=c.uid?nm(c):c.n,cn=G(c,'corsário','corsária');const fala=B.npc?1:0,Sx=fala?A:B,L=[];
+ L.push([fala,pickV([`Sabia que ${nc} é ${cn} do Mar? Cartaz congelado, e a Marinha nem olha.`,`Viram ${nc} entregando pirata pra Marinha. ${cap1(cn)} do Governo, né.`,`Dizem que ${nc} paga a parte do Governo toda semana. Pirata de carteirinha.`,S.livres?'Tem cadeira vazia entre os Corsários do Mar. O Governo anda procurando cartaz grande.':'As sete cadeiras dos Corsários estão ocupadas. Por enquanto.'])]);
  let da=2;
- if(legal(Sx))L.push([1-fala,pick(['Pirata com carimbo do Governo continua sendo pirata.','O Governo sabe o que faz. Às vezes.','Um dia cassam essa carta. Aí eu tô esperando.'])]);
- else if(fora(Sx)&&REB(Sx)>=6){L.push([1-fala,pick(['Vendeu a bandeira por um papel.','Cão do Governo. Comigo, nunca.','Se o Governo me chamar, eu rasgo a carta na cara dele.'])]);da=3}
- else L.push([1-fala,pick(['Cada um se vira como pode.','Melhor do lado deles do que na frente deles.','Cartaz congelado… parece bom. Parece.'])]);
+ if(legal(Sx))L.push([1-fala,pickV(['Pirata com carimbo do Governo continua sendo pirata.','O Governo sabe o que faz. Às vezes.','Um dia cassam essa carta. Aí eu tô esperando.'])]);
+ else if(fora(Sx)&&REB(Sx)>=6){L.push([1-fala,pickV(['Vendeu a bandeira por um papel.','Cão do Governo. Comigo, nunca.','Se o Governo me chamar, eu rasgo a carta na cara dele.'])]);da=3}
+ else L.push([1-fala,pickV(['Cada um se vira como pode.','Melhor do lado deles do que na frente deles.','Cartaz congelado… parece bom. Parece.'])]);
  return{tp:'imperio',L,da,m:'',s:`falaram dos Corsários do Mar`}}
 const CVT={corsario:cvCorsario,situ:X=>cvSitu(X),evento:cvEvento,noticia:cvNoticia,cartaz:cvCartaz,fruta:cvFruta,bando:cvBando,dica:cvDica,troca:cvTroca,ajuda:cvAjuda,briga:cvBriga,papo:cvPapo,imperio:cvImperio,rumor:cvRumor,fossa:cvFossa,achado:cvAchado,lenda:cvLenda};
 // o pirata puxa conversa: com o jogador o (se tiver) ou com um morador da ilha
 function cvTry(t,o,mor){
  if(!P||P.st!=='terra'||cbOn(P,t))return null;const gap=live?50:awayOn()?720:300;if(P.cvT&&t-P.cvT<gap)return null;
- const isl=I[P.isl];if(!isl)return null;const B=o?cvP(o):cvM(mor||pick(moradores(isl)));const key=B.u||'m'+B.m.id;const r=P.rel&&P.rel[key];
+ const isl=I[P.isl];if(!isl)return null;const B=o?cvP(o):cvM(mor||pickV(moradores(isl)));const key=B.u||'m'+B.m.id;const r=P.rel&&P.rel[key];
+ if(r&&r.lt&&t-r.lt<(B.npc?240:360)&&chance(.85))return null;
  const A=cvP(P);const X={A,B,isl,t,r,ra:r?r.a:0};const ev=seaEvent(t);
  const w={papo:2,situ:B.npc&&situ(isl,t).k!=='paz'?2.5:0,evento:ev?3:0,noticia:1.3,cartaz:A.b>0||(!B.npc&&B.b>0&&legal(A))?4:0,fruta:A.fr||B.fr?1.6:.5,bando:B.npc?(P.crew?0:.4):1.6,dica:B.npc?1.5:0,
   troca:B.npc&&['merc','cont','ferr','tav'].includes(B.k)?1.3:0,ajuda:B.npc?.7:0,briga:r&&r.lf?2:VAL(A)>=7&&REB(A)>=5?1.2:0,
@@ -1945,7 +1952,7 @@ function cvTry(t,o,mor){
  let res=null;for(let k=0;k<6&&!res;k++){const tp=pickW(w);w[tp]=0;res=CVT[tp](X)}if(!res)res=cvPapo(X);
  const tense=res.tp==='cartaz'||res.tp==='briga';
  const L=[[0,cvAbre(A,B,r,isl)]];if(!tense||B.npc&&res.L[0][0]===0)L.push([1,cvResp(A,B,r)]);L.push(...res.L);
- if(!res.x&&L.length<7&&chance(.65))L.push(res.da>=5?[pick([0,1]),pick(['Bom papo. Até a próxima!','Valeu pela conversa.','Aparece depois!','Vai com Deus, e com vento a favor.'])]:res.da<0?[pick([0,1]),pick(['Some da minha frente.','Tô de olho.','Passar bem.'])]:[0,pick(['Bom, deixa eu ir.','Até mais.','Fui!'])]);
+ if(!res.x&&L.length<7&&chance(.65))L.push(res.da>=5?[pickV([0,1]),pickV(['Bom papo. Até a próxima!','Valeu pela conversa.','Aparece depois!','Vai com Deus, e com vento a favor.'])]:res.da<0?[pickV([0,1]),pickV(['Some da minha frente.','Tô de olho.','Passar bem.'])]:[0,pickV(['Bom, deixa eu ir.','Até mais.','Fui!'])]);
  const c={i:Math.floor(t).toString(36)+Math.floor(R()*1e6).toString(36),t:live?Math.max(t,gnow()):t,w:isl.id,a:P.n,b:B.n,u:B.u||null,k:B.npc?B.m.ix:-1,tp:res.tp,s:res.s||'',m:res.m||'',da:res.da||0,L:L.slice(0,8).map(([s,x])=>[s,cut(x,150)])};
  P.cv=[c,...(P.cv||[])].slice(0,3);P.cvT=t;
  const rr=relGet(key,B.n,B.npc?{k:'m',isl:isl.id,role:B.m.role}:{k:'p'});rr.a=clamp(rr.a+c.da,-100,100);rr.c++;rr.lt=t;if(c.m)rr.m=c.m;if(res.paz){rr.lf=0}
@@ -7528,17 +7535,25 @@ function nextRank(a){const r=FAC[a.fac].ranks,cur=rankF(a);const fe=a.g==='f';co
 const attrBars=L=>`<div class="habs">${L.map(([i,n,v])=>`<div><span>${ic(i)} ${esc(n)}</span><b>${v}</b><i><u style="width:${Math.min(100,v*10)}%"></u></i></div>`).join('')}</div>`;
 const actBtns=L=>`<div class="pfAct">${L.filter(Boolean).map(([id,lab,cl,dis,ttl])=>`<button class="btn ${cl||''}" data-pa="${id}" ${dis?'disabled':''} ${ttl?`title="${esc(ttl)}"`:''}>${lab}</button>`).join('')}</div>`;
 // onde o alvo está, e se o meu pirata está na mesma ilha
+// por que não dá pra interagir: o motivo de verdade, não só "não está na mesma ilha"
+function aquiPorque(al,nome){const t=gnow();chegadas();const iN=i=>I[i]?I[i].n:'outra ilha';
+ if(P.st==='mar')return`${P.n} está navegando${P.via&&I[P.via.to]?' pra '+iN(P.via.to):''}.`;if(P.st!=='terra')return`${P.n} não pode agora.`;
+ if(al.t==='p'){const d=byUid(al.uid);if(!d)return`${nome} não está neste mar agora.`;
+  if(d.st==='preso')return`${nome} está ${G(d,'preso','presa')}.`;if(d.st==='morto')return`${nome} não está mais entre os vivos.`;
+  if(d.st==='mar'||d.via&&t<d.via.t1)return d.via&&d.via.to===P.isl?`${nome} está chegando de barco. Já já dá.`:`${nome} está navegando.`;
+  if(d.isl!==P.isl)return`${nome} está em ${iN(d.isl)}.`}
+ return`${P.n} precisa estar na mesma ilha que ${nome}.`}
 function alvoAqui(al){if(!P||P.st!=='terra')return false;const t=gnow();chegadas();
  if(al.t==='p'){const d=byUid(al.uid);return!!d&&d.st==='terra'&&d.isl===P.isl&&!(d.via&&t<d.via.t1)}
  if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);return!!x&&x.st==='ok'&&x.isl===P.isl}
  if(al.t==='m')return al.isl===P.isl;return false}
 const giftList=()=>P?[...Object.keys(ITENS).filter(k=>k!=='saveiro'&&(P.it[k]||0)>0),...new Set((P.vsB||[]).map(e=>'v:'+e.id))]:[];
 const gName=k=>k&&k.startsWith('v:')?(VS[k.slice(2)]||{n:'uma peça'}).n:ITENS[k]?ITENS[k].n:'um item';
-function pfActs(al,nome){if(!P)return'';if(readOnly)return roBox();const aqui=alvoAqui(al),bloq=P.st==='preso'||P.st==='morto';const why=bloq?`${P.n} não pode agora.`:!aqui?`${P.n} não está na mesma ilha.`:'';
+function pfActs(al,nome){if(!P)return'';if(readOnly)return roBox();const aqui=alvoAqui(al),bloq=P.st==='preso'||P.st==='morto';const why=bloq?`${P.n} não pode agora.`:!aqui?aquiPorque(al,nome):'';
  const gl=giftList();
  return actBtns([['falar',ic('chat')+' Falar','',bloq||!aqui,why],['brigar',ic('swords')+' Brigar','red',bloq||!aqui,why],['presente',ic('gift')+' Dar item','',bloq||!aqui||!gl.length,why||(!gl.length?'Nada no baú pra dar.':'')],
   al.t==='p'&&amOK()?(()=>{const st=amSt(al.uid);return st==='ok'?['x',ic('heart_green')+' Amigos','',1]:st==='enviado'?['x','Pedido enviado','',1]:st==='recebido'?['amok',ic('check')+' Aceitar amizade','gold']:['amigo',ic('plus')+' Adicionar amigo','']})():null,
-  !aqui&&!bloq&&al.t!=='p'&&(al.isl!=null)?['ir',ic('ship')+' Ir até lá','']:null,al.t==='p'&&al.uid!==P.uid&&P.st!=='morto'?['trocar',ic('handshake')+' Trocar','gold']:null])+(bloq?`<p class="mut" style="font-size:13px;margin:6px 0 0">${esc(P.n)} está ${P.st==='preso'?G(P,'preso','presa'):G(P,'morto','morta')}: não dá pra falar, brigar nem dar item agora.</p>`:aqui?'':`<p class="mut" style="font-size:13px;margin:6px 0 0">Pra falar, brigar ou dar um item, ${esc(P.n)} precisa estar na mesma ilha que ${esc(nome)}.</p>`)}
+  !aqui&&!bloq&&al.t!=='p'&&(al.isl!=null)?['ir',ic('ship')+' Ir até lá','']:null,al.t==='p'&&al.uid!==P.uid&&P.st!=='morto'?['trocar',ic('handshake')+' Trocar','gold']:null])+(bloq?`<p class="mut" style="font-size:13px;margin:6px 0 0">${esc(P.n)} está ${P.st==='preso'?G(P,'preso','presa'):G(P,'morto','morta')}: não dá pra falar, brigar nem dar item agora.</p>`:aqui?'':`<p class="mut" style="font-size:13px;margin:6px 0 0">${esc(why)} Pra falar, brigar ou dar um item, os dois precisam estar em terra na mesma ilha.</p>`)}
 function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{if(e.target.closest('[data-take]')){PBACK=null;closeModal();takeOver();return}
  if(e.target.closest('[data-aju]')&&P){const r=ajudar(al);PBACK=null;closeModal();if(r){toast(r.p?`${nm(P)} entrou na briga do lado de ${r.n}.`:`${r.n}: “${r.fala}”`,'swords');persist();flush(true);dirty=true;renderDrawer()}else toast('A briga já acabou.');return}const fgc=e.target.closest('[data-fgc]');if(fgc&&P){const nm_=nome;const r=fgChamar(fgc.dataset.fgc);if(r){PBACK=null;closeModal();toast(r.ok?`${nm_} aceitou!`:`${nm_} recusou: “${r.fala}”`);renderDrawer()}return}
  const fx=e.target.closest('[data-figx]');if(fx){const bk=PBACK;openFig(fx.dataset.figx,()=>al.t==='f'?openFig(al.id,bk):null);return}
