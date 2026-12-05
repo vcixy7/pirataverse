@@ -1650,8 +1650,8 @@ function missionsAt(id){
  const hr=Math.floor((Date.now()-EPOCH)/3.6e6);const r=mkS(MAR+':'+id+':'+hr);const P_=a=>a[Math.floor(r()*a.length)];
  const zmin=ZONES[i.z].min;const out=[];
  const near=I.filter(x=>x.id!==id&&!x.prisao&&!x.lenda&&x.dg<=Math.max(i.dg,3)+5&&wdist(x.x,x.y,i.x,i.y)<675);
- const usd=new Set();for(let k=0;k<3;k++){
-  {const e=enrGen(i,r,near,usd);if(e){usd.add(e.ek);e.id=`${id}-${hr}-${k}`;e.de=id;e.npc=i.npc.n;out.push(e);continue}}
+ const usd=new Set();for(let k=0;k<4;k++){
+  if(k<2){const e=enrGen(i,r,near,usd);if(e){usd.add(e.ek);e.id=`${id}-${hr}-${k}`;e.de=id;e.npc=i.npc.n;out.push(e);continue}}
   const ob=typeof obraAqui==='function'&&obraAqui(i,(Date.now()-EPOCH)/1000*RATE);const tp=i.npc.lado==='lei'?P_(['prender','caca','entrega','pesca','mat']):i.npc.lado==='fora'?P_(['saque','caca','entrega','pesca','mat']):P_(ob?['entrega','caca','busca','pesca','obra','obra','mat']:['entrega','entrega','caca','busca','pesca','mat']);
   const to=P_(near.length?near:I);const mult=1+Math.max(i.dg,to.dg||1)/5;
   const mm=tp==='mat'?P_([...(MTH[i.th]||[]).map(x=>x[0]).filter(x=>!ORBK.includes(x)),'couro','sucata','escama','osso']):null;const m={id:`${id}-${hr}-${k}`,de:id,npc:i.npc.n,tp,mt:mm,to:tp==='pesca'||tp==='obra'||tp==='mat'?id:to.id,n:tp==='caca'?2+Math.floor(r()*3):tp==='pesca'?3+Math.floor(r()*6):tp==='obra'?2+Math.floor(r()*3):tp==='mat'?(MAT[mm].r==='c'?4+Math.floor(r()*5):MAT[mm].r==='i'?2+Math.floor(r()*3):1):1,g:Math.round((40+r()*80)*mult*(tp==='mat'?1.4:1)),xp:Math.round((50+r()*60)*mult),lado:i.npc.lado||''};
@@ -3825,7 +3825,7 @@ function figsNow(t){t=Math.floor(t);if(FIGNC&&FIGNC.t===Math.floor(t/10)&&FIGNC.
 const figsAt=(isl,t)=>figsNow(t).filter(x=>x.isl===isl&&x.st==='ok'&&!(x.nav&&t<x.nav.t1));
 // figura trocando de ilha: navega de verdade da ilha de antes até a nova (no começo do turno de 8 horas)
 function figNav(f,t,isl){const bs=Math.floor((t+f.ph)/480)*480-f.ph,prev=figIsl(f,bs-1);if(prev==null||prev===isl||!I[prev]||!I[isl])return null;
- const pts=pathOf(prev,isl);let len=0;for(let k=1;k<pts.length;k++)len+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);const t1=bs+Math.min(140,len/116*60);return t<t1?{from:prev,to:isl,t0:bs,t1}:null}
+ const A=I[prev],B=I[isl],len=wdist(A.x,A.y,B.x,B.y)*1.25;const t1=bs+Math.min(140,len/116*60);return t<t1?{from:prev,to:isl,t0:bs,t1}:null}
 function figById(id){const [k,g]=String(id).split('.').map(Number);return k>=0&&k<FIGN&&Number.isFinite(g)?figGen(k,g):null}
 const figPow=(x,pd)=>(8+x.lvl*6)*Math.max(ARMM[x.f.ar],figEspM(x),figFogM(x))*(x.fr&&!pd?RAR[FR[x.fr].rar].m:1)*(x.f.jeito==='covarde'?.85:1);
 // marcas do que o pirata fez com as figuras e moradores: morte fica guardada enquanto a figura daquela geração existiria
@@ -4841,16 +4841,24 @@ function step(){
  if(P.st==='morto')return;
  // avança hora a hora até agora; acima de 36 h fora, o pirata lança âncora e o resto do tempo não conta
  const nowH=Math.floor(gnow()/60);if(P.tk==null)P.tk=nowH;
- if(nowH-P.tk>36*60*RATE){P.tk=nowH-36*60*RATE;diary(`${nm(P)} lançou âncora e esperou você voltar.`)}
+ // dono fora: o pirata vira NPC e vive pelo caminho que os amigos viram na tela (mesma sombra)
+ SB=nowH-P.tk>12&&P.seen&&P.st!=='morto'?{uid:P.uid,seen:P.seen,st:P.st,isl:P.isl,via:P.via?Object.assign({},P.via):null,lvl:P.lvl,crew:null}:null;
+ if(nowH-P.tk>36*60*RATE){P.tk=nowH-36*60*RATE;if(SB)sbSync(P.tk*60,1)}
  if(nowH-P.tk>12&&!AW&&!MOTOR)awayStart(nowH-P.tk);
- let n=0;while(P.tk<nowH&&n<5000){P.tk++;n++;live=nowH-P.tk<=10;SIMT=live?null:P.tk*60;hour(P.tk*60);if(AW&&!live)awayHour()}
- SIMT=null;live=true;if(AW&&nowH-P.tk<=10)awayEnd();if(n)persist();
+ let n=0;while(P.tk<nowH&&n<5000){P.tk++;n++;live=nowH-P.tk<=10;SIMT=live?null:P.tk*60;if(SB)sbSync(P.tk*60);SBON=!!SB;hour(P.tk*60);SBON=false;if(AW&&!live)awayHour()}
+ SIMT=null;live=true;SB=null;SBON=false;if(AW&&nowH-P.tk<=10)awayEnd();if(n)persist();
 }
 /* ---------------- MODO AUSENTE ----------------
  Com o jogo fechado o pirata continua vivendo, mas devagar e sem exagero:
  faz bem menos coisas, só viaja pra lugar que aguenta, não acha fruta maldita e tem teto de nível, ouro, fama e crimes por ausência.
  Quando bate no teto, sossega e espera você voltar. */
-let AW=null,AWS=null,SIMT=null;
+let AW=null,AWS=null,SIMT=null,SB=null,SBON=false;
+// põe o pirata onde a sombra dele está nesta hora: navegando ou em terra na ilha certa
+function sbSync(t,salto){if(!SB||!P||P.st==='preso'||P.st==='morto'||P.prA||P.crew&&P.crew!==P.uid)return;const d=Object.assign({},SB);sombra(d,t);
+ if(d.st==='mar'&&d.via){const v=d.via;if(P.st==='mar'&&P.via&&P.via.to===v.to&&P.via.t0===v.t0)return;
+  if(!salto&&P.st==='terra')diary(`Levantou âncora em ${I[v.from].n} rumo a ${I[v.to].n}.`);P.st='mar';P.via={from:v.from,to:v.to,t0:v.t0,t1:v.t1};return}
+ if(P.st==='mar'&&P.via&&P.via.to===d.isl&&t<P.via.t1+60)return; // chegando: o próprio mar cuida da chegada
+ if(P.st!=='terra'||P.isl!==d.isl){P.st='terra';P.via=null;P.isl=d.isl;if(!salto)diary(`Chegou em ${I[d.isl].n}.`)}}
 function awayStart(gapH){const rh=gapH/120;// horas de verdade fora
  AW={rh,l:P.lvl,g:P.gold,f:P.fame,c:P.crimes,b:P.bounty,cap:P.lvl+Math.min(3,1+Math.floor(rh/8)),
   gcap:Math.round((60+P.lvl*20)*Math.min(Math.max(rh,.5),10)),fcap:Math.round(2+2*Math.min(rh,12)),ccap:Math.round(1+Math.min(rh,12)*1.2),full:false}}
@@ -5441,7 +5449,7 @@ function viajar(t){
  go(dest.id);
 }
 function go(to,why){
- if(to==null||to===P.isl||!I[to]||P.prA||P.dn&&live)return;
+ if(to==null||to===P.isl||!I[to]||P.prA||P.dn&&live||SBON)return;
  if(awayOn()&&tripDg(P.isl,to)>P.lvl+1)return; // sozinho, não se arrisca
  const pts=pathOf(P.isl,to);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
  const sp=navSpd();
@@ -5451,7 +5459,7 @@ function go(to,why){
 function navSpd(){return 58*(P.of==='nav'?1.3:perk('nav')?1.15:1)*(1+hl(P,'nav')*.02)*(P.it.bussola?1.25:1)*(P.fac==='gua'?1.1:1)*LGv(P,'sp',1)*(LGv(P,'fly',0)?1.2:1)*navSt().sp}
 // mudar de rumo no meio do mar: vira o barco de onde está
 function reRumo(to,why){
- const t=gnow(),v=P.via;if(!v||!I[to])return false;
+ const t=gnow(),v=P.via;if(!v||!I[to]||SBON)return false;
  if(v.to===to){diary(`${nm(P)} já estava indo pra ${I[to].n}.`);return true}
  const q=seaPos(v,Math.min(t,v.t1));const len=ptsLen(pathPt(q.x,q.y,to));
  P.via={from:v.from,to,t0:t,t1:t+len/navSpd()*60,wx:Math.round(q.x*10)/10,wy:Math.round(q.y*10)/10};P.st='mar';
@@ -9279,7 +9287,7 @@ function renderDrawer(){
   <details><summary>Marcas: passivas, bênçãos e maldições</summary><p>Todo pirata nasce com uma marca boa e, às vezes, uma ruim (braço de ferro, pé-frio, enjoo do mar…). Outras se conquistam: voltar da beira da morte, derrubar dez feras, apanhar demais, ser preso três vezes. <b>Bênção e maldição</b> só vêm de seres antigos: a Baleia de Estrelas, o Olho Sem Pálpebra, a Velha da Maré Negra e o Devorador de Estrelas. Aparecem muito raramente no mar, de noite, ou quando alguém ergue o Cálice sem fundo. As marcas ficam na ficha do pirata.</p></details>
   <details><summary>Crises de ilha e a capital</summary><p>Algumas ilhas vivem um problema grande: um <b>rei tirano</b> com guarda própria, uma <b>seca</b> (explore para achar pistas da causa: um barão que represou o rio ou uma nascente quebrada que se conserta com engrenagens e orvalho) ou um <b>mercado de gente</b>. Quem resolve ganha ouro, fama e a marca de Libertador, e a ilha fica livre para todos por um bom tempo. Libertos às vezes entram na tripulação. Piratas de bom coração vão atrás dessas ilhas sozinhos. A <b>Cidade da Bússola</b> virou a grande capital: palácio, torres e ruas a perder de vista.</p></details>
   <details><summary>Sussurros, lutas, pesca e enciclopédia</summary><p>Quando seu pirata aceita um <b>sussurro</b>, ele larga o que estava fazendo e vai na hora. No mar, ele pesca do barco ou segue até a ilha mais perto e faz lá. Invocar um <b>chefão</b> com orbe, enfrentar uma crise ou uma <b>fera na praia</b> abre uma luta de verdade, golpe a golpe, até alguém cair; as últimas ficam no Baú para rever. Sussurre <b>Pescar</b>: se o pirata topar, abre a pescaria: acerte a barra no verde para puxar, peixes raros pedem mais puxadas, e cada lance gasta fôlego. A <b>Enciclopédia</b> (no menu da conta) lista onde cai cada material, com chances, os chefões e todas as marcas.</p></details>
-  <details><summary>Serviços em etapas e o mundo que não para</summary><p>Os quadros de serviço agora só têm <b>histórias</b>: um farol que acende sozinho, um mapa em três pedaços, uma carta sem remetente, ossos que cantam… Cada uma tem várias etapas em ilhas diferentes, com pistas, brigas e às vezes uma escolha que o pirata faz pelo jeito dele. Sussurrar "Pegar um serviço" com uma história em andamento faz ele ir atrás da próxima etapa. Barco novo e reforma só com o <b>carpinteiro</b> de uma cidade. Piratas de amigos que estão fora continuam vivendo: andam pela ilha, exploram e navegam pra outras ilhas, e as figuras do mar também viajam de barco de verdade.</p></details>
+  <details><summary>Serviços em etapas e o mundo que não para</summary><p>Os quadros de serviço têm dois serviços simples (entrega, material, pesca, obra…) pra ganhar um dinheiro e duas <b>histórias</b>: um farol que acende sozinho, um mapa em três pedaços, uma carta sem remetente, ossos que cantam… Cada uma tem várias etapas em ilhas diferentes, com pistas, brigas e às vezes uma escolha que o pirata faz pelo jeito dele. Sussurrar "Pegar um serviço" com uma história em andamento faz ele ir atrás da próxima etapa. Barco novo e reforma só com o <b>carpinteiro</b> de uma cidade. Quando o dono sai, o pirata vira um NPC: anda, explora e navega sozinho, e todo mundo vê o mesmo caminho. Quando o dono volta, o pirata está exatamente onde os amigos viram, com o diário do que fez, e volta a ouvir sussurros. As figuras do mar também viajam de barco de verdade.</p></details>
   <details><summary>No chão e furto</summary><p>Quem perde uma briga fica deitado no mapa, tonto, com estrelinhas na cabeça. <b>Toque nele</b> e escolha: <b>Acabar</b> (morre e nunca mais aparece; é crime), <b>Furtar</b> (abre os bolsos) ou <b>Deixar</b>. Se você não escolher logo, o pirata decide sozinho. Se alguém do lado do caído estiver perto, entra na frente e tem briga antes.</p><p>Dá pra furtar acordado também, pelo botão <b>Furtar</b> da ficha. Cada coisa no bolso tem a sua chance: dobrões são fáceis, coisa rara é difícil. No chão, é quase certo. Errar acordado pode dar flagra, e flagra vira briga. A habilidade <b>furto</b> sobe com a prática.</p><p>Figura derrotada vai embora da ilha por uns dias. Morador morto não volta: dias depois chega gente nova pro lugar.</p></details>
   <details><summary>Mares de jogo</summary><p>Cada mar de jogo, escolhido no topo da tela, tem o seu próprio mapa e a sua própria gente. Uns são mais duros que outros: só navegando pra saber.</p></details>
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, fraco e com 60 dobrões. Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo e ninguém avisa. Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos; a Rota Dourada é brava; o Novo Mundo, do outro lado da Muralha Carmesim, é quase mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35 (25 pra quem sonha com ela).</p></details>
