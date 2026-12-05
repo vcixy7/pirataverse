@@ -36,6 +36,17 @@ Regras do motor:
    | `SUPABASE_URL` | o endereço do projeto, o mesmo de `supabaseUrl` no `config.js` (ex.: `https://xxxx.supabase.co`) |
    | `SUPABASE_SECRET_KEY` | a chave que você copiou no passo 1 |
 
+### 2b. Dê permissão ao motor no banco (uma vez)
+
+No Supabase, abra **SQL Editor**, clique em **New query**, cole e clique em **Run**:
+
+```sql
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.piratas, public.diarios to service_role;
+```
+
+Sem isso o motor recebe `permission denied for table piratas`. (Isso já está no `supabase/schema.sql`.)
+
 ### 3. Ligue o motor e teste
 
 1. No repositório, abra a aba **Actions**.
@@ -58,6 +69,7 @@ O agendamento do GitHub pode atrasar alguns minutos em horários cheios. É norm
 |---|---|
 | `Faltam SUPABASE_URL e SUPABASE_SECRET_KEY` | Os segredos não foram criados ou o nome está diferente. Confira o passo 2: o nome tem que ser exatamente igual. |
 | `401` ou `Invalid API key` | A chave copiada está errada ou incompleta. Copie de novo e atualize o segredo `SUPABASE_SECRET_KEY`. |
+| `permission denied for table piratas` | Falta o passo 2b. |
 | `0 piratas avançados` | Ninguém precisava andar: todo mundo está com o jogo aberto, ou ninguém entra há mais de 30 dias. |
 
 ## Custo

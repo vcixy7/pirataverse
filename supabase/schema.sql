@@ -105,6 +105,9 @@ grant insert, update, delete on public.piratas to authenticated;
 grant select, insert, update, delete on public.diarios to authenticated;
 grant select, insert, delete on public.amigos to authenticated;
 grant update (ok) on public.amigos to authenticated; -- quem recebe só pode mudar o "aceito"
+-- o servidor vivo (motor/) usa a chave secreta, que entra como service_role
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.piratas, public.diarios to service_role;
 
 -- 7) Tempo real: avisa os navegadores quando um pirata muda ou chega um pedido de amizade.
 do $$
