@@ -1145,6 +1145,9 @@ function clean(uid,d){
   ac:d.ac&&typeof d.ac==='object'&&ACTS[d.ac.k]?{k:d.ac.k,t:num(d.ac.t,0,1e9,0),d:num(d.ac.d,0,2000,60),o:str(d.ac.o,30)||null,y:str(d.ac.y,30)||null}:null,
   cb:d.cb&&typeof d.cb==='object'?{q:num(d.cb.q,0,4294967296,0),fg:str(d.cb.fg,16)||null,t:num(d.cb.t,0,1e9,0),k:['p','n','f','b'].includes(d.cb.k)?d.cb.k:'n',vs:typeof d.cb.vs==='string'?d.cb.vs.slice(0,64):null,n:str(d.cb.n,40),w:num(d.cb.w,0,1,0),x:num(d.cb.x,-W,W*2,0),y:num(d.cb.y,0,H,0),lv:num(d.cb.lv,0,99,1),g:num(d.cb.g,0,1,0),e:num(d.cb.e,0,6,0),gs:str(d.cb.gs,40)||null}:null,
   boss:d.boss&&typeof d.boss==='object'?{id:num(d.boss.id,0,1e9,-1),dmg:num(d.boss.dmg,0,1e9,0)}:null,
+  prA:d.prA&&typeof d.prA==='object'?{at:num(d.prA.at,0,1e9,0)}:null,
+  rsT:d.rsT&&typeof d.rsT==='object'?{from:num(d.rsT.from,0,500,0),to:num(d.rsT.to,0,500,0),t0:num(d.rsT.t0,0,1e9,0),t1:num(d.rsT.t1,0,1e9,0),r:num(d.rsT.r,0,2,0),ft:num(d.rsT.ft,0,1e9,0),by:str(d.rsT.by,30)}:null,
+  rsM:d.rsM&&typeof d.rsM==='object'?{i:num(d.rsM.i,0,500,0)}:null,
   imp:d.imp&&typeof d.imp==='object'?{id:num(d.imp.id,0,1e9,-1),dmg:num(d.imp.dmg,0,1e9,0)}:null,
   imD:Array.isArray(d.imD)?d.imD.filter(k=>typeof k==='string'&&IMK[k]).slice(0,5):[],
   cv:Array.isArray(d.cv)?d.cv.slice(0,3).filter(c=>c&&typeof c==='object'&&Array.isArray(c.L)).map(c=>({i:str(c.i,24),t:num(c.t,0,1e9,0),w:num(c.w,0,500,0),a:str(c.a,16),b:str(c.b,40),u:typeof c.u==='string'?c.u.slice(0,64):null,k:num(c.k,-1,20,-1),tp:str(c.tp,10),fg:str(c.fg,16)||null,q:num(c.q,0,4294967296,0),s:str(c.s,140),m:str(c.m,80),da:num(c.da,-60,60,0),L:c.L.slice(0,8).filter(l=>Array.isArray(l)).map(l=>[l[0]?1:0,str(l[1],160)])})):[],
@@ -1958,7 +1961,7 @@ function cvBrawl(t,B){const isl=I[P.isl];const fl=clamp(isl.dg+(B.k==='guar'?2:0
  if(won){P.xp+=8+fl*2;P.hp=Math.max(5,P.hp-Math.round(3+meD*25));tmLuta(true);if(B.k==='guar'){P.crimes+=2;P.last=t;feito(5e5+fl*fl*2e4,`derrubar ${B.full}`)}else if(OUT(P.fac))P.crimes++;diary(`Derrubou ${B.full} depois do bate-boca.`);return}
  P.hp=Math.max(1,P.hp-Math.round(18+meD*35));P.xp+=3+fl;tmLuta(false,false,B.n);
  if(gu&&(P.bounty>0||P.crimes>3)&&!corOn(P)){if(!A[0].down&&chance(fsP()*.5)){diary(`Apanhou de ${B.full}, mas ainda de pé escapou antes de levar a algema.`);return}
-  pub(`${nm(P)} brigou com ${B.n}, ${B.m.role} de ${isl.n}, perdeu e foi ${G(P,'preso','presa')}.`,1);arrest(t,ri(1,3)*1440,B.n);if(P.st==='preso')tmCaptura(GR,t);return}
+  pub(`${nm(P)} brigou com ${B.n}, ${B.m.role} de ${isl.n}, perdeu e foi ${G(P,'preso','presa')}.`,1);arrest(t,ri(1,3)*1440,B.n,GR);return}
  diary(`Apanhou de ${B.full}.`)}
 // diário com a conversa inteira guardada
 function diaryC(txt,c){if(!P)return;P.dia.unshift({t:c.t,txt,w:c.w,c:{a:c.a,b:c.b,L:c.L}});if(P.dia.length>90)P.dia.length=90;persist();dirty=true}
@@ -3612,7 +3615,8 @@ function grupoTxt(GR){const a=GR.A.length,b=GR.B.length;if(a<2&&b<2&&!GR.log.len
  const caiu=[...GR.A,...GR.B].filter(x=>x.down&&!x.me&&!ja.has(x)).map(x=>x.n);
  return`${a>1?`${GR.A[0].n} e mais ${a-1}`:GR.A[0].n} contra ${b>1?`${GR.B[0].n} e mais ${b-1}`:GR.B[0].n}.${pr.length?` Cada um pegou o seu: ${pr.join(', ')}.`:''}${GR.log.length?' '+cap1(GR.log.join('. '))+'.':''}${cl.length?' '+cl.map(cap1).join('. ')+'.':''}${caiu.length?` ${cl.length?'Também no chão':'No chão'}: ${caiu.slice(0,4).join(', ')}.`:''}`}
 // companheiros caídos numa derrota pra lei vão presos junto; quem não caiu fica solto
-function tmCaptura(GR,t){const L=GR.A.filter(x=>x.tm&&x.down).map(x=>x.tm);if(!L.length)return;P.tm=(P.tm||[]).filter(m=>!L.includes(m));
+function tmCaptura(GR,t){tmCapN(GR.A.filter(x=>x.tm&&x.down).map(x=>x.tm.n),t)}
+function tmCapN(ns,t){const L=(P.tm||[]).filter(m=>ns.includes(m.n));if(!L.length)return;P.tm=(P.tm||[]).filter(m=>!L.includes(m));
  P.tmP=[...(P.tmP||[]),...L.map(m=>Object.assign({},m,{ate:P.jail||t+2*1440}))].slice(0,6);diary(`${L.map(m=>m.n).join(', ')} ${L.length>1?'caíram':'caiu'} na luta e ${L.length>1?'foram presos':'foi preso'} junto.`)}
 function tmSoltos(t){if(!P.tmP||!P.tmP.length)return;const ok=P.tmP.filter(m=>t>=m.ate);if(!ok.length)return;P.tmP=P.tmP.filter(m=>t<m.ate);P.tm=P.tm||[];
  for(const m of ok){delete m.ate;if(P.tm.length<tmMax()){P.tm.push(m);diary(`${m.n} saiu da cadeia e voltou pro lado de ${nm(P)}.`)}else diary(`${m.n} saiu da cadeia, mas não tinha mais lugar no barco. Seguiu outro rumo.`)}}
@@ -3624,7 +3628,7 @@ function lutaLei(t,o){const isl=I[P.isl];const A=ladoMeu(t);
  if(GR.fug==='A'){diary(o.fugiu||`${nm(P)} fugiu de ${o.n} por pouco.`);return'fugiu'}
  if(GR.won){P.crimes+=2;P.xp+=6+o.lvl;P.fame+=1;tmLuta(true);pub(o.venceu||`${nm(P)} encarou ${o.n} em ${isl.n} e saiu andando.`,1);return'venceu'}
  tmLuta(false,false,o.n);if(!A[0].down&&chance(fsP()*.5)){diary(o.escapou||`${o.n} levou a melhor, mas ${nm(P)} ainda estava de pé e sumiu no meio da confusão.`);return'fugiu'}
- pub(o.perdeu||`${o.n} derrotou ${nm(P)} em ${isl.n}.`,1);arrest(t,o.dur,o.por);if(P.st==='preso')tmCaptura(GR,t);return'perdeu'}
+ pub(o.perdeu||`${o.n} derrotou ${nm(P)} em ${isl.n}.`,1);arrest(t,o.dur,o.por,GR);return'perdeu'}
 /* ---------- TERRITÓRIOS ----------
  Capitão pirata ou revolucionário finca a bandeira numa ilha brigando com quem defende; a ilha passa a pagar tributo todo amanhecer.
  Vale a última bandeira fincada. Quem perde uma ilha pra Marinha ou pra um bando guarda a marca da perda por uns dias, pra ninguém voltar a ser dono por engano.
@@ -3749,10 +3753,24 @@ function ajBtn(al){if(!P||readOnly)return'';const t=gnow();const a=ajudaPode(al,
  const quem=al.t==='f'?(a.sc.a.id===al.id?a.sc.a:a.sc.b).n:nm(a.d),en=a.k==='f'?a.o.n:a.k==='pf'?a.x.f.n:nm(a.o);
  return`<div class="pfAct"><button class="btn red" data-aju="1">${ic('swords')} Ajudar ${esc(quem)}</button></div><p class="mut" style="font-size:13px;margin:4px 0 0">Brigando com ${esc(en)} agora. Quem é ajudado pode agradecer, nem ligar ou achar que foi por interesse.</p>`}
 // a tripulação fica sabendo de quem caiu preso
+function rsMHora(t){const M=P.rsM;if(!M)return;const d=byUid(M.u);
+ if(!d||d.st!=='preso'||(d.pT||1)!==M.k){P.rsM=null;if(d&&d.st!=='morto')diary(`${nm(P)} ia resgatar ${nm(d)}, mas ${G(d,'ele','ela')} já tinha saído.`);return}
+ if(t-M.t>5*1440){P.rsM=null;diary(`${nm(P)} desistiu de invadir o presídio atrás de ${nm(d)}.`);return}
+ if(P.st!=='terra'||cbOn(P,t)||P.prA)return;const pr=I[M.i];
+ if(P.isl!==M.i){if(!(P.crew&&P.crew!==P.uid&&P.crew!==d.uid&&P.via))go(M.i,'Foi resgatar '+nm(d)+'.');return}
+ if(P.hp<35)return;const sec=pr.sec||1;P.rsM=null;
+ const r=lutaLei(t,{n:'o carcereiro-chefe '+prDo(pr),qt:1+sec,lvl:Math.max(5,Math.round(d.lvl*.75+sec*3)),dur:ri(2,4)*1440,por:'os guardas '+prDo(pr),
+  venceu:`${nm(P)} invadiu ${pr.n}, derrubou os guardas e arrombou a cela de ${nm(d)}!`,perdeu:`${nm(P)} tentou invadir ${pr.n} pra soltar ${nm(d)}, mas os guardas venceram.`,
+  fugiu:`${nm(P)} tentou invadir ${pr.n} atrás de ${nm(d)}, mas teve que fugir dos guardas.`});
+ if(r==='venceu'){feito(5e6+d.lvl*d.lvl*3e4,`invadir ${pr.n} pra soltar ${nm(d)}`);const rl=relGet(d.uid,nm(d),{k:'p'});rl.a=clamp(rl.a+20,-100,100);rl.m='tirou da cadeia';pub(`${nm(P)} tirou ${nm(d)} da cela ${prDo(pr)}.`,0,{to:d.uid,k:'resg',nn:cut(nm(P),40)})}}
 function crewPresos(t){if(!P.crew)return;P.cpN=P.cpN||{};
  for(const d of everyone()){if(d.uid===P.uid||d.crew!==P.crew)continue;
   if(d.st==='preso'){const k=d.pT||1;if(P.cpN[d.uid]===k)continue;P.cpN[d.uid]=k;const pr=prisDe(d);
-   diary(`${nm(d)}, da tripulação, foi ${G(d,'preso','presa')}${d.pby?' por '+d.pby:''}. Está ${prNo(pr)}.`);if(live)toast(`${nm(d)} foi ${G(d,'preso','presa')}: ${prNo(pr)}.`,'chains')}
+   diary(`${nm(d)}, da tripulação, foi ${G(d,'preso','presa')}${d.pby?' por '+d.pby:''}. Está ${prNo(pr)}.`);if(live)toast(`${nm(d)} foi ${G(d,'preso','presa')}: ${prNo(pr)}.`,'chains');
+   // dependendo do jeito e da força, vai até o presídio tentar tirar da cela
+   const cap=P.crew===P.uid||d.uid===P.crew,sec=pr.sec||1,rel=relGet(d.uid,nm(d),{k:'p'});
+   const pp=clamp(.12+(P.tr[2]-5)*.06+(P.tr[0]-5)*.04+(cap?.15:0)+rel.a/400-(sec-1)*.15-Math.max(0,d.lvl-P.lvl)*.01,.03,.8);
+   if(!P.rsM&&!P.prA&&P.st!=='preso'&&!d.perp&&!(P.casco!=null&&P.casco<15)&&chance(pp)){P.rsM={u:d.uid,k,i:pr.id,t};diary(`${nm(P)} não pensou duas vezes: vai ${prNo(pr).replace(/^n/,'pr')} tirar ${nm(d)} de lá.`);if(P.st==='terra')go(pr.id,'Foi resgatar '+nm(d)+'.')}}
   else if(P.cpN[d.uid]){delete P.cpN[d.uid];if(d.st!=='morto')diary(`${nm(d)} saiu da cadeia.`)}}}
 let LASTG=null;
 // o.com: quem entrou do meu lado de fora (ex.: a figura que eu ajudei); o.sozinho: o bando dela não entra
@@ -3779,7 +3797,7 @@ function figLuta(t,x,ctx,o){o=o||{};const f=x.f,J=JEITO[f.jeito],isl=I[P.isl];
   if(quaseMorte(t,f.n,como,cruel?.3:.1))return;
   if(nikaOn(P)){figMark(f,f.k==='pir'?'preso':'preso',t);pub(`${nm(P)}, desperto, mandou ${f.n} pelos ares.`,2);return}}
  if(f.k==='mar'||f.k==='cac'){if(!A[0].down&&chance(fsP()*.5)){pub(`${f.n} venceu a briga com ${nm(P)} em ${isl.n}, mas ${nm(P)} ainda de pé escapou no meio da confusão.`,1);return}
-  pub(`${f.n}${arm}${frt} derrotou ${nm(P)} em ${isl.n}${f.k==='cac'?' e entregou pra Marinha':''}.`,1);arrest(t,ri(2,4)*1440,f.n);if(P.st==='preso')tmCaptura(GR,t);return}
+  pub(`${f.n}${arm}${frt} derrotou ${nm(P)} em ${isl.n}${f.k==='cac'?' e entregou pra Marinha':''}.`,1);arrest(t,ri(2,4)*1440,f.n,GR);return}
  corDerrota(t,f.n);const g=Math.min(P.gold,Math.round(P.gold*.2+x.lvl*3));P.gold-=g;const la=P.arma&&chance(.4)?P.arma:null;if(la)P.arma=null;const le=!la&&chance(.3)?espMelhor(espIds(P)):null;if(le)espTira(le);const lf=!la&&!le&&chance(.3)?fogMelhor(fogIds(P)):null;if(lf)fogTira(lf);pub(`${G(f,'O pirata','A pirata')} ${f.n}${arm} derrotou ${nm(P)} em ${isl.n} e levou ${fmt(g)} dobrões${la?' e '+la.n:le?' e '+ES[le].n:lf?' e '+AF[lf].n:''}.`,le&&espUni(le)||lf&&fogUni(lf)?2:1)}
 // o jornal também fala das figuras: cartazes novos, duelos, quem sumiu e quem chegou
 const FNS=90;
@@ -4028,7 +4046,8 @@ const CBD=24; // quanto tempo (minutos do jogo) uma luta fica na tela
 const cbOn=(d,t)=>d&&d.cb&&t>=d.cb.t&&t<d.cb.t+CBD?d.cb:null;
 function acNow(d,t){t=t==null?gnow():t;
  if(d.st==='preso')return{k:'preso',e:'chains',t:G(d,'preso','presa')+' no Presídio'};
- const c=cbOn(d,t);if(c)return{k:'briga',e:'swords',t:c.k==='f'?'enfrentando '+c.n:c.k==='b'||c.k==='i'?'lutando contra '+c.n:'brigando com '+c.n,cb:c};
+ if(d.prA&&d.st==='terra'&&!cbOn(d,t))return{k:'algema',e:'chains',t:'sendo levad'+G(d,'o','a')+' pela Marinha'};
+ const c=cbOn(d,t);if(c&&!(c.pr&&d.prA&&t>=c.t+CBD*.75))return{k:'briga',e:'swords',t:c.k==='f'?'enfrentando '+c.n:c.k==='b'||c.k==='i'?'lutando contra '+c.n:'brigando com '+c.n,cb:c};
  if(d.st==='mar'&&d.via&&t<d.via.t1)return{k:'navegar',e:'ship',t:'navegando até '+isleName(d.via.to)};
  const cw=d.st==='terra'?cvWith(d,t):null;if(cw)return{k:'conversar',e:'chat',t:'conversando com '+(cw.me?cw.c.a:cw.c.b)};
  const a=d.ac&&ACTS[d.ac.k]&&t>=d.ac.t&&t<d.ac.t+d.ac.d+90?d.ac:null;
@@ -4182,6 +4201,9 @@ function awayEnd(){const a=AW;AW=null;AWS={rh:a.rh,lv:P.lvl-a.l,g:P.gold-a.g,f:P
 const awayOn=()=>!!AW&&!live;
 function hour(t){
  if(P.st==='morto')return;
+ if(P.prA){if(t>=P.prA.at||!live){const a=P.prA;arrestNow(t,a.dur,a.por,a.tm)}else return}
+ if(P.rsT&&P.st!=='preso'&&!P.rsT.r){diary(`${P.rsT.by} chegou pro resgate, mas ${nm(P)} já estava solt${G(P,'o','a')}.`);P.rsT=null}
+ if(P.rsT&&P.rsT.r&&t>P.rsT.ft+CBD+120)P.rsT=null;
  if(P.conv){if(P.st!=='terra')P.hp=Math.min(100,P.hp+2);if(P.hp>=100){P.conv=0;diary(`${nm(P)} tirou o último curativo. Inteir${G(P,'o','a')} de novo, só com a cicatriz pra contar a história.`);if(live)dirty=true}}
  if(P.frP&&(t-P.frP.t>360||!live)){const x=P.frP;P.frP=null;if(FR[x.id]&&!(fruitOwners()[x.id]&&fruitOwners()[x.id].uid!==P.uid)){diary('Cansou de esperar sua opinião e decidiu '+G(P,'sozinho','sozinha')+' o que fazer com a fruta.');frAuto(x.id,t,x.onde)}}
  const h=Math.floor(t/60)%24;
@@ -4193,11 +4215,11 @@ function hour(t){
  if(W8('descansar')&&P.st!=='mar')P.hp=Math.min(100,P.hp+6);if(W8('diversao')){P.hp=Math.min(100,P.hp+2);if(chance(.15))P.fame+=1}
  if(!P.fk&&(P.bounty>0||P.fame>=20)){P.fk=1;diary(`Agora o mar conhece o nome de ${P.n}. ${P.ep?'E o apelido “'+P.ep+'” pegou.':'Já dá pra ganhar um apelido.'}`);if(!P.ep)P.epAsk=1;dirty=true}
  if(live)applyIncoming();
- if(P.st!=='preso')tmSoltos(t);expCheck(t);evoIni();crewPresos(t);ajAuto(t);frotaIni();navHora(t);
+ if(P.st!=='preso')tmSoltos(t);expCheck(t);evoIni();crewPresos(t);rsMHora(t);ajAuto(t);frotaIni();navHora(t);
  if(P.st!=='preso'&&(P.perp||P.resg)){P.perp=0;P.resg=null}
  // ninguém fica de bobeira na ilha do presídio depois de sair: um bote leva até a ilha mais perto
- if(P.st==='terra'&&I[P.isl]&&I[P.isl].prisao){const pr=I[P.isl];let nb=null,bd=1e9;for(const i of I){if(i.prisao||i.base)continue;const d=wdist(i.x,i.y,pr.x,pr.y);if(d<bd){bd=d;nb=i}}if(nb){P.isl=nb.id;P.via=null;if(!P.vis.includes(nb.id))P.vis.push(nb.id);diary(`Um bote de pescador levou ${nm(P)} ${prDo(pr)} até ${nb.n}.`)}}
- if(P.st==='preso'){if(execHora(t))return;fossaCheca(t);if(P.perp&&resgHora(t))return;if(t>=P.jail){P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} cumpriu a pena e saiu ${prDo(I[P.isl])}.${b0>0?` A dívida com a lei foi paga: o cartaz caiu pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
+ if(P.st==='terra'&&I[P.isl]&&I[P.isl].prisao&&!(P.rsM&&P.rsM.i===P.isl)){const pr=I[P.isl];let nb=null,bd=1e9;for(const i of I){if(i.prisao||i.base)continue;const d=wdist(i.x,i.y,pr.x,pr.y);if(d<bd){bd=d;nb=i}}if(nb){P.isl=nb.id;P.via=null;if(!P.vis.includes(nb.id))P.vis.push(nb.id);diary(`Um bote de pescador levou ${nm(P)} ${prDo(pr)} até ${nb.n}.`)}}
+ if(P.st==='preso'){if(execHora(t))return;fossaCheca(t);if(P.rsT&&!P.rsT.r&&t>=P.rsT.t1&&rsHora(t))return;if(P.perp&&resgHora(t))return;if(t>=P.jail){P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} cumpriu a pena e saiu ${prDo(I[P.isl])}.${b0>0?` A dívida com a lei foi paga: o cartaz caiu pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
   // fiança: quem tem ouro e não é pão-duro pode pagar e sair antes (menos quem vai ser executado)
   const fi=fianca(P)*(I[P.isl].sec===3?3:1);if(!P.exec&&!P.perp&&P.gold>=fi&&chance(.02+(10-P.tr[4])*.006)){P.gold-=fi;P.st='terra';const b0=P.bounty;solto(b0);pub(`${nm(P)} pagou ${fmt(fi)} dobrões de fiança e saiu ${prDo(I[P.isl])}.${b0>0?` O cartaz baixou pra ${P.bounty?money(P.bounty):'nada'}.`:''}`,1);return}
   // às vezes alguém invade o presídio; na confusão dá pra fugir (não é garantido)
@@ -4525,7 +4547,7 @@ function fightP(o,t,ctx,xo){
  if(LAW(w.fac)&&OUT(l.fac)&&(l.bounty>0||l.crimes>0)&&!corOn(l)){
   if(won){p=true;jail=ri(2,5)*1440;P.fame+=2;P.arrests=(P.arrests||0)+1;capRec(nm(o),o.bounty,o.look);if(P.fac==='cac'){const g=Math.round(o.bounty/5000);P.gold+=g}
    if(P.mis&&P.mis.tp==='prender')completeMis('Entregou o preso na cadeia.');}
-  else{arrest(t,ri(2,5)*1440,nm(o));if(P.st==='preso')tmCaptura(GR,t)}
+  else{arrest(t,ri(2,5)*1440,nm(o),GR)}
   txt=`${nm(w)} derrotou e prendeu ${nm(l)} em ${where}.`;
  }else if(OUT(w.fac)&&OUT(l.fac)){r=Math.round(Math.min(1000,Math.max(Math.min(l.gold,200),Math.round(l.gold*.15)))*LGv(w,'loot',1));r=Math.min(r,l.gold);if(won){P.gold+=r;P.crimes++;if(l.bounty>=5e6||l.lvl>=P.lvl)feito(1e6+l.bounty*.12,`derrotar ${nm(l)}`)}else{P.gold=Math.max(0,P.gold-r);corDerrota(t,nm(o))}txt=`${nm(w)} venceu ${nm(l)} em ${where} e levou ${fmt(r)} dobrões.`}
  else{if(OUT(P.fac)&&o.fac==='gua'&&corOn(P))corCassa(t,`brigou com ${nm(o)}, da Marinha`);if(won&&OUT(P.fac)){P.crimes+=2;if(LAW(o.fac))feito(2e6+o.lvl*o.lvl*4e4,`derrotar ${FAC[o.fac].n==='Marinha'?'o marinheiro':'o caçador'} ${nm(o)}`)}txt=`${nm(w)} deu uma surra em ${nm(l)} em ${where}.`}
@@ -4558,7 +4580,7 @@ function fightNPC(t){
   if(P.mis&&P.mis.tp==='caca'){P.mis.f=(P.mis.f||0)+1;if(P.mis.f>=P.mis.n)completeMis('Limpou o cais dos bandidos.')}
   if(P.mis&&P.mis.tp==='saque'&&vsGuard)completeMis('Saqueou a carga da Marinha.');
  }else{const over=Math.max(0,fl-P.lvl);P.hp=Math.max(1,P.hp-Math.round((22+meD*40)*(1+over*.06)*(1-dodge*.6)));P.xp+=4+fl;tmLuta(false,over>=3,foe);
-  if(vsGuard&&(P.bounty>0||P.crimes>3)&&!(!A[0].down&&chance(fsP()*.5))){pub(`${nm(P)} perdeu para ${foe} em ${isl.n} e foi ${G(P,'preso','presa')}.`,1);arrest(t,ri(1,3)*1440,foe);if(P.st==='preso')tmCaptura(GR,t)}
+  if(vsGuard&&(P.bounty>0||P.crimes>3)&&!(!A[0].down&&chance(fsP()*.5))){pub(`${nm(P)} perdeu para ${foe} em ${isl.n} e foi ${G(P,'preso','presa')}.`,1);arrest(t,ri(1,3)*1440,foe,GR)}
   else if(vsGuard&&(P.bounty>0||P.crimes>3))diary(`Apanhou de ${foe} em ${isl.n}, mas ainda de pé escapou antes da algema.`)
   else if(over>=5&&P.hp<=1&&quaseMorte(t,foe,`Foi ${G(P,'morto','morta')} por ${foe} em ${isl.n}, numa briga em que nunca devia ter entrado.`,.05))return;
   else if(over>=5&&P.hp<=1){const lost=Math.round(P.gold*.15);P.gold-=lost;diary(`${foe[0].toUpperCase()+foe.slice(1)} de ${isl.n} era forte demais: ${nm(P)} foi ${G(P,'massacrado','massacrada')}${lost?' e perdeu '+fmt(lost)+' dobrões':''}.`)}
@@ -4605,10 +4627,36 @@ function sentModal(){const s=P.sen;s.v=1;persist();if(P.st!=='preso')return;
  const big=s.k==='perp'?'Prisão perpétua':s.k==='exec'?'Execução':`${s.d} dia${s.d>1?'s':''} de cela`;
  const sub=s.k==='perp'?(P.resg?`Corre um boato no pátio: ${esc(P.resg.by)} não vão deixar isso barato.`:'Ninguém sai dessa cela pela porta da frente.'):s.k==='exec'?`Marcada pro dia ${dayOf(P.exec)}.`:`Sai no dia ${dayOf(P.jail)}.`;
  modal(`<div class="sent ${s.k}"><small>TRIBUNAL DA MARINHA · DIA ${dayOf(s.t)}</small>${myPoster({t:'CAPTURADO',por:P.pby?'por '+P.pby:''})}<div class="sB">${P.bounty?'Recompensa de '+esc(money(P.bounty)):'Sem cartaz'}${P.pby?' · '+G(P,'preso','presa')+' por '+esc(P.pby):''}</div><div class="sV">${big}</div><p>${sub}</p><div class="nav"><span></span><button class="btn gold" id="okc">Entendi</button></div></div>`);$('#okc').onclick=closeModal}
-function arrest(t,dur,por){if(corOn(P)){diary(`Mostrou a carta de corso do Governo Central. Ninguém encostou n${G(P,'ele','ela')}.`);return}P.pby=cut(por||'a Marinha',40);P.pT=t;const from=P.st==='mar'&&P.via?P.via.to:P.isl;
+// a prisão nunca vem sem briga: se a luta ainda está na tela, o pirata fica caído até ela acabar e só então é levado
+function arrest(t,dur,por,GR,at){if(corOn(P)){diary(`Mostrou a carta de corso do Governo Central. Ninguém encostou n${G(P,'ele','ela')}.`);return}
+ const tmL=GR?GR.A.filter(x=>x.tm&&x.down).map(x=>x.tm.n):[];
+ if(at==null&&P.cb&&t>=P.cb.t&&t-P.cb.t<CBD)at=P.cb.t+CBD;
+ if(live&&P.st==='terra'&&at!=null&&at>t&&!P.prA){P.prA={at:Math.round(at),dur,por:cut(por||'a Marinha',40),tm:tmL};if(P.cb)P.cb.pr=1;return}
+ arrestNow(t,dur,por,tmL)}
+function arrestNow(t,dur,por,tmL){P.prA=null;P.pby=cut(por||'a Marinha',40);P.pT=t;const from=P.st==='mar'&&P.via?P.via.to:P.isl;
  P.st='preso';P.isl=PRISON().id;P.via=null;P.jail=t+dur;P.hp=Math.max(P.hp,20);P.mis=null;execMarca(t);
  P.isl=prisaoPara(from,vaiFossa(P)).id;if(I[P.isl].sec!==3)P.jail=t+Math.round(dur*.7);sentenca(t);
+ if(P.st==='preso'){if(tmL&&tmL.length)tmCapN(tmL,t);rsPlan(t,from)}
 }
+// a tripulação fica sabendo e, dependendo de quem é, pega o barco pra tirar o capitão da cela
+function rsPlan(t,from){P.rsT=null;if(P.perp||(P.exec&&P.exec>t)||!I[from]||I[from].prisao)return;const left=(P.jail||t)-t;if(left<12*60)return;
+ const L=(P.tm||[]).filter(m=>m.le>=5&&m.a>=45).sort((a,b)=>b.a-a.a);if(!L.length)return;
+ const am=L.reduce((s,m)=>s+m.a,0)/L.length,sec=I[P.isl].sec||1;const p=clamp(.2+.12*L.length+(am-55)/150-(sec-1)*.12,.05,.85);
+ if(!chance(p)){if(chance(.5))diary(`Na tripulação, ${L[0].n} até pensou em ir buscar ${nm(P)}, mas ${prNo(I[P.isl])} ninguém entra fácil.`);return}
+ const len=ptsLen(pathOf(from,P.isl));const t0=t+ri(60,240),t1=t0+Math.round(len/58*60);
+ P.rsT={from,to:P.isl,t0,t1,by:cut(L[0].n,30),n:L.slice(0,4).map(m=>m.n)};
+ diary(`${L[0].n} soube da prisão e juntou ${L.length>1?'a tripulação':'coragem'}: vão pegar o barco e tentar tirar ${nm(P)} ${prDo(I[P.isl])}.`);if(live)toast(`${L[0].n} vai tentar o resgate!`,'ship')}
+function rsHora(t){const R0=P.rsT;const pr=I[P.isl];const L=(P.tm||[]).filter(m=>R0.n.includes(m.n));R0.ft=t;
+ if(!L.length){R0.r=2;return false}
+ // os guardas são do tamanho da tripulação que chega: cadeia mais segura, guarda mais forte
+ const sec=pr.sec||1,As=L.map(m=>tmLut(m,P)),cp=As.reduce((s,x)=>s+x.pw,0),gm=[1,1,1.15,1.35][sec]||1,q=1+Math.min(2,sec);const B=[];
+ for(let k=0;k<q;k++)B.push(lutador(k?pick(['o guarda','a guarda','o carcereiro','a carcereira']):'o carcereiro-chefe',cp*gm/q*(k?.85:1.15)));
+ const GR=grupoLuta(As,B);const gt=grupoTxt(GR);if(gt)diary(gt);
+ if(GR.won){R0.r=1;P.st='terra';P.jail=0;P.pby='';P.crimes+=4;P.fame+=10;P.last=t;for(const m of L)m.a=clamp(m.a+8,0,100);
+  feito(4e6+P.lvl*P.lvl*4e4,'fugir da cadeia com a ajuda da tripulação');
+  pub(`${R0.by} e a tripulação invadiram ${pr.n}, derrubaram os guardas e tiraram ${nm(P)} da cela!`,2);if(live)toast(`${R0.by} tirou ${P.n} da cela!`,'unlock');return true}
+ R0.r=2;const caidos=GR.A.filter(x=>x.down).map(x=>x.tm.n);if(caidos.length)tmCapN(caidos,t);
+ pub(`A tripulação de ${nm(P)} tentou invadir ${pr.n}, mas os guardas seguraram${caidos.length?': '+caidos.join(', ')+(caidos.length>1?' foram presos':' foi '+G((P.tmP||[]).find(m=>m.n===caidos[0])||{},'preso','presa'))+' também':''}.`,1);return false}
 function comprar(){
  const isl=I[P.isl];if(!isl.npc||isl.npc.k!=='loja')return;
  if(chance(.55)&&espCompra(isl))return;
@@ -4645,7 +4693,7 @@ function viajar(t){
  go(dest.id);
 }
 function go(to,why){
- if(to==null||to===P.isl||!I[to])return;
+ if(to==null||to===P.isl||!I[to]||P.prA)return;
  if(awayOn()&&tripDg(P.isl,to)>P.lvl+1)return; // sozinho, não se arrisca
  const pts=pathOf(P.isl,to);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
  const sp=navSpd();
@@ -4981,7 +5029,9 @@ function applyIncoming(){
   else if(e.k==='junto'){if(P.st==='terra'||P.st==='mar'){const al=e.de||nm(d),en=e.de?nm(d):e.nn;P.hp=Math.max(1,P.hp-e.d);const r=relGet(d.uid,nm(d),{k:'p'});
    if(e.de){r.a=clamp(r.a-6,-100,100);r.m='brigaram em lados opostos'}else{r.a=clamp(r.a+(e.w?5:3),-100,100);r.m='lutaram juntos contra '+e.nn}
    diary(`${nm(P)} entrou na briga ao lado de ${al} contra ${en}. ${e.w?'Ganharam.':'Perderam'+(e.m?`, e ${nm(P)} caiu.`:'.')}`);
-   if(!e.w&&e.lw&&e.m&&P.st==='terra'&&OUT(P.fac)&&(P.bounty>0||P.crimes>3)&&!corOn(P)){arrest(e.t,ri(1,3)*1440,en);diary(`Caiu no chão na briga contra ${en} e foi ${G(P,'preso','presa')}. Só quem caiu foi levado.`)}}}
+   if(!e.w&&e.lw&&e.m&&P.st==='terra'&&OUT(P.fac)&&(P.bounty>0||P.crimes>3)&&!corOn(P)){arrest(e.t,ri(1,3)*1440,en,null,e.t+CBD);diary(`Caiu no chão na briga contra ${en}. Só quem caiu vai ser levado.`)}}}
+  else if(e.k==='resg'){if(P.st==='preso'&&!P.perp&&(P.pT||0)<=e.t){P.st='terra';P.jail=0;P.pby='';P.crimes+=3;P.fame+=8;P.last=e.t;P.rsT=null;const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+25,-100,100);r.m='tirou da cadeia';
+   diary(`${nm(d)} invadiu ${prDo(I[P.isl])} e arrombou a cela de ${nm(P)}! Fugiram juntos antes de a Marinha entender.`);if(live)toast(`${nm(d)} tirou ${P.n} da cela!`,'unlock')}}
   else if(e.k==='terr'){TMC=null;diary(e.txt);if(live)toast(e.txt,'flag')}
   else if(e.k==='ajudou'){const tr=P.tr||[5,5,5,5,5];const pg=clamp(.45+(tr[2]-5)*.07+(e.w?.1:0),.1,.85),px=clamp(.15+(tr[4]-5)*.05+(tr[3]-5)*.03+(e.c==='x'?.15:0),.05,.6);const x=R();const k=x<pg?'g':x<pg+px?'x':'i';
    const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+(k==='g'?15:k==='x'?-2:2),-100,100);if(k==='g')r.m='entrou numa briga do lado de '+nm(P);const fala=pick(AJF[k]);
@@ -5034,6 +5084,7 @@ const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+
 function whLeft(){return P?99:0} // sussurro sem limite: quem decide se topa é o pirata
 function whisper(k,arg){
  if(!P||readOnly||whLeft()<=0||P.st==='preso')return;
+ if(P.prA){toast(`${P.n} está caíd${G(P,'o','a')} no chão, com a Marinha em volta.`);return}
  P.whL--;let p=clamp(.45+P.tr[7]*.04+P.tr[2]*.03+animoK()*.1,.25,.9),medo=false;const t=gnow();
  const wk=k==='rumo'?'rumo:'+arg:k,no=whNoGet(wk,t);
  // já disse não duas vezes: não adianta insistir
@@ -6966,6 +7017,14 @@ function draw(){
  if(z>=2.4)for(const i of vis){if(!i.pier.length||i.prisao)continue;for(let k=0;k<2;k++){const q=fisherAt(i,k,tsec);if(q)push(q.y,()=>drawRowboat(q,now))}}
  for(const m of MD){if(!inV(m.x,m.y,6))continue;const nm_=m.k%3===0,pir=!nm_&&m.z==='ab';
   push(m.y,()=>{const s=drawShipW(m.x,m.y,m.f,nm_?'g':pir?'p':'m',nm_?'#2f6fd0':pir?'#7a1f1f':null,nm_?'#2f6fd0':pir?'#1a1a22':'#f2c230',m.k,m.mv);HIT.push({x:s.sx,y:s.sy-s.h*.4,r:Math.max(12,s.w*.45),merch:m.k,pir})})}
+ // barco da tripulação indo resgatar quem foi preso, e a invasão no presídio
+ for(const d of ev){const R0=d.rsT;if(!R0||!I[R0.from]||!I[R0.to]||gt0<R0.t0)continue;const pr=I[R0.to];
+  if(gt0<R0.t1){const q=polyAt(pathOf(R0.from,R0.to),(gt0-R0.t0)/Math.max(1,R0.t1-R0.t0));const qx=wrapX(q.x);if(!inV(qx,q.y,8))continue;
+   push(q.y,()=>{const sh=drawShipW(qx,q.y,q.f,'p','#7a1f1f','#1a1a22',strH(d.uid)%97,true);if(z>=2.2)tagC(sh.sx,sh.sy-sh.h*.95,'Resgate de '+nm(d),'#ffcf3a')});continue}
+  const fr=R0.ft?gt0-R0.ft:-1;if(R0.r&&fr>CBD)continue;if(!pr.dock)continue;const dx=pr.dock.px,dy=pr.dock.py;if(!inV(dx,dy,8))continue;
+  push(dy,()=>{const [X,Y]=w2s(dx,dy);const s=Math.max(z,5);if(z>=1.2)drawShipW(dx+pr.dock.ux*2.5,dy+pr.dock.uy*2.5,-1,'p','#7a1f1f','#1a1a22',strH(d.uid)%97,false);
+   const pul=(Math.sin(now/120)+1)/2;swordsIcon(X,Y-s*1.6,Math.max(8,s*.5),pul);if(fr>=0&&fr<CBD)fightFx(X,Y,z,Math.max(3,fr),now,strH(d.uid),0,0,null);
+   if(z>=2)tagC(X,Y-s*2.6-14,R0.r===1?'Resgate deu certo!':R0.r===2?'Resgate falhou':'Invasão do presídio','#ffcf3a')})}
  if(impOn){const i=I[impOn.isl];const [ix,iy]=impAt(i);if(inV(ix,iy,14)){impOn.fight=everyone().some(d=>{const c=cbOn(d,gt0);return c&&c.k==='i'});push(iy,()=>{if(z>=1)drawImp(impOn,now)});const [sx,sy]=i.bossAt;push(sy,()=>{if(z>=1)drawShipW(sx,sy,-1,'p','#2a2a30',impOn.e.c,7,false,1.5)})}}
  if(bossOn){const i=I[bossOn.isl];const [bx,by]=i.bossAt;push(by,()=>{if(z>=1){const top=drawMonster(bossOn.b,bx,by,now);if(everyone().some(d=>{const c=cbOn(d,gt0);return c&&c.k==='b'}))bossHitFx(bx,by,top,now)}})}
  // feras que rondam águas fundas
@@ -8316,7 +8375,7 @@ function renderDrawer(){
   <details><summary>Lojas, serviços e monstros</summary><p>Ilhas com <b style="color:var(--green)">$</b> têm loja; ilhas com <b style="color:var(--gold)">!</b> têm quem pague por serviço (entrega, caçar bandido, achar relíquia, prender fora-da-lei, saquear a Marinha). De duas em duas horas um monstro do mar aparece perto de uma ilha e fica 75 minutos; quem bate nele leva parte do prêmio.</p></details>
   <details><summary>Comércio, mercado clandestino e trocas</summary><p>Peixe e achados só viram dinheiro vendidos no comércio. A loja tem três abas: <b>Comprar</b>, <b>Vender</b> e <b>Trocar</b> (dá uma coisa sua e leva outra; a diferença sai em dobrões). Fruta maldita quase nunca aparece em loja comum, e loja comum não compra fruta.</p><p>O <b>mercado clandestino</b> aparece raramente, numa ilha só: um mercador sozinho num canto afastado, parado no tapete roxo. Vende poucas frutas, por preços que vão de dezenas de milhares a mais de um milhão de dobrões, e compra fruta do baú por pouco mais da metade do preço. Some em um dia e meio de jogo e volta outra vez, noutra ilha, com outras frutas.</p><p>Na troca entre jogadores, cada um põe o que oferece. A troca só acontece se os dois concordarem com a mesma oferta.</p></details>
   <details><summary>Cartazes de PROCURA-SE</summary><p>O cartaz só sobe por <b>façanha</b>: derrubar alguém famoso, enfrentar a Marinha, ficar do lado do povo contra o governador, saquear palácio ou navio, fugir da cadeia. Uma vitória sozinha não muda o cartaz: a Marinha vai juntando os relatos e só imprime um novo, num amanhecer, quando eles se empilham. O primeiro sai com duas façanhas; os seguintes, com três ou mais que pesem perto do valor atual, e nunca dois em menos de dois dias. Uma façanha enorme fura a fila. Na ficha dá pra ver quantos relatos a Marinha já tem. Três dias sem dar o que falar e o valor começa a baixar.</p><p>Ninguém nasce com apelido: ele é escolhido no primeiro cartaz.</p></details>
-  <details><summary>Prisão</summary><p>Ninguém vai preso sem briga: a lei aparece, rola a luta e só vai preso quem perde; quem ainda está de pé às vezes escapa no meio da confusão. Vai preso só quem caiu: o resto da tripulação segue solto e fica sabendo. Companheiro que cai na luta vai junto e volta quando a pena acaba. Fora-da-lei preso vai pro presídio. Sai cumprindo a pena, pagando fiança, fugindo ou sendo resgatado, e a recompensa cai quando a dívida é paga. Cada mar tem cadeias regionais. A segurança máxima, o Presídio da Fossa Negra, é só pra cartaz de 100 milhões pra cima, execução marcada ou prisão perpétua; quem estiver lá sem isso é transferido pra uma cadeia regional. Quem tem cartaz acima de 100 milhões pode ser executado: a data é anunciada com 5 dias de antecedência.</p></details>
+  <details><summary>Prisão</summary><p>Ninguém vai preso sem briga: a lei aparece, rola a luta e só vai preso quem perde; quem ainda está de pé às vezes escapa no meio da confusão. Vai preso só quem caiu: o resto da tripulação segue solto e fica sabendo. Quem cai fica no chão até a briga acabar no mapa, e só então a Marinha leva. Companheiro que cai na luta vai junto e volta quando a pena acaba. Companheiros leais podem velejar até a cadeia e invadir pra tirar o capitão de lá; se perderem, quem caiu vai preso também. Colega de tripulação que é jogador também pode ir resgatar. Fora-da-lei preso vai pro presídio. Sai cumprindo a pena, pagando fiança, fugindo ou sendo resgatado, e a recompensa cai quando a dívida é paga. Cada mar tem cadeias regionais. A segurança máxima, o Presídio da Fossa Negra, é só pra cartaz de 100 milhões pra cima, execução marcada ou prisão perpétua; quem estiver lá sem isso é transferido pra uma cadeia regional. Quem tem cartaz acima de 100 milhões pode ser executado: a data é anunciada com 5 dias de antecedência.</p></details>
   <details><summary>Brigas</summary><p>Briga de bando é bando contra bando. Do seu lado entram os companheiros e quem da tripulação ou da aliança estiver na ilha; do outro, quem anda com quem você enfrenta: o capitão traz a tripulação, o oficial da Marinha traz a escolta da patente, o caçador às vezes um parceiro. Contra quem chega sozinho, esse pessoal fica olhando. Capitão pega capitão e cada um dos outros pega o seu. Quem derruba o seu vai ajudar: o capitão, se ele está apertado, ou quem do lado está pior. Quem cai está fora, e a briga só acaba quando um lado não tem mais ninguém de pé ou alguém foge. O diário conta quem pegou quem. Quem é muito mais forte nem pensa em fugir; no pau a pau, ou um pouco abaixo, tenta ou foge conforme o jeito. Quem saiu há pouco de outra briga entra machucado, e a ficha mostra. Dá pra se meter na briga dos outros pela ficha (botão <b>Ajudar</b>): quem é ajudado pode agradecer, nem ligar ou achar que foi por interesse.</p></details>
   <details><summary>Mares de jogo</summary><p>Cada mar de jogo, escolhido no topo da tela, tem o seu próprio mapa e a sua própria gente. Uns são mais duros que outros: só navegando pra saber.</p></details>
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, fraco e com 60 dobrões. Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo e ninguém avisa. Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos; a Rota Dourada é brava; o Novo Mundo, do outro lado da Muralha Carmesim, é quase mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35 (25 pra quem sonha com ela).</p></details>
