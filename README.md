@@ -74,6 +74,11 @@ Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele
 - **Marcas:** passivas de nascença e conquistadas, boas e ruins. Bênçãos e maldições só vêm de seres antigos.
 - **Crises de ilha:** rei tirano, seca e mercado de gente. Quem resolve liberta a ilha para todos.
 - **Capital:** a Cidade da Bússola é uma cidade enorme, com palácio e torres.
+- **Sussurro na hora:** se o pirata topa, larga tudo e faz; no mar, vai à ilha mais perto.
+- **Lutas de chefão:** orbes, crises e o Devorador viram luta golpe a golpe, com replay no Baú.
+- **Feras na praia:** às vezes uma fera sobe na costa de uma ilha e dá para enfrentar em terra.
+- **Pescaria:** minigame de acertar o verde, com fôlego que cansa e volta com descanso.
+- **Enciclopédia:** onde cai cada material e com que chance, chefões e passivas.
 - **Mão leve:** raramente o pirata tenta furtar alguém sem ser visto, e fica melhor nisso com a habilidade furto.
 - **Cavar:** quase sempre não sai nada. Às vezes umas moedas, uma arma enferrujada ou uma espada quebrada (vende como tralha, o ferreiro paga melhor), e raramente um anel, um ídolo antigo ou um mapa. O pirata vende sozinho o que acha quando passa por ilha com loja, mercador ou ferreiro.
 - **Sentença do Tribunal:** quando o pirata é preso, o Tribunal dá a sentença e o jogador sempre recebe o aviso (uma tela de sentença, mais o diário): **dias de cela**, **execução** ou, rarissimamente, **prisão perpétua**. Perpétua só acontece com cartaz gigantesco (a partir de 500 milhões, e fica mais provável acima de 1 bilhão).
