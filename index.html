@@ -1210,7 +1210,7 @@ const store={mode:'solo',db:null,sb:null,user:null,uid:'solo',err:'',rows:new Ma
  async set(p,force){
   if(this.mode==='solo'){try{localStorage.setItem('eraPiratas-solo',JSON.stringify(p))}catch(e){}return}
   if(this.mode==='sb'){
-   const {dia,...pub}=JSON.parse(JSON.stringify(p));const now=Date.now();
+   const {dia,...pub}=JSON.parse(JSON.stringify(p));enxuga(pub);const now=Date.now();
    // só publica quando muda algo que os outros enxergam (ou a cada 2,5 min, pra dizer que está vivo)
    const sig=JSON.stringify([pub.news[0]&&pub.news[0].t,pub.st,pub.isl,pub.via,pub.lvl,pub.bounty,pub.crew,pub.cap,pub.fruta,pub.boss,pub.fac,pub.n,pub.ep,pub.look,pub.sess,pub.mar,pub.fr.length,pub.ac&&pub.ac.k+pub.ac.t,pub.cb&&pub.cb.t,pub.cv&&pub.cv[0]&&pub.cv[0].i,(pub.tm||[]).length,(pub.bau||[]).length,pub.nk,pub.npx&&pub.npx[0]&&pub.npx[0].id+pub.npx[0].st,pub.dead&&pub.dead.t,pub.exec]);
    if(force||(sig!==this.sig&&now-this.lastPub>12e3)||now-this.lastPub>150e3){
@@ -1612,6 +1612,14 @@ const legal=S=>LAW(S.fac),fora=S=>OUT(S.fac);
 const amigavel=(S,a)=>SOC(S)+(a||0)/12>=5;
 const oa=S=>G(S,'o','a');
 // memória: o que o pirata acha de cada um que já conheceu
+// a ficha no banco tem limite de tamanho: enxuga o que é lembrança (laços fracos, marcos e notícias antigas) antes de salvar
+const FICHA_MAX=14000;
+function enxuga(d){const sz=()=>JSON.stringify(d).length;if(sz()<=FICHA_MAX)return d;
+ if(d.rel)for(const r of Object.values(d.rel))if(r&&typeof r.m==='string'&&r.m.length>60)r.m=r.m.slice(0,60);
+ const relN=n=>{if(!d.rel)return;const ks=Object.keys(d.rel);if(ks.length<=n)return;ks.sort((x,y)=>(d.rel[y].lt+Math.abs(d.rel[y].a)*60)-(d.rel[x].lt+Math.abs(d.rel[x].a)*60));for(const k of ks.slice(n))delete d.rel[k]};
+ const corta=(k,n)=>{if(Array.isArray(d[k])&&d[k].length>n)d[k]=d[k].slice(0,n)};
+ for(const [r,c,nw,cv,ls] of[[30,20,18,3,8],[22,14,14,2,5],[15,10,10,1,3],[10,6,8,1,2]]){if(sz()<=FICHA_MAX)break;relN(r);corta('cr',c);corta('news',nw);corta('cv',cv);corta('lost',ls)}
+ return d}
 function relGet(key,n,o){P.rel=P.rel||{};let r=P.rel[key];
  if(!r){r=P.rel[key]=Object.assign({n,a:0,c:0,lt:0},o||{});const ks=Object.keys(P.rel);
   if(ks.length>40){ks.sort((x,y)=>(P.rel[x].lt+Math.abs(P.rel[x].a)*60)-(P.rel[y].lt+Math.abs(P.rel[y].a)*60));delete P.rel[ks[0]]}}
@@ -8822,7 +8830,7 @@ function motorRun(o){
    step();
    if(P.tk===tk0){if(back)OTH.set(r.id,back);continue}
    P.sess='motor';P.seen=Date.now();
-   const {dia,...pub}=JSON.parse(JSON.stringify(P));
+   const {dia,...pub}=JSON.parse(JSON.stringify(P));enxuga(pub);
    out.push({id:r.id,data:pub,dia:(dia||[]).slice(0,90),h:P.tk-(tk0||P.tk)});
    const c=clean(r.id,pub);if(c)OTH.set(r.id,c)}
   catch(e){out.push({id:r.id,err:String(e&&e.stack||e).slice(0,600)});if(back)OTH.set(r.id,back)}}

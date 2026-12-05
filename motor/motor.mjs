@@ -135,7 +135,9 @@ async function main() {
     for (const x of out) {
       total++;
       if (x.err) { falhas++; console.error(`mar ${mar}: erro ao avançar um pirata: ${x.err}`); continue; }
-      const ok = await db.save(x.id, upd.get(x.id), x.data);
+      let ok = false;
+      try { ok = await db.save(x.id, upd.get(x.id), x.data); }
+      catch (e) { falhas++; console.error(`mar ${mar}: não deu pra gravar um pirata: ${e.message.slice(0, 200)}`); continue; }
       if (!ok) { pulados++; continue; }                 // o dono abriu o jogo no meio: vale o que ele tem
       salvos++;
       try { await db.saveDia(x.id, x.dia); } catch (e) { console.error('diário:', e.message); }
