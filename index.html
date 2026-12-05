@@ -1127,7 +1127,7 @@ function clean(uid,d){
   tr:Array.isArray(d.tr)&&d.tr.length===8?d.tr.map(v=>num(v,0,10,5)):[5,5,5,5,5,5,5,5],of:str(d.of,8),dr:str(d.dr,12),
   st:['terra','mar','preso','morto'].includes(d.st)?d.st:'terra',isl:num(d.isl,0,500,0),jail:num(d.jail,0,1e9,0),perp:num(d.perp,0,1,0),cor:num(d.cor,0,1e9,0),prefA:['esp','fog','mao'].includes(d.prefA)?d.prefA:'auto',px:d.px&&typeof d.px==='object'?Object.fromEntries(Object.entries(d.px).filter(([k])=>PXV[k]).map(([k,v])=>[k,num(v,0,PXMAX,0)])):{},
   tq:d.tq&&typeof d.tq==='object'&&typeof d.tq.u==='string'?{id:str(d.tq.id,16),u:str(d.tq.u,64),ok:str(d.tq.ok,24),done:str(d.tq.done,24),t:num(d.tq.t,0,1e15,0),o:{g:num(d.tq.o&&d.tq.o.g,0,1e9,0),L:(Array.isArray(d.tq.o&&d.tq.o.L)?d.tq.o.L:[]).slice(0,16).filter(x=>Array.isArray(x)&&typeof x[0]==='string').map(x=>[str(x[0],40),num(x[1],1,99,1)])}}:null,corC:d.corC&&typeof d.corC==='object'?{t:num(d.corC.t,0,1e9,0),ate:num(d.corC.ate,0,1e9,0)}:null,cr:Array.isArray(d.cr)?d.cr.slice(0,30).filter(c=>c&&typeof c==='object').map(c=>({t:num(c.t,0,1e9,0),tx:str(c.tx,200),i:num(c.i,0,3,0)})):[],
-  via:d.via&&typeof d.via==='object'?{from:num(d.via.from,0,500,0),to:num(d.via.to,0,500,0),t0:num(d.via.t0,0,1e9,0),t1:num(d.via.t1,0,1e9,0)}:null,
+  via:d.via&&typeof d.via==='object'?{from:num(d.via.from,0,500,0),to:num(d.via.to,0,500,0),t0:num(d.via.t0,0,1e9,0),t1:num(d.via.t1,0,1e9,0),...(Number.isFinite(d.via.wx)&&Number.isFinite(d.via.wy)?{wx:num(d.via.wx,-1e6,1e6,0),wy:num(d.via.wy,-1e6,1e6,0)}:{})}:null,
   crew:typeof d.crew==='string'?d.crew.slice(0,128):null,imd:typeof d.imd==='string'?d.imd.slice(0,128):null,cap:d.cap&&typeof d.cap==='object'?{n:str(d.cap.n,40),col:/^#[0-9a-f]{6}$/i.test(d.cap.col)?d.cap.col:'#888888',al:alC(d.cap.al)}:null,
   hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1e7,0)])):{},naufr:num(d.naufr,0,1e5,0),
   it:d.it&&typeof d.it==='object'?Object.fromEntries(Object.keys(ITENS).map(k=>[k,num(d.it[k],0,99,0)])):{},
@@ -1145,6 +1145,8 @@ function clean(uid,d){
   ac:d.ac&&typeof d.ac==='object'&&ACTS[d.ac.k]?{k:d.ac.k,t:num(d.ac.t,0,1e9,0),d:num(d.ac.d,0,2000,60),o:str(d.ac.o,30)||null,y:str(d.ac.y,30)||null}:null,
   cb:d.cb&&typeof d.cb==='object'?{q:num(d.cb.q,0,4294967296,0),fg:str(d.cb.fg,16)||null,t:num(d.cb.t,0,1e9,0),k:['p','n','f','b'].includes(d.cb.k)?d.cb.k:'n',vs:typeof d.cb.vs==='string'?d.cb.vs.slice(0,64):null,n:str(d.cb.n,40),w:num(d.cb.w,0,1,0),x:num(d.cb.x,-W,W*2,0),y:num(d.cb.y,0,H,0),lv:num(d.cb.lv,0,99,1),g:num(d.cb.g,0,1,0),e:num(d.cb.e,0,6,0),gs:str(d.cb.gs,40)||null}:null,
   boss:d.boss&&typeof d.boss==='object'?{id:num(d.boss.id,0,1e9,-1),dmg:num(d.boss.dmg,0,1e9,0)}:null,
+  imp:d.imp&&typeof d.imp==='object'?{id:num(d.imp.id,0,1e9,-1),dmg:num(d.imp.dmg,0,1e9,0)}:null,
+  imD:Array.isArray(d.imD)?d.imD.filter(k=>typeof k==='string'&&IMK[k]).slice(0,5):[],
   cv:Array.isArray(d.cv)?d.cv.slice(0,3).filter(c=>c&&typeof c==='object'&&Array.isArray(c.L)).map(c=>({i:str(c.i,24),t:num(c.t,0,1e9,0),w:num(c.w,0,500,0),a:str(c.a,16),b:str(c.b,40),u:typeof c.u==='string'?c.u.slice(0,64):null,k:num(c.k,-1,20,-1),tp:str(c.tp,10),fg:str(c.fg,16)||null,q:num(c.q,0,4294967296,0),s:str(c.s,140),m:str(c.m,80),da:num(c.da,-60,60,0),L:c.L.slice(0,8).filter(l=>Array.isArray(l)).map(l=>[l[0]?1:0,str(l[1],160)])})):[],
   seen:num(d.seen,0,1e15,0),born:num(d.born,0,1e15,0),fr:Array.isArray(d.fr)?d.fr.filter(x=>typeof x==='string').slice(0,60):[],
   news:Array.isArray(d.news)?d.news.slice(0,30).filter(e=>e&&typeof e==='object').map(e=>({t:num(e.t,0,1e9,0),txt:str(e.txt,260),imp:num(e.imp,0,3,0),to:typeof e.to==='string'?e.to:null,k:str(e.k,10),w:!!e.w,d:num(e.d,0,100,0),r:num(e.r,0,1e6,0),p:!!e.p,j:num(e.j,0,1e5,0),c:typeof e.c==='string'?e.c:null,al:alC(e.al),a:typeof e.a==='string'?e.a.slice(0,40):null,m:e.m?1:0,nc:typeof e.nc==='string'?e.nc.slice(0,128):null,nn:typeof e.nn==='string'?e.nn.slice(0,40):null,de:typeof e.de==='string'?e.de.slice(0,40):null,rm:typeof e.rm==='string'?e.rm.slice(0,60):null,lw:e.lw?1:0,es:typeof e.es==='string'&&ES[e.es]?e.es:null,fg:typeof e.fg==='string'&&AF[e.fg]?e.fg:null})):[]};
@@ -1356,6 +1358,85 @@ function bossNow(){
  let dmg=0,top=null,topD=0;for(const d of everyone())if(d.boss&&d.boss.id===inst){dmg+=d.boss.dmg;if(d.boss.dmg>topD){topD=d.boss.dmg;top=d.uid}}
  return{inst,b,isl:isl.id,active:into<BACT,left:BACT-into,dmg,dead:dmg>=b.hp,top};
 }
+/* ---------------- IMPERADORES LENDÁRIOS ---------------- */
+// de vez em quando um deles aporta numa ilha. A vida é enorme e dividida entre todo mundo do mar que bater nele.
+const IMPS=[
+ {k:'lua',n:'Bigode-de-Lua',ep:'o Velho do Terremoto',g:'m',fr:'quake',hp:12,min:38,atk:46,c:'#f2f2f2',fx:'quake',
+  d:'Um velho do tamanho de um mastro, bigode branco em forma de lua e uma lança curva nas costas. Quando ele soca o ar, o próprio mar racha.',
+  w:['Socou o ar e o chão da ilha rachou feito vidro.','Girou a lança curva e o vento derrubou meio cais.','Bateu o pé e uma onda subiu do nada.']},
+ {k:'rubro',n:'Sabre Rubro',ep:'o Maneta do Vento',g:'m',fr:null,hp:10,min:34,atk:42,c:'#e0402e',fx:'rei',
+  d:'Cabelo vermelho, um braço só e nenhuma fruta. Não precisa: a Vontade do Rei dele derruba quem é fraco antes da primeira espadada.',
+  w:['Só olhou, e metade do cais caiu desmaiada.','O sabre nem encostou: o ar cortou sozinho.','Raios pretos e vermelhos estalaram em volta dele.']},
+ {k:'chifre',n:'Chifre-de-Ferro',ep:'a Fera dos Céus',g:'m',fr:'azure',hp:14,min:40,atk:50,c:'#4a78ff',fx:'dragon',
+  d:'Dois chifres, um porrete de ferro com espinhos e uma garrafa sempre na mão. Vira um dragão azul que cospe fogo e chama nuvem. Dizem que ninguém consegue derrubá-lo.',
+  w:['Virou dragão azul e cuspiu fogo em cima do cais.','O porrete de ferro desceu e a ilha inteira tremeu.','Uma nuvem desceu do céu e ele subiu nela, rindo bêbado.']},
+ {k:'mae',n:'Mãe Banquete',ep:'a Rainha das Almas',g:'f',fr:'soul',hp:13,min:36,atk:48,c:'#ff7ab8',fx:'soul',
+  d:'Gigante, gulosa e de humor perigoso. Arranca anos de vida de quem tem medo dela e dá alma até ao chapéu, a um sol e a uma nuvem de tempestade.',
+  w:['Perguntou “vida ou doce?” e arrancou um pedaço da alma de quem gaguejou.','O sol de estimação dela desceu e o cais pegou fogo.','A nuvem de tempestade dela soltou um raio em quem chegou perto.']},
+ {k:'breu',n:'Boca-de-Breu',ep:'o Ladrão de Frutas',g:'m',fr:'dark',hp:11,min:35,atk:44,c:'#8a5cff',fx:'dark',
+  d:'Dente faltando, risada alta e uma escuridão que puxa tudo pra dentro e apaga qualquer fruta. Dizem que carrega duas.',
+  w:['A escuridão dele puxou três barcos pra dentro do chão.','Encostou no braço do inimigo e a fruta dele apagou.','Gargalhou e a terra tremeu junto com a sombra.']},
+];
+const IMK=Object.fromEntries(IMPS.map(e=>[e.k,e]));
+// dano de referência de um pirata no nível mínimo do Imperador: a vida é N vezes isso
+const impRef=lv=>(8+lv*6)*1.5*3;
+const impHp=e=>Math.round(e.hp*impRef(e.min)/10)*10;
+const IW=5*3.6e6,IACT=100*60e3;
+function impNow(){
+ const ms=Date.now()-EPOCH;const inst=Math.floor(ms/IW);const into=ms-inst*IW;const r=mkS('imp'+MAR+':'+inst);
+ const on=r()<.55;const e=IMPS[Math.floor(r()*IMPS.length)];const bi=bossNow().isl;
+ let c=I.filter(i=>!i.prisao&&!i.lenda&&!i.base&&i.plaza&&i.id!==bi);if(!c.length)c=I.filter(i=>!i.prisao&&!i.lenda&&(i.plaza||i.npcAt));const isl=c.length?c[Math.floor(r()*c.length)]:I[0];
+ let dmg=0,top=null,topD=0,n=0;for(const d of everyone())if(d.imp&&d.imp.id===inst){dmg+=d.imp.dmg;n++;if(d.imp.dmg>topD){topD=d.imp.dmg;top=d.uid}}
+ const hp=impHp(e);const npc=on?Math.round(hp*.2*clamp(into/IACT,0,1)):0;dmg+=npc;// Marinha e caçadores também batem, aos poucos
+ return{inst,e,isl:isl.id,on,active:on&&into<IACT,left:IACT-into,dmg,npc,hp,dead:dmg>=hp,top,n,t0:EPOCH+inst*IW};
+}
+const impAt=i=>{const pz=i.plaza||i.npcAt||[i.x,i.y];return[pz[0]+.5,pz[1]+.9]};
+const impTit=e=>`${e.n}, ${e.ep}`;
+// quantos Imperadores o pirata já ajudou a derrubar: cada um diferente deixa o braço mais forte pra sempre
+const impPw=a=>1+.05*Math.min(5,(a&&a.imD||[]).length);
+function impHour(t){
+ const b=impNow();if(!b.on)return;if(live)impAviso();const E=b.e;
+ if(!b.active){if(P.imp&&P.imp.id===b.inst&&!P.imp.got&&!b.dead){P.imp.got=1;diary(`${E.n} levantou âncora antes de cair e sumiu no Novo Mundo.`)}return}
+ if(b.dead){claimImp(b);return}
+ if(P.st!=='terra')return;const over=E.min-P.lvl;
+ if(P.isl===b.isl){if(P.hp<35||P.conv||cbOn(P,t))return;
+  const quer=W8('chefe')||P.imF>t;
+  if(!quer){if((over>6&&P.tr[0]<8)||chance(.55)){if(chance(.08))diary(pick([`Viu ${E.n} de longe, sentado no cais. Ficou quiet${G(P,'o','a')} no canto.`,`${E.n} passou do lado e ${nm(P)} prendeu a respiração.`,`Todo mundo na ilha fala baixo enquanto ${E.n} está aqui.`]));return}}
+  impLuta(t,b);return}
+ const want=W8('chefe')||P.imF>t||(over<=4&&P.tr[0]>=7)||P.tr[0]>=10;
+ if(want&&!(P.crew&&P.crew!==P.uid)&&!(P.casco!=null&&P.casco<15)&&(W8('chefe')||P.imF>t||chance(.03+P.tr[0]*.008)))go(b.isl,`Ouviu que ${E.n} aportou em ${isleName(b.isl)}.`);
+}
+function impLuta(t,b){const E=b.e,over=E.min-P.lvl;
+ P.imp=P.imp&&P.imp.id===b.inst?P.imp:{id:b.inst,dmg:0,got:0,k:E.k};
+ P.cb={t,k:'i',vs:null,n:E.n,w:1,x:0,y:0,lv:E.min,g:0};
+ // Vontade do Rei: quem é fraco demais cai duro só com o olhar
+ const rei=vtE(P,'r');const ko=clamp((over-8)*.06-rei*.05-(P.tr[0]-5)*.02,0,.9);
+ if(chance(ko)){P.cb.w=0;P.hp=Math.max(5,P.hp-ri(10,20));diary(`${nm(P)} deu três passos na direção de ${E.n}. ${G(E,'Ele','Ela')} só olhou, e ${nm(P)} caiu desmaiad${G(P,'o','a')} no chão. A Vontade do Rei de um Imperador não é pra qualquer um.`);
+  const v=vtIni(P);if(!v.r&&P.lvl>=20&&chance(.04)){v.r=12;vtAviso('r')}return}
+ if(P.fruta){maestria(3);if(chance(.35)){const l=frLine(P);if(l)diary(l)}}
+ const d=Math.round(power(P,{crew:1})*roll()*spM(P)*3*(1+rei*.03));P.imp.dmg+=d;treino(estilo(P),3);P.xp+=Math.round(d/6);
+ const hit=Math.round(E.atk*(1+Math.max(0,over)*.12)*(P.it.patua?.8:1)*(1-hl(P,'sobrev')*.02)*(1-LGv(P,'dodge',0)*.5)*(1-Math.min(.3,vtE(P,'v')*.02))*roll());
+ vtGanho({},1.6,true,.5);
+ if(P.hp-hit<=0){P.hp=1;P.cb.w=0;tmLuta(false,true,E.n);if(quaseMorte(t,E.n,`Caiu lutando contra ${impTit(E)} em ${isleName(b.isl)}.`,over>5?.06:.02))return;
+  const lost=Math.round(P.gold*.25);P.gold-=lost;P.imp.dmg+=0;
+  pub(`${E.n} mandou ${nm(P)} pro chão em ${isleName(b.isl)}.${lost?' '+G(P,'Ele','Ela')+' acordou longe do cais sem '+fmt(lost)+' dobrões.':''}`,1);return}
+ P.hp-=hit;diary(`Enfrentou ${E.n} e arrancou ${fmt(d)} de vida ${G(E,'dele','dela')}. ${pick(E.w)} (-${hit} de saúde)`);
+ if(P.imp.dmg>=d*3&&!P.imp.anun){P.imp.anun=1;pub(`${nm(P)} está de pé na frente de ${impTit(E)}, em ${isleName(b.isl)}. O mar inteiro parou pra ver.`,2)}
+}
+function claimImp(b){
+ if(!P.imp||P.imp.id!==b.inst||P.imp.got)return;P.imp.got=1;const E=b.e;
+ const share=P.imp.dmg/Math.max(1,b.dmg-b.npc),top=b.top===P.uid;
+ const g=Math.round(b.hp*.15*share)+500;P.gold+=g;P.xp+=Math.round(need(P.lvl)*(.5+2*share));P.fame+=10+Math.round(30*share);
+ feito(3e7+5e8*share,`derrubar ${impTit(E)}`);for(let k=0;k<3;k++)evoLuta(true,2);
+ const v=vtIni(P);if(P.lvl>=10){if(v.v>0)v.v+=Math.round(20+80*share);if(v.f>0)v.f+=Math.round(20+80*share);if(v.r>0)v.r+=Math.round(20+80*share);else if(P.lvl>=18&&chance(.12+share*.6)){v.r=12;vtAviso('r')}}
+ const nova=(share>=.03||top)&&!(P.imD||[]).includes(E.k);if(nova){P.imD=[...(P.imD||[]),E.k].slice(-5)}
+ pub(`${impTit(E)} caiu em ${isleName(b.isl)}! ${nm(P)} estava na luta${top?' e deu o golpe mais pesado':''}: levou ${fmt(g)} dobrões do tesouro ${G(E,'dele','dela')}.${nova?' Quem derruba um Imperador nunca mais bate igual.':''}`,3);
+ marco(gnow(),`${nm(P)} ajudou a derrubar ${impTit(E)}.`,3);
+ if(chance(.25+share*.6+(top?.2:0)))vsAchar(`do baú de ${E.n}`,top&&chance(.25)?'m':'l');
+ if(chance(.2+share*.5))espAchar(`no navio de ${E.n}`,3);else if(chance(.15+share*.4))fogAchar(`no arsenal de ${E.n}`,3);
+ if(E.fr&&FR[E.fr]&&chance((top?.35:0)+share*.3)){const own=fruitOwners();if(!own[E.fr])giveFruit(E.fr,gnow(),`caída do corpo de ${E.n}`);else findFruit(gnow(),`no tesouro de ${E.n}`)}
+ if(P.it)P.it.remedio=(P.it.remedio||0)+2;
+}
 // dono de cada fruta: o primeiro a comer entre quem não está sumido há mais de 7 dias
 function fruitOwners(){return fruitOwnersP()}
 
@@ -1372,7 +1453,7 @@ function power(a,ctx){
  let f=fMult(a);if(ctx&&ctx.mar&&f>1)f=1+(f-1)*.7;if(ctx&&(ctx.pedra||ctx.nul))f=1;else f*=LGv(a,'pw',1)*(ctx&&ctx.mar?LGv(a,'sea',1):1);
  const it=a.it||{};const melee=Math.max(hl(a,'luta'),hl(a,'lamina')),com=ctx&&ctx.mar?Math.max(hl(a,'mira'),melee*.8):Math.max(melee,hl(a,'mira')*.8);
  let c=ctx&&ctx.crew&&a.fb&&!a.crew?1.12:1;if(ctx&&ctx.crew&&a.crew){const ci=crewInfo(a.crew);if(ci)c=ci.mult*(1+.05*['capo','peix','atir'].filter(k=>ci.has[k]).length)}
- return(8+a.lvl*6)*(1+((a.tr||[5])[0]-5)*.04)*f*(1+com*.03)*c*(['capo','peix','atir'].includes(a.of)?1.15:1)*(it.peixeira?1.1:1)*armM(a,ctx)*evoPw(a)*(ctx&&ctx.solo?1:tmPow(a))*(1+eqV(a,'pw'))*(ctx&&ctx.mar?1+eqV(a,'sea'):1)*(.45+.55*a.hp/100);
+ return(8+a.lvl*6)*(1+((a.tr||[5])[0]-5)*.04)*f*(1+com*.03)*c*(['capo','peix','atir'].includes(a.of)?1.15:1)*(it.peixeira?1.1:1)*armM(a,ctx)*evoPw(a)*impPw(a)*(ctx&&ctx.solo?1:tmPow(a))*(1+eqV(a,'pw'))*(ctx&&ctx.mar?1+eqV(a,'sea'):1)*(.45+.55*a.hp/100);
 }
 const roll=()=>1+(R()*.8-.4);
 
@@ -1706,6 +1787,7 @@ function cvDica(X){const {A,B,t,isl}=X;if(!B.npc)return null;const L=[];
   return{tp:'dica',L,da:6,s:`${B.n} contou de um X em ${j.n}`,m:`a dica do tesouro em ${j.n}`,fx:()=>{P.dica={k:'x',isl:j.id,until:t+1200,why:`Foi atrás da dica de ${B.n}, ${B.m.role} de ${isl.n}.`}}}}
  if(xMarks().has(isl.id)&&!dugToday(isl.id)&&chance(.6)){L.push([1,pick(['Viu o X vermelho perto da trilha? Ninguém cavou ainda.','Hoje cedo apareceu uma marca na areia. Coisa de mapa antigo.'])]);
   L.push([0,pick(['Onde? Me mostra!','Então hoje eu cavo.'])]);return{tp:'dica',L,da:5,s:`${B.n} mostrou um X na ilha`,fx:()=>{P.dica={k:'x',isl:isl.id,until:t+600,why:''}}}}
+ {const m=impNow();if(m.active&&!m.dead)L.push([2,pick([`${m.e.n} aportou em ${isleName(m.isl)}. Metade da ilha fugiu de barco.`,`Dizem que ${m.e.n} está sentad${G(m.e,'o','a')} no cais de ${isleName(m.isl)}, esperando alguém com coragem.`])])}
  const b=bossNow();if(b.active&&!b.dead){L.push([1,pick([`${b.b.n} tá rondando ${isleName(b.isl)}. Os barcos voltaram pela metade.`,`Ouvi o urro d${/Serpente|Hidra/.test(b.b.n)?'a':'o'} ${b.b.n} essa noite. Vem de ${isleName(b.isl)}.`])]);
   L.push([0,P.lvl>=b.b.min&&VAL(A)>=6?pick(['Então é pra lá que eu vou.','Quero ver esse bicho de perto.']):pick(['Passo longe.','Deus me livre.'])]);return{tp:'dica',L,da:3,s:`${B.n} avisou do monstro`}}
  if(B.k==='vid'){L.push([1,pick(['Vejo ouro… e uma briga antes dele.','Vejo um navio negro no seu caminho. Cuidado.','O mar vai te devolver uma coisa que você perdeu.','Uma amizade nova vai mudar seu rumo.','Fuja de quem sorri demais.','Seu nome vai estar no jornal antes da lua cheia.'])]);
@@ -3946,7 +4028,7 @@ const CBD=24; // quanto tempo (minutos do jogo) uma luta fica na tela
 const cbOn=(d,t)=>d&&d.cb&&t>=d.cb.t&&t<d.cb.t+CBD?d.cb:null;
 function acNow(d,t){t=t==null?gnow():t;
  if(d.st==='preso')return{k:'preso',e:'chains',t:G(d,'preso','presa')+' no Presídio'};
- const c=cbOn(d,t);if(c)return{k:'briga',e:'swords',t:c.k==='f'?'enfrentando '+c.n:c.k==='b'?'lutando contra '+c.n:'brigando com '+c.n,cb:c};
+ const c=cbOn(d,t);if(c)return{k:'briga',e:'swords',t:c.k==='f'?'enfrentando '+c.n:c.k==='b'||c.k==='i'?'lutando contra '+c.n:'brigando com '+c.n,cb:c};
  if(d.st==='mar'&&d.via&&t<d.via.t1)return{k:'navegar',e:'ship',t:'navegando até '+isleName(d.via.to)};
  const cw=d.st==='terra'?cvWith(d,t):null;if(cw)return{k:'conversar',e:'chat',t:'conversando com '+(cw.me?cw.c.a:cw.c.b)};
  const a=d.ac&&ACTS[d.ac.k]&&t>=d.ac.t&&t<d.ac.t+d.ac.d+90?d.ac:null;
@@ -4130,6 +4212,7 @@ function hour(t){
  if(P.st==='terra'&&P.esp&&P.esp.length&&chance(.012))espDia();if(P.st==='terra'&&P.fog&&P.fog.length&&chance(.01))fogDia();if(P.st==='terra'&&P.fruta&&PA[P.fruta.id]&&PA[P.fruta.id].v&&chance(.02)){diary(pick(PA[P.fruta.id].v));maestria(1)}
  if(P.hp<40&&P.it.remedio>0){P.it.remedio--;P.hp=Math.min(100,P.hp+50);diary('Tomou o remédio do médico e melhorou na hora.')}
  if(live)bossHour(t);
+ if(live)impHour(t);
  if(P.st!=='terra')return;
  evHour(t);if(P.st!=='terra')return;
  const night=h>=22||h<6;
@@ -4565,11 +4648,19 @@ function go(to,why){
  if(to==null||to===P.isl||!I[to])return;
  if(awayOn()&&tripDg(P.isl,to)>P.lvl+1)return; // sozinho, não se arrisca
  const pts=pathOf(P.isl,to);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
- const sp=58*(P.of==='nav'?1.3:perk('nav')?1.15:1)*(1+hl(P,'nav')*.02)*(P.it.bussola?1.25:1)*(P.fac==='gua'?1.1:1)*LGv(P,'sp',1)*(LGv(P,'fly',0)?1.2:1)*navSt().sp;
+ const sp=navSpd();
  const t=gnow();const risk=tripDg(P.isl,to)-P.lvl;P.via={from:P.isl,to,t0:live?t:P.tk*60,t1:(live?t:P.tk*60)+len/sp*60};P.st='mar';
  diary(`${why?why+' ':''}Levantou âncora em ${I[P.isl].n} rumo a ${I[to].n}.`);
 }
-const seaPos=(v,t)=>{const q=polyAt(pathOf(v.from,v.to),(t-v.t0)/Math.max(1,v.t1-v.t0));q.x=wrapX(q.x);return q};
+function navSpd(){return 58*(P.of==='nav'?1.3:perk('nav')?1.15:1)*(1+hl(P,'nav')*.02)*(P.it.bussola?1.25:1)*(P.fac==='gua'?1.1:1)*LGv(P,'sp',1)*(LGv(P,'fly',0)?1.2:1)*navSt().sp}
+// mudar de rumo no meio do mar: vira o barco de onde está
+function reRumo(to,why){
+ const t=gnow(),v=P.via;if(!v||!I[to])return false;
+ if(v.to===to){diary(`${nm(P)} já estava indo pra ${I[to].n}.`);return true}
+ const q=seaPos(v,Math.min(t,v.t1));const len=ptsLen(pathPt(q.x,q.y,to));
+ P.via={from:v.from,to,t0:t,t1:t+len/navSpd()*60,wx:Math.round(q.x*10)/10,wy:Math.round(q.y*10)/10};P.st='mar';
+ diary(`${why?why+' ':''}Virou o leme no meio do mar: agora rumo a ${I[to].n}.`);return true}
+const seaPos=(v,t)=>{const q=polyAt(viaPts(v),(t-v.t0)/Math.max(1,v.t1-v.t0));q.x=wrapX(q.x);return q};
 // naufrágio: perde parte do ouro e talvez algum item, e acorda na praia mais perto
 function naufragio(t,why){P.cb=null;P.casco=15;
  const v=P.via;const q=v?seaPos(v,t):{x:I[P.isl].x,y:I[P.isl].y};
@@ -4627,6 +4718,31 @@ function openFera(f){const t=gnow();const q=feraPos(f,t);const me=P&&P.mar===MAR
   if(x.id==='feF'){const ok=R()<clamp(.45+(P.tr[0]-5)*.08-(f.lvl>P.lvl+5?.2:0),.1,.95);closeModal();
    if(!ok){diary(`Você sussurrou pra enfrentar ${umx(f.n)} ${f.n}. ${nm(P)} olhou pro tamanho da fera e disse: “Hoje não.”`);toast(`${P.n} não quis.`);persist();return}
    feraLuta(gnow(),f.n,f.lvl,true);persist();flush(true);dirty=true;follow=true}}}
+// ficha do Imperador: quem é, a fruta, a vida que falta e o que ele deixa pra quem ajudar a derrubar
+function impPic(k,px){let u='';try{u=impSpr(k).toDataURL()}catch(e){}return`<img src="${u}" alt="" style="width:${px}px;height:${Math.round(px*28/24)}px;image-rendering:pixelated">`}
+function openImp(){const b=impNow();if(!b.active){toast('O Imperador já foi embora.');return}const E=b.e,t=gnow();
+ const me=P&&P.mar===MAR&&!readOnly&&P.st!=='morto'&&P.st!=='preso';const aqui=me&&P.st==='terra'&&P.isl===b.isl;
+ const fr=E.fr&&FR[E.fr]?`${esc(FR[E.fr].n)}: ${esc(FR[E.fr].d)}`:'Nenhuma. Só a Vontade do Rei, mais forte que muita fruta.';
+ const hpL=Math.max(0,b.hp-b.dmg),mins=Math.max(1,Math.round(b.left/60000));const myD=P&&P.imp&&P.imp.id===b.inst?P.imp.dmg:0;
+ const lv=me?P.lvl:0,over=E.min-lv;const aviso=!me?'':over>12?`${esc(P.n)} ainda é fraco demais: a Vontade do Rei derruba antes do primeiro golpe.`:over>4?`Vai doer. ${esc(P.n)} está abaixo do nível de quem costuma encarar um Imperador.`:`${esc(P.n)} tem força pra ficar de pé na frente ${G(E,'dele','dela')}.`;
+ modal(`<div class="pf"><div class="fhead"><div class="pfAv" style="display:grid;place-items:center;background:radial-gradient(circle,${E.c}55,transparent 70%)">${impPic(E.k,64)}</div><div><h2>${esc(E.n)}</h2><div class="tag" style="background:${E.c}33;color:${E.c}">${G(E,'Imperador lendário','Imperatriz lendária')} · ${esc(E.ep)}</div><div class="mut" style="font-size:13px">Em ${esc(isleName(b.isl))} · vai embora em ${mins} min</div></div></div>
+ <div class="pfBox"><b>${esc(E.d)}</b></div>
+ <div class="pfBox"><small>${ic('fruit')} Fruta</small><b>${fr}</b></div>
+ <div class="pfBox"><small>${ic('heart')} Vida</small><b>${fmt(hpL)} de ${fmt(b.hp)}</b><div class="bar"><i style="width:${Math.round(hpL/b.hp*100)}%;background:${E.c}"></i></div><small>${b.n?`${b.n} ${b.n>1?'piratas já bateram':'pirata já bateu'} ${G(E,'nele','nela')}.`:'Nenhum pirata teve coragem ainda.'}${myD?` ${esc(P.n)} já tirou ${fmt(myD)}.`:''} A Marinha e os caçadores também batem, aos poucos. Nível recomendado: ${E.min}+.</small></div>
+ <div class="pfBox"><small>${ic('chest')} Pra quem ajuda a derrubar</small><b>Dobrões do tesouro, muita experiência, salto no cartaz e treino de Vontade.</b><small>Chance de peça lendária, espada e arma; quem bate mais pode levar a fruta ${G(E,'dele','dela')}. Cada ${G(E,'Imperador','Imperatriz')} diferente derrubad${G(E,'o','a')} deixa o pirata 5% mais forte pra sempre.</small></div>
+ ${aviso?`<p class="mut" style="font-size:13px;margin:8px 0 0">${aviso}</p>`:''}
+ <div class="pfAct">${aqui?`<button class="btn red" id="imF">${ic('swords')} Enfrentar</button>`:me?`<button class="btn gold" id="imGo">${ic('ship')} Ir até lá</button>`:''}<button class="btn" id="imMap">${ic('pin')} Ver no mapa</button></div>
+ <div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div></div>`);
+ $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.id==='okc'){closeModal();return}
+  if(x.id==='imMap'){closeModal();if(GL.M){glOff();fit()}follow=false;const [ix,iy]=impAt(I[b.isl]);animZoom(ix,iy-1,Math.max(cam.z,9));return}
+  if(x.id==='imGo'){closeModal();const v0=P.st==='mar'&&P.via?P.via.to:null;whisper('rumo',b.isl);const indo=P.st==='mar'&&P.via&&P.via.to===b.isl;if(indo){P.imF=gnow()+240;persist()}toast(indo?(v0===b.isl?`${P.n} já está indo.`:`${P.n} vai encarar ${E.n}!`):`${P.n} não quis ir.`);if(indo)follow=true;return}
+  if(x.id==='imF'){const ok=R()<clamp(.4+(P.tr[0]-5)*.08-(over>8?.25:0),.1,.95);closeModal();
+   if(!ok){diary(`Você sussurrou pra enfrentar ${E.n}. ${nm(P)} olhou pro tamanho ${G(E,'dele','dela')} e disse: “Você tá maluco?”`);toast(`${P.n} não quis.`);persist();return}
+   P.imF=gnow()+240;if(P.hp<35){diary(`${nm(P)} topou enfrentar ${E.n}, mas está muito ferid${G(P,'o','a')}. Vai assim que der.`);toast(`${P.n} vai assim que der.`)}else{impLuta(gnow(),b);toast(`${P.n} partiu pra cima!`)}
+   persist();flush(true);dirty=true;follow=true}}}
+// aviso grande quando um Imperador aporta no meu mar
+function impAviso(){if(!P||readOnly||P.mar!==MAR)return;const b=impNow();if(!b.active||b.dead||P.imSeen===b.inst)return;P.imSeen=b.inst;
+ evoBanner('crown',`${b.e.n} aportou em ${isleName(b.isl)}`,`${b.e.ep}. Vai embora em ${Math.max(1,Math.round(b.left/60000))} min.`,G(b.e,'IMPERADOR','IMPERATRIZ'))}
 function seaHour(t){
  const v=P.via;if(!v){P.st='terra';return}
  if(t<v.t1&&!cbOn(P,t)&&chance(.04+(P.it.rede?.04:0)+(W8('pescar')?.15:0))){pescaReal(t,'mar')}
@@ -4747,7 +4863,7 @@ const mundoNv=t=>1+Math.min(99,Math.floor(eraDias(t)/10));
 const eraIni=k=>(ERAD0-1+ERAS[k][0])*1440;
 // efeito na tela: quem sobe de nível, de patamar ou de grau brilha no mapa (todo mundo vê) e o dono vê um aviso grande
 function evoFxSet(k,x){P.evf={t:gnow(),k,x:cut(x||'',40)}}
-function evoBanner(ico,tit,sub){if(!live||readOnly)return;const b=$('#evoB');if(!b)return;b.innerHTML=`<span class="evoI">${ic(ico,34)}</span><span><small>EVOLUÇÃO</small><b>${esc(tit)}</b><i>${esc(sub)}</i></span>`;
+function evoBanner(ico,tit,sub,lab){if(!live||readOnly)return;const b=$('#evoB');if(!b)return;b.innerHTML=`<span class="evoI">${ic(ico,34)}</span><span><small>${esc(lab||'EVOLUÇÃO')}</small><b>${esc(tit)}</b><i>${esc(sub)}</i></span>`;
  b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(evoBanner.h);evoBanner.h=setTimeout(()=>b.classList.remove('on'),6500)}
 // patamar novo: o pirata escolhe um traço pelo jeito dele
 function evoPatamar(k){const e=evoIni();e.p=k;const id=evoPick(P,R);if(id)e.tr[id]=(e.tr[id]||0)+1;const pt=PATS[k];
@@ -4770,6 +4886,7 @@ function evoSec(a){const me=a===P;const e=a.evo||{};const t=gnow();const k=patOf
  <div class="evoR"><span class="evoI">${ic('swords',26)}</span><span><small>GRAU DE LUTA</small><b>${esc(gn)}</b>${gx?bar(((e.gw||0)-GRAUS[g][0])/(gx[0]-GRAUS[g][0])):''}<small class="mut">${e.gw||0} vitória${(e.gw||0)===1?'':'s'} contra quem dava trabalho${gx?` · próximo: ${esc(gx[a.g==='f'?2:1])} com ${gx[0]}`:''}.</small>
   ${(e.gs||[]).length?`<div class="evoT">${e.gs.map(x=>`<span>${ic('burst')} ${esc(x.n)}</span>`).join('')}</div>`:''}</span></div>
  ${tmE.length?`<div class="evoR"><span class="evoI">${ic('crew',26)}</span><span><small>COMPANHEIROS QUE EVOLUÍRAM</small><div class="evoT">${tmE.map(m=>`<span>${ic('star')} ${esc(m.n)}: ${esc(TMEV[m.ev-1][m.g==='f'?2:1])}</span>`).join('')}</div></span></div>`:''}
+ ${(a.imD||[]).length?`<div class="evoR"><span class="evoI">${ic('crown',26)}</span><span><small>IMPERADORES DERRUBADOS · +${5*Math.min(5,a.imD.length)}% DE FORÇA</small><div class="evoT">${a.imD.filter(k=>IMK[k]).map(k=>`<span style="border-color:${IMK[k].c}">${ic('crown')} ${esc(IMK[k].n)}</span>`).join('')}</div></span></div>`:''}
  ${me?`<div class="evoR"><span class="evoI">${ic(er[2],26)}</span><span><small>ERA DO MAR · MUNDO NÍVEL ${mundoNv(t)}</small><b>${esc(er[1])}</b>${enx?bar((eraDias(t)-er[0])/(enx[0]-er[0])):''}<small class="mut">${esc(er[3])}${enx?` Próxima: ${esc(enx[1])}, no dia ${ERAD0+enx[0]}.`:''}</small></span></div>`:''}
  </div>`}
 // notícias das eras: entram no jornal de todo mundo do mar
@@ -4926,17 +5043,17 @@ function whisper(k,arg){
  P.whH=(P.whH||[]).filter(x=>t-x<120);p*=Math.max(.5,1-P.whH.length*.08);P.whH.push(t);
  if(no)p*=.35;
  // mandar pra um lugar muito acima do nível dá medo: quanto mais perigoso, menos chance de topar
- if(k==='rumo'&&I[arg]&&P.st==='terra'){const risk=tripDg(P.isl,arg)-(P.lvl+dangerTol());if(risk>0){p*=clamp(1-risk*.07,.25,1);medo=true}}
+ if(k==='rumo'&&I[arg]&&(P.st==='terra'||P.st==='mar')){const risk=tripDg(P.st==='mar'&&P.via?P.via.from:P.isl,arg)-(P.lvl+dangerTol());if(risk>0){p*=clamp(1-risk*.07,.25,1);medo=true}}
  const ok=R()<p;
  if(ok)delete P.whNo[wk];else P.whNo[wk]={n:no?2:1,t};
  P.wh={k,until:t+12*60,ok,t};const w=k==='rumo'&&I[arg]?'navegar até '+I[arg].n:WHIS.find(x=>x.k===k).n.toLowerCase();
  diary(`Você sussurrou: ${w}. ${ok?nm(P)+' gostou da ideia. “'+pick(['Boa ideia. Bora.','É, faz sentido.','Tava pensando nisso mesmo.','Já é!','E por que não?'])+'”':nm(P)+(no?' já tinha dito que não e ficou irritad'+G(P,'o','a')+' com a insistência. “':' fez que não ouviu. “')+pick(no?['Eu disse NÃO.','De novo isso?','Me deixa em paz.']:medo?['Lá? Agora? Sei não…','Tô com um pressentimento ruim.','Outro dia, quem sabe.']:['Hoje não.','Sei não…','Deixa pra amanhã.','Tô em outra.','Quem manda aqui sou eu.'])+'”'}`);
- let vai=ok&&P.st==='terra';
+ let vai=ok&&(P.st==='terra'||k==='rumo'&&P.st==='mar'&&P.via&&t<P.via.t1);
  if(vai&&!['ficar','cuidado','rumo','viajar','bau'].includes(k)&&chance(.12-animoK()*.05)){vai=false;diary(pick([`Mas ${nm(P)} se distraiu no caminho e deixou pra depois.`,`Topou, mas encontrou um conhecido no meio do caminho e a coisa ficou pra mais tarde.`,`Disse que ia, mas ainda não foi.`]))}
  if(vai&&(k==='viajar'||k==='rumo')&&(P.casco!=null&&P.casco<15)){vai=false;diary(`O barco está aos pedaços (casco ${Math.round(P.casco)}%). Sem conserto, ${nm(P)} não sai do porto.`)}
  if(vai){
   if(k==='viajar'){if(P.crew&&P.crew!==P.uid)diary('Mas o rumo quem decide é a capitania.');else viajar(t)}
-  if(k==='rumo'&&I[arg]){if(P.crew&&P.crew!==P.uid)diary('Mas o rumo quem decide é a capitania.');else go(arg,'Seguiu o seu sussurro.')}
+  if(k==='rumo'&&I[arg]){if(P.crew&&P.crew!==P.uid)diary('Mas o rumo quem decide é a capitania.');else if(P.st==='mar')reRumo(arg,'Seguiu o seu sussurro.');else go(arg,'Seguiu o seu sussurro.')}
   if(k==='descansar')P.hp=Math.min(100,P.hp+ri(4,10));
   if(['diversao','conversar','amigos','descansar'].includes(k)&&!cbOn(P,t)){P.ac=null;lazer(t,false)}
   if(['treinar','explorar','tesouro'].includes(k)&&!cbOn(P,t)){P.ac={k,t,d:90};({treinar,explorar,tesouro}[k])(t)}
@@ -4949,7 +5066,7 @@ function whisper(k,arg){
   if(k==='comprar')comprar(t);
   if(k==='cavar')cavar(t);
   if(k==='pescar'&&!cbOn(P,t)&&I[P.isl].coast.length)pescaAto(t);
-  if(k==='chefe')bossHour(t);
+  if(k==='chefe'){bossHour(t);impHour(t)}
   if(k==='bau'&&P.bau&&P.bau.length){const rk=id=>['rara','epica','lend','mit'].indexOf(FR[id].rar);comerBau(P.bau.reduce((b,x,j)=>rk(x.id)>rk(P.bau[b].id)?j:b,0))}
  }
  persist();flush(true);dirty=true;renderDrawer();
@@ -5206,6 +5323,17 @@ function pathOf(from,to){const key=from*1000+to;let p=PATHS.get(key);if(p)return
   for(const j of keep.slice(0,-1))add(C[j][0],C[j][1])}
  add(b.ex,b.ey);add(b.px,b.py);
  PATHS.set(key,pts);return pts}
+// rota a partir de um ponto no meio do mar (quando o pirata muda de ideia navegando)
+function pathPt(x,y,to){const key='p'+Math.round(x)+','+Math.round(y)+'>'+to;let p=PATHS.get(key);if(p)return p;
+ const B=I[to];if(!B)return[[x,y],[x,y]];const b=B.dock;const pts=[[x,y]];
+ const add=(X,Y)=>{const l=pts[pts.length-1];pts.push([l[0]+wdx(X,l[0]),Y])};
+ const c=astar(cellOf(x,y),cellOf(b.ex,b.ey));
+ if(c&&c.length>1){const C=[];let lx=x;for(const n of c){const x0=(n%NW+.5)*NC;const X=lx+wdx(x0,lx);lx=X;C.push([X,(((n/NW)|0)+.5)*NC])}
+  let k=0;const keep=[];while(k<C.length-1){let j=C.length-1;while(j>k+1&&!losP(C[k],C[j]))j--;keep.push(j);k=j}
+  for(const j of keep.slice(0,-1))add(C[j][0],C[j][1])}
+ add(b.ex,b.ey);add(b.px,b.py);PATHS.set(key,pts);return pts}
+const viaPts=v=>v.wx!=null?pathPt(v.wx,v.wy,v.to):pathOf(v.from,v.to);
+const ptsLen=pts=>{let l=0;for(let i=1;i<pts.length;i++)l+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return l};
 function polyAt(pts,f){let len=0;const L=[];for(let k=1;k<pts.length;k++){const l=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);L.push(l);len+=l}
  let d=clamp(f,0,1)*len;for(let k=1;k<pts.length;k++){const l=L[k-1];if(d<=l||k===pts.length-1){const u=l?Math.min(1,d/l):0;const [x0,y0]=pts[k-1],[x1,y1]=pts[k];return{x:x0+(x1-x0)*u,y:y0+(y1-y0)*u,a:Math.atan2(y1-y0,x1-x0),f:x1>=x0?1:-1}}d-=l}
  return{x:pts[0][0],y:pts[0][1],a:0,f:1}}
@@ -5921,6 +6049,7 @@ function fightSlot(d,t){
  return null}
 const HOUSEK=o=>o.w&&o.h&&!['forte','presidio','quadro','templo','poco','barraca','moinho','obra'].includes(o.k);
 function actSpot(d,i,t){const a=acNow(d,t);const h=strH(d.uid);const j=(h%7-3)*.35,jy=((h>>>3)%5-2)*.3;
+ if(a.k==='briga'&&a.cb&&a.cb.k==='i'){const b=impNow();if(b.active&&b.isl===i.id){const [x,y]=impAt(i);return{x:x-3.4-Math.abs(j)*.5,y:y+.3+jy,f:1,k:'briga'}}}
  switch(a.k){
   case 'pescar':{if(!i.pier.length)return null;const ti=i.pier[Math.max(0,i.pier.length-1-(h%Math.min(3,i.pier.length)))];const n=i.pier[Math.max(0,i.pier.length-4)];return{x:ti%W+.5,y:((ti/W)|0)+.6,f:(ti%W)>=(n%W)?1:-1,k:'pescar'}}
   case 'consertar':{if(!i.pier.length)return null;const ti=i.pier[Math.min(1,i.pier.length-1)];return{x:ti%W+.5,y:((ti/W)|0)+.6,f:1,k:'consertar'}}
@@ -6001,6 +6130,74 @@ function seaFx(SX,SY,MX,MY,z,e,now,seed){const t=now/1000,s=Math.max(z,4);
  else{const u=(ph-.5)/.5;cx.fillStyle=`rgba(255,200,90,${1-u})`;cx.beginPath();cx.arc(MX,MY-s*.6,s*(.2+u*.5),0,7);cx.fill();for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.32;cx.fillStyle=`rgba(230,248,255,${1-u})`;cx.beginPath();cx.arc(MX+Math.cos(a)*u*s*1.3,MY-s*.5+Math.sin(a)*u*s*1.5+u*u*s,Math.max(1.5,s*.12),0,7);cx.fill()}}
  swordsIcon((SX+MX)/2,Math.min(SY,MY)-s*2.2-30,Math.max(8,s*.4),(Math.sin(t*8)+1)/2)}
 // clarões no chefão quando alguém está batendo nele
+// Imperadores em pixel art: 24x28, bem maiores que um pirata, com contorno escuro
+function impSpr(k){return mkSpr('imp'+k,24,28,(p,rc,g)=>{
+ const dk='#16161c';
+ const base=(o)=>{rc(5,10,14,15,o.cape);rc(5,10,14,1,o.trim||o.cape);
+  if(!o.skirt){rc(9,20,2,5,o.pants);rc(13,20,2,5,o.pants);rc(8,25,3,3,dk);rc(13,25,3,3,dk)}
+  rc(o.wide?7:8,11,o.wide?10:8,9,o.shirt);if(o.chest)rc(11,11,2,4,o.sk);rc(o.wide?7:8,18,o.wide?10:8,1,o.belt);
+  if(!o.noL){rc(o.wide?5:6,11,2,7,o.sleeve);rc(o.wide?5:6,18,2,2,o.sk)}rc(o.wide?17:16,11,2,7,o.sleeve);rc(o.wide?17:16,18,2,2,o.sk);
+  rc(11,10,2,1,o.sk);rc(9,4,6,6,o.sk);p(10,6,dk);p(13,6,dk)};
+ if(k==='lua'){const sk='#d7a074';base({cape:'#eef0f3',trim:'#c9ced6',pants:'#2f3448',shirt:sk,sleeve:'#eef0f3',belt:'#2a6a52',sk,wide:1});
+  rc(8,13,1,1,'#a86a50');rc(9,14,2,1,'#a86a50');rc(11,15,2,1,'#a86a50');rc(13,16,2,1,'#a86a50');
+  rc(9,3,6,2,dk);rc(9,8,6,1,'#ffffff');p(8,7,'#ffffff');p(15,7,'#ffffff');p(8,6,'#ffffff');p(15,6,'#ffffff');p(11,9,'#7a3a2a');p(12,9,'#7a3a2a');
+  rc(20,3,1,23,'#6b4626');rc(19,0,3,1,'#dfe6ee');rc(20,1,3,3,'#dfe6ee');p(22,4,'#dfe6ee');p(21,1,'#ffffff');rc(18,17,3,2,sk)}
+ else if(k==='rubro'){const sk='#f0c7a0';base({cape:'#1d1d24',pants:'#b8935a',shirt:'#f2f2f2',sleeve:'#f2f2f2',belt:'#8b1a1a',sk,chest:1,noL:1});
+  rc(5,11,3,9,'#1d1d24');rc(8,2,8,3,'#c8281e');rc(8,5,1,3,'#c8281e');rc(15,5,1,2,'#c8281e');p(9,1,'#c8281e');p(13,1,'#c8281e');
+  rc(10,4,1,4,'#8b1a1a');p(10,6,dk);p(11,8,'#c8281e');p(12,8,'#c8281e');rc(10,9,4,1,'#b0331f');
+  for(let q=0;q<9;q++)p(19+(q>6?1:0),9+q,q<8?'#e8eef2':'#ffffff');p(19,8,'#ffffff');rc(18,18,3,1,'#d9a520');rc(17,17,2,2,sk)}
+ else if(k==='chifre'){const sk='#c98a5e';base({cape:'#4a2a6a',trim:'#6a3a8a',pants:'#2a2a3a',shirt:sk,sleeve:sk,belt:'#f2efe6',sk,wide:1});
+  for(const [x,y] of [[6,12],[6,15],[17,13],[18,16],[9,13],[14,15]])p(x,y,'#3a6ad8');
+  rc(8,3,8,2,dk);rc(7,5,2,9,dk);rc(15,5,2,9,dk);for(const [x,y] of [[9,3],[8,2],[8,1],[7,0],[14,3],[15,2],[15,1],[16,0]])p(x,y,'#ece6d0');
+  p(11,8,dk);p(12,8,dk);p(10,8,dk);p(13,8,dk);
+  rc(19,4,3,15,'#5a5f6a');rc(19,4,1,15,'#7a818c');for(const y of [6,10,14])[18,22].forEach(x=>p(x,y,'#b8c0ca'));rc(20,19,1,5,'#3a2a1a');rc(18,18,3,2,sk)}
+ else if(k==='mae'){const sk='#f5d0b8';base({cape:'#c23a6a',pants:dk,shirt:'#e85a9a',sleeve:'#e85a9a',belt:'#ffffff',sk,skirt:1});
+  rc(6,18,12,7,'#e85a9a');rc(5,21,14,4,'#e85a9a');for(const [x,y] of [[8,13],[13,12],[10,16],[15,15],[7,20],[11,19],[15,21],[9,23],[13,23],[17,23],[6,23]])p(x,y,'#ffffff');
+  rc(9,25,2,3,dk);rc(13,25,2,3,dk);
+  rc(6,2,12,3,'#ff8ac0');rc(5,4,3,10,'#ff8ac0');rc(16,4,3,10,'#ff8ac0');for(const [x,y] of [[6,3],[9,2],[14,3],[17,5],[5,8],[18,10],[6,12]])p(x,y,'#ffb8da');
+  rc(7,0,10,2,dk);rc(10,0,4,1,'#2a2a30');p(12,1,'#ffffff');rc(11,8,2,1,'#d0303a');
+  rc(19,5,2,13,'#e8eef2');p(19,9,dk);p(20,9,dk);p(19,11,'#d0303a');p(20,11,'#d0303a');rc(18,18,4,1,'#d9a520');rc(17,17,2,2,sk)}
+ else if(k==='breu'){const sk='#c58a5a';base({cape:'#1a1a22',trim:'#2a2a34',pants:'#2a2420',shirt:'#e8e3da',sleeve:'#1a1a22',belt:'#7a1f1f',sk,wide:1,chest:1});
+  rc(8,15,8,3,'#e8e3da');rc(10,15,4,3,sk);
+  rc(8,2,8,3,dk);rc(8,2,8,1,'#7a1f1f');p(8,5,dk);p(15,5,dk);rc(9,9,6,2,dk);p(9,11,dk);p(14,11,dk);p(11,11,dk);rc(10,8,4,1,'#ffffff');p(12,8,dk);
+  for(const x of [8,11,14])rc(x,18,2,1,'#5a5f6a');p(8,19,'#3a2a1a');p(11,19,'#3a2a1a');p(14,19,'#3a2a1a')}
+ // contorno
+ const im=g.getImageData(0,0,24,28),D=im.data,A=i=>D[i*4+3]>0,o=[];
+ for(let y=0;y<28;y++)for(let x=0;x<24;x++){const i=y*24+x;if(A(i))continue;if((x>0&&A(i-1))||(x<23&&A(i+1))||(y>0&&A(i-24))||(y<27&&A(i+24)))o.push(i)}
+ for(const i of o){D[i*4]=11;D[i*4+1]=11;D[i*4+2]=18;D[i*4+3]=255}g.putImageData(im,0,0)})}
+// aura de cada Imperador: chão primeiro, depois o que fica por cima
+function impAura(E,X,Y,s,now,front){const t=now/1000,u=t%2.4/2.4;
+ if(!front){cx.fillStyle='rgba(0,0,0,.35)';cx.beginPath();cx.ellipse(X,Y,s*9,s*2.6,0,0,7);cx.fill();
+  const pul=(Math.sin(t*2)+1)/2;cx.strokeStyle=`rgba(${E.fx==='rei'?'200,30,40':'40,10,60'},${.25+pul*.25})`;cx.lineWidth=Math.max(1.5,s*.5);cx.beginPath();cx.ellipse(X,Y,s*(10+pul*2),s*(3+pul*.6),0,0,7);cx.stroke();
+  if(E.fx==='quake'){for(let k=0;k<2;k++){const v=(u+k*.5)%1;cx.strokeStyle=`rgba(240,248,255,${.7*(1-v)})`;cx.lineWidth=Math.max(1,s*.45*(1-v));cx.beginPath();cx.ellipse(X,Y,s*(4+v*18),s*(1.2+v*5),0,0,7);cx.stroke()}
+   cx.strokeStyle=`rgba(255,255,255,${.5})`;cx.lineWidth=Math.max(1,s*.25);for(let k=0;k<6;k++){const a=k/6*Math.PI*2+.4;cx.beginPath();cx.moveTo(X+Math.cos(a)*s*3,Y+Math.sin(a)*s);cx.lineTo(X+Math.cos(a+.2)*s*6,Y+Math.sin(a+.2)*s*2);cx.lineTo(X+Math.cos(a-.1)*s*9,Y+Math.sin(a-.1)*s*2.8);cx.stroke()}}
+  if(E.fx==='dark'){cx.save();cx.translate(X,Y);cx.scale(1,.3);for(let k=0;k<3;k++){cx.fillStyle=`rgba(${30+k*30},${10+k*10},${60+k*40},${.75-k*.18})`;cx.beginPath();cx.arc(0,0,s*(8-k*2.4),0,7);cx.fill()}
+   cx.strokeStyle='rgba(170,120,255,.55)';cx.lineWidth=Math.max(1,s*.4);for(let k=0;k<4;k++){cx.beginPath();cx.arc(0,0,s*(3+k*1.5),t*2+k,t*2+k+2.2);cx.stroke()}cx.restore();
+   for(let k=0;k<10;k++){const v=(t*.6+k/10)%1,a=k*2.4;const r=s*12*(1-v);cx.fillStyle=`rgba(150,100,230,${v})`;cx.fillRect(X+Math.cos(a)*r,Y+Math.sin(a)*r*.32-s*v*2,Math.max(2,s*.5),Math.max(2,s*.5))}}
+  return}
+ if(E.fx==='rei'||Math.floor(t*1.2)%5===0){const id=Math.floor(t*(E.fx==='rei'?3:1.2)),v=t*(E.fx==='rei'?3:1.2)-id;if(v<.35){cx.lineWidth=Math.max(1.5,s*.35);
+  for(let k=0;k<(E.fx==='rei'?4:2);k++){const a=h2(id,k,3)*Math.PI*2;let x=X+Math.cos(a)*s*3,y=Y-s*14+Math.sin(a)*s*4;cx.strokeStyle=k%2?'rgba(20,0,0,.9)':'rgba(255,60,60,.95)';cx.beginPath();cx.moveTo(x,y);for(let j=1;j<6;j++){x+=Math.cos(a)*s*2.2+(h2(id,k*9+j,4)-.5)*s*2.5;y+=Math.sin(a)*s*2.2+(h2(id,k*9+j,5)-.5)*s*2.5;cx.lineTo(x,y)}cx.stroke()}}}
+ if(E.fx==='dragon'){const n=16;for(let j=n-1;j>=0;j--){const a=t*1.4-j*.2;const x=X+Math.cos(a)*s*16,y=Y-s*15+Math.sin(a)*s*5.5+Math.sin(t*3+j*.5)*s*1.4;const r=s*(j===0?2:1.7-j*.06);
+   cx.fillStyle=j===0?'#6fa0ff':j%2?'#3d66d8':'#4a78ff';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();if(j===0){cx.fillStyle='#ffe066';cx.fillRect(x+r*.2,y-r*.4,Math.max(1,s*.4),Math.max(1,s*.4));cx.fillStyle='#ece6d0';cx.fillRect(x-r*.3,y-r*1.4,Math.max(1,s*.3),r*.8)}}
+  for(let k=0;k<8;k++){const v=(t*.9+k/8)%1;cx.fillStyle=`rgba(120,170,255,${.6*(1-v)})`;cx.beginPath();cx.arc(X+(h2(k,1,7)-.5)*s*10,Y-s*2-v*s*16,s*(.6+v),0,7);cx.fill()}}
+ if(E.fx==='soul'){const face=(x,y,r,c,c2)=>{cx.fillStyle=c;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.fillStyle=c2;cx.fillRect(x-r*.45,y-r*.2,Math.max(1,r*.22),Math.max(1,r*.3));cx.fillRect(x+r*.25,y-r*.2,Math.max(1,r*.22),Math.max(1,r*.3));cx.fillRect(x-r*.35,y+r*.35,r*.7,Math.max(1,r*.15))};
+  const a=t*.9;const sx=X+Math.cos(a)*s*16,sy=Y-s*18+Math.sin(a)*s*4;for(let k=0;k<8;k++){const b=k/8*Math.PI*2+t;cx.fillStyle='rgba(255,170,40,.8)';cx.beginPath();cx.arc(sx+Math.cos(b)*s*3.3,sy+Math.sin(b)*s*3.3,s*.8,0,7);cx.fill()}face(sx,sy,s*2.7,'#ffb52e','#7a2a00');
+  const qx=X+Math.cos(a+Math.PI)*s*16,qy=Y-s*19+Math.sin(a+Math.PI)*s*4;cx.fillStyle='#6a7184';for(const [dx,dy,r] of [[-2.2,.4,2],[2.2,.4,2],[0,-.6,2.7]]){cx.beginPath();cx.arc(qx+dx*s,qy+dy*s,r*s,0,7);cx.fill()}face(qx,qy,s*1.9,'#7d8498','#16161c');
+  if(Math.floor(t*2)%5===0){cx.strokeStyle='#ffe066';cx.lineWidth=Math.max(1,s*.35);cx.beginPath();cx.moveTo(qx,qy+s*2);cx.lineTo(qx-s,qy+s*4);cx.lineTo(qx+s*.4,qy+s*4.5);cx.lineTo(qx-s*.6,qy+s*7);cx.stroke()}
+  for(let k=0;k<7;k++){const v=(t*.7+k/7)%1;cx.fillStyle=`rgba(255,140,200,${.55*(1-v)})`;cx.beginPath();cx.arc(X+(h2(k,2,7)-.5)*s*12,Y-s*3-v*s*18,s*(.5+v*.8),0,7);cx.fill()}}
+ if(E.fx==='quake'&&u<.18){const v=u/.18;const x=X+s*9,y=Y-s*15;cx.strokeStyle=`rgba(255,255,255,${1-v})`;cx.lineWidth=Math.max(1,s*.3);cx.fillStyle=`rgba(230,245,255,${.35*(1-v)})`;cx.beginPath();cx.arc(x,y,s*(2+v*5),0,7);cx.fill();
+  for(let k=0;k<7;k++){const a=k/7*Math.PI*2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+Math.cos(a)*s*(2+v*6),y+Math.sin(a)*s*(2+v*6));cx.lineTo(x+Math.cos(a+.3)*s*(4+v*8),y+Math.sin(a+.3)*s*(4+v*8));cx.stroke()}}
+ if(E.fx==='dark'){for(let k=0;k<5;k++){const v=(t*.8+k/5)%1;cx.fillStyle=`rgba(40,10,70,${.6*(1-v)})`;cx.beginPath();cx.arc(X-s*7+(h2(k,3,7)-.5)*s*3,Y-s*11-v*s*6,s*(1+v*1.5),0,7);cx.fill()}}
+}
+function drawImp(b,now,gt){const i=I[b.isl],E=b.e;const [wx,wy]=impAt(i);const z=cam.z;const s=Math.max(.6,z/8)*1.4;
+ const [X,Y]=w2s(wx,wy);const bob=Math.sin(now/600)*s*.5;const sh=b.fight&&E.fx==='quake'&&(now/1000)%2.4<.25?(Math.random()-.5)*s*1.5:0;
+ impAura(E,X,Y,s,now,false);const spr=impSpr(E.k);const w=24*s,h=28*s;
+ cx.save();cx.translate(Math.round(X+sh),Math.round(Y+bob));cx.scale(-1,1);cx.drawImage(spr,-Math.round(w/2),-Math.round(h),Math.round(w),Math.round(h));cx.restore();
+ impAura(E,X,Y,s,now,true);
+ if(b.fight){const t=now/1000,id=Math.floor(t*2.2),u=t*2.2-id;if(u<.45){const x=X+(h2(id,1,9)-.5)*w*.6,y=Y-h*(.3+h2(id,2,9)*.5);cx.fillStyle=`rgba(255,240,180,${1-u/.45})`;cx.beginPath();for(let k=0;k<10;k++){const a=k/10*Math.PI*2,r=(k%2?.35:1)*s*(2+u*4);cx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}cx.fill()}}
+ const top=Y-h-s*3;const hpL=Math.max(0,b.hp-b.dmg)/b.hp,bw=Math.max(70,s*26);
+ cx.fillStyle='rgba(10,6,16,.85)';cx.fillRect(X-bw/2-2,top-2,bw+4,9);cx.fillStyle='#3a1020';cx.fillRect(X-bw/2,top,bw,5);cx.fillStyle=E.c;cx.fillRect(X-bw/2,top,bw*hpL,5);
+ tagC(X,top-8,E.n+' · '+G(E,'Imperador','Imperatriz'),E.c);HIT.push({x:X,y:Y-h*.5,r:Math.max(22,h*.5),imp:1});return h}
 function bossHitFx(bx,by,top,now){const t=now/1000;const [X,Y]=w2s(bx,by);const id=Math.floor(t*3.5),u=t*3.5-id;const s=Math.max(cam.z,4);
  const x=X+(h2(id,1,9)-.5)*top*.9,y=Y-top*(.25+h2(id,2,9)*.6);cx.fillStyle=`rgba(255,240,180,${1-u})`;cx.beginPath();for(let k=0;k<10;k++){const a=k/10*Math.PI*2,r=(k%2?.35:1)*s*(.5+u*.8);cx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}cx.fill();
  for(let k=0;k<3;k++){const v=(u+k/3)%1;cx.fillStyle=`rgba(220,220,220,${.5*(1-v)})`;cx.beginPath();cx.arc(X+(h2(id,k,4)-.5)*top,Y-top*.2-v*s,s*(.3+v*.5),0,7);cx.fill()}
@@ -6019,7 +6216,7 @@ function wander(i,key,pool){
 function posOf(d){
  if(d.st==='morto')return null;
  const t=gnow();
- if(d.st==='mar'&&d.via&&t<d.via.t1&&I[d.via.from]&&I[d.via.to]){const q=polyAt(pathOf(d.via.from,d.via.to),(t-d.via.t0)/Math.max(1,d.via.t1-d.via.t0));return{x:wrapX(q.x),y:q.y,a:q.a,f:q.f,sea:1}}
+ if(d.st==='mar'&&d.via&&t<d.via.t1&&I[d.via.from]&&I[d.via.to]){const q=polyAt(viaPts(d.via),(t-d.via.t0)/Math.max(1,d.via.t1-d.via.t0));return{x:wrapX(q.x),y:q.y,a:q.a,f:q.f,sea:1}}
  const isl=d.st==='mar'&&d.via?d.via.to:d.isl;const i=I[isl];if(!i)return null;
  if(d.st==='preso'&&i.yard&&i.yard.length)return wander(i,d.uid,i.yard);
  const base=wander(i,d.uid);if(d.st==='mar')return base;
@@ -6224,6 +6421,7 @@ function drawPlanet(q,now){const t=now/1000;const al=1-q.fa;
   cx.textAlign='center';cx.font='italic 13px "Alfa Slab One",serif';
   for(const kk of ZK){const Z=ZONES[kk];const p=P2((Z.x0+Z.x1)/2,(Z.y0+Z.y1)/2);if(p.z<.25)continue;cx.fillStyle=`rgba(230,242,255,${Math.min(.85,(p.z-.25)*1.6)})`;cx.fillText(Z.n.toUpperCase(),p.X,p.Y)}
   for(const [xx,yy] of [[MID,PASS_Y-180],[0,PASS_Y+225]]){const p=P2(xx,yy);if(p.z<.3)continue;cx.save();cx.translate(p.X,p.Y);cx.rotate(Math.PI/2);cx.font='10px "Alfa Slab One",serif';cx.fillStyle=`rgba(255,200,190,${Math.min(.8,(p.z-.3)*1.5)})`;cx.fillText('MURALHA CARMESIM',0,3);cx.restore()}
+  {const m=impNow();if(m.active&&!m.dead){const i=I[m.isl];const p=P2(i.x,i.y);if(p.z>0){const pul=(Math.sin(t*3)+1)/2;cx.strokeStyle=m.e.c;cx.lineWidth=2.5;cx.beginPath();cx.arc(p.X,p.Y,8+pul*7,0,7);cx.stroke();icDraw(cx,'crown',p.X-8,p.Y-26,16)}}}
   const b=bossNow();if(b.active&&!b.dead){const i=I[b.isl];const p=P2(i.x,i.y);if(p.z>0){const pul=(Math.sin(t*4)+1)/2;cx.fillStyle=`rgba(229,83,75,${.35+pul*.3})`;cx.beginPath();cx.arc(p.X,p.Y,6+pul*6,0,7);cx.fill();cx.fillStyle='#ff6b5e';cx.beginPath();cx.arc(p.X,p.Y,3.5,0,7);cx.fill()}}
   for(const d of everyone()){const pp=posOf(d);if(!pp||(P&&d.uid===P.uid))continue;const p=P2(pp.x,pp.y);if(p.z<=0)continue;cx.fillStyle=FAC[d.fac].c;cx.beginPath();cx.arc(p.X,p.Y,2.6,0,7);cx.fill();cx.strokeStyle='rgba(0,0,0,.5)';cx.lineWidth=1;cx.stroke();if(cbOn(d,gnow()))swordsIcon(p.X,p.Y-12,5,(Math.sin(t*8)+1)/2)}
   if(P&&P.mar===MAR){const pp=posOf(P);if(pp){const p=P2(pp.x,pp.y);if(p.z>0){const pul=(Math.sin(t*3)+1)/2;cx.strokeStyle='#ffcf3a';cx.lineWidth=2.5;cx.beginPath();cx.arc(p.X,p.Y,6+pul*5,0,7);cx.stroke();cx.fillStyle='#ffcf3a';cx.beginPath();cx.arc(p.X,p.Y,3,0,7);cx.fill();nameTag(p.X,p.Y-12,P.n,true)}}}
@@ -6736,7 +6934,7 @@ function draw(){
  if(z>=4){cx.fillStyle='rgba(40,20,8,.45)';for(const i of vis)for(const ti of i.pier){const x=ti%W,y=(ti/W)|0;const [X,Y]=w2s(x,y);const hz=i.dock.ux!==0;for(let k=1;k<4;k++){if(hz)cx.fillRect(Math.round(X+k*z/4),Math.round(Y),Math.max(1,Math.round(z/16)),Math.ceil(z));else cx.fillRect(Math.round(X),Math.round(Y+k*z/4),Math.ceil(z),Math.max(1,Math.round(z/16)))}}}
  // lista ordenada por altura (quem está mais embaixo aparece na frente)
  const L=[];const push=(y,fn)=>L.push([y,fn]);
- const ev=everyone();const MD=merchants();const b=bossNow();const bossOn=b.active&&!b.dead?b:null;const gt0=gnow();const CLN=clandC(gt0);
+ const ev=everyone();const MD=merchants();const b=bossNow();const bossOn=b.active&&!b.dead?b:null;const ib=impNow();const impOn=ib.active&&!ib.dead?ib:null;const gt0=gnow();const CLN=clandC(gt0);
  for(const i of vis)for(const m of i.lm)push(m.y,()=>drawLandmark(m,now));
  if(DET){const TMd=terrMapa();for(const i of vis){
    {const tdn=TMd.get(i.id);if(tdn&&tdn.c&&i.dock){const dk=i.dock,fx=dk.cx-dk.ux*2+.5+dk.uy*2,fy=dk.cy-dk.uy*2+.5+dk.ux*2;if(inV(fx,fy,3))push(fy,()=>drawFlagW(fx,fy,tdn.c,now))}}
@@ -6768,6 +6966,7 @@ function draw(){
  if(z>=2.4)for(const i of vis){if(!i.pier.length||i.prisao)continue;for(let k=0;k<2;k++){const q=fisherAt(i,k,tsec);if(q)push(q.y,()=>drawRowboat(q,now))}}
  for(const m of MD){if(!inV(m.x,m.y,6))continue;const nm_=m.k%3===0,pir=!nm_&&m.z==='ab';
   push(m.y,()=>{const s=drawShipW(m.x,m.y,m.f,nm_?'g':pir?'p':'m',nm_?'#2f6fd0':pir?'#7a1f1f':null,nm_?'#2f6fd0':pir?'#1a1a22':'#f2c230',m.k,m.mv);HIT.push({x:s.sx,y:s.sy-s.h*.4,r:Math.max(12,s.w*.45),merch:m.k,pir})})}
+ if(impOn){const i=I[impOn.isl];const [ix,iy]=impAt(i);if(inV(ix,iy,14)){impOn.fight=everyone().some(d=>{const c=cbOn(d,gt0);return c&&c.k==='i'});push(iy,()=>{if(z>=1)drawImp(impOn,now)});const [sx,sy]=i.bossAt;push(sy,()=>{if(z>=1)drawShipW(sx,sy,-1,'p','#2a2a30',impOn.e.c,7,false,1.5)})}}
  if(bossOn){const i=I[bossOn.isl];const [bx,by]=i.bossAt;push(by,()=>{if(z>=1){const top=drawMonster(bossOn.b,bx,by,now);if(everyone().some(d=>{const c=cbOn(d,gt0);return c&&c.k==='b'}))bossHitFx(bx,by,top,now)}})}
  // feras que rondam águas fundas
  if(z>=1.2){for(const f of FER){const q=feraPos(f,gt0);if(!inV(q.x,q.y,12))continue;
@@ -6875,6 +7074,7 @@ function clickAt(sx,sy,slk){slk=slk||0;
   if(h.cland!=null){openCland(h.cland);return}
   if(h.fig){openFig(h.fig);return}
   if(h.fera){openFera(h.fera);return}
+  if(h.imp){openImp();return}
   if(h.xm!=null){toast(dugToday(h.xm)?'Seu pirata já cavou este X hoje.':'Um X de tesouro! Quem cavar aqui hoje pode achar um baú. Sussurre “cavar” com seu pirata nesta ilha.');return}
   if(h.ev){tab='jornal';view=null;$('#drawer').classList.remove('shut');renderDrawer();$('#dbody').scrollTop=0;return}
   if(h.isle!=null){openIsle(h.isle);return}if(h.merch!=null){toast(h.merch%3===0?'Navio da Marinha em patrulha.':h.pir?'Navio pirata do Novo Mundo. Melhor não chegar perto.':'Navio mercante: carga de rum, sal e especiarias.');return}}
@@ -6959,6 +7159,7 @@ function openIsle(id){const box=$('#isle');if(id==='me'&&(!P||P.mar!==MAR||P.st=
  if(i){const S=i.prisao?null:situ(i,t),o=S&&SITU[S.k];if(S&&S.k!=='paz')body+=`<div class="situ" style="--sc:${o.tp==='bom'?'#4cd07d':'#e5a43b'}"><b>${ic(o.i)} ${esc(o.n)}</b><br><small>${esc(o.d)}</small></div>`;
   {const C=clima(i,t);if(C)body+=`<p class="mut" style="margin:8px 0 0">${ic(CLM[C.k].i)} ${C.fixo?'Ilha de '+CLM[C.k].n:C.louco?cap1(CLM[C.k].n)+' hoje: no Novo Mundo o tempo muda todo dia':cap1(CLM[C.k].n)+' por aqui'} · ${CLM[C.k].fx}.</p>`}
   body+=terrHTML(i);
+  {const m=impNow();if(m.active&&!m.dead&&m.isl===i.id)body+=`<div class="reply" data-impn="1" role="button" tabindex="0" style="font-style:normal;cursor:pointer;border:1px solid ${m.e.c}"><b style="color:${m.e.c}">${ic('crown')} ${esc(m.e.n)} aportou aqui!</b> Vida ${fmt(Math.max(0,m.hp-m.dmg))} de ${fmt(m.hp)}. Toque pra ver.</div>`}
   const b=bossNow();if(b.active&&!b.dead&&b.isl===i.id)body+=`<div class="reply" style="font-style:normal;border:1px solid var(--red)"><b style="color:#ffb3ae">${esc(b.b.n)} está aqui!</b> Vida ${fmt(Math.max(0,b.b.hp-b.dmg))} de ${fmt(b.b.hp)}.</div>`;
   if(xMarks().has(i.id))body+=`<p class="mut" style="margin:8px 0 0">${ic('xmark')} Tem um X de tesouro marcado nesta ilha hoje${dugToday(i.id)?' (seu pirata já cavou)':''}.</p>`;
   if(i.prisao){const pr=everyone().filter(d=>d.st==='preso'&&d.isl===i.id);body+=`<div class="situ" style="--sc:${i.sec===3?'#e5534b':'#e5a43b'}"><b>${ic('lock')} ${i.sec===3?'Segurança máxima':'Cadeia regional'}</b><br><small>${i.sec===3?'Pra quem tem cartaz acima de 100 milhões, forca marcada ou perpétua. Fiança três vezes mais cara e fuga muito difícil.':'Pra pena comum de quem foi pego neste mar. Pena mais curta e fuga mais fácil.'}</small></div>`+(pr.length?`<h3 class="sec">Presos aqui</h3><div class="pcs">${pr.map(d=>`<button class="pc" data-a="${esc(d.uid)}">${avatar(d.look,22)}<span>${esc(d.n)}</span></button>`).join('')}</div>`:'')}
@@ -7284,7 +7485,7 @@ function pfWire(al,nome){const b=$('#mbox');b.onclick=e=>{if(e.target.closest('[
   b.querySelector('.pfAct').insertAdjacentHTML('afterend',`<div id="pfGift" class="pfGift"><small class="mut">O que ${esc(P.n)} vai dar pra ${esc(nome)}?</small><div class="row">${gl.map(k=>`<button class="btn" data-gift="${k}">${ic(k.startsWith('v:')?VSLOT[VS[k.slice(2)].s].i:ITI[k]||'gift')} ${esc(gName(k))}${!k.startsWith('v:')&&P.it[k]>1?' ×'+P.it[k]:''}</button>`).join('')}</div></div>`);return}
  if(k==='amigo'){store.amPedir(al.uid);x.disabled=true;x.textContent='Pedido enviado';return}
  if(k==='amok'){store.amAceitar(al.uid);x.disabled=true;x.innerHTML=ic('heart_green')+' Amigos';return}
- if(k==='ir'){PBACK=null;closeModal();whisper('rumo',al.isl);toast(P.st==='mar'?`${P.n} levantou âncora!`:`${P.n} não quis ir agora.`);if(P.st==='mar')follow=true;return}
+ if(k==='ir'){PBACK=null;closeModal();const v0=P.via&&P.st==='mar'?P.via.to:null;whisper('rumo',al.isl);const indo=P.st==='mar'&&P.via&&P.via.to===al.isl;toast(indo?(v0===al.isl?`${P.n} já estava indo pra lá.`:v0!=null?`${P.n} virou o leme!`:`${P.n} levantou âncora!`):`${P.n} não quis ir agora.`);if(P.st==='mar')follow=true;return}
  if(k==='trocar'){PBACK=null;trIniciar(al.uid);return}
  if(k==='falar'||k==='brigar')acao(k,al,nome)}}
 function verNoMapa(al){let p=null;if(al.t==='p'){const d=byUid(al.uid);if(d)p=posOf(d)}else if(al.t==='f'){const x=figsNow(gnow()).find(y=>y.f.id===al.id);if(x&&I[x.isl])p={x:I[x.isl].x,y:I[x.isl].y}}else if(al.t==='m'&&I[al.isl])p={x:I[al.isl].x,y:I[al.isl].y};
@@ -7747,6 +7948,7 @@ $('#isle').addEventListener('click',e=>{if(e.target.closest('.x')){$('#isle').hi
  {const b=e.target.closest('[data-loja]');if(b){openLoja(+b.dataset.loja);return}}});
 $('#isle').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.cvo){if(d.open)CVO.add(d.dataset.cvo);else CVO.delete(d.dataset.cvo)}},true);
 $('#dbody').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.cvo){if(d.open)CVO.add(d.dataset.cvo);else CVO.delete(d.dataset.cvo)}},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-impn]'))openImp()});
 $('#dbody').addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(b){showAgent(b.dataset.a);return}
  {const m=e.target.closest('[data-mor]');if(m){const [a,k]=m.dataset.mor.split(':').map(Number);openMor(a,k);return}}
@@ -8056,7 +8258,7 @@ function renderDrawer(){
  if(tab==='jornal'){
   const L=allNews().filter(n=>nf==='tudo'?true:nf==='meu'?(P&&(n.who===P.uid||n.to===P.uid)):nf==='am'?(isAmigo(n.who)||isAmigo(n.to)):n.imp>=2);
   const bs=bossNow();
-  h=banner+evBox()+papoBox()+(bs.active&&!bs.dead?`<div class="news i3"><small>Agora</small><b>${esc(bs.b.n)}</b> apareceu em ${esc(isleName(bs.isl))}. Vida ${fmt(Math.max(0,bs.b.hp-bs.dmg))}/${fmt(bs.b.hp)}.</div>`:bs.dead&&bs.active?`<div class="news i2"><small>Agora</small>${esc(bs.b.n)} caiu em ${esc(isleName(bs.isl))}.</div>`:'')+
+  const ib=impNow();h=banner+evBox()+papoBox()+(ib.active&&!ib.dead?`<div class="news i3" data-impn="1" role="button" tabindex="0" style="cursor:pointer;border-color:${ib.e.c}"><small>Agora · ${G(ib.e,'Imperador','Imperatriz')}</small><b>${esc(ib.e.n)}</b>, ${esc(ib.e.ep)}, aportou em ${esc(isleName(ib.isl))}. Vida ${fmt(Math.max(0,ib.hp-ib.dmg))}/${fmt(ib.hp)}.</div>`:ib.on&&ib.dead&&ib.active?`<div class="news i2"><small>Agora</small>${esc(ib.e.n)} caiu em ${esc(isleName(ib.isl))}.</div>`:'')+(bs.active&&!bs.dead?`<div class="news i3"><small>Agora</small><b>${esc(bs.b.n)}</b> apareceu em ${esc(isleName(bs.isl))}. Vida ${fmt(Math.max(0,bs.b.hp-bs.dmg))}/${fmt(bs.b.hp)}.</div>`:bs.dead&&bs.active?`<div class="news i2"><small>Agora</small>${esc(bs.b.n)} caiu em ${esc(isleName(bs.isl))}.</div>`:'')+
    `<div class="filters"><button data-nf="imp" class="${nf==='imp'?'on':''}">O importante</button><button data-nf="meu" class="${nf==='meu'?'on':''}">Só o meu</button><button data-nf="tudo" class="${nf==='tudo'?'on':''}">Tudo</button>${AM.some(r=>r.ok)?`<button data-nf="am" class="${nf==='am'?'on':''}">Amigos</button>`:''}</div>`+
    (L.map(newsItem).join('')||`<div class="empty"><h3>O mar está quieto</h3><p class="mut">Quando os piratas deste mar aprontarem alguma coisa, sai aqui.</p>${!P&&!readOnly?'<button class="btn gold" id="createBtn">Criar meu pirata</button>':''}</div>`);
  }
@@ -8130,6 +8332,7 @@ function renderDrawer(){
   <details><summary>Ilhas e moradores</summary><p>Cada ilha passa por fases: seca, praga, peixe sumido, governador tirano, revolta, eleição, crise, febre, onda de crimes, festa ou comércio em alta. A fase muda o que o pirata faz lá e vira assunto. A maioria dos moradores é gente boa, mas tem quem bata carteira ou entregue pirata pra Marinha.</p></details>
   <details><summary>Companheiros</summary><p>São marujos NPC que navegam junto: um no começo e mais um a cada 4 níveis, até onde o barco comporta. Em terra cada um anda pela ilha por conta própria e corre pro lado do pirata quando ele entra numa briga. Em terra, <b>Chamar gente</b> mostra quem procura barco na ilha naquele dia. O marujo aceita ou recusa conforme o ofício que falta a bordo, o ouro, a fama e o jeito do pirata; quem recusou não volta atrás no mesmo dia. Quem já navega num bando cobra mais pra largar, e o capitão dele pode dar de ombros, ficar chateado ou ficar furioso e vir cobrar depois. Figuras com ficha também podem ser chamadas, pela ficha ou pela mesma lista: capitão só vem se o bando acabou e não sobrou ninguém pra comandar; Imperador do Mar nunca. Marinheiro quase nunca larga a farda: quem acredita na justiça raramente, quem é da justiça sem piedade nunca, o bondoso que vê a podridão lá de cima às vezes, e o corrupto só por muito ouro. Cada companheiro tem ofício, lealdade e afeto pelo capitão: o fiel pode se sacrificar, o desconfiado pode trair, o magoado abandona. O <b>×</b> ao lado do nome manda o companheiro embora: quem gostava muito do capitão sai magoado e os outros sentem; quem não é de confiança pode sair levando uns dobrões.</p></details>
   <details><summary>Tripulação, funções e harmonia</summary><p>A partir do nível 5, com uma chalupa ou 200 dobrões, dá pra fundar uma tripulação e convidar outros piratas; quem é convidado aceita ou recusa, e, se o jogador não responder, o pirata decide. Dá pra chamar quem já está noutra tripulação. Capitão não larga o próprio barco, a não ser que não tenha sobrado ninguém nele. Chamar alguém do outro lado (da Marinha pra pirataria, por exemplo) é raro e, se aceitar, é deserção. Quem gosta do capitão de agora quase nunca troca; quem não se dá com ele troca mais. Se trocar, o capitão antigo pode deixar pra lá, ficar chateado ou virar rival dos dois. Cada um entra com o seu ofício. A <b>harmonia</b> sobe quando a tripulação cobre combate, navegação, medicina, cozinha e carpintaria com gente variada. Harmonia alta deixa a tripulação mais forte; baixa faz gente ir embora. A capitania pode tirar alguém pela ficha (<b>Expulsar da tripulação</b>): quem sai fica sabendo e só volta com convite novo.</p></details>
+  <details><summary>Imperadores lendários</summary><p>De vez em quando um Imperador aporta numa ilha e fica perto de uma hora e meia: <b>Bigode-de-Lua</b> (terremoto), <b>Sabre Rubro</b> (sem fruta, só a Vontade do Rei), <b>Chifre-de-Ferro</b> (dragão azul), <b>Mãe Banquete</b> (almas) e <b>Boca-de-Breu</b> (escuridão). Aparece no mapa, no globo e no jornal; toque nele pra ver a ficha, mandar o pirata ir até lá ou enfrentar.</p><p>A vida é enorme e dividida entre todo mundo do mar que bater, e a Marinha também bate aos poucos. Quem é fraco demais cai desmaiado só com o olhar. Se cair a tempo, quem ajudou leva dobrões, experiência, salto no cartaz, treino de Vontade e chance de peça lendária, espada ou arma; quem bate mais pode levar a fruta. Cada Imperador diferente derrubado deixa o pirata 5% mais forte pra sempre (até 25%).</p></details>
   <details><summary>Evolução</summary><p>Tudo evolui sozinho, e a ficha mostra onde cada coisa está.</p><p><b>Patamar:</b> nos níveis 5, 10, 15, 20, 30, 40, 50, 60 e 70 o pirata sobe de patamar (de Maré Baixa a Lenda do Mar) e escolhe, pelo jeito dele, um traço: Punho Pesado, Casca Grossa, Aprende Rápido, Pé Ligeiro, Voz de Comando, Nome que Corre ou Lugar a Bordo. Cada um junta até três vezes.</p><p><b>Grau de luta:</b> cada vitória contra quem dava trabalho conta. Com 8, 25, 60, 130 e 260 o pirata vira Lutador, Duelista, Veterano, Mestre de Combate e Lenda Viva, fica mais forte e aprende um golpe com nome só dele, que às vezes sai no meio da briga e aparece no mapa.</p><p><b>Companheiros:</b> quem vence brigas ao lado do capitão vira Calejado, Braço Direito e Lenda do Convés, cada vez mais forte.</p><p><b>Era do mar:</b> o mundo também anda, igual pra todo mundo: Mar Calmo, Era dos Novatos, Era dos Cartazes, Grande Era dos Piratas, Era da Guerra e Era das Lendas. Cada era traz mais eventos e cartazes mais caros, e o jornal avisa quando muda.</p><p>Quem sobe de nível, de patamar ou de grau brilha no mapa, e todo mundo vê.</p></details>
   <details><summary>Territórios</summary><p>Capitão pirata ou revolucionário, a partir do nível 8, pode fincar a bandeira da tripulação numa ilha (sussurro <b>Fincar a bandeira</b>, ou por conta própria, se for ambicioso). Antes, briga com quem defende: a milícia do governador, a guarda que outro capitão deixou ou o bando dono da ilha. Ganhou, a ilha é da tripulação.</p><p>Todo amanhecer cada ilha paga tributo ao capitão, e quem é da tripulação leva uma parte. Uma tripulação segura até ${TERRMAX} ilhas. Vale a última bandeira fincada: outro capitão pode tomar a ilha, a Marinha às vezes desembarca pra arrancar a bandeira (se o capitão estiver lá, briga), e o bando dono volta pra buscar o que era dele.</p><p>Os Imperadores têm ilhas no Novo Mundo, e alguns bandos grandes têm uma ilha nos mares azuis. Prisões, bases da Marinha e lugares de lenda não aceitam bandeira. A ilha mostra de quem é no painel e com uma bandeirinha no nome, no mapa.</p></details>
   <details><summary>Alianças</summary><p>Duas capitanias podem formar uma aliança. Aliados não brigam entre si e aparecem juntos no ranking; outras tripulações podem entrar depois.</p></details>
