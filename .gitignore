@@ -1,2 +1,4 @@
 motor/node_modules/
 motor/package-lock.json
+__pycache__/
+tools/icons/icons_preview.png
