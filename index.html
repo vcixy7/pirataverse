@@ -300,7 +300,7 @@ summary{font-weight:800;cursor:pointer}
 .pfAct{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pfAct .btn{min-height:40px}
 .pfGift{background:var(--pan2);border:1px dashed var(--gold2);border-radius:12px;padding:10px;margin-top:8px}.pfGift .row{margin-top:6px}
 .frBig{line-height:0;filter:drop-shadow(0 0 14px var(--rc));margin:4px 0}
-.mtG{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.mtI{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;background:var(--pan2);border:1px solid var(--line);border-bottom:3px solid var(--lc);text-align:center}.mtI b{font-size:13px}.mtI small{font-size:11px;line-height:1.15;color:var(--mut)}.mtC{display:inline-flex;align-items:center;gap:2px;margin-left:6px;font-size:12px;color:#ff9a8a}.mtC.ok{color:#7fe39a}.blR{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);margin-bottom:4px;font-size:13.5px}.blR>span{flex:1;min-width:0}.pasL{display:flex;flex-wrap:wrap;gap:6px}.pas{display:inline-flex;flex-direction:column;padding:5px 9px;border-radius:9px;font-size:13px;font-weight:700;background:rgba(95,209,122,.12);border:1px solid rgba(95,209,122,.45)}.pas.m{background:rgba(229,83,75,.12);border-color:rgba(229,83,75,.5)}.pas.ben{background:rgba(160,96,232,.18);border-color:#a060e8}.pas.mal{background:rgba(92,47,153,.3);border-color:#e5534b}.pas small{font-weight:400;font-size:11.5px;color:var(--mut)}
+.mtG{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.mtI{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;background:var(--pan2);border:1px solid var(--line);border-bottom:3px solid var(--lc);text-align:center}.mtI b{font-size:13px}.mtI small{font-size:11px;line-height:1.15;color:var(--mut)}.mtC{display:inline-flex;align-items:center;gap:2px;margin-left:6px;font-size:12px;color:#ff9a8a}.mtC.ok{color:#7fe39a}.crB{margin-top:6px;font-size:13.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.blR{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04);margin-bottom:4px;font-size:13.5px}.blR>span{flex:1;min-width:0}.pasL{display:flex;flex-wrap:wrap;gap:6px}.pas{display:inline-flex;flex-direction:column;padding:5px 9px;border-radius:9px;font-size:13px;font-weight:700;background:rgba(95,209,122,.12);border:1px solid rgba(95,209,122,.45)}.pas.m{background:rgba(229,83,75,.12);border-color:rgba(229,83,75,.5)}.pas.ben{background:rgba(160,96,232,.18);border-color:#a060e8}.pas.mal{background:rgba(92,47,153,.3);border-color:#e5534b}.pas small{font-weight:400;font-size:11.5px;color:var(--mut)}
 .bzG{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.bzI{background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:10px}.bzI>span{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#0c2140;border:1px solid var(--line);margin-bottom:6px}.bzI small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
 .chL{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 330px);min-height:160px;overflow-y:auto;padding:4px 2px 8px}
 .cm{background:var(--pan2);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.35}.cm .lnk{text-decoration:none;color:#7fb6ff}.cm.me .lnk{color:var(--gold)}.cm small{color:var(--mut);font-size:11px;margin-left:6px}
@@ -502,6 +502,7 @@ const TH={
  cristal:{n:'ilha de cristal',land:'#cfe8f0',tree:'#7fe6ff',sand:'#eaf6fa',trees:.32,houses:.08,roofs:['#bfefff','#ffffff']},
  savana:{n:'savana dourada',land:'#cdb35a',tree:'#6f8a3a',sand:'#e6d39a',trees:.12,houses:.16,roofs:['#c9a05a','#8a5a3a']},
  jade:{n:'terra de jade',land:'#3f9a7a',tree:'#1f6a52',sand:'#cfe0c0',trees:.4,houses:.28,roofs:['#2a8a6a','#e8c25a']},
+ capital:{n:'grande cidade',land:'#b8b29c',tree:'#3d7d3a',sand:'#e2d4a2',trees:0,houses:1,roofs:['#b5563c','#3d5f9a','#8a8f9e','#e9e3d3','#d68b4a','#7a2a3a']},
  tormenta:{n:'ilha da tempestade',land:'#4a5a6a',tree:'#2a3a4a',sand:'#7a8590',trees:.3,houses:.05},
 };
 // o jeito de cada tipo de terra, para as ilhas que não têm história própria
@@ -524,7 +525,7 @@ const IDS={
  'Ilha do Rum':'Pequena, cheirosa e cheia de alambiques. Metade do rum dos mares sai daqui.','Ilha Rosa-Coral':'Flores cor-de-rosa até onde a vista alcança e a melhor sopa da Rota.',
  'Selva dos Titãs':'Uma árvore tão grande que faz sombra na ilha inteira. Tem casas lá em cima.','Ilha dos Picos Gelados':'Quatro picos de gelo no meio do mar quente. Ninguém sabe de onde vem o frio.',
  'Reino das Areias Altas':'Palácio, pirâmides e um oásis azul. O rei cobra pedágio até da sombra.','Ilha Celeste':'Parece uma nuvem que pousou no mar. O chão é macio e branco.',
- 'Cidade da Bússola':'O coração da Rota Dourada: canais, pontes e um mercado onde se vende de tudo.','Tribunal das Cascatas':'Um abismo no meio da ilha engole o mar sem parar. É aqui que o Governo julga.',
+ 'Cidade da Bússola':'A capital da Rota Dourada: muralhas, torres, um palácio e mil telhados entre canais e pontes. Aqui se vende de tudo, e tem gente de todo mar.','Tribunal das Cascatas':'Um abismo no meio da ilha engole o mar sem parar. É aqui que o Governo julga.',
  'Presídio da Fossa Negra':'Segurança máxima. Muros altos, grades frias e níveis que descem até onde o sol nunca chega. É pra cá que vão os cartazes gigantes, a perpétua e a forca.','Cadeia do Recife Cinzento':'Cadeia regional do Mar do Norte. Pena curta, pátio pequeno, guarda que cochila.','Presídio das Correntes':'Cadeia regional do Mar do Leste, presa a um rochedo por correntes de ferro.','Cárcere do Farol Apagado':'Cadeia regional do Mar do Oeste, dentro de um farol que não acende mais.','Presídio da Baía Gelada':'Cadeia regional do Mar do Sul. O frio cansa antes do guarda.','Forte-Prisão da Maré Alta':'Cadeia do Novo Mundo. Na maré alta a água chega no pé das celas.','Fortaleza da Marinha':'O quartel da Marinha na Rota Dourada. Canhões apontados para todo lado.',
  'Cidade do Morro Alto':'Casinhas empilhadas morro acima e uma escola que ensina a ler as estrelas.','Atol das Tartarugas':'Um anel de areia onde as tartarugas desovam. A lagoa do meio é lisa como um prato.',
  'Porto Carnaval':'Tambores dia e noite. Até os papagaios sabem sambar.','Ilha dos Papagaios':'Papagaios que repetem segredos de piratas que passaram por aqui.',
@@ -1005,7 +1006,7 @@ const MTH={osso:[['osso',.4],['nevoa',.1],['orb_morto',.02]],fantasma:[['osso',.
  doce:[['bala',.5],['orb_doce',.02]],coral:[['coral',.35],['escama',.2]],nuvem:[['pena',.4]],deserto:[['areia',.3]],dunas:[['areia',.2]],sertao:[['areia',.12],['couro',.2]],
  savana:[['couro',.3],['areia',.1]],salina:[['areia',.12]],cogumelo:[['esporo',.35]],pantano:[['esporo',.25],['osso',.1],['orb_morto',.006]],mangue:[['esporo',.12],['escama',.15]],
  especiaria:[['pimenta',.45]],cristal:[['cristal',.18]],jade:[['cristal',.12]],ferro:[['engren',.3],['sucata',.3]],cidade:[['engren',.1]],tormenta:[['orvalho',.1]],
- mata:[['couro',.25]],pampa:[['couro',.3]],tropical:[['escama',.12]]};
+ mata:[['couro',.25]],pampa:[['couro',.3]],tropical:[['escama',.12]],capital:[['engren',.15],['insignia',.08],['sucata',.2]]};
 const mtQ=(a,id)=>(a&&a.mt&&a.mt[id])||0;
 const mtTot=a=>a&&a.mt?Object.values(a.mt).reduce((s,q)=>s+q,0):0;
 function matGive(id,q){if(!MAT[id]||!P)return 0;P.mt=P.mt||{};const o=P.mt[id]||0,n=Math.min(99,o+(q||1));P.mt[id]=n;return n-o}
@@ -1081,6 +1082,7 @@ const PASL=[
  ['o_ossos','Amigo dos mortos',1,'obt',{luck:.15},'Derrubou o Rei dos Ossos.'],['o_lava','Pele de lava',1,'obt',{dodge:.04},'Derrubou o Titã de Lava.'],
  ['o_geada','Sangue frio',1,'obt',{pw:.03,flee:.05},'Derrubou a Rainha da Geada.'],['o_doce','Doce de coco',1,'obt',{heal:1,fome:-.15},'Derrubou o Barão de Glacê.'],
  ['o_mare','Filho das marés',1,'obt',{sea:.1},'Derrubou a Mãe das Marés.'],
+ ['libertador','Libertador do povo',1,'obt',{price:.06,luck:.05},'Libertou uma ilha. O povo nunca esquece.'],
  ['trauma','Trauma de surra',0,'obt',{pw:-.03,flee:.1},'Apanhou feio muitas vezes. Foge antes de pensar.'],['fichado','Cara conhecida da Marinha',0,'obt',{price:-.05},'Já foi preso três vezes. Ninguém dá desconto.'],
  ['b_baleia','Bênção da Baleia de Estrelas',1,'ben',{sea:.15,flee:.15},'O mar abre caminho.'],['b_olho','Bênção do Olho Sem Pálpebra',1,'ben',{dodge:.08,luck:.25},'Vê o golpe antes de vir.'],
  ['b_velha','Bênção da Velha da Maré Negra',1,'ben',{heal:3,pw:.05},'Ferida fecha sozinha.'],['b_fome','Bênção do Devorador',1,'ben',{pw:.12,loot:.15},'Carrega um pedaço das estrelas no peito.'],
@@ -1468,6 +1470,8 @@ function genWorld(seed){
   place(n,z,bx,by,r,'prisao',{prisao:1,sec:1,art},'blob')}
  {const fo=I.find(i=>i.n==='Presídio da Fossa Negra');if(fo)Object.assign(fo,{sec:3,art:'o'})}
  for(const [isl,k,n,lado] of NPCS){const i=I.find(x=>x.n===isl);if(i)i.npc={k,n,lado}}
+ // a capital: cresce até onde os vizinhos deixam (depois de tudo posto, pra não mexer em nenhuma outra ilha)
+ {const cb=I.find(i=>i.n==='Cidade da Bússola');if(cb){cb.th='capital';cb.cap=1;let mx=58;for(const o of I){if(o===cb)continue;mx=Math.min(mx,(wdist(o.x,o.y,cb.x,cb.y)-o.r*1.2-18)/1.2)}cb.r=Math.max(cb.r,Math.floor(mx))}}
  R=Math.random;
  buildTerrain();
  // perigo de cada ilha (gerador separado, para não mexer no mapa de quem já joga)
@@ -2549,10 +2553,11 @@ const SITU={paz:{w:7},
  bonanca:{i:'moneybag',n:'Comércio em alta',tp:'econômica',d:'Ouro correndo solto no mercado. Todo mundo quer vender.',w:.8},
  peste:{i:'face_sick',n:'Febre na ilha',tp:'social',d:'Uma febre se espalhou. O médico não dorme há dias.',w:.6},
  crime:{i:'sword',n:'Onda de crimes',tp:'social',d:'Ladrão em cada esquina. Ninguém anda sozinho de noite.',w:.8},
- festa:{i:'party',n:'Festa da colheita',tp:'social',d:'A ilha inteira comemora. Rum de graça pra quem ajudar a dançar.',w:.8}};
+ festa:{i:'party',n:'Festa da colheita',tp:'social',d:'A ilha inteira comemora. Rum de graça pra quem ajudar a dançar.',w:.8},
+ escravidao:{i:'chains',n:'Mercado de gente',tp:'social',d:'Gente acorrentada no cais, vendida como carga.',w:0}};
 const SITD=4*1440; // cada situação dura 4 dias de jogo
 const SITC=new Map();
-function situ(i,t){const s=Math.floor(t/SITD);const key=MAR+':'+i.id+':'+s;let v=SITC.get(key);if(v)return v;if(SITC.size>600)SITC.clear();
+function situ(i,t){if(CRI[i.n]&&!i.prisao){const C=crSt(i,t);if(C&&C.on)return{k:CRIK[C.k].sit,s:'cr'+C.g,t0:0};if(C&&C.fresco)return{k:'festa',s:'crf'+Math.floor(C.t),t0:C.t}}const s=Math.floor(t/SITD);const key=MAR+':'+i.id+':'+s;let v=SITC.get(key);if(v)return v;if(SITC.size>600)SITC.clear();
  if(i.prisao||i.lenda)v={k:'paz'};else{const r=mkS('sit'+key);const k=pickW(Object.fromEntries(Object.entries(SITU).map(([k,o])=>[k,o.w])),r);v={k,s,t0:s*SITD+Math.floor(r()*300)}}
  SITC.set(key,v);return v}
 // o pirata vive o problema da ilha
@@ -2572,6 +2577,63 @@ function situAto(t){const i=I[P.isl];const S=situ(i,t);if(S.k==='paz'||P.sit===i
  if(S.k==='bonanca'){const g=ri(10,60);P.gold+=g;diary(`Vendeu umas bugigangas no mercado aquecido de ${i.n}: +${g} dobrões.`);return}
  diary(`${i.n}: ${o.d}`)}
 
+/* ---------- CRISES DE ILHA: um tirano de verdade, uma seca com causa e um mercado de gente ----------
+ Ficam até alguém resolver. Quem resolve liberta a ilha pra todo mundo do mar (marca 'cr:' no mundo).
+ Depois de CRL, a vida volta a apertar: um tirano novo sobe, a água some de novo, outro mercador de gente aparece. */
+const CRL=40*1440;
+const CRI={'Reino das Areias Altas':'tirano','Ilha de Jade':'tirano','Rochedo do Corvo':'seca','Ilha do Relógio de Sol':'seca','Ilha da Forca':'escravos','Ilha das Garras':'escravos'};
+const CRIK={tirano:{n:'Reino tirano',i:'crown',sit:'tirano',bt:'Derrubar o tirano',d:'Quem manda aqui cobra imposto até do vento e enforca quem reclama. A guarda dele é grande.'},
+ seca:{n:'Seca de verdade',i:'cactus',sit:'seca',bt:'Trazer a água de volta',d:'O rio secou de uma hora pra outra. O povo diz que alguém fechou a nascente.'},
+ escravos:{n:'Mercado de gente',i:'chains',sit:'escravidao',bt:'Libertar o povo',d:'Gente acorrentada no cais, vendida como carga. Ninguém tem coragem de abrir a boca.'}};
+const CRTT=['o Cruel','de Ferro','Punho de Ouro','Sem Pena','o Gordo','Coroa Negra','o Faminto','Mão de Chumbo'];
+let CRM=null,CRMt=0;
+function crMarks(){const now=Date.now();if(CRM&&now-CRMt<1500)return CRM;CRMt=now;CRM=new Map();for(const [id,x] of figMarks())if(String(id).startsWith('cr:'))CRM.set(id,x);return CRM}
+const crKind=i=>i&&!i.prisao?CRI[i.n]||null:null;
+// estado da crise numa ilha: ativa (com chefe), resolvida (por quem, quando) ou nenhuma
+function crSt(i,t){const k=crKind(i);if(!k)return null;const mk=crMarks().get('cr:'+MAR+':'+i.id);t=t==null?gnow():t;
+ if(mk&&t<mk.t+CRL)return{k,on:false,by:mk.by,t:mk.t,fresco:t<mk.t+4*1440};
+ const g=mk?Math.floor((t-mk.t)/CRL)+1+Math.floor(mk.t/7):0,r=mkS('cr'+MAR+':'+i.id+':'+g),fe=r()<.4;
+ const tt_=pick2(CRTT,r()),nm_=k==='tirano'?`${fe?'Rainha':'Rei'} ${pick2(fe?NF:NM,r())}${tt_.startsWith('o ')?', '+(fe?'a'+tt_.slice(1).replace(/o$/,'a'):tt_):' '+tt_}`:k==='seca'?`${fe?'Baronesa':'Barão'} ${pick2(fe?NF:NM,r())} das Cisternas`:`${fe?'Dona':'Seu'} ${pick2(fe?NF:NM,r())}, ${fe?'a mercadora':'o mercador'} de gente`;
+ return{k,on:true,g,boss:{n:nm_,g:fe?'f':'m',lvl:Math.round((i.dg||5)+(k==='escravos'?12:k==='tirano'?10:6))},causa:r()<.5?'barao':'nascente'}}
+// a seca tem uma causa: primeiro descobre explorando; depois resolve (brigando com o barão ou consertando a nascente com material)
+const crPista=i=>(P&&P.crP&&P.crP[MAR+':'+i.id])||0;
+const SECAM=[['engren',4],['orvalho',1]];
+function crPode(i){const C=crSt(i);if(!C||!C.on)return'Não tem nada pra resolver aqui agora.';if(!P||P.st!=='terra'||P.isl!==i.id)return`${P?P.n:'O pirata'} precisa estar em ${i.n}.`;if(P.hp<50)return`${P.n} está ferid${G(P,'o','a')} demais.`;
+ if(C.k==='seca'&&crPista(i)<3)return'Ainda não sabe o que secou o rio. Explore a ilha.';if(C.k==='seca'&&C.causa==='nascente'&&!temMats(SECAM))return'Pra consertar a nascente: 4 engrenagens de bronze e 1 orvalho místico.';return''}
+function crResolve(i,t){if(crPode(i))return false;const C=crSt(i,t),B=C.boss;let won=true;
+ if(!(C.k==='seca'&&C.causa==='nascente')){won=lutaGrande(Math.max(B.lvl,1),0,C.k==='escravos'?1.5:1.35);P.cb={t,k:'n',vs:null,n:B.n,w:won?1:0,x:i.x,y:i.y,lv:B.lvl,g:0};treino(estilo(P),4);if(P.fruta)maestria(3)}
+ if(!won){P.hp=Math.max(1,P.hp-ri(35,60));tmLuta(false,true,B.n);
+  if(quaseMorte(t,B.n,`Foi ${G(P,'morto','morta')} por ${B.n} tentando libertar ${i.n}.`,.04))return true;
+  if(C.k==='escravos'&&chance(.3)&&P.st==='terra'){pub(`${B.n} venceu ${nm(P)} em ${i.n} e mandou acorrentar ${G(P,'o','a')} junto com o resto. Um morador cortou a corrente de noite.`,2)}
+  else pub(`${nm(P)} enfrentou ${B.n} em ${i.n} e perdeu. O povo fechou as janelas.`,1);dirty=true;return true}
+ if(C.k==='seca'&&C.causa==='nascente')for(const [id,q] of SECAM)matTira(id,q);
+ npxAdd({id:'cr:'+MAR+':'+i.id,st:'livre',t,by:cut(P.n,30)});CRM=null;SITC.clear();
+ const g=Math.round((C.k==='tirano'?ri(2500,6000):C.k==='escravos'?ri(1200,3000):ri(600,1500))*(1+(i.dg||5)/10));P.gold+=g;P.fame+=C.k==='tirano'?25:C.k==='escravos'?30:15;P.xp+=Math.round(need(P.lvl)*.5);P.hp=Math.max(5,P.hp-ri(10,30));
+ if(OUT(P.fac)&&C.k!=='seca'){P.crimes+=3;P.last=t;feito(B.lvl*B.lvl*1.2e5,C.k==='tirano'?`derrubar ${B.n} em ${i.n}`:`libertar o povo de ${i.n}`)}
+ pasGanha('libertador');
+ const txt=C.k==='tirano'?`${nm(P)} derrubou ${B.n}, que mandava em ${i.n} com mão de ferro! O povo abriu o palácio e dividiu o tesouro: ${fmt(g)} dobrões ficaram com ${G(P,'ele','ela')}.`:
+  C.k==='seca'?(C.causa==='nascente'?`${nm(P)} achou a nascente de ${i.n} entupida e consertou com as próprias mãos. A água voltou a correr e o povo chorou na rua.`:`${nm(P)} derrubou ${B.n}, que tinha fechado a nascente de ${i.n} pra vender água. O rio voltou a correr.`):
+  `${nm(P)} derrubou ${B.n} e quebrou as correntes no cais de ${i.n}. Centenas de pessoas livres, gritando o nome ${G(P,'dele','dela')}.`;
+ pub(txt,3);
+ if(C.k==='escravos'&&(P.tm||[]).length<tmMax()&&podeTm()&&chance(.5)){const m=tmNovo(t);m.le=9;m.a=85;P.tm=P.tm||[];P.tm.push(m);diary(`${m.n}, que estava acorrentad${m.g==='f'?'a':'o'} no cais, pediu pra entrar na tripulação de ${nm(P)}. Jurou que nunca ia esquecer.`)}
+ dirty=true;return true}
+// explorar uma ilha com seca dá pistas
+function crExplora(i,t){const C=crSt(i,t);if(!C||!C.on||C.k!=='seca')return;const key=MAR+':'+i.id;P.crP=P.crP||{};const n=(P.crP[key]||0)+1;P.crP[key]=n;const ks=Object.keys(P.crP);if(ks.length>12)delete P.crP[ks[0]];
+ if(n===1)diary(`Em ${i.n}, seguiu o leito seco do rio morro acima.`);else if(n===2)diary(`Em ${i.n}, achou marcas de carroça subindo pra nascente, de noite.`);
+ else if(n===3)pub(C.causa==='barao'?`${nm(P)} descobriu o segredo da seca em ${i.n}: ${C.boss.n} fechou a nascente com uma represa e vende a água a preço de ouro.`:`${nm(P)} descobriu o segredo da seca em ${i.n}: a nascente desabou e entupiu. Dá pra consertar com engrenagens e um orvalho místico.`,1)}
+function crBox(i){const C=crSt(i);if(!C)return'';const o=CRIK[C.k];
+ if(!C.on)return`<div class="situ" style="--sc:#4cd07d"><b>${ic(C.k==='tirano'?'crown':C.k==='seca'?'drop':'unlock')} ${C.k==='tirano'?'Ilha livre do tirano':C.k==='seca'?'A água voltou':'O povo está livre'}</b><br><small>${C.by?'Graças a '+esc(C.by)+'. ':''}${C.fresco?'A ilha inteira está em festa.':'Por enquanto.'}</small></div>`;
+ const why=crPode(i),pista=C.k==='seca'?crPista(i):3;
+ return`<div class="situ" style="--sc:#e5534b"><b>${ic(o.i)} ${esc(o.n)}</b><br><small>${esc(o.d)}</small>`+
+  (C.k!=='seca'||pista>=3?`<div class="crB">${C.k==='seca'&&C.causa==='nascente'?`${ic('drop')} A nascente desabou. ${mats(SECAM)}`:`${ic(C.k==='tirano'?'crown':'chains')} <b>${esc(C.boss.n)}</b> · nível ${C.boss.lvl}`}</div>`:`<div class="crB">${ic('map')} Pistas: ${pista}/3. Explorando a ilha dá pra descobrir.</div>`)+
+  (P&&P.mar===MAR&&!readOnly?`<div class="row" style="margin-top:6px"><button class="btn red sm" data-cr="${i.id}" ${why?`disabled title="${esc(why)}"`:''}>${ic('swords')} ${o.bt}</button></div>${why?`<small class="mut">${esc(why)}</small>`:''}`:'')+`</div>`}
+const mats=L=>L.map(([id,q])=>`<span class="mtC ${P&&mtQ(P,id)>=q?'ok':''}">${ic(MAT[id].i)}${P?mtQ(P,id):0}/${q}</span>`).join('');
+// o pirata decide sozinho: quem tem bom coração e força suficiente vai pra cima
+function crAuto(t){const i=I[P.isl];const C=crSt(i,t);const bom=P.tr[2]>=6||P.tr[6]>=7||P.tr[0]>=8;if(!bom)return false;
+ if(!C||!C.on){if(!chance(.015))return false;const to=I.filter(x=>CRI[x.n]&&x.id!==P.isl&&tripDg(P.isl,x.id)<=P.lvl+dangerTol()+1).map(x=>[x,crSt(x,t)]).filter(([x,c])=>c&&c.on&&P.lvl+4>=c.boss.lvl).sort((a,b)=>wdist(a[0].x,a[0].y,i.x,i.y)-wdist(b[0].x,b[0].y,i.x,i.y))[0];if(!to)return false;go(to[0].id,`Ouviu falar de ${CRIK[to[1].k].n.toLowerCase()} em ${to[0].n} e foi ver com os próprios olhos.`);return true}
+ if(C.k==='seca'&&crPista(i)<3)return false;if(crPode(i))return false;if(C.k!=='seca'||C.causa==='barao'){if(P.lvl+4<C.boss.lvl)return false}
+ if(!chance(.12))return false;return crResolve(i,t)}
+const CRLK=new Map();function crLook(i,C){const k=i.id+':'+C.g;let L=CRLK.get(k);if(L)return L;const R0=R;R=mkS('crl'+MAR+':'+k);L=randLook(C.boss.g);R=R0;L.hat=C.k==='tirano'?'turbante':C.k==='seca'?'tricorne':'couro';L.top=C.k==='tirano'?'#7a2a8a':C.k==='seca'?'#8a6a3a':'#3a3a44';CRLK.set(k,L);return L}
 /* ---------- figuras do mar: marinheiros, caçadores e piratas com nome ---------- */
 const FIGN0=124,FIGN1=340,CORN=7,CORNPC=5,FIGN=FIGN1+CORNPC*3,FLIFE=24*1440; // quantos por mar (os 124 primeiros são os de sempre) e quanto dura a "vida" de cada um no mapa (24 dias de jogo)
 const FK={mar:{n:'Marinha',i:'anchor',c:'#4f9cf0'},cac:{n:'Caçador',i:'target',c:'#9b59b6'},pir:{n:'Pirata',i:'flag',c:'#e5534b'}};
@@ -3636,7 +3698,7 @@ const figPow=(x,pd)=>(8+x.lvl*6)*Math.max(ARMM[x.f.ar],figEspM(x),figFogM(x))*(x
 // marcas do que o pirata fez com as figuras e moradores: morte fica guardada enquanto a figura daquela geração existiria
 const FUGT=2*1440;
 function npxAdd(o){const t=gnow();const L=[o,...(P.npx||[]).filter(x=>x.id!==o.id)];
- const fica=x=>{if(x.st!=='morto')return false;if(String(x.id).startsWith('mo:'))return true;const [k,g]=String(x.id).split('.').map(Number);return figG(k,t)===g};
+ const fica=x=>{if(String(x.id).startsWith('cr:'))return t<x.t+CRL;if(x.st!=='morto')return false;if(String(x.id).startsWith('mo:'))return true;const [k,g]=String(x.id).split('.').map(Number);return figG(k,t)===g};
  let a=0,b=0;P.npx=L.filter(x=>fica(x)?a++<40:b++<20);FIGNC=null;MRC=null}
 function figMark(f,st,t,o){npxAdd(Object.assign({id:f.id,st,t},o||{}))}
 // conversa curta com figura/companheiro: vira balão no mapa e fica no diário
@@ -4686,6 +4748,7 @@ function act(t,night){
  if(P.dica&&t<P.dica.until){const dc=P.dica;if(dc.isl===P.isl){if(dc.k==='x')w.cavar+=3;if(dc.k==='festa')w.taverna*=2}
   else if(!c&&chance(dc.k==='fuga'?.8:.35)&&tripDg(P.isl,dc.isl)<=P.lvl+dangerTol()+1){P.dica=null;go(dc.isl,dc.why);return}}else if(P.dica)P.dica=null;
  situHora(t,w);
+ if(!c&&crAuto(t))return;
  if(matAuto(t,c))return;
  if(evAct(t,w,c))return;
  const k=pickW(w);P.ac={k,t,d:ri(50,110),y:acWhy(k,isl,exR)};if(live)dirty=true;
@@ -4767,7 +4830,7 @@ function cronHTML(a){const n=pmN(a),r=pmN(a,'rumo');const tem=c=>c.rumo?r>=4:n>=
  return`<p class="mut" style="font-size:13px">Pedras lidas: <b style="color:var(--ink)">${n} de ${PEDRAS.length}</b> (${r} de 4 Pedras-Rumo). Língua antiga: ${(a.lg||0)}/10. As pedras ficam espalhadas pelas ilhas: explorar acha, e estudar (ruínas, conversar com velhos e professores) ensina a ler.</p>`+
   CRON.map(c=>tem(c)?`<details><summary>${esc(c.n)}</summary>${c.txt}</details>`:`<details><summary style="opacity:.55">${ic('lock')} ${esc(c.n)}</summary><p class="mut">${c.rumo?'Leia as quatro Pedras-Rumo.':`Leia ${c.req} ${c.req===1?'pedra':'pedras'} pra abrir.`}</p></details>`).join('')+
   (a.pm&&Object.keys(a.pm).length?`<h3 class="sec">Decalques de ${esc(a.n)}</h3>`+PEDRAS.filter(x=>a.pm[x.k]).map(x=>`<p style="font-size:13.5px"><b>${esc(x.n)}</b>${a.pm[x.k]===2?' — '+esc(x.txt):' <span class="mut">(ainda não sabe ler)</span>'}</p>`).join(''):'')}
-function explorar(t){P.exD=P.exD||{};P.exD[P.isl]=dayOf(t);{const ks=Object.keys(P.exD);if(ks.length>40)delete P.exD[ks[0]]}
+function explorar(t){crExplora(I[P.isl],t);P.exD=P.exD||{};P.exD[P.isl]=dayOf(t);{const ks=Object.keys(P.exD);if(ks.length>40)delete P.exD[ks[0]]}
  const isl=I[P.isl],zm=1+isl.dg/5,over=isl.dg-P.lvl;P.xp+=Math.round(6*clamp(1+over/8,.5,2.5)*(W8('explorar')?1.5:1));
  if(P.mis&&P.mis.tp==='busca'&&P.mis.to===P.isl&&chance(.35)){completeMis(`Achou ${P.mis.txt.replace(/^Achar /,'').replace(/ em .*$/,'')}.`);return}
  if(over>2&&chance(.1+Math.min(.2,over*.015))){hazard(isl,over);return}
@@ -5679,6 +5742,7 @@ function buildIsle(i){
  if(i.th==='deserto'){const o=LM('palacio',-.25,.25,r/30);reserve(o.x,o.y,12*o.s,8*o.s,'#e6d3a3');const q=LM('piramide',.5,.5,r/36);reserve(q.x,q.y,7*q.s,4*q.s,'#dcb56c');const q2=LM('piramide',-.62,-.28,r/46);reserve(q2.x,q2.y,7*q2.s,4*q2.s,'#dcb56c')}
  if(i.th==='doce'){const o=LM('bolo',0,.25,r/26);reserve(o.x,o.y,11*o.s,6*o.s,'#f48fb1')}
  if(i.sh==='canais'){const o=LM('torre',.27,.1,r/30);reserve(o.x,o.y,4*o.s,3*o.s,'#cbc4b4')}
+ if(i.cap){const o=LM('palacio',-.05,-.38,r/24);reserve(o.x,o.y,12*o.s,8*o.s,'#e6d3a3');for(const [u,v] of [[-.62,.12],[.64,.22],[-.25,.64],[.42,-.6],[-.55,-.45]]){const q=LM('torre',u,v,r/34);reserve(q.x,q.y,4*q.s,3*q.s,'#cbc4b4')}}
  if(i.farol){const o=LM('farol',.25,-.1,1.1);reserve(o.x,o.y,2,2,'#f2efe6')}
  i.lm.sort((a,b)=>a.y-b.y);
  // cais
@@ -5705,13 +5769,15 @@ function buildIsle(i){
   if(c){const [px,py]=c;i.plaza=[px,py];
    for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++)road(px+xx,py+yy);
    line(px,py,dcx,dcy,road);
+   if(i.cap)for(let y=by0;y<=by1;y++)for(let x=bx0;x<=bx1;x++)if(mine(x,y)&&T[y*W+x]===3&&((x-px)%6===0||(y-py)%5===0))road(x,y);
    const want=[];if(i.prisao)want.push({k:'presidio',w:7,h:5});if(i.base)want.push({k:'forte',w:6,h:4});if(i.lenda)want.push({k:'templo',w:4,h:4});if(i.hub)want.push({k:'mercado',w:5,h:3});if(i.npc&&i.npc.k==='loja')want.push({k:'loja',w:3,h:2});
    if(!i.prisao){want.push({k:'taverna',w:3,h:2});want.push({k:'poco',w:1,h:1});
     const hv=t.houses;if(i.hub||hv>=.2||h2(i.id,71,3)<.35)want.push({k:'capela',w:3,h:2});
     if(['pampa','trigo','lavanda','salina','colorido','savana','sertao','frio'].includes(i.th)||h2(i.id,72,3)<.15)want.push({k:'moinho',w:2,h:2});
     if(i.hub||hv>=.3||h2(i.id,73,3)<.2)want.push({k:'armazem',w:4,h:2});
     const nB=(i.hub?3:0)+(hv>=.2?2:1)+(h2(i.id,74,3)<.5?1:0);for(let k=0;k<nB;k++)want.push({k:'barraca',w:2,h:1})}
-   const nH=clamp(Math.round(r*r*t.houses*.06)+(i.hub?16:0)+3,4,48);for(let k=0;k<nH;k++)want.push({k:'casa',w:h2(i.id,k,9)<.45?3:2,h:2});
+   if(i.cap){for(let k=0;k<4;k++)want.push({k:'barraca',w:2,h:1});want.push({k:'armazem',w:4,h:2},{k:'armazem',w:4,h:2},{k:'capela',w:3,h:2},{k:'taverna',w:3,h:2})}
+   const nH=clamp(Math.round(r*r*t.houses*.06)+(i.hub?16:0)+3,4,i.cap?260:48);for(let k=0;k<nH;k++)want.push({k:'casa',w:h2(i.id,k,9)<.45?3:2,h:2});
    // terrenos de obra: a vila cresce devagar, uma construção depois da outra (1 dia de jogo = 12 minutos de verdade: casa leva 3 a 6 horas, obra nova a cada 12 a 32 horas)
    if(!i.prisao&&!i.lenda){const nOb=clamp(Math.round(2+t.houses*8+(i.hub?3:0)),2,8);let d0=398+h2(i.id,80,5)*6;
     for(let k=0;k<nOb;k++){const q=h2(i.id,81+k,5);const fk=q<.55?'casa':q<.67?'barraca':q<.78?'taverna':q<.89?'armazem':'capela';const big=fk!=='casa'&&fk!=='barraca';
@@ -5735,7 +5801,7 @@ function buildIsle(i){
  for(let y=by0;y<=by1;y++)for(let x=bx0;x<=bx1;x++){if(!mine(x,y))continue;const ti=y*W+x,tt=T[ti],hv=h2(x,y,s+31);
   const tk=i.sh==='gemeas'?(U(x,y)[0]<0?'morta':'pinho'):tk0;
   if(tt===3){const f=fbm(x*.11,y*.11,s+30);
-   if(f>.7-t.trees*.42&&hv<.25+t.trees*.7&&!nearRoad(x,y)){T[ti]=4;i.objs.push({k:'arv',t:tk,x,y,v:Math.floor(h2(x,y,s+33)*3),c:t.tree})}
+   if(!i.cap&&f>.7-t.trees*.42&&hv<.25+t.trees*.7&&!nearRoad(x,y)){T[ti]=4;i.objs.push({k:'arv',t:tk,x,y,v:Math.floor(h2(x,y,s+33)*3),c:t.tree})}
    else if(hv>.975)i.objs.push({k:'flor',x,y,v:Math.floor(h2(x,y,s+34)*4)})}
   else if(tt===2&&t.palms&&hv<.05&&!nearRoad(x,y))i.objs.push({k:'arv',t:'palma',x,y,v:Math.floor(h2(x,y,s+33)*3),c:t.tree});
   else if(tt===5&&hv<.07)i.objs.push({k:'pedra',x,y,v:0});
@@ -7422,6 +7488,8 @@ function draw(){
     push(q.y,()=>{drawPerson(lk,q.x,q.y,q.mv,q.f,i.base||i.prisao||m&&m.k==='guar'?'mar':'',k);if(m){const [X,Y]=w2s(q.x,q.y);HIT.push({x:X,y:Y-z*.75,r:Math.max(9,z*.7),mor:[i.id,k]})}})}
    {const busy=new Set();for(const d of ev){if(d.cv&&d.cv[0]&&d.cv[0].fg&&cvOn(d,gt0))busy.add(d.cv[0].fg);const c=cbOn(d,gt0);if(c&&c.fg)busy.add(c.fg)}
     {const sc=figSceneNow(i.id,gt0);if(sc&&!busy.has(sc.a.id)&&!busy.has(sc.b.id)){busy.add(sc.a.id);busy.add(sc.b.id);sceneDraw(sc,i,pool,gt0,now,push,SCB,inV)}}
+    if(CRI[i.n]&&i.plaza){const C=crSt(i,gt0);if(C&&C.on&&(C.k!=='seca'||C.causa==='barao')){const pl=i.lm.find(o=>o.k==='palacio'),bx=pl?pl.x:i.plaza[0]+2.6,by=pl?pl.y+1.2:i.plaza[1]-1.2;if(inV(bx,by,2))push(by,()=>{drawPerson(crLook(i,C),bx,by,0,1,'',C.boss.g==='f'?5:4);const [X,Y]=w2s(bx,by);HIT.push({x:X,y:Y-z*.75,r:Math.max(10,z*.8),cr:i.id});
+     if(z>=8){cx.font=`800 ${Math.max(10,z*.36)|0}px Nunito`;cx.textAlign='center';const tw=cx.measureText(C.boss.n).width,lh=Math.max(14,z*.5),ly=Y-z*2.25-lh*.8;cx.fillStyle='rgba(60,8,16,.85)';cx.fillRect(X-tw/2-6-lh*.5,ly,tw+12+lh,lh);icDraw(cx,CRIK[C.k].i,X-tw/2-lh*.5,ly+lh*.1,lh*.8);cx.fillStyle='#ffb3ae';cx.fillText(C.boss.n,X+lh*.4,ly+lh*.78)}})}}
     if(P&&P.dn&&P.dn.isl===i.id&&P.mar===MAR&&P.st==='terra'&&P.isl===i.id&&P.dn.x!=null&&inV(P.dn.x,P.dn.y,2)){const d=P.dn,L=dnLook(d);if(L)push(d.y,()=>{drawDown(L[0],d.x,d.y,L[1]);const [X,Y]=w2s(d.x,d.y);HIT.push({x:X,y:Y-z*.3,r:Math.max(12,z*.9),dn:1})});push(d.y+6,()=>{const [X,Y]=w2s(d.x,d.y);if(z>=6){cx.font=`800 ${Math.max(10,z*.32)|0}px Nunito`;cx.textAlign='center';cx.fillStyle='rgba(8,24,44,.8)';const tw=cx.measureText('no chão').width,lh=Math.max(14,z*.45),ly=Y+z*.35;cx.fillRect(X-tw/2-5,ly,tw+10,lh);cx.fillStyle='#ffcf3a';cx.fillText('no chão',X,ly+lh*.78)}})}
     for(const x of figsAt(i.id,gt0)){if(busy.has(x.f.id)||dnEh('f',x.f.id))continue;const q=wander(i,'fig'+MAR+':'+x.f.id,pool);if(!inV(q.x,q.y,2))continue;
      push(q.y,()=>{drawPerson(x.f.lk,q.x,q.y,q.mv,q.f,x.f.k==='mar'?'mar':'',x.f.g==='f'?5:4);const [X,Y]=w2s(q.x,q.y);HIT.push({x:X,y:Y-z*.75,r:Math.max(10,z*.8),fig:x.f.id});
@@ -7549,6 +7617,7 @@ function clickAt(sx,sy,slk){slk=slk||0;
  for(const h of hb?[hb]:[]){
   if(h.uid){openPerfil(h.uid);return}
   if(h.dn){dnToque();return}
+  if(h.cr!=null){openIsle(h.cr);return}
   if(h.mor){openMor(h.mor[0],h.mor[1]);return}
   if(h.loja!=null){openLoja(h.loja);return}
   if(h.cland!=null){openCland(h.cland);return}
@@ -7592,7 +7661,8 @@ function ambFeed(i,now){const out=obraFeed(i,now);const ms=moradores(i);if(!ms.l
    bonanca:[`${a.n} vendeu tudo antes do almoço.`,`${a.n} comprou chapéu novo e desfilou no cais.`,`Chegou mais um navio cheio de mercadoria; ${a.n} ajudou a descarregar.`],
    peste:[`${a.n} caiu de febre; ${b.n} levou sopa.`,`${a.n} ferveu toda a água da casa, por via das dúvidas.`,`O médico passou correndo pela casa de ${a.n}.`],
    crime:[`Roubaram a barraca de ${a.n} de madrugada.`,`${a.n} pôs duas trancas novas na porta.`,`${a.n} correu atrás de um ladrão até o cais e voltou sem fôlego.`],
-   festa:[`${a.n} e ${b.n} dançaram até cair na festa.`,`${a.n} ganhou o concurso de quem come mais peixe.`,`Fogos no céu; ${a.n} quase queimou o chapéu.`]}[S.k])}
+   festa:[`${a.n} e ${b.n} dançaram até cair na festa.`,`${a.n} ganhou o concurso de quem come mais peixe.`,`Fogos no céu; ${a.n} quase queimou o chapéu.`],
+   escravidao:[`Leiloaram mais gente no cais; ${a.n} desviou o olhar.`,`${a.n} deu pão escondido a um acorrentado.`,`${a.n} e ${b.n} cochicharam sobre fugir à noite.`]}[S.k]||[`${a.n} e ${b.n} comentaram o clima pesado da ilha.`])}
   else{const R2=[`${a.n} e ${b.n} conversaram ${pk(['sobre o tempo','sobre o preço do peixe','sobre um navio estranho no horizonte','sobre a última fofoca do cais','sobre os piratas do jornal'])}.`,
     `${a.n} e ${b.n} bateram boca por causa de ${pk(['uma dívida antiga','uma rede rasgada','um galo que canta cedo demais','uma aposta perdida'])}.`,
     `${a.n} fez as pazes com ${b.n}.`,`${a.n} ajudou ${b.n} a ${pk(['consertar o telhado','puxar a rede','descarregar caixotes','pintar o barco'])}.`,
@@ -7636,7 +7706,7 @@ function openIsle(id){const box=$('#isle');if(id==='me'&&(!P||P.mar!==MAR||P.st=
   ${hidden?'<p class="mut">A névoa esconde esta ilha. Só acha o caminho quem já rodou muito mar.</p>':''}
   <div class="row" style="margin-top:8px">${canGo?`<button class="btn gold" id="goHere">${ic('ship')} Ir até aqui</button>`:''}${P&&P.st!=='morto'&&P.mar===MAR?'<button class="btn" data-mydia="1">'+ic('scroll')+' Meu diário</button>':''}</div>`}
  let body='';
- if(i){const S=i.prisao?null:situ(i,t),o=S&&SITU[S.k];if(S&&S.k!=='paz')body+=`<div class="situ" style="--sc:${o.tp==='bom'?'#4cd07d':'#e5a43b'}"><b>${ic(o.i)} ${esc(o.n)}</b><br><small>${esc(o.d)}</small></div>`;
+ if(i){body+=crBox(i);const S=i.prisao||CRI[i.n]?null:situ(i,t),o=S&&SITU[S.k];if(S&&S.k!=='paz')body+=`<div class="situ" style="--sc:${o.tp==='bom'?'#4cd07d':'#e5a43b'}"><b>${ic(o.i)} ${esc(o.n)}</b><br><small>${esc(o.d)}</small></div>`;
   {const C=clima(i,t);if(C)body+=`<p class="mut" style="margin:8px 0 0">${ic(CLM[C.k].i)} ${C.fixo?'Ilha de '+CLM[C.k].n:C.louco?cap1(CLM[C.k].n)+' hoje: no Novo Mundo o tempo muda todo dia':cap1(CLM[C.k].n)+' por aqui'} · ${CLM[C.k].fx}.</p>`}
   body+=terrHTML(i);
   {const m=impNow();if(m.active&&!m.dead&&m.isl===i.id)body+=`<div class="reply" data-impn="1" role="button" tabindex="0" style="font-style:normal;cursor:pointer;border:1px solid ${m.e.c}"><b style="color:${m.e.c}">${ic('crown')} ${esc(m.e.n)} aportou aqui!</b> Vida ${fmt(Math.max(0,m.hp-m.dmg))} de ${fmt(m.hp)}. Toque pra ver.</div>`}
@@ -8464,7 +8534,7 @@ function openMural(t){if(t)MU.t=t;const day=dayOf(gnow());let body='';const ALL=
   if(x.dataset.a){openPerfil(x.dataset.a,()=>openMural());return}if(x.dataset.fig){openFig(x.dataset.fig,()=>openMural());return}};
  const q=$('#muQ');if(q){q.oninput=()=>{MU.q=q.value;clearTimeout(q.h);q.h=setTimeout(()=>{const sc=b.scrollTop;openMural();const nq=$('#muQ');nq.focus();nq.setSelectionRange(nq.value.length,nq.value.length);$('#mbox').scrollTop=sc},350)}}}
 
-$('#isle').addEventListener('click',e=>{if(e.target.closest('.x')){$('#isle').hidden=true;sel=null;return}if(e.target.closest('#goHere')){const id=sel;whisper('rumo',id);openIsle(id);toast(P&&P.st==='mar'?`${P.n} levantou âncora!`:`${P?P.n:''} não quis ir agora.`);if(P&&P.st==='mar'){follow=true}return}
+$('#isle').addEventListener('click',e=>{if(e.target.closest('.x')){$('#isle').hidden=true;sel=null;return}{const cb=e.target.closest('[data-cr]');if(cb&&P&&!readOnly){const i=I[+cb.dataset.cr];if(crResolve(i,gnow())){persist();flush(true);dirty=true;renderDrawer();toast(crSt(i).on?'Não foi dessa vez.':'Ilha livre!')}openIsle(sel);return}}if(e.target.closest('#goHere')){const id=sel;whisper('rumo',id);openIsle(id);toast(P&&P.st==='mar'?`${P.n} levantou âncora!`:`${P?P.n:''} não quis ir agora.`);if(P&&P.st==='mar'){follow=true}return}
  if(e.target.closest('[data-mydia]')){openIsle('me');if(P){follow=true}return}
  {const b=e.target.closest('[data-a]');if(b){openPerfil(b.dataset.a);return}}
  {const b=e.target.closest('[data-fig]');if(b){openFig(b.dataset.fig);return}}
@@ -8845,6 +8915,7 @@ function renderDrawer(){
   <details><summary>Materiais e orbes</summary><p>Bandido, figura, fera, chefão e Imperador deixam <b>materiais</b> quando caem: couro, ferro-velho, pólvora, escamas, dentes, rubis… Cada tipo de ilha dá o seu (osso nas de caveira, pedra-brasa nas de fogo, pelo nas geladas, bala de vidro nas de doce, pena nas de nuvem). Tudo fica no <b>Baú</b>, em Materiais. Vende no comércio, e o morador certo paga 50% a mais (ferreiro paga pelo ferro, coveiro pelo osso, vidente pelo que é estranho). Todo dia uma ilha tem uma <b>encomenda</b> que paga duas a três vezes o preço. Os serviços também pedem material.</p><p>As <b>orbes</b> são raras: dos Mortos (caveira e assombração), de Brasa (fogo), da Geada (gelo), de Açúcar (doces) e das Marés (feras do mar). Com <b>3 iguais</b> no lugar certo, o pirata chama o chefão de lá (Rei dos Ossos, Titã de Lava, Rainha da Geada, Barão de Glacê, Mãe das Marés). Ganhando, leva tesouro e uma marca. Com as <b>5 diferentes</b>: <b>despertar</b> (mais força pra sempre, até 3 vezes) ou chamar o <b>Devorador de Estrelas</b>. O pirata usa sozinho quando acha que dá.</p></details>
   <details><summary>Ferreiro, aulas e balcões</summary><p>Cada morador tem o seu balcão: toque nele e use o botão dourado. O <b>ferreiro</b> afia o arsenal (+3% de força por nível, até +10) e forja espada com material. Velho marinheiro, guarda, contrabandista, cartógrafo e outros dão <b>aulas</b>: uma por perícia por dia. O carpinteiro naval leva ao <b>estaleiro</b>. O <b>coveiro</b> troca dez ossos por uma noite no cemitério, e de lá sai de tudo.</p></details>
   <details><summary>Marcas: passivas, bênçãos e maldições</summary><p>Todo pirata nasce com uma marca boa e, às vezes, uma ruim (braço de ferro, pé-frio, enjoo do mar…). Outras se conquistam: voltar da beira da morte, derrubar dez feras, apanhar demais, ser preso três vezes. <b>Bênção e maldição</b> só vêm de seres antigos: a Baleia de Estrelas, o Olho Sem Pálpebra, a Velha da Maré Negra e o Devorador de Estrelas. Aparecem muito raramente no mar, de noite, ou quando alguém ergue o Cálice sem fundo. As marcas ficam na ficha do pirata.</p></details>
+  <details><summary>Crises de ilha e a capital</summary><p>Algumas ilhas vivem um problema grande: um <b>rei tirano</b> com guarda própria, uma <b>seca</b> (explore para achar pistas da causa: um barão que represou o rio ou uma nascente quebrada que se conserta com engrenagens e orvalho) ou um <b>mercado de gente</b>. Quem resolve ganha ouro, fama e a marca de Libertador, e a ilha fica livre para todos por um bom tempo. Libertos às vezes entram na tripulação. Piratas de bom coração vão atrás dessas ilhas sozinhos. A <b>Cidade da Bússola</b> virou a grande capital: palácio, torres e ruas a perder de vista.</p></details>
   <details><summary>No chão e furto</summary><p>Quem perde uma briga fica deitado no mapa, tonto, com estrelinhas na cabeça. <b>Toque nele</b> e escolha: <b>Acabar</b> (morre e nunca mais aparece; é crime), <b>Furtar</b> (abre os bolsos) ou <b>Deixar</b>. Se você não escolher logo, o pirata decide sozinho. Se alguém do lado do caído estiver perto, entra na frente e tem briga antes.</p><p>Dá pra furtar acordado também, pelo botão <b>Furtar</b> da ficha. Cada coisa no bolso tem a sua chance: dobrões são fáceis, coisa rara é difícil. No chão, é quase certo. Errar acordado pode dar flagra, e flagra vira briga. A habilidade <b>furto</b> sobe com a prática.</p><p>Figura derrotada vai embora da ilha por uns dias. Morador morto não volta: dias depois chega gente nova pro lugar.</p></details>
   <details><summary>Mares de jogo</summary><p>Cada mar de jogo, escolhido no topo da tela, tem o seu próprio mapa e a sua própria gente. Uns são mais duros que outros: só navegando pra saber.</p></details>
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, fraco e com 60 dobrões. Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo e ninguém avisa. Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos; a Rota Dourada é brava; o Novo Mundo, do outro lado da Muralha Carmesim, é quase mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35 (25 pra quem sonha com ela).</p></details>
