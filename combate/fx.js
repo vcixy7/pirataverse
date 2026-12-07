@@ -9,7 +9,7 @@ function btFxNovo() { return {part: [], fx: [], shake: 0, shakeT: 0, flash: null
 
 // partícula: x,y em pixels de arte; v em px/ms; life em ms
 function btPart(X, o) {
-  if (X.part.length > 420) X.part.shift();
+  if (X.part.length > 700) X.part.shift();
   X.part.push(Object.assign({vx: 0, vy: 0, g: 0, drag: 0, life: 600, t: 0, s: 1, a: 1}, o));
 }
 function btSolta(X, n, o, f) { for (let i = 0; i < n; i++) btPart(X, Object.assign({}, o, f(i))) }
@@ -18,14 +18,15 @@ function btClarao(X, cor, alfa, ms) { X.flash = {cor, a: alfa, t: 0, ms: ms || 1
 const btRand = (a, b) => a + Math.random() * (b - a);
 
 function btFxPasso(X, dt) {
-  for (const p of X.part) { p.t += dt; p.vy += p.g * dt; if (p.drag) { p.vx *= 1 - p.drag * dt; p.vy *= 1 - p.drag * dt } p.x += p.vx * dt; p.y += p.vy * dt }
+  for (const p of X.part) { p.t += dt; p.vy += p.g * dt; if (p.drag) { p.vx *= 1 - p.drag * dt; p.vy *= 1 - p.drag * dt } p.x += p.vx * dt + (p.osc ? Math.sin(p.t / 400 + p.vy * 999) * .03 * dt : 0); p.y += p.vy * dt }
   X.part = X.part.filter(p => p.t < p.life);
   if (X.shakeT > 0) { X.shakeT -= dt; if (X.shakeT <= 0) X.shake = 0 }
   if (X.flash) { X.flash.t += dt; if (X.flash.t > X.flash.ms) X.flash = null }
+  if (X.escuro) { const E = X.escuro; E.t += dt; E.a = E.de + (E.para - E.de) * Math.min(1, E.t / E.ms); if (E.t >= E.ms && E.para <= 0) X.escuro = null }
 }
 function btFxPart(g, X, fundo) {
   for (const p of X.part) { if (!!p.fundo !== !!fundo) continue; const k = 1 - p.t / p.life; let a = p.a * (p.fade === 0 ? 1 : Math.min(1, k * 1.6)); if (p.pisca) a *= .5 + .5 * Math.sin(p.t / 120);
-    g.globalAlpha = Math.max(0, a); const s = p.enc ? Math.max(1, Math.round(p.s * k)) : p.s; g.fillStyle = p.cs ? p.cs[Math.min(p.cs.length - 1, Math.floor((1 - k) * p.cs.length))] : p.c; g.fillRect(Math.round(p.x - s / 2), Math.round(p.y - s / 2), s, s) }
+    g.globalAlpha = Math.max(0, a); const s = p.enc ? Math.max(1, Math.round(p.s * k)) : p.s; g.fillStyle = p.cs ? p.cs[Math.min(p.cs.length - 1, Math.floor((1 - k) * p.cs.length))] : p.c; if (p.risco) g.fillRect(Math.round(p.x), Math.round(p.y), 1, 5); else if (p.w) g.fillRect(Math.round(p.x - p.w / 2), Math.round(p.y - s / 2), p.w, s); else g.fillRect(Math.round(p.x - s / 2), Math.round(p.y - s / 2), s, s) }
   g.globalAlpha = 1
 }
 function btFxDesenha(g, X, t, dt) { X.fx = X.fx.filter(f => { f.t += dt; const vive = f.d(g, f.t, f) !== false && f.t < (f.ms || 99999); if (!vive && f.fim) { const k = f.fim; f.fim = null; k() } return vive }) }
@@ -130,7 +131,7 @@ function fxNum(X, x, y, txt, cor, grande) { const vx = btRand(-.01, .01); btFx(X
 
 // o efeito certo para cada golpe, no lugar certo
 function btFxAlvo(X, fx, x, y, el, F) {
-  const P = el ? BT_EL[el].c : BT_EL.fisico.c;
+  const P = btPal(el);
   if (fx === 'corte') fxCorte(X, x, y, -.6, 16, '#d8e8ff', 1);
   else if (fx === 'corteX') { fxCorte(X, x, y, -.7, 20, '#d8e8ff', 1); setTimeout(() => fxCorte(X, x, y, .7 + Math.PI, 20, '#ffd8a0', -1), 90); btTreme(X, 4, 200) }
   else if (fx === 'impacto') fxImpacto(X, x, y, '#ffd8a0');
@@ -143,7 +144,123 @@ function btFxAlvo(X, fx, x, y, el, F) {
   else if (fx === 'rajada') fxRajada(X, x, y, P);
   else if (fx === 'cristal') fxImpacto(X, x, y, P[1]);
   else if (fx === 'vortice') fxVortice(X, x, y, 520);
-  else if (fx === 'garras') fxGarras(X, x, y, P, F && F.golpes);
+  else if (fx === 'garras') fxGarras(X, x, y, P, typeof F === 'number' ? F : 2);
   else if (fx === 'mordida') { fxMordida(X, x, y); btTreme(X, 3, 160) }
   else if (fx === 'choque') { fxImpacto(X, x, y, P[2], 1); fxAnel(X, x, y + 30, P[1], 40); btTreme(X, 5, 240) }
+  else if (fx === 'impactoG') { fxImpacto(X, x, y, '#ffd8a0', 1); btTreme(X, 3, 160) }
+  else if (fx === 'estrelas') { fxImpacto(X, x, y - 6, '#ffd8a0'); fxEstrelas(X, x, y - 24) }
+  else if (fx === 'furo') { fxImpacto(X, x, y, '#d8e8ff'); btFx(X, 200, (g, t) => { const k = t / 200; g.globalAlpha = 1 - k; btLine(g, x - 20 - k * 10, y, x + 24 + k * 20, y, '#ffffff'); btLine(g, x - 10, y - 1, x + 18 + k * 14, y - 1, '#a8c8ff'); g.globalAlpha = 1 }) }
+  else if (fx === 'ferro') fxFerro(X, x, y);
+  else if (fx === 'faiscaG') { fxImpacto(X, x, y, P[2], 1); for (let i = 0; i < 14; i++) btElPart(X, 'raio', x, y, 1); btClarao(X, '#e8f6ff', .3, 90) }
+  if (el && BT_EL[el] && fx !== 'explosao' && fx !== 'respingo') for (let i = 0; i < 6; i++) btElPart(X, el, x + btRand(-6, 6), y + btRand(-6, 6), 1)
 }
+
+/* =====================================================================
+   EFEITOS DOS GOLPES (uma forma por jeito de atacar; a cor vem do elemento)
+   ===================================================================== */
+const BT_PFERRO = ['#d8d8e8', '#8a8aa0', '#3a3a4a', '#1a1a22', '#0b0a10'];
+const btPal = el => el === 'ferro' ? BT_PFERRO : (BT_EL[el] || BT_EL.fisico).c;
+// partícula com a cara do elemento (fogo sobe, água cai, gelo estilhaça...)
+function btElPart(X, el, x, y, forca) {
+  const P = btPal(el), f = forca || 1;
+  if (el === 'fogo') btPart(X, {x: x + btRand(-3, 3), y, vx: btRand(-.02, .02), vy: -btRand(.03, .08) * f, cs: [P[0], P[1], P[2], P[3], '#4a3a3a'], life: 520, s: 3, enc: 1});
+  else if (el === 'agua') btPart(X, {x, y, vx: btRand(-.06, .06) * f, vy: -btRand(.02, .12) * f, g: .0006, c: Math.random() < .3 ? P[0] : P[2], life: 600, s: 2});
+  else if (el === 'gelo') btPart(X, {x, y, vx: btRand(-.08, .08) * f, vy: -btRand(0, .1) * f, g: .0005, c: Math.random() < .4 ? P[0] : P[2], life: 650, s: 2});
+  else if (el === 'raio') btPart(X, {x: x + btRand(-6, 6), y: y + btRand(-6, 6), vx: btRand(-.15, .15), vy: btRand(-.15, .15), c: Math.random() < .5 ? P[0] : P[2], life: 140, s: 1});
+  else if (el === 'vento') btPart(X, {x, y, vx: btRand(.05, .16) * (Math.random() < .5 ? -1 : 1), vy: btRand(-.02, .02), c: P[Math.random() < .5 ? 0 : 2], life: 420, s: 1});
+  else if (el === 'trevas') btPart(X, {x, y, vx: btRand(-.02, .02), vy: -btRand(.01, .04), cs: [P[1], P[2], P[3], P[4]], life: 800, s: 3, enc: 1});
+  else if (el === 'terra') btPart(X, {x, y, vx: btRand(-.08, .08) * f, vy: -btRand(.05, .16) * f, g: .0008, c: Math.random() < .5 ? P[2] : P[3], life: 700, s: Math.random() < .3 ? 3 : 2});
+  else if (el === 'luz') btPart(X, {x: x + btRand(-4, 4), y, vx: 0, vy: -btRand(.02, .06), c: P[Math.random() < .5 ? 0 : 2], life: 600, s: 1, pisca: 1});
+  else btPart(X, {x, y, vx: btRand(-.06, .06) * f, vy: -btRand(.02, .08) * f, g: .0003, c: P[Math.random() < .5 ? 1 : 2], life: 500, s: 2});
+}
+// aura: o corpo pega fogo/brilha (carregando poder, buff, despertar)
+function fxAura(X, F, el, ms, grande) {
+  const P = btPal(el), n = grande ? 3 : 1;
+  btFx(X, ms, (g, t) => { const k = t / ms, a = k < .15 ? k / .15 : k > .8 ? (1 - k) / .2 : 1;
+    for (let i = 0; i < n * 2; i++) btElPart(X, el, F.x + btRand(-F.larg * .6, F.larg * .6), F.y - btRand(0, F.alt), .6);
+    g.globalAlpha = .55 * a; const r = F.larg * (grande ? 1.1 : .8) + Math.sin(t / 70) * 2;
+    for (let q = 0; q < 6.3; q += .09) btRect(g, F.x + Math.cos(q) * r, F.y + Math.sin(q) * r * .3, 2, 1, (Math.floor(q * 12 + t / 60) % 3) ? P[2] : P[0]);
+    if (grande) { g.globalAlpha = .18 * a; btDisc(g, F.x, F.y - F.alt * .5, F.alt * .7, P[2], F.alt * .75) }
+    g.globalAlpha = 1 });
+}
+// energia juntando na mão/corpo antes de soltar
+function fxCarga(X, x, y, el, ms) {
+  const P = btPal(el);
+  btFx(X, ms, (g, t) => { const k = t / ms;
+    if (Math.random() < .9) { const a = btRand(0, 6.3), r = btRand(40, 70); btPart(X, {x: x + Math.cos(a) * r, y: y + Math.sin(a) * r * .7, vx: -Math.cos(a) * r / 380, vy: -Math.sin(a) * r * .7 / 380, c: P[Math.random() < .5 ? 0 : 2], life: 380, s: 2, fade: 0}) }
+    btDisc(g, x, y, 2 + k * 8 + Math.sin(t / 40), P[2]); btDisc(g, x, y, 1 + k * 5, P[0]) });
+}
+// onda de choque que varre a arena a partir de alguém
+function fxNova(X, x, y, el, ms) {
+  const P = btPal(el); ms = ms || 700;
+  btFx(X, ms, (g, t) => { const k = t / ms, r = 10 + k * 360;
+    g.globalAlpha = 1 - k; for (let j = 0; j < 3; j++) { const rr = r - j * 7; if (rr < 4) continue; for (let a = 0; a < 6.3; a += 1.2 / rr) btRect(g, x + Math.cos(a) * rr, y + Math.sin(a) * rr * .42, 3, 2, P[j]) }
+    if (k < .25) { g.globalAlpha = (1 - k / .25) * .8; btDisc(g, x, y, 30 * (1 - k * 2), P[0], 24 * (1 - k * 2)) }
+    g.globalAlpha = 1 });
+  btClarao(X, P[1], .5, 200); btTreme(X, 8, 420);
+  btSolta(X, 30, {life: 800, s: 2, drag: .002}, () => { const a = btRand(0, 6.3), v = btRand(.1, .3); return {x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .4, c: P[Math.floor(btRand(0, 3))]} });
+}
+// coluna que sobe do chão: chama, gêiser, luz, gelo, pedra, sombra
+function fxPilar(X, el, x, y, ms, larg) {
+  const P = btPal(el); ms = ms || 800; const W0 = larg || 12;
+  if (el === 'gelo' || el === 'terra') { fxPontas(X, el, x, y, ms); return }
+  btFx(X, ms, (g, t) => { const k = t / ms, cres = Math.min(1, k * 5), some = k > .65 ? (1 - k) / .35 : 1, H = 150 * cres;
+    for (let j = 0; j < H; j += 2) { const yy = y - j, ond = Math.sin(j / 7 - t / 40) * 2 * (el === 'agua' || el === 'fogo' ? 1 : .3), w = Math.max(1, W0 * some * (el === 'fogo' ? (1 - j / 200) : 1) + ond);
+      btRect(g, x - w, yy, w * 2, 2, P[3]); btRect(g, x - w * .65, yy, w * 1.3, 2, P[2]); btRect(g, x - w * .3, yy, w * .6, 2, P[0]) }
+    if (k < .2) fxBase(g, x, y, P, k);
+    if (Math.random() < .8) btElPart(X, el, x + btRand(-W0, W0), y - btRand(0, H), 1) });
+  btTreme(X, 5, 300);
+  function fxBase(g, x2, y2, P2, k) { for (let a = 0; a < 6.3; a += .2) btRect(g, x2 + Math.cos(a) * (W0 + 10) * (1 + k * 3), y2 + Math.sin(a) * 4 * (1 + k * 3), 2, 1, P2[1]) }
+}
+// chuva de poder caindo em vários pontos
+function fxChuva(X, el, alvos, ms) {
+  const P = btPal(el), L = []; ms = ms || 1000;
+  for (let i = 0; i < 26; i++) { const T = alvos[i % alvos.length]; L.push({x: T.x + btRand(-26, 26), y: T.y + btRand(-8, 4), t0: btRand(0, ms * .6), ok: 0}) }
+  btFx(X, ms + 300, (g, t) => { for (const q of L) { const u = (t - q.t0) / 260; if (u < 0) continue;
+      if (u < 1) { const x = q.x - 40 * (1 - u), y = q.y - 220 * (1 - u); if (el === 'fogo') { btDisc(g, x, y, 4, P[3]); btDisc(g, x + 1, y - 1, 2, P[1]); btLine(g, x - 10, y - 26, x, y, P[2]) } else if (el === 'gelo') { btLine(g, x - 4, y - 12, x, y, P[0]); btLine(g, x - 3, y - 12, x + 1, y, P[2]) } else if (el === 'luz') { btLine(g, x - 6, y - 30, x, y, P[0]); btRect(g, x - 1, y - 1, 3, 3, P[1]) } else if (el === 'agua') { btLine(g, x - 3, y - 10, x, y, P[2]); btRect(g, x, y, 2, 2, P[0]) } else if (el === 'trevas') { btDisc(g, x, y, 3, P[3]); btRect(g, x - 1, y - 1, 2, 2, P[1]) } else if (el === 'terra') { btDisc(g, x, y, 4, P[3]); btRect(g, x - 2, y - 2, 3, 2, P[1]) } else { btDisc(g, x, y, 3, P[2]); btRect(g, x, y, 1, 1, P[0]) } }
+      else if (!q.ok) { q.ok = 1; for (let j = 0; j < 4; j++) btElPart(X, el, q.x, q.y, .8); fxImpacto(X, q.x, q.y, P[1]) } } });
+}
+// onda que corre pelo chão (parede de fogo, maremoto, trilha de gelo, rachadura, corte de vento)
+function fxOnda(X, el, x0, dir, y, v, ms) {
+  const P = btPal(el);
+  btFx(X, ms, (g, t) => { const fx = x0 + dir * v * t, k = t / ms, a = k > .8 ? (1 - k) / .2 : 1; g.globalAlpha = a;
+    if (el === 'agua') { for (let i = 0; i < 40; i++) { const xx = fx - dir * i, h = 46 * Math.exp(-i / 14) * (1 + Math.sin(i / 3 - t / 60) * .1); btRect(g, xx, y - h, 1, h, i < 3 ? P[0] : P[2 + (i % 2)]); if (i < 6) btRect(g, xx + dir * 2, y - h - 2, 1, 3, P[0]) } btElPart(X, el, fx, y - 40, 1.2) }
+    else if (el === 'fogo') { for (let i = 0; i < 60; i += 2) { const xx = fx - dir * i, h = (26 + Math.sin(i * .7 + t / 30) * 8) * (1 - i / 70); btRect(g, xx, y - h, 2, h, P[3]); btRect(g, xx, y - h * .7, 2, h * .7, P[2]); btRect(g, xx, y - h * .35, 2, h * .35, P[1]) } btElPart(X, el, fx, y - 20, 1) }
+    else if (el === 'gelo' || el === 'terra') { for (let i = 0; i < Math.abs(fx - x0); i += 9) { const xx = x0 + dir * i, h = 10 + ((i * 7) % 13); for (let j = 0; j < h; j++) { const w = Math.max(1, Math.round((1 - j / h) * 3)); btRect(g, xx - w, y - j, w * 2, 1, j % 4 ? P[2] : P[3]) } } btElPart(X, el, fx, y - 4, 1.2) }
+    else if (el === 'vento') { for (let j = 0; j < 4; j++) { const yy = y - 10 - j * 12; for (let i = 0; i < 26; i++) btRect(g, fx - dir * i * 2, yy + Math.sin(i / 4 + j) * 3, 2, 1, i < 4 ? P[0] : P[2]) } }
+    else if (el === 'trevas') { for (let i = 0; i < 70; i++) { const xx = fx - dir * i, h = 18 * (1 - i / 70) + Math.sin(i / 4 + t / 50) * 4; btRect(g, xx, y - h, 1, h, i % 3 ? P[3] : P[2]) } btElPart(X, el, fx, y - 10, 1) }
+    else { for (let i = 0; i < 30; i++) { const xx = fx - dir * i, h = 20 * (1 - i / 30); btRect(g, xx, y - h, 1, 2, P[1 + (i % 2)]) } btElPart(X, el, fx, y - 6, 1) }
+    g.globalAlpha = 1 });
+  btTreme(X, 4, ms * .8);
+}
+// tornado: nasce em quem lança, corre até o alvo e gira em volta dele
+function fxTornado(X, el, x0, y0, x1, y1, ms) {
+  const P = btPal(el);
+  btFx(X, ms, (g, t) => { const k = t / ms, u = Math.min(1, k / .4), x = x0 + (x1 - x0) * btEase(u), y = y0 + (y1 - y0) * u, a = k > .85 ? (1 - k) / .15 : 1; g.globalAlpha = a;
+    for (let j = 0; j < 70; j += 2) { const r = 6 + j * .32, q = t / 45 + j * .35; btRect(g, x + Math.cos(q) * r, y - j, 3, 2, (j / 2) % 3 ? P[2] : P[0]); btRect(g, x - Math.cos(q) * r * .8, y - j, 2, 1, P[3]) }
+    if (Math.random() < .6) btElPart(X, el, x + btRand(-14, 14), y - btRand(0, 60), 1); g.globalAlpha = 1 });
+}
+// meia-lua que voa (corte voador, lâmina de vento)
+function fxMeiaLua(X, x0, y0, x1, y1, ms, P, fim) {
+  btFx(X, ms, (g, t) => { const k = Math.min(1, t / ms), x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k, ang = Math.atan2(y1 - y0, x1 - x0);
+    for (let i = 0; i <= 18; i++) { const u = i / 18, a = ang - 1.3 + 2.6 * u, w = Math.sin(u * Math.PI) * 4, r = 14;
+      for (let s = -w; s <= w; s++) btRect(g, x + Math.cos(a) * (r + s) - Math.cos(ang) * 10, y + Math.sin(a) * (r + s), 2, 2, Math.abs(s) < w * .4 ? '#ffffff' : P[2]) }
+    btLine(g, x - Math.cos(ang) * 40, y - Math.sin(ang) * 40, x - Math.cos(ang) * 14, y, P[1]) }, {fim});
+}
+// risco de velocidade (quem passa voando)
+function fxRisco(X, x0, y0, x1, y1, cor, ms) { ms = ms || 260; btFx(X, ms, (g, t) => { const k = t / ms; g.globalAlpha = 1 - k; for (let j = -2; j <= 2; j++) btLine(g, x0, y0 + j * 6, x1, y1 + j * 6, j ? cor : '#ffffff'); g.globalAlpha = 1 }) }
+// poder sendo sugado do alvo pra quem atacou
+function fxDreno(X, x0, y0, x1, y1, el, ms) {
+  const P = btPal(el); btFx(X, ms, () => { if (Math.random() < .8) { const vx = (x1 - x0) / 500, vy = (y1 - y0) / 500; btPart(X, {x: x0 + btRand(-8, 8), y: y0 + btRand(-8, 8), vx, vy: vy - .03, g: .00012, c: P[Math.random() < .5 ? 1 : 2], life: 520, s: 2}) } });
+}
+// Vontade do Rei: anéis escuros e vermelhos que cobrem tudo
+function fxRei(X, x, y, ms) {
+  btFx(X, ms, (g, t) => { const k = t / ms; for (let j = 0; j < 4; j++) { const kk = (k * 1.6 - j * .18); if (kk < 0 || kk > 1) continue; const r = 20 + kk * 380; g.globalAlpha = (1 - kk) * .9; for (let a = 0; a < 6.3; a += 1.5 / r) btRect(g, x + Math.cos(a) * r, y + Math.sin(a) * r * .55, 3, 3, j % 2 ? '#e5391b' : '#1a0505') } g.globalAlpha = 1 });
+  btClarao(X, '#2a0000', .55, 500); btTreme(X, 6, 600);
+}
+// o fundo escurece (despertar, golpe final): só os lutadores e o poder ficam claros
+function fxEscuro(X, alvo, ms) { X.escuro = {de: X.escuro ? X.escuro.a : 0, para: alvo, a: X.escuro ? X.escuro.a : 0, t: 0, ms: ms || 400} }
+// estrelinhas girando em volta da cabeça (tonto)
+function fxEstrelas(X, x, y) { btFx(X, 900, (g, t) => { for (let i = 0; i < 3; i++) { const a = t / 140 + i * 2.1; btTexto(g, '+', x + Math.cos(a) * 12, y + Math.sin(a) * 4, 1, '#ffd23a', '#3a2a00') } }) }
+// punho de ferro: risco negro com faíscas vermelhas
+function fxFerro(X, x, y) { fxImpacto(X, x, y, '#1a1a22', 1); btFx(X, 320, (g, t) => { const k = t / 320; g.globalAlpha = 1 - k; for (let i = 0; i < 6; i++) { const a = i * 1.05 + .2; let px = x, py = y; for (let s = 0; s < 6; s++) { const nx = px + Math.cos(a + btRand(-.5, .5)) * 5, ny = py + Math.sin(a + btRand(-.5, .5)) * 5; btLine(g, px, py, nx, ny, s % 2 ? '#e5391b' : '#0b0a10'); px = nx; py = ny } } g.globalAlpha = 1 }); btTreme(X, 6, 260) }

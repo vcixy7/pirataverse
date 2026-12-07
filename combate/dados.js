@@ -54,7 +54,11 @@ const BT_ST = {
   atordoado: {n: 'Tonto',      cor: '#f2c230', t: 1, perde: .35, txt: 'ficou tonto e perdeu a vez'},
   cego:      {n: 'Ofuscado',   cor: '#fffbd6', t: 2, mira: .7, txt: 'não enxerga direito'},
   molhado:   {n: 'Encharcado', cor: '#6fd0f2', t: 2, txt: 'está encharcado'},
-  fraco:     {n: 'Enfraquecido', cor: '#a873c9', t: 9, txt: 'perdeu força'}
+  fraco:     {n: 'Enfraquecido', cor: '#a873c9', t: 9, txt: 'perdeu força'},
+  // os que a gente põe em si mesmo (Grito, Prever, Armadura)
+  forte:     {n: 'Furioso',    cor: '#ff6a3a', t: 3, bom: 1, txt: 'está com o sangue fervendo', msg: 'Os próximos golpes doem mais.'},
+  guarda:    {n: 'Blindado',   cor: '#8a8aa0', t: 3, bom: 1, txt: 'está com a pele dura', msg: 'Vai doer bem menos nele.'},
+  foco:      {n: 'Atento',     cor: '#9ad8ff', t: 2, bom: 1, txt: 'vê tudo antes de acontecer', msg: 'Vai ser difícil acertar.'}
 };
 
 /* ---------- habilidades ----------
@@ -102,7 +106,10 @@ const BT_CENA = {
   neve:    {hz: 114, fora: 1, n: 'neve'},
   vulcao:  {hz: 116, fora: 1, n: 'vulcão'},
   caverna: {hz: 120, fora: 0, n: 'caverna'},
-  navio:   {hz: 120, fora: 1, n: 'convés'}
+  navio:   {hz: 120, fora: 1, n: 'convés'},
+  campo:   {hz: 116, fora: 1, n: 'campo'},
+  doce:    {hz: 112, fora: 1, n: 'doces'},
+  nuvem:   {hz: 118, fora: 1, n: 'nuvens'}
 };
 
 // onde cada um fica na arena (pé no chão): o seu lado à esquerda, perto; o deles à direita, mais longe

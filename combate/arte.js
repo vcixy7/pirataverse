@@ -76,7 +76,7 @@ function btCabChefe(k, F) {
    aF/aB: [ombro, cotovelo] do braço da frente e de trás (0 = pendurado, positivo = pra frente, PI = pra cima)
    pF/pB: quanto o pé da frente/de trás sai do lugar · w: ângulo da arma · rot: tomba (derrota) */
 const BT_RW = 112, BT_FY = 103, BT_CX = 56;
-const BT_POSE0 = {bx: 0, by: 0, cr: 0, jy: 0, hx: 0, hy: 0, aF: [.25, .35], aB: [-.2, .3], pF: 5, pB: -5, w: 2.4};
+const BT_POSE0 = {bx: 0, by: 0, cr: 0, jy: 0, hx: 0, hy: 0, jF: 0, kF: 0, aF: [.25, .35], aB: [-.2, .3], pF: 5, pB: -5, w: 2.4};
 
 function btPaleta(L, o) {
   o = o || {}; L = L || {};
@@ -104,7 +104,7 @@ function btRigPinta(g, F, p) {
   const jy = Math.round(p.jy || 0), cr = Math.round(p.cr || 0), bx = Math.round(p.bx || 0), by = Math.round(p.by || 0), bru = F.bruto ? 3 : 0;
   const tx = BT_CX + bx, ty = 49 + cr + by - jy, hipY = 71 + cr - jy, hxo = Math.round(bx * .5);
   const hL = [BT_CX - 5 + hxo, hipY], hR = [BT_CX + 5 + hxo, hipY];
-  const fyF = BT_FY - 4 - Math.max(0, jy - (p.jF || 0)), fyB = BT_FY - 4 - jy;
+  const fyF = BT_FY - 4 - Math.max(0, jy - (p.jF || 0)) - Math.round(p.kF || 0), fyB = BT_FY - 4 - jy;
   const legB = btIK(hL[0], hL[1], hL[0] + (p.pB == null ? -5 : p.pB), fyB, 14, 14, 1), legF = btIK(hR[0], hR[1], hR[0] + (p.pF == null ? 5 : p.pF), fyF, 14, 14, 1);
   const sF = [tx + 11 + bru, ty + 3], sB = [tx - 11 - bru, ty + 3];
   const arm = (s, a) => { const e = [s[0] + Math.sin(a[0]) * 11, s[1] + Math.cos(a[0]) * 11]; const h = [e[0] + Math.sin(a[0] + a[1]) * 10, e[1] + Math.cos(a[0] + a[1]) * 10]; return [e, h] };
@@ -181,7 +181,7 @@ function btRigPinta(g, F, p) {
 // sprite de uma pose (com contorno), guardado pra não redesenhar quadro a quadro
 function btRigSprite(F, p) {
   const q = v => Math.round(v * 20) / 20;
-  const key = [p.bx, p.by, p.cr, p.jy, p.hx, p.hy, p.pF, p.pB, p.jF, p.sem].map(v => Math.round(v || 0)).join(',') + '|' + [p.aF[0], p.aF[1], p.aB[0], p.aB[1], p.w].map(q).join(',');
+  const key = [p.bx, p.by, p.cr, p.jy, p.hx, p.hy, p.pF, p.pB, p.jF, p.kF, p.sem].map(v => Math.round(v || 0)).join(',') + '|' + [p.aF[0], p.aF[1], p.aB[0], p.aB[1], p.w].map(q).join(',');
   let c = F.cache.get(key); if (c) return c;
   const s = btCanvas(BT_RW, BT_RW); btRigPinta(s.getContext('2d'), F, p); c = btOutline(s, '#0b0a10');
   F.cache.set(key, c); if (F.cache.size > 160) F.cache.delete(F.cache.keys().next().value); return c
@@ -220,7 +220,8 @@ function btTexto(g, s, x, y, esc, cor, borda) {
 /* =====================================================================
    CENÁRIOS: fundo pintado uma vez por luta + camada da frente (amurada do navio)
    ===================================================================== */
-function btCena(k, seed, noite) {
+function btCena(k, seed, noite, th, festa) {
+  const T = (typeof BT_ILHA !== 'undefined' && BT_ILHA[th]) || {}; if (T.sempreNoite) noite = 1;
   const D = BT_CENA[k] || BT_CENA.praia, W = BT_W, H = BT_H, hz = D.hz, r = btRnd(seed + 7);
   const c = btCanvas(W, H), g = c.getContext('2d'), R = (x, y, w, h, col) => btRect(g, x, y, w, h, col);
   const im = g.createImageData(W, H), px = im.data;
@@ -231,22 +232,23 @@ function btCena(k, seed, noite) {
   const CE = {
     praia: ['#2f5f9a', '#4f86c0', '#86b8de', '#cfe6ef'], mata: ['#3a6a7a', '#5f9a8a', '#a8d0a0', '#d8ecc0'], cidade: ['#3a4a7a', '#7a6a9a', '#d89a7a', '#f2c890'],
     deserto: ['#5a8ac0', '#9ac0d8', '#f2dca0', '#f8e8c0'], neve: ['#5a6a8a', '#8a9ab8', '#c0cadc', '#e6ecf4'], vulcao: ['#1a0a0a', '#4a1410', '#8a2a14', '#d8582a'],
-    caverna: ['#050405', '#0c0a0c', '#141014', '#1a1418'], navio: ['#2f5f9a', '#4f86c0', '#86b8de', '#cfe6ef']
+    caverna: ['#050405', '#0c0a0c', '#141014', '#1a1418'], navio: ['#2f5f9a', '#4f86c0', '#86b8de', '#cfe6ef'], campo: ['#3a72b0', '#5f98cc', '#9cc8e4', '#dcefd8']
   };
-  faixa(0, hz, noite && D.fora && k !== 'vulcao' ? ceuN : CE[k] || CE.praia);
+  const ceu = T.ceu || CE[k] || CE.praia;
+  faixa(0, hz, noite && D.fora && k !== 'vulcao' ? T.ceuN || ceuN : ceu);
   const CH = { // chão: de longe (claro e frio) pra perto (quente e escuro)
     praia: ['#e8d8a8', '#e2c890', '#d6b478', '#c49e64'], mata: ['#5a7a3a', '#4a6a2e', '#3c5a26', '#2e4a1e'], cidade: ['#7a7a80', '#6a6870', '#58565e', '#46444c'],
     deserto: ['#f0d8a0', '#e6c488', '#d8b070', '#c49a5a'], neve: ['#e6eef6', '#d6e2ee', '#c0d0e2', '#a8bcd4'], vulcao: ['#3a2a26', '#2e201c', '#241814', '#1a100c'],
-    caverna: ['#2a2622', '#24201c', '#1c1814', '#141010'], navio: ['#2a6f9a', '#236088', '#1c5278', '#164468']
+    caverna: ['#2a2622', '#24201c', '#1c1814', '#141010'], navio: ['#2a6f9a', '#236088', '#1c5278', '#164468'], campo: ['#8cc060', '#78ae50', '#629a42', '#4e8434']
   };
-  faixa(hz, H, CH[k] || CH.praia);
+  faixa(hz, H, T.chao || CH[k] || CH.praia);
   // granulado no chão
   for (let i = 0; i < 1400; i++) { const x = Math.floor(r() * W), y = hz + 2 + Math.floor(r() * (H - hz - 2)); const i4 = (y * W + x) * 4; const d = r() < .5 ? .86 : 1.1; px[i4] = Math.min(255, px[i4] * d); px[i4 + 1] = Math.min(255, px[i4 + 1] * d); px[i4 + 2] = Math.min(255, px[i4 + 2] * d) }
   g.putImageData(im, 0, 0);
   const VX = W / 2, VY = hz - 40; // ponto de fuga
   // estrelas e lua / sol
   if (D.fora && noite && k !== 'vulcao') { for (let i = 0; i < 70; i++) R(Math.floor(r() * W), Math.floor(r() * (hz - 10)), 1, 1, r() < .2 ? '#ffffff' : '#8a9ac8'); btDisc(g, 318, 34, 11, '#f4f0dc'); btDisc(g, 322, 31, 9, ceuN[1]) }
-  else if (D.fora && k !== 'mata' && k !== 'vulcao' && k !== 'caverna') { const sx = k === 'deserto' ? 300 : 320, sy = k === 'deserto' ? 34 : 30; btDisc(g, sx, sy, 18, btMix(CE[k][2], '#fff6d0', .35)); btDisc(g, sx, sy, 13, btMix(CE[k][3], '#fffbe6', .6)); btDisc(g, sx, sy, 9, '#fffdf0') }
+  else if (D.fora && k !== 'mata' && k !== 'vulcao' && k !== 'caverna') { const sx = k === 'deserto' ? 300 : 320, sy = k === 'deserto' ? 34 : 30; btDisc(g, sx, sy, 18, btMix(ceu[2], '#fff6d0', .35)); btDisc(g, sx, sy, 13, btMix(ceu[3], '#fffbe6', .6)); btDisc(g, sx, sy, 9, '#fffdf0') }
   const nuvem = (x, y, s, col, col2) => { for (let i = 0; i < 6; i++) { const cx = x + (i - 2.5) * 7 * s, cy = y - Math.sin(i / 5 * Math.PI) * 6 * s; btDisc(g, cx, cy + 2, 7 * s, col2, 5 * s); btDisc(g, cx, cy, 7 * s, col, 5 * s) } };
   if (D.fora && k !== 'caverna' && k !== 'vulcao' && !noite) { nuvem(70 + r() * 40, 26 + r() * 10, 1, '#f4f8fa', '#c8dceb'); nuvem(210 + r() * 40, 44 + r() * 8, .7, '#eef4f8', '#c0d4e4') }
   // morros ao longe (silhueta que sobe e desce)
@@ -323,6 +325,14 @@ function btCena(k, seed, noite) {
     R(18, 0, 10, dy0 + 2, '#5a3a20'); R(18, 0, 3, dy0 + 2, '#7a5232'); for (let i = 0; i < 5; i++) btLine(g, 28, 10 + i * 8, 120 + i * 30, dy0, '#2a1a10');
     R(330, dy0 - 18, 22, 24, '#6a4626'); R(330, dy0 - 13, 22, 2, '#3a2616'); R(330, dy0 - 2, 22, 2, '#3a2616');
   }
+  if (k === 'campo') { morro(hz, 16, btMix((T.chao || CH.campo)[0], '#3a5a7a', .35), .018); morro(hz, 8, btMix((T.chao || CH.campo)[0], '#2a4a3a', .2), .03);
+    for (let i = 0; i < 220; i++) { const x = r() * W, y = hz + 4 + r() * (H - hz); const k2 = (y - hz) / (H - hz), h = 1 + Math.round(k2 * 4); R(x, y - h, 1, h, btSh((T.chao || CH.campo)[1], .75)) } }
+  if (k === 'navio') { // vela, cordas e um barco ao longe
+    for (let j = 0; j < 70; j++) { const w = 46 + Math.sin(j / 70 * Math.PI) * 10; R(28, 6 + j, w, 1, j % 9 ? '#efe6d0' : '#d8ccb0') } R(28, 6, 3, 70, '#c8bca0'); btLine(g, 28, 6, 120, hz + 60, '#3a2414');
+    const bx = 300, by = hz - 30; for (let j = 0; j < 6; j++) R(bx - 20 + j, by + j, 40 - j * 2, 1, '#2a2a3a'); R(bx - 1, by - 26, 2, 26, '#2a2a3a'); for (let j = 0; j < 18; j++) R(bx + 1, by - 24 + j, 14 - Math.abs(j - 9), 1, '#d8d4c8'); R(bx - 1, by - 30, 8, 4, '#1a1a1a') }
+  const C = {g, R, r, W, H, hz, VX, noite: !!noite, seed, disc: (x, y, rr, c, ry) => btDisc(g, x, y, rr, c, ry), line: (a, b, c2, d, e) => btLine(g, a, b, c2, d, e), mix: btMix, palmeira, arvore, pinheiro, morro, mar, nuvem};
+  if (T.pinta) T.pinta(C);
+  if (festa && typeof btFesta === 'function') btFesta(C);
   sombraChao();
   // camada da frente: só o navio tem (a amurada esconde o corpo da fera que sai da água)
   let fg = null, fgY = 0;
@@ -330,7 +340,7 @@ function btCena(k, seed, noite) {
     btRect(fgc, 0, y0, W, 4, '#8a5e36'); btRect(fgc, 0, y0, W, 1, '#b08050'); btRect(fgc, 0, y0 + 4, W, 1, '#3a2414');
     for (let x = 6; x < W; x += 18) { btRect(fgc, x, y0 + 4, 4, 10, '#6a4626'); btRect(fgc, x, y0 + 4, 1, 10, '#8a5e36') }
     btRect(fgc, 0, fgY - 1, W, 3, '#5a3a20') }
-  return {k, c, fg, fgY, hz, noite: !!noite && D.fora}
+  return {k, c, fg, fgY, hz, noite: !!noite && D.fora, th: th || '', festa: !!festa, rim: k === 'caverna' ? '#ffb05a' : noite && D.fora ? '#8aa8e8' : btMix(ceu[3], '#ffffff', .35), escuro: k === 'caverna' || ['sombra', 'fantasma', 'pantano', 'tormenta'].includes(th) || (!!noite && D.fora), pad: T.pad || (k === 'navio' ? ['#9a6a42', '#7a5232', '#4a3018'] : (() => { const c = T.chao || CH[k] || CH.praia; return [btMix(c[0], '#ffffff', .3), c[2], btMix(c[3], '#000000', .35)] })())}
 }
 // detalhes que mexem: água, tocha, brasa, neve, vaga-lume (desenhados por cima do fundo, a cada quadro)
 function btCenaVive(g, S, t, part) {
@@ -339,6 +349,11 @@ function btCenaVive(g, S, t, part) {
   if (S.k === 'praia') { g.fillStyle = 'rgba(248,244,230,.8)'; for (let x = 0; x < W; x += 2) g.fillRect(x, hz + 1 + Math.round(Math.sin(x / 9 + t / 500) * 1.5 + Math.sin(t / 900) * 1), 2, 1) }
   if (S.k === 'caverna') for (const x of [44, 356]) { const f = Math.sin(t / 70 + x) * 1.5; g.fillStyle = 'rgba(255,160,60,.10)'; for (let rr = 28; rr > 6; rr -= 6) { g.beginPath(); g.arc(x, hz - 2, rr + f, 0, 7); g.fill() } btRect(g, x - 3, hz - 2 + f * .3, 7, 6, '#e5591b'); btRect(g, x - 2, hz - 6 + f, 5, 6, '#ffb03a'); btRect(g, x - 1, hz - 8 + f, 3, 4, '#fff2a0') }
   if (S.k === 'cidade' && S.noite) { g.fillStyle = 'rgba(255,224,138,.10)'; for (const x of [31, 367]) { g.beginPath(); g.arc(x + 1, hz - 6, 18 + Math.sin(t / 200) * 1, 0, 7); g.fill() } }
+  const TI = typeof BT_ILHA !== 'undefined' && BT_ILHA[S.th];
+  if (TI && TI.vive) TI.vive(g, S, t);
+  if (S.k === 'navio') { g.fillStyle = '#f4f4f0'; for (let i = 0; i < 3; i++) { const x = ((t * (.012 + i * .004) + i * 140) % (W + 40)) - 20, y = 30 + i * 14 + Math.sin(t / 400 + i) * 4, w = Math.sin(t / 140 + i * 2) > 0 ? 1 : 0; g.fillRect(Math.round(x - 3), Math.round(y - w), 3, 1); g.fillRect(Math.round(x + 1), Math.round(y - w), 3, 1); g.fillRect(Math.round(x), Math.round(y), 1, 1) } }
+  if (S.festa && S.noite) { g.fillStyle = 'rgba(255,200,120,.12)'; for (const [x, y] of [[70, 35], [150, 47], [250, 47], [330, 35]]) { g.beginPath(); g.arc(x, y, 14 + Math.sin(t / 300 + x) * 1.5, 0, 7); g.fill() } }
+  if ((TI && TI.amb) || S.festa) { if (part && typeof btAmbPart === 'function') btAmbPart(S, part); if (TI && TI.amb) return }
   const amb = {vulcao: 'brasa', neve: 'neve', mata: 'vagalume', caverna: 'poeira', deserto: 'poeira'}[S.k];
   if (amb && part && Math.random() < (amb === 'neve' ? .5 : .18)) {
     if (amb === 'brasa') part({x: Math.random() * W, y: BT_H + 2, vx: (Math.random() - .5) * .02, vy: -.03 - Math.random() * .04, life: 4000, c: Math.random() < .5 ? '#ff8a1f' : '#ffd23a', s: 1, fundo: 1});
@@ -348,4 +363,23 @@ function btCenaVive(g, S, t, part) {
   }
 }
 // escurece as bordas (a luz fica no meio, onde a luta acontece)
+// plataforma sob cada lutador: um ovo achatado de chão mais claro, com borda escura
+function btPad(g, x, y, r, P) {
+  if (P === 0) return; P = P || ['#c9b88a', '#a8966a', '#6a5a3a']; const ry = Math.max(4, r * .24);
+  g.globalAlpha = .55; btDisc(g, x, y + 2, r + 2, P[2], ry + 2); g.globalAlpha = .7; btDisc(g, x, y + 1, r, P[1], ry); g.globalAlpha = .45; btDisc(g, x - r * .12, y, r * .72, P[0], ry * .62); g.globalAlpha = 1
+}
+// abertura da luta: faixas pretas que se abrem
+function btAbertura(g, now) {
+  const k = now / 650; if (k >= 1) return; const u = btEase(Math.max(0, k)), h = Math.round((1 - u) * BT_H / 2);
+  g.fillStyle = '#05030a'; g.fillRect(0, 0, BT_W, h); g.fillRect(0, BT_H - h, BT_W, h);
+  for (let i = 0; i < 8; i++) { const y = (i % 2 ? BT_H - h : h) + (i % 2 ? -1 : 0) - (i >> 1) * 3 * (i % 2 ? -1 : 1); g.fillStyle = i < 2 ? '#c9a86a' : 'rgba(201,168,106,.25)'; g.fillRect(0, y, BT_W, 1) }
+}
+// silhueta colorida guardada (luz de contorno)
+const BT_SILK = new WeakMap();
+function btSilCor(c, cor) { let m = BT_SILK.get(c); if (!m) { m = {}; BT_SILK.set(c, m) } return m[cor] || (m[cor] = btSil(c, cor)) }
+// granulado de filme (lugares escuros) e a borda vermelha de quem está quase caindo
+let BT_GRAO = null;
+function btGrao(i) { if (!BT_GRAO) { BT_GRAO = [0, 1, 2].map(() => { const c = btCanvas(BT_W, BT_H), g = c.getContext('2d'); for (let n = 0; n < 1600; n++) { g.fillStyle = Math.random() < .5 ? 'rgba(0,0,0,.35)' : 'rgba(255,240,220,.10)'; g.fillRect(Math.floor(Math.random() * BT_W), Math.floor(Math.random() * BT_H), 1, 1) } return c }) } return BT_GRAO[i % 3] }
+let BT_VERM = null;
+function btVermelho() { if (!BT_VERM) { const c = btCanvas(BT_W, BT_H), g = c.getContext('2d'), gr = g.createRadialGradient(BT_W / 2, BT_H / 2, BT_H * .35, BT_W / 2, BT_H / 2, BT_W * .62); gr.addColorStop(0, 'rgba(120,0,0,0)'); gr.addColorStop(1, 'rgba(150,10,10,.75)'); g.fillStyle = gr; g.fillRect(0, 0, BT_W, BT_H); BT_VERM = c } return BT_VERM }
 function btVinheta(forte) { const c = btCanvas(BT_W, BT_H), g = c.getContext('2d'); const gr = g.createRadialGradient(BT_W / 2, BT_H * .62, BT_H * .3, BT_W / 2, BT_H * .55, BT_W * .62); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(4,2,8,${forte ? .78 : .45})`); g.fillStyle = gr; g.fillRect(0, 0, BT_W, BT_H); return c }
