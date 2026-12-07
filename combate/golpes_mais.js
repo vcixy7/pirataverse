@@ -121,12 +121,56 @@ const BT_FOGSIG = {
 };
 // monta na primeira vez que alguém pede (os nomes das lendárias vêm do jogo, que carrega depois)
 function btSigInit() {
-  if (btSigInit.ok) return; let E = null; try { E = ESPEC } catch (e) { } if (!E) return; btSigInit.ok = 1;
+  if (btSigInit.ok) return; let E = null, S0 = null, A0 = null; try { E = ESPEC; S0 = ES; A0 = AF } catch (e) { } if (!E || !S0) return; btSigInit.ok = 1;
   for (const [id, o] of Object.entries(BT_ESPSIG)) {
     const S = E[id] || {}, el0 = S.vx ? BT_ELVX[S.vx[1]] : null, el = el0 && el0 !== 'fisico' ? el0 : null;
-    BT_GOLPE['e_' + id] = Object.assign({n: S.n || 'Golpe da Espada', d: (S.d || 'O golpe que só essa espada sabe dar.'), el, fx: el ? undefined : 'corteX', ac: .95, c: 3, tremor: 10, pausa: 150, sig: 1, arma: 'esp', espId: id, req: ['lamina', 1]}, o);
+    BT_GOLPE['e_' + id] = Object.assign({n: S.n || 'Golpe da Espada', d: (S.d || 'O golpe que só essa espada sabe dar.'), el, fx: el ? undefined : 'corteX', ac: .95, c: 3, tremor: 10, pausa: 150, sig: 1, arma: 'esp', espId: id, tag: S0[id] ? S0[id].n : id, req: ['lamina', 0]}, o);
   }
-  for (const [id, o] of Object.entries(BT_FOGSIG)) BT_GOLPE['f_' + id] = Object.assign({ac: .95, c: 3, tremor: 8, pausa: 120, sig: 1, arma: 'fog', fogId: id, req: ['mira', 1]}, o);
+  // as outras espadas com grau: um golpe pelo grau, pelo tipo de lâmina e pela marca
+  for (const e of Object.values(S0)) if (e.g !== 'c' && !BT_GOLPE['e_' + e.id]) BT_GOLPE['e_' + e.id] = btGolpeEspada(e);
+  for (const [id, o] of Object.entries(BT_FOGSIG)) BT_GOLPE['f_' + id] = Object.assign({ac: .95, c: 3, tremor: 8, pausa: 120, sig: 1, arma: 'fog', fogId: id, tag: A0 && A0[id] ? A0[id].n : id, req: ['mira', 0]}, o);
+}
+
+/* ---------- golpe de cada espada com grau (Wazamono pra cima) ----------
+   Fica no Lutar, com uma etiqueta com o nome da espada, enquanto ela está na
+   cintura. Perdeu, vendeu ou roubaram: o golpe vai junto com ela. */
+const BT_EGRP = {w: {pw: 1.75, c: 2, ac: .92}, r: {pw: 2.1, c: 2, ac: .93, tremor: 5}, o: {pw: 2.5, c: 3, ac: .94, tremor: 8, pausa: 120, sig: 1}, s: {pw: 2.9, c: 3, ac: .96, tremor: 10, pausa: 150, sig: 1}};
+const BT_ETIPO = {
+  katana: [{f: 'iai', a: 'iai', fx: 'corteX'}, 'Some e aparece atrás do alvo: o corte chega depois.', ['Corte Silencioso', 'Lua Crescente', 'Corte do Vento Parado', 'Passo e Corte', 'Flor de Aço', 'Corte da Primeira Luz', 'Asa da Garça', 'Corte do Rio', 'Lâmina da Aurora', 'Corte da Montanha Fria']],
+  tachi: [{f: 'voador', a: 'cortar', fx: 'corte'}, 'O corte voa até o alvo.', ['Corte de Cavaleiro', 'Asa Cortante', 'Céu Partido', 'Corte da Estrada Longa']],
+  waki: [{f: 'golpe', a: 'combo', fx: 'corte', hits: 3}, 'Três talhos curtos, um atrás do outro.', ['Três Talhos', 'Lâmina Curta', 'Ferroada Tripla', 'Chuva de Talhos']],
+  sabre: [{f: 'golpe', a: 'giro', fx: 'corteX'}, 'Gira o sabre e corta em X.', ['Sabre Girado', 'Corte do Convés', 'Meia-Lua do Sabre', 'Rodamoinho de Aço', 'Corte da Abordagem']],
+  cimit: [{f: 'danca', a: 'giro', fx: 'corte', area: 1}, 'Passa por todos cortando.', ['Dança da Cimitarra', 'Vento do Deserto', 'Duna Cortante']],
+  florete: [{f: 'golpe', a: 'estocada', fx: 'furo', hits: 3, cr: .2}, 'Três estocadas no mesmo ponto.', ['Estocada Dupla', 'Ponta Ligeira', 'Cem Estocadas', 'Estocada do Duelista']],
+  bengala: [{f: 'iai', a: 'iai', fx: 'corte'}, 'Puxa a lâmina da bengala e guarda antes de alguém ver.', ['Corte Disfarçado']],
+  cutelo: [{f: 'golpe', a: 'pesado', fx: 'corteX', st: ['atordoado', .3]}, 'Desce com o peso todo. Pode deixar tonto.', ['Cutelada', 'Racha-Osso', 'Quebra-Escudo']],
+  nodachi: [{f: 'onda', a: 'cortar', area: 1}, 'Um arco longo que pega todo mundo.', ['Varredura Longa', 'Corte do Horizonte', 'Grande Arco']],
+  espadao: [{f: 'salto', a: 'salto', fx: 'tremor', area: 1, st: ['atordoado', .25]}, 'Pula e desce: o chão racha debaixo de todos.', ['Queda do Espadão', 'Martelo de Aço', 'Desaba-Torre', 'Racha-Chão']],
+  naginata: [{f: 'tornado', a: 'giro', area: 1}, 'Gira a haste: um redemoinho de lâmina em todos.', ['Giro da Haste', 'Roda de Lâmina', 'Ceifa', 'Grande Ceifa']],
+  serra: [{f: 'golpe', a: 'combo', fx: 'corteX', hits: 3, st: ['sangra', .7]}, 'Os dentes da lâmina rasgam e fazem sangrar.', ['Serra Dentada', 'Rasga-Carne']],
+  cruz: [{f: 'feixe', a: 'cortar', grosso: 1}, 'Um corte em cruz que atravessa o campo.', ['Corte em Cruz']]
+};
+const BT_EMARCA = {
+  k: [{ferro: 1}, 'A lâmina negra acerta até quem vira fumaça.', ['Corte Sombrio', 'Lâmina da Noite', 'Talho Negro', 'Corte Sem Luz', 'Sombra Afiada']],
+  m: [{drena: .35}, 'A espada bebe: parte do dano vira vida.', ['Corte Faminto', 'Lâmina Sedenta', 'Talho Maldito', 'Beijo da Maldição', 'Corte do Pacto']],
+  d: [{drena: .35, st: ['fraco', .5]}, 'Puxa a força do alvo pra quem segura.', ['Mordida da Lâmina', 'Corte que Devora', 'Fome de Aço', 'Talho Voraz', 'Corte Ladrão']],
+  f: [{el: 'gelo', st: ['congelado', .4]}, 'Deixa gelo no corte.', ['Corte de Geada', 'Lâmina do Inverno', 'Talho Gelado', 'Sopro Branco', 'Corte da Nevasca']],
+  r: [{cr: .25, rapida: 1}, 'Rápido demais pra errar.', ['Corte Ligeiro', 'Lâmina do Vento', 'Passo Veloz', 'Corte Sem Sombra', 'Talho Relâmpago']],
+  h: [{fura: 1}, 'Passa por qualquer guarda.', ['Guarda Cortante', 'Corte Escudo', 'Muralha de Aço', 'Contra-Corte', 'Corte do Guardião']],
+  q: [{el: 'fogo', st: ['queima', .5]}, 'O corte pega fogo.', ['Corte em Chamas', 'Lâmina Rubra', 'Talho de Brasa', 'Corte da Fornalha', 'Rastro de Fogo']],
+  t: [{el: 'raio', st: ['choque', .45]}, 'O raio desce junto.', ['Corte Trovejante', 'Lâmina do Raio', 'Talho Elétrico', 'Corte da Tormenta', 'Estalo do Céu']],
+  a: [{el: 'agua', st: ['molhado', .8]}, 'O corte vira onda.', ['Corte da Onda', 'Lâmina da Maré', 'Talho Salgado', 'Corte da Ressaca', 'Lâmina do Fundo do Mar']],
+  v: [{st: ['veneno', .7]}, 'Deixa veneno no corte.', ['Picada da Lâmina', 'Corte Peçonhento', 'Talho da Serpente', 'Beijo de Veneno', 'Ferroada de Aço']]
+};
+const BT_EGRN = {w: 'Wazamono', r: 'Ryō Wazamono', o: 'Ō Wazamono', s: 'Saijō Ō Wazamono'};
+function btGolpeEspada(e) {
+  const G = BT_EGRP[e.g] || BT_EGRP.w, T = BT_ETIPO[e.tp] || BT_ETIPO.katana, fl = (e.fl || '')[0], M = fl && BT_EMARCA[fl];
+  let h = 0; for (const ch of e.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const nomes = M ? M[2] : T[2], base = Object.assign({}, T[0]), n = base.hits || 1;
+  const pw = G.pw * (base.area ? .68 : 1) * (n > 1 ? 1.1 / n : 1);
+  const g = Object.assign({n: nomes[h % nomes.length], d: `${T[1]}${M ? ' ' + M[1] : ''} Golpe de espada ${BT_EGRN[e.g] || ''}.`, arma: 'esp', espId: e.id, tag: e.n, req: ['lamina', 0]}, G, base, {pw: Math.round(pw * 100) / 100});
+  if (M) { Object.assign(g, M[0]); if (g.rapida) { g.ac = Math.min(1, g.ac + .05); delete g.rapida } }
+  return g
 }
 
 /* ---------- mais 4 golpes de cada fruta (maestria 1, 5, 8 e 12) ---------- */

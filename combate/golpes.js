@@ -98,9 +98,11 @@ function btNivel(a, k) {
 }
 const BT_REQN = {luta: 'Luta', lamina: 'Lâmina', mira: 'Mira', lv: 'Nível', fruta: 'Maestria', v: 'Vontade do Olhar', f: 'Vontade de Ferro', r: 'Vontade do Rei'};
 // lista de tudo: aprendido ou não (pra mostrar o que falta)
+// normal = um dos 4 do Lutar (fora os da fruta e os que vêm de uma espada ou arma)
+const btGolpeNormal = g => !!g && !g.fruta && !g.espId && !g.fogId && !g.efl;
 function btGolpesTodos(a) {
   btSigInit(); const L = [], gear = btGear(a), comp = new Set((a && a.gC) || []);
-  for (const [id, g] of Object.entries(BT_GOLPE)) if (g.req) L.push(Object.assign({id}, g));
+  for (const [id, g] of Object.entries(BT_GOLPE)) if (g.req && btGolpeNormal(g)) L.push(Object.assign({id}, g));
   if (a && a.fruta) for (let k = 0; k < 9; k++) L.push(Object.assign({id: 'fr' + k}, btGolpeFruta(a.fruta.id, k)));
   for (const g of L) { const lv = btNivel(a, g.req[0]), arm = btGearOk(gear, g); g.nivelOk = lv >= g.req[1]; g.gearOk = !arm;
     g.sabe = g.nivelOk && !arm && (!g.loja || comp.has(g.id));
@@ -108,24 +110,37 @@ function btGolpesTodos(a) {
   return L
 }
 // os que ele já soube e pode relembrar com o treinador (fora os 4 de agora)
-function btGolpesRelembra(a) { const eq = new Set(btGolpesEquip(a)); return [...new Set(a.gV || [])].filter(id => !eq.has(id)).map(id => btGolpeDe(a, id)).filter(Boolean) }
+function btGolpesRelembra(a) { const eq = new Set(btGolpesEquip(a)); return [...new Set(a.gV || [])].filter(id => !eq.has(id)).map(id => btGolpeDe(a, id)).filter(btGolpeNormal) }
 const btGolpesSabe = a => btGolpesTodos(a).filter(g => g.sabe);
 function btGolpeDe(a, id) { btSigInit(); if (/^fr\d$/.test(id)) return a && a.fruta ? Object.assign({id}, btGolpeFruta(a.fruta.id, +id[2])) : null; const g = BT_GOLPE[id]; return g ? Object.assign({id}, g) : null }
 
-// os 4 da luta: o que o jogador escolheu; se faltar, completa com os melhores pra arma de agora
+// os 4 do Lutar: o que o jogador escolheu; se faltar, completa com os melhores pra arma de agora
 function btGolpesEquip(a) {
-  let eq = (a.gB || []).filter(id => btGolpeDe(a, id)).slice(0, 4);
-  if (!eq.length) eq = btGolpesAuto(a);
+  const eq = [...new Set(a.gB || [])].filter(id => btGolpeNormal(btGolpeDe(a, id))).slice(0, 4);
+  if (eq.length < 4) for (const id of btGolpesAuto(a)) if (eq.length < 4 && !eq.includes(id)) eq.push(id);
   return eq
 }
+// os da fruta: todos que a maestria já abriu (só pra quem comeu uma)
+function btGolpesFruta(a) {
+  if (!a || !a.fruta) return []; const lv = btNivel(a, 'fruta'), L = [];
+  for (let k = 0; k < 9; k++) { const g = btGolpeDe(a, 'fr' + k); if (g && lv >= g.req[1]) L.push(g) }
+  return L.sort((x, y) => x.req[1] - y.req[1])
+}
+// os das espadas com grau e das armas lendárias que estão na cintura (com o nome delas na etiqueta)
+function btGolpesArma(a, arma) {
+  btSigInit(); const gear = btGear(a), L = [];
+  if (gear && gear.esp && (!arma || arma === 'esp')) for (const id of gear.esp.ids) { const g = btGolpeDe(a, 'e_' + id); if (g) L.push(g) }
+  if (gear && gear.fog && (!arma || arma === 'fog')) for (const id of gear.fog.ids) { const g = btGolpeDe(a, 'f_' + id); if (g) L.push(g) }
+  return L
+}
+// tudo que vai pra luta: os 4, os das armas na mão e os da fruta
+function btGolpesLuta(a, arma) { arma = arma || btArma(a); return [...btGolpesEquip(a).map(id => btGolpeDe(a, id)).filter(Boolean), ...btGolpesArma(a, arma), ...btGolpesFruta(a)] }
 function btGolpesAuto(a, sabe) {
-  sabe = sabe || btGolpesSabe(a);
+  sabe = (sabe || btGolpesSabe(a)).filter(btGolpeNormal);
   const arma = btArma(a), gear = btGear(a), usa = g => (!g.arma || g.arma === arma) && !btGearOk(gear, g), forca = g => (g.pw || 0) * (g.area ? 1.3 : 1) / (1 + (g.c || 0) * .15);
   const L = sabe.filter(usa).sort((x, y) => forca(y) - forca(x));
   const base = L.find(g => !g.c), out = base ? [base.id] : [];
   const add = g => { if (g && out.length < 4 && !out.includes(g.id)) out.push(g.id) };
-  // um da fruta barato, o melhor da arma, o mais forte da fruta; depois o resto
-  add(L.find(g => g.fruta && g.c <= 1)); add(L.find(g => !g.fruta && !g.buff && g.c)); add(L.find(g => g.fruta && g.c > 1));
   for (const g of L) if (!g.buff) add(g);
   for (const g of L) add(g);
   return out
@@ -140,8 +155,9 @@ function btGolpesNovos(a) {
   if (!a.gV) { a.gV = [...new Set([...sabe, ...a.gB])]; return [] } // primeira vez: o que já sabia não é novidade
   const novos = sabe.filter(id => !vistos.has(id)); if (!novos.length) return [];
   a.gV = [...vistos, ...novos];
-  const eq = btGolpesEquip(a).slice(); a.gQ = (a.gQ || []).filter(id => !eq.includes(id));
+  const eq = btGolpesEquip(a).slice(); a.gQ = (a.gQ || []).filter(id => !eq.includes(id) && btGolpeNormal(btGolpeDe(a, id)));
   for (const id of novos) { const g = btGolpeDe(a, id); if (!g) continue;
+    if (g.fruta) { try { diary(`${nm(a)} aprendeu ${g.n}, um golpe da fruta!`) } catch (e) { } continue }
     if (eq.length < 4) { eq.push(id); try { diary(`${nm(a)} aprendeu ${g.n}!`) } catch (e) { } }
     else { if (!a.gQ.includes(id)) a.gQ.push(id); try { diary(`${nm(a)} quer aprender ${g.n}, mas já sabe 4 golpes. Escolha um pra esquecer.`) } catch (e) { } } }
   a.gB = eq;
@@ -163,7 +179,8 @@ function btKitNPC(F) {
   btSigInit(); const pool = Object.entries(BT_GOLPE).filter(([id, g]) => g.req && !g.loja && !btGolpeGear(g) && (!g.arma || g.arma === F.arma) && ['luta', 'lamina', 'mira', 'lv'].includes(g.req[0]) && g.req[1] <= (g.req[0] === 'lv' ? lv : sk)).map(([id, g]) => Object.assign({id}, g));
   if (F.el) for (let k = 0; k < 9; k++) if ((k < 5 ? BT_KITM[k] : BT_KIT2M[k - 5]) <= ms) pool.push(Object.assign({id: 'fr' + k}, btGolpeFruta(F.frId || '', k, F.el)));
   if (F.tipo === 'cosmo') return [0, 2, 3, 4].map(k => Object.assign({id: 'fr' + k}, btGolpeFruta('', k, 'trevas')));
-  const base = pool.find(g => !g.c) || Object.assign({id: 'soco'}, BT_GOLPE.soco);
-  const resto = pool.filter(g => g !== base).sort(() => r() - .5).sort((a, b) => (b.pw || 0) - (a.pw || 0)).slice(0, 3);
-  return [base, ...resto]
+  const N = pool.filter(g => !g.fruta), Fr = pool.filter(g => g.fruta);
+  const base = N.find(g => !g.c) || Object.assign({id: 'soco'}, BT_GOLPE.soco);
+  const resto = N.filter(g => g !== base).sort(() => r() - .5).sort((a, b) => (b.pw || 0) - (a.pw || 0)).slice(0, 3);
+  return [base, ...resto, ...Fr.sort((a, b) => (b.pw || 0) - (a.pw || 0)).slice(0, 4)]
 }
