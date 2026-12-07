@@ -75,10 +75,12 @@ const BT_KITD = ['O poder básico da fruta.', 'O poder concentrado no corpo, à 
 
 // os nomes vêm do jogo (golpes(id) dá os três da maestria 3, 6 e 9)
 function btGolpeFruta(fid, k, el) {
-  el = el || btElem(fid) || 'fisico';
-  if (k >= 5) { const j = k - 5, K2 = BT_KIT2[el][j], N2 = BT_KIT2N[j], E2 = BT_EL[el];
+  if (typeof BT_FRK !== 'undefined' && BT_FRK[fid]) return btGolpeFrutaP(fid, k);
+  el = el || btElem(fid) || 'fisico'; if (!BT_EL[el]) el = 'fisico';
+  const kel = BT_KIT[btK(el)] ? btK(el) : 'fisico';
+  if (k >= 5) { const j = k - 5, K2 = BT_KIT2[kel][j], N2 = BT_KIT2N[j], E2 = BT_EL[el];
     return Object.assign({d: BT_KIT2D[j] + (K2.f !== 'buff' && E2.st ? ' Pode deixar ' + BT_ST[E2.st[0]].n.toLowerCase() + '.' : ''), el, fx: E2.fx, fruta: 1, req: ['fruta', BT_KIT2M[j]]}, N2, K2) }
-  const K = BT_KIT[el][k], N = BT_KITN[k], E = BT_EL[el];
+  const K = BT_KIT[kel][k], N = BT_KITN[k], E = BT_EL[el];
   let nomes = []; try { nomes = golpes(fid) || [] } catch (e) { }
   const n = k === 0 ? K.n : k === 4 ? 'Despertar' : nomes[k - 1] || ['Golpe Certeiro', 'Rajada', 'Técnica Final'][k - 1];
   let ehN = '';

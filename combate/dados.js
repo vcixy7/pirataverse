@@ -36,12 +36,16 @@ const BT_FREL = {
   dark: 'trevas', shadow: 'trevas', hollow: 'trevas', soul: 'trevas', venom: 'trevas', gravity: 'trevas', bat: 'trevas',
   quake: 'terra', stone: 'terra', forest: 'terra', spike: 'terra', ton: 'terra', weight: 'terra', castle: 'terra'
 };
-function btElem(id) {
+function btElemBase(id) {
   if (!id) return null;
   if (BT_FREL[id]) return BT_FREL[id];
   const f = typeof FR !== 'undefined' && FR[id];
   return f && f.cat === 'bi' ? 'garra' : 'fisico';
 }
+// cada fruta tem o próprio elemento (cor e estado dela), com a forma de um dos de cima (frutas.js)
+function btElem(id) { const b = btElemBase(id); return b && typeof btElemFr === 'function' ? btElemFr(id, b) : b }
+// a forma do elemento: o da fruta desenha como o elemento-base dele
+const btK = el => (el && BT_EL[el] && BT_EL[el].like) || el;
 
 /* ---------- estados ----------
    t: quantas vezes dura · dano: fração da vida máxima por vez · perde: chance de perder a vez

@@ -348,7 +348,7 @@ function btCalc(st, A, T, g, o) {
   const cr = st.R() < .07 + (g.cr || 0);
   const ms = g.fruta ? (A.msb || 0) : 0;
   const mult = (g.pw || 1) * (o.mult || 1) * (cr ? 1.7 : 1) * (T.def && !g.fura ? .5 : 1) * (1 - .18 * Math.min(2, A.st.fraco || 0)) * (A.st.forte ? 1.35 : 1) * (T.st.guarda && !g.fura ? .6 : 1)
-    * (A.abis && g.fruta ? .4 : 1) * (A.abisE ? .7 : 1) * (el === 'raio' && T.st.molhado ? 1.5 : 1) * (1 + ms);
+    * (A.abis && g.fruta ? .4 : 1) * (A.abisE ? .7 : 1) * (btK(el) === 'raio' && T.st.molhado ? 1.5 : 1) * (1 + ms);
   const d = Math.max(1, Math.round(A.atk * (1 + st.R() * .8 - .4) * mult));
   const novo = []; let s = g.st || (g.fruta && el && BT_EL[el].st);
   if (s && !o.semSt) { let ch = s[1]; if (g.f === 'rei') ch *= clamp((A.lv || 1) / Math.max(1, T.lv || 1), .2, 1.3) * (T.boss ? .4 : 1); if (st.R() < ch) novo.push(s[0]) }
@@ -457,7 +457,7 @@ async function btGolpeExec(st, A, a) {
       const cx = alvos.reduce((s, T) => s + T.x, 0) / alvos.length, cy = alvos.reduce((s, T) => s + T.y, 0) / alvos.length;
       if (el) A.aura = el; const an = btAnima(A, 'salto'); await an.sobe;
       fxAnel(X, A.x, A.y, '#d8c8a0', 26, 300); btMove(A, cx - A.dir * (alvos.length > 1 ? 0 : alvos[0].larg * .5 + 10), cy + 3, 660);
-      await an.hit; btTreme(X, g.tremor || 8, 360); fxAnel(X, A.x, A.y, Pl[1], 70, 520); fxAnel(X, A.x, A.y, Pl[0], 40, 380); if (el === 'terra') for (const T of alvos) fxPontas(X, 'terra', T.x, T.y + 2, 700);
+      await an.hit; btTreme(X, g.tremor || 8, 360); fxAnel(X, A.x, A.y, Pl[1], 70, 520); fxAnel(X, A.x, A.y, Pl[0], 40, 380); if (btK(el) === 'terra') for (const T of alvos) fxPontas(X, 'terra', T.x, T.y + 2, 700);
       for (let j = 0; j < 18; j++) btElPart(X, el || 'terra', A.x + btRand(-30, 30), A.y, 1.4);
       for (const q of res) tudo(q, 'impactoG');
       await an.fim; A.aura = null; await btVolta(st, A);
@@ -490,7 +490,7 @@ async function btGolpeExec(st, A, a) {
       else if (forma === 'feixe') { for (const q of res) { const c = btPeito(q.T); fxFeixe(X, el || 'luz', m.x, m.y, c.x, c.y, g.grosso ? 900 : 650); if (g.grosso) { btClarao(X, Pl[0], .4, 200); fxFeixe(X, el || 'luz', m.x, m.y - 3, c.x, c.y - 3, 900) } await btEspera(240); tudo(q) } }
       else if (forma === 'ceu') { for (const q of res) { const k = g.multi ? 2 : 1; for (let j = 0; j < k; j++) { fxRaio(X, q.T.x + btRand(-6, 6), q.T.y - q.T.alt * .3, 420); if (g.grosso) btClarao(X, '#e8f6ff', .35, 100); await btEspera(130) } tudo(q) }
         // o raio pula pra mais gente
-        if (el === 'raio' && !g.area) { const resto = btVivos(st, lado).filter(F => !alvos.includes(F)).slice(0, 1); for (const T of resto) { const r = btCalc(st, A, T, g, {mult: .5}); fxRaio(X, T.x, T.y - T.alt * .3, 300); await btEspera(120); impacta({T, L: [r], r}, 0) } } }
+        if (btK(el) === 'raio' && !g.area) { const resto = btVivos(st, lado).filter(F => !alvos.includes(F)).slice(0, 1); for (const T of resto) { const r = btCalc(st, A, T, g, {mult: .5}); fxRaio(X, T.x, T.y - T.alt * .3, 300); await btEspera(120); impacta({T, L: [r], r}, 0) } } }
       else if (forma === 'chuva') { fxChuva(X, el || 'fisico', alvos, 1000); await btEspera(380); for (const q of res) { tudo(q); await btEspera(160) } await btEspera(300) }
       else if (forma === 'pilar') { await Promise.all(res.map((q, i) => btEspera(i * 120).then(() => { fxPilar(X, el || 'fisico', q.T.x, q.T.y + 2, 900, g.desp ? 20 : 12); return btEspera(170) }).then(() => tudo(q)))) }
       else if (forma === 'onda') { const y = alvos.reduce((s, T) => Math.max(s, T.y), 0) + 2, x0 = A.x + A.dir * 18, v = .3, far = Math.max(...alvos.map(T => Math.abs(T.x - x0))) + 80;
