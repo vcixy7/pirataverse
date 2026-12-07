@@ -76,6 +76,8 @@ const BT_KITD = ['O poder básico da fruta.', 'O poder concentrado no corpo, à 
 // os nomes vêm do jogo (golpes(id) dá os três da maestria 3, 6 e 9)
 function btGolpeFruta(fid, k, el) {
   el = el || btElem(fid) || 'fisico';
+  if (k >= 5) { const j = k - 5, K2 = BT_KIT2[el][j], N2 = BT_KIT2N[j], E2 = BT_EL[el];
+    return Object.assign({d: BT_KIT2D[j] + (K2.f !== 'buff' && E2.st ? ' Pode deixar ' + BT_ST[E2.st[0]].n.toLowerCase() + '.' : ''), el, fx: E2.fx, fruta: 1, req: ['fruta', BT_KIT2M[j]]}, N2, K2) }
   const K = BT_KIT[el][k], N = BT_KITN[k], E = BT_EL[el];
   let nomes = []; try { nomes = golpes(fid) || [] } catch (e) { }
   const n = k === 0 ? K.n : k === 4 ? 'Despertar' : nomes[k - 1] || ['Golpe Certeiro', 'Rajada', 'Técnica Final'][k - 1];
@@ -97,25 +99,28 @@ function btNivel(a, k) {
 const BT_REQN = {luta: 'Luta', lamina: 'Lâmina', mira: 'Mira', lv: 'Nível', fruta: 'Maestria', v: 'Vontade do Olhar', f: 'Vontade de Ferro', r: 'Vontade do Rei'};
 // lista de tudo: aprendido ou não (pra mostrar o que falta)
 function btGolpesTodos(a) {
-  const L = [];
+  btSigInit(); const L = [], gear = btGear(a), comp = new Set((a && a.gC) || []);
   for (const [id, g] of Object.entries(BT_GOLPE)) if (g.req) L.push(Object.assign({id}, g));
-  if (a && a.fruta) for (let k = 0; k < 5; k++) L.push(Object.assign({id: 'fr' + k}, btGolpeFruta(a.fruta.id, k)));
-  for (const g of L) { const lv = btNivel(a, g.req[0]); g.sabe = lv >= g.req[1]; g.falta = BT_REQN[g.req[0]] + ' ' + g.req[1] }
+  if (a && a.fruta) for (let k = 0; k < 9; k++) L.push(Object.assign({id: 'fr' + k}, btGolpeFruta(a.fruta.id, k)));
+  for (const g of L) { const lv = btNivel(a, g.req[0]), arm = btGearOk(gear, g); g.nivelOk = lv >= g.req[1]; g.gearOk = !arm;
+    g.sabe = g.nivelOk && !arm && (!g.loja || comp.has(g.id));
+    g.falta = !g.nivelOk ? BT_REQN[g.req[0]] + ' ' + g.req[1] : arm ? arm : g.loja && !comp.has(g.id) ? 'só com o treinador' : '' }
   return L
 }
+// os que ele já soube e pode relembrar com o treinador (fora os 4 de agora)
+function btGolpesRelembra(a) { const eq = new Set(btGolpesEquip(a)); return [...new Set(a.gV || [])].filter(id => !eq.has(id)).map(id => btGolpeDe(a, id)).filter(Boolean) }
 const btGolpesSabe = a => btGolpesTodos(a).filter(g => g.sabe);
-function btGolpeDe(a, id) { if (/^fr\d$/.test(id)) return a && a.fruta ? Object.assign({id}, btGolpeFruta(a.fruta.id, +id[2])) : null; const g = BT_GOLPE[id]; return g ? Object.assign({id}, g) : null }
+function btGolpeDe(a, id) { btSigInit(); if (/^fr\d$/.test(id)) return a && a.fruta ? Object.assign({id}, btGolpeFruta(a.fruta.id, +id[2])) : null; const g = BT_GOLPE[id]; return g ? Object.assign({id}, g) : null }
 
 // os 4 da luta: o que o jogador escolheu; se faltar, completa com os melhores pra arma de agora
 function btGolpesEquip(a) {
-  const sabe = btGolpesSabe(a), ids = new Set(sabe.map(g => g.id));
-  let eq = (a.gB || []).filter(id => ids.has(id)).slice(0, 4);
-  if (!eq.length) eq = btGolpesAuto(a, sabe);
+  let eq = (a.gB || []).filter(id => btGolpeDe(a, id)).slice(0, 4);
+  if (!eq.length) eq = btGolpesAuto(a);
   return eq
 }
 function btGolpesAuto(a, sabe) {
   sabe = sabe || btGolpesSabe(a);
-  const arma = btArma(a), usa = g => !g.arma || g.arma === arma, forca = g => (g.pw || 0) * (g.area ? 1.3 : 1) / (1 + (g.c || 0) * .15);
+  const arma = btArma(a), gear = btGear(a), usa = g => (!g.arma || g.arma === arma) && !btGearOk(gear, g), forca = g => (g.pw || 0) * (g.area ? 1.3 : 1) / (1 + (g.c || 0) * .15);
   const L = sabe.filter(usa).sort((x, y) => forca(y) - forca(x));
   const base = L.find(g => !g.c), out = base ? [base.id] : [];
   const add = g => { if (g && out.length < 4 && !out.includes(g.id)) out.push(g.id) };
@@ -125,28 +130,38 @@ function btGolpesAuto(a, sabe) {
   for (const g of L) add(g);
   return out
 }
-// chamado pelo jogo quando o pirata treina, sobe de nível ou domina a fruta: avisa os golpes novos
+// chamado pelo jogo quando o pirata treina, sobe de nível, domina a fruta ou compra no treinador.
+// Como num jogo de monstrinhos: com menos de 4 ele aprende na hora; com 4, o golpe fica na fila
+// e o jogo pergunta qual esquecer (ou se deixa pra lá) assim que você estiver olhando.
 function btGolpesNovos(a) {
   a = a || P; if (!a) return [];
   const sabe = btGolpesSabe(a).map(g => g.id), vistos = new Set(a.gV || []);
-  if (!a.gV) { a.gV = sabe; return [] } // primeira vez: o que já sabia não é novidade
+  if (!a.gB) a.gB = btGolpesAuto(a);
+  if (!a.gV) { a.gV = [...new Set([...sabe, ...a.gB])]; return [] } // primeira vez: o que já sabia não é novidade
   const novos = sabe.filter(id => !vistos.has(id)); if (!novos.length) return [];
   a.gV = [...vistos, ...novos];
-  const eq = a.gB ? a.gB.slice() : null;
+  const eq = btGolpesEquip(a).slice(); a.gQ = (a.gQ || []).filter(id => !eq.includes(id));
   for (const id of novos) { const g = btGolpeDe(a, id); if (!g) continue;
-    let pos = '';
-    if (eq && eq.length < 4) { eq.push(id); pos = ' Já entrou nos golpes da luta.' } else if (eq) pos = ' Pra usar, troque um dos quatro no perfil (Mais, Golpes).';
-    try { diary(`${nm(a)} aprendeu um golpe novo: “${g.n}”.${pos}`) } catch (e) { } }
-  if (eq) a.gB = eq;
+    if (eq.length < 4) { eq.push(id); try { diary(`${nm(a)} aprendeu ${g.n}!`) } catch (e) { } }
+    else { if (!a.gQ.includes(id)) a.gQ.push(id); try { diary(`${nm(a)} quer aprender ${g.n}, mas já sabe 4 golpes. Escolha um pra esquecer.`) } catch (e) { } } }
+  a.gB = eq;
   return novos
+}
+// aprender um golpe (o que vem da fila, do treinador ou de relembrar): com 4, esquece o 'sai'
+function btAprende(a, id, sai) {
+  const eq = btGolpesEquip(a).slice(), tira = () => { a.gQ = (a.gQ || []).filter(x => x !== id) }; if (eq.includes(id)) { tira(); return true }
+  if (eq.length < 4) eq.push(id); else { const i = eq.indexOf(sai); if (i < 0) return false; eq[i] = id }
+  // sempre fica pelo menos um de graça
+  if (!eq.some(x => { const g = btGolpeDe(a, x); return g && !g.c })) return false;
+  tira(); a.gB = eq; a.gV = [...new Set([...(a.gV || []), id])]; return true
 }
 
 // inimigos: quatro golpes pela arma, pelo nível e pela fruta
 function btKitNPC(F) {
   if (F.tipo === 'mon') return ['mordida', 'investida', 'onda', 'rugido'].map(id => btGolpeDe(null, id));
   const lv = F.lv || 1, sk = Math.floor(lv / 5), ms = Math.floor(lv / 3), r = Math.random;
-  const pool = Object.entries(BT_GOLPE).filter(([id, g]) => g.req && (!g.arma || g.arma === F.arma) && ['luta', 'lamina', 'mira', 'lv'].includes(g.req[0]) && g.req[1] <= (g.req[0] === 'lv' ? lv : sk)).map(([id, g]) => Object.assign({id}, g));
-  if (F.el) for (let k = 0; k < 5; k++) if (BT_KITM[k] <= ms) pool.push(Object.assign({id: 'fr' + k}, btGolpeFruta(F.frId || '', k, F.el)));
+  btSigInit(); const pool = Object.entries(BT_GOLPE).filter(([id, g]) => g.req && !g.loja && !btGolpeGear(g) && (!g.arma || g.arma === F.arma) && ['luta', 'lamina', 'mira', 'lv'].includes(g.req[0]) && g.req[1] <= (g.req[0] === 'lv' ? lv : sk)).map(([id, g]) => Object.assign({id}, g));
+  if (F.el) for (let k = 0; k < 9; k++) if ((k < 5 ? BT_KITM[k] : BT_KIT2M[k - 5]) <= ms) pool.push(Object.assign({id: 'fr' + k}, btGolpeFruta(F.frId || '', k, F.el)));
   if (F.tipo === 'cosmo') return [0, 2, 3, 4].map(k => Object.assign({id: 'fr' + k}, btGolpeFruta('', k, 'trevas')));
   const base = pool.find(g => !g.c) || Object.assign({id: 'soco'}, BT_GOLPE.soco);
   const resto = pool.filter(g => g !== base).sort(() => r() - .5).sort((a, b) => (b.pw || 0) - (a.pw || 0)).slice(0, 3);

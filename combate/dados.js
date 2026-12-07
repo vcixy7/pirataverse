@@ -54,6 +54,7 @@ const BT_ST = {
   atordoado: {n: 'Tonto',      cor: '#f2c230', t: 1, perde: .35, txt: 'ficou tonto e perdeu a vez'},
   cego:      {n: 'Ofuscado',   cor: '#fffbd6', t: 2, mira: .7, txt: 'não enxerga direito'},
   molhado:   {n: 'Encharcado', cor: '#6fd0f2', t: 2, txt: 'está encharcado'},
+  veneno:    {n: 'Envenenado', cor: '#7ad04a', t: 3, dano: .05, txt: 'sente o veneno'},
   fraco:     {n: 'Enfraquecido', cor: '#a873c9', t: 9, txt: 'perdeu força'},
   // os que a gente põe em si mesmo (Grito, Prever, Armadura)
   forte:     {n: 'Furioso',    cor: '#ff6a3a', t: 3, bom: 1, txt: 'está com o sangue fervendo', msg: 'Os próximos golpes doem mais.'},

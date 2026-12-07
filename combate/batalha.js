@@ -149,12 +149,12 @@ function tbStart(o, fim) {
       fug: x.fug || 0, lead: i === 0, boss: 0}, lado, i);
     A.slice(0, 4).forEach((x, i) => st.F.push(mk(x, 'A', i)));
     B.slice(0, 4).forEach((x, i) => st.F.push(mk(x, 'B', i)));
-    st.me = st.F[0]; st.me.fo = 2; st.me.el = meEl; st.me.fr = !!P.fruta;
+    st.me = st.F[0]; st.me.fo = 2; st.me.el = meEl; st.me.fr = !!P.fruta; st.me.gear = btGear(P); try { st.me.msb = msB(P) } catch (e) { }
   } else {
     // chefão, fera, crise, história: você contra um (a conta antiga de força, comprimida)
     const fP = (8 + o.lv * 6) * (o.k || 1.35) * difF(o.lv), e = Math.pow(clamp(myP / Math.max(1, fP), .08, 12), .6);
     st.me = btLutador({n: nm(P), lv: P.lvl, lk: meLk, uni: LAW(P.fac) ? 'mar' : '', arma: btArma(P), el: meEl, fr: !!P.fruta, eu: 1, hp0: 100, hp: Math.max(15, Math.round(P.hp)), atk: 11 * e, spd: P.lvl + 3, dodge: clamp(.08 + pasV(P, 'dodge') + LGv(P, 'dodge', 0) * .4, 0, .45), lead: 1}, 'A', 0);
-    st.me.fo = 2; st.F.push(st.me);
+    st.me.fo = 2; st.me.gear = btGear(P); try { st.me.msb = msB(P) } catch (e) { } st.F.push(st.me);
     const C = o.img && BT_CHEFE[o.img], base = {n: o.n, lv: o.lv, hp0: 100, hp: 100, atk: 11 / e, spd: o.lv, dodge: .05, lead: 1, boss: 1, gk: o.gk, fr: !!o.fr, frId: o.fr || null, el: o.fr ? btElem(o.fr) : null};
     let foe;
     if (o.mon || (C && C.mon)) foe = Object.assign(base, {tipo: 'mon', monId: o.mon ? monId({n: o.mon}) : C.mon, el: 'agua'});
@@ -310,8 +310,8 @@ function btCalc(st, A, T, g, o) {
     if (Math.random() < dg && T.tipo !== 'cosmo') return {erro: 'esquivou'};
   }
   const cr = Math.random() < .07 + (g.cr || 0);
-  let ms = 0; if (A.eu && g.fruta) { try { ms = msB(P) } catch (e) { } }
-  const mult = (g.pw || 1) * (o.mult || 1) * (cr ? 1.7 : 1) * (T.def ? .5 : 1) * (1 - .18 * Math.min(2, A.st.fraco || 0)) * (A.st.forte ? 1.35 : 1) * (T.st.guarda ? .6 : 1)
+  const ms = g.fruta ? (A.msb || 0) : 0;
+  const mult = (g.pw || 1) * (o.mult || 1) * (cr ? 1.7 : 1) * (T.def && !g.fura ? .5 : 1) * (1 - .18 * Math.min(2, A.st.fraco || 0)) * (A.st.forte ? 1.35 : 1) * (T.st.guarda && !g.fura ? .6 : 1)
     * (A.abis && g.fruta ? .4 : 1) * (A.abisE ? .7 : 1) * (el === 'raio' && T.st.molhado ? 1.5 : 1) * (1 + ms);
   const d = Math.max(1, Math.round(A.atk * roll() * mult));
   const novo = []; let s = g.st || (g.fruta && el && BT_EL[el].st);
@@ -324,6 +324,7 @@ function btLog(st, A, T, d, txt) { const me = st.me, lead = st.F.find(F => F.lad
 function btPodeGolpe(F, g) {
   if (g.arma && g.arma !== 'mao' && g.arma !== F.arma) return g.arma === 'esp' ? 'precisa de lâmina' : 'precisa de arma de fogo';
   if (g.fruta && F.abis) return 'pedra abissal';
+  if (btGolpeGear(g)) { const m = btGearOk(F.gear, g); if (m) return m }
   if ((g.c || 0) > (F.fo || 0)) return 'sem fôlego';
   return ''
 }
@@ -365,7 +366,7 @@ async function btGolpeExec(st, A, a) {
   if (A.fo == null) A.fo = 2;
   A.fo = g.c ? Math.max(0, A.fo - g.c) : g.pesado ? A.fo : Math.min(4, A.fo + 1);
   if (g.pesado) A.carga = null;
-  const el = g.el || null, Pl = btPal(el || (g.ferro ? 'ferro' : 'fisico')), rig = A.tipo === 'rig';
+  const el = g.el || null, Pl = btPal(el || (g.ferro ? 'ferro' : 'fisico')), rig = A.tipo === 'rig', fx0 = g.fx || (el ? BT_EL[el].fx : 'impacto');
   btMsg(st, `${esc(A.n)} usou <b>${esc(g.n)}</b>!`);
   btFaixa(g.n, el ? Pl[2] : g.ferro ? '#6a6a7a' : g.buff ? '#ff9a5a' : '#c9a86a', A.lado);
   if (A.eu) { try { if (g.fruta) maestria(1); else if (g.c >= 2 && g.req && ['luta', 'lamina', 'mira'].includes(g.req[0])) treino(g.req[0], 1) } catch (e) { } }
@@ -374,9 +375,13 @@ async function btGolpeExec(st, A, a) {
   if (g.f === 'buff') {
     const elA = g.buff === 'forte' ? 'fogo' : g.buff === 'guarda' ? 'ferro' : 'raio';
     const an = btAnima(A, rig ? g.a : 'cuspe'); await (an.solta || btEspera(300));
-    fxAura(X, A, elA, 1000, g.buff === 'forte'); if (g.buff === 'forte') { btTreme(X, 3, 300); fxAnel(X, A.x, A.y, btPal('fogo')[1], 50, 500) } if (g.buff === 'guarda') { A.ferroT = st.now + 900 } if (g.buff === 'foco') fxAnel(X, A.x, A.y - A.alt * .9, '#e8f6ff', 30, 600);
-    btDaEstado(st, A, g.buff); await an.fim;
-    btMsg(st, `${esc(A.n)} usou <b>${esc(g.n)}</b>! ${BT_ST[g.buff].msg}`); await btEspera(500); return
+    fxAura(X, A, g.cura ? 'luz' : elA, 1000, g.buff === 'forte'); if (g.buff === 'forte') { btTreme(X, 3, 300); fxAnel(X, A.x, A.y, btPal('fogo')[1], 50, 500) } if (g.buff === 'guarda') { A.ferroT = st.now + 900 } if (g.buff === 'foco') fxAnel(X, A.x, A.y - A.alt * .9, '#e8f6ff', 30, 600);
+    if (g.buff) btDaEstado(st, A, g.buff);
+    let extra = g.buff ? BT_ST[g.buff].msg : '';
+    if (g.cura) { const c = Math.max(1, Math.round(A.hp0 * g.cura)); A.hp = Math.min(A.hp0, A.hp + c); fxCura(X, A.x, A.y - A.alt * .4); fxNum(X, A.x, A.y - A.alt - 6, '+' + c, '#7aff8a'); extra += ` Recuperou ${c} de vida.` }
+    if (g.foG) { A.fo = Math.min(4, (A.fo || 0) + g.foG); extra += ' O fôlego voltou.' }
+    await an.fim;
+    btMsg(st, `${esc(A.n)} usou <b>${esc(g.n)}</b>! ${extra.trim()}`); await btEspera(500); return
   }
 
   const alvos = g.area ? btVivos(st, lado) : [a.alvo];
@@ -387,16 +392,18 @@ async function btGolpeExec(st, A, a) {
   const impacta = (q, i, fxK) => {
     const T = q.T, r = q.L[i || 0]; if (!r || r.feito || T.saiu) return; r.feito = 1;
     if (r.erro) { if (i) return; if (r.erro === 'esquivou' && T.tipo === 'rig') btAnima(T, 'esquiva'); fxNum(X, T.x, T.y - T.alt - 6, r.erro === 'esquivou' ? 'ESQUIVOU' : 'ERROU', '#c8d0d8'); btLog(st, A, T, 0, r.erro); return }
-    const c = btPeito(T); btFxAlvo(X, fxK || g.fx, c.x + btRand(-3, 3), c.y + btRand(-4, 4), el, n > 1 ? 1 : 2);
+    const c = btPeito(T); btFxAlvo(X, fxK || fx0, c.x + btRand(-3, 3), c.y + btRand(-4, 4), el, n > 1 ? 1 : 2);
     if (g.tremor) btTreme(X, g.tremor, 260); if (g.pausa) X.pausa = g.pausa; if (r.cr) { btClarao(X, '#ffffff', .35, 120); fxNum(X, T.x, T.y - T.alt - 22, 'EM CHEIO', '#ffd23a') }
     if (T.tipo === 'rig' && !T.down) btAnima(T, 'dano'); else if (!T.down) { btCorta(T); const hx = T.hx; btMove(T, T.x + 6 * -T.dir, T.y, 80).then(() => btMove(T, hx, T.y, 160)) }
     btFere(st, T, r.d, null, r.cr); for (const s of r.novo) btDaEstado(st, T, s);
+    if (g.abisB && T.fr && !T.abis) { T.abis = 1; for (let i = 0; i < 8; i++) btPart(X, {x: c.x, y: c.y, vx: (Math.random() - .5) * .1, vy: -Math.random() * .1, c: '#5a6a7a', life: 600, s: 2}) }
     const dr = g.drena || (g.f === 'vortice' ? .3 : 0); if (dr && !A.down) { const c2 = Math.max(1, Math.round(r.d * dr)); A.hp = Math.min(A.hp0, A.hp + c2); fxDreno(X, c.x, c.y, A.x, A.y - A.alt * .5, el || 'trevas', 500); setTimeout(() => fxNum(X, A.x, A.y - A.alt - 6, '+' + c2, '#c89aff'), 450) }
     btLog(st, A, T, r.d, g.n);
   };
   const tudo = (q, fxK) => { for (let i = 0; i < n; i++) impacta(q, i, fxK) };
 
   // despertar: a tela escurece e o corpo acende antes
+  if (g.sig) { fxEscuro(X, .55, 320); btAnima(A, rig ? 'foco' : 'cuspe'); fxAura(X, A, el || (g.ferro ? 'ferro' : 'fisico'), 1200, 1); btMsg(st, `${esc(A.n)} solta o golpe que só essa arma tem: <b>${esc(g.n)}</b>!`); await btEspera(900); btCorta(A, 1) }
   if (g.desp) { fxEscuro(X, .62, 380); btAnima(A, rig ? 'carregar' : 'cuspe'); fxAura(X, A, el || 'fisico', 1500, 1); fxCarga(X, A.x, A.y - A.alt * .6, el || 'fisico', 1000); btMsg(st, `${esc(A.n)} desperta a fruta: <b>${esc(g.n)}</b>!`); await btEspera(1100); btCorta(A, 1) }
   const forma = !rig && ['salto', 'danca', 'iai'].includes(g.f) ? 'golpe' : g.f;
   const anK = rig ? g.a : (['cuspe', 'bote'].includes(g.a) ? g.a : ['golpe', 'salto', 'danca', 'iai'].includes(forma) ? 'bote' : 'cuspe');
@@ -455,13 +462,13 @@ async function btGolpeExec(st, A, a) {
       else for (const q of res) tudo(q);
       await an.fim;
     }
-  } finally { A.aura = null; A.oculto = 0; if (g.desp) fxEscuro(X, 0, 600) }
+  } finally { A.aura = null; A.oculto = 0; if (g.desp || g.sig) fxEscuro(X, 0, 600) }
 
   // mensagem do resultado
   const ok = res.filter(q => !q.r.erro), T0 = res[0].T, d = tot();
   if (!ok.length) btMsg(st, res[0].r.erro === 'esquivou' ? `${esc(T0.n)} esquivou de <b>${esc(g.n)}</b>!` : `<b>${esc(g.n)}</b>… mas ${esc(A.n)} errou!`);
   else { const vezes = n > 1 ? ok[0].L.filter(r => r.feito && !r.erro).length : 0, st0 = ok.flatMap(q => q.r.novo.map(s => `${esc(q.T.n)} ${BT_ST[s].txt}`)), cr = ok.some(q => q.L.some(r => r.cr));
-    btMsg(st, `${cr ? 'Em cheio! ' : ''}<b>${esc(g.n)}</b>${ok.length > 1 ? ` pegou ${ok.length}` : ''}${vezes > 1 ? ` — acertou ${vezes} vezes` : ''}: <b>${d}</b> de dano.${st0.length ? ' ' + st0[0] + '.' : ''}`) }
+    btMsg(st, `${cr ? 'Em cheio! ' : ''}<b>${esc(g.n)}</b>${ok.length > 1 ? ` pegou ${ok.length}` : ''}${vezes > 1 ? ` — acertou ${vezes} vezes` : ''}: <b>${d}</b> de dano.${st0.length ? ' ' + st0[0] + '.' : ''}${g.abisB && ok.some(q => q.T.abis) ? ' A fruta dele dormiu.' : ''}`) }
   for (const q of res) if (q.T.down) { btMsg(st, `<b>${esc(q.T.n)}</b> caiu!`); await btEspera(500) }
   await btEspera(380)
 }
