@@ -9,7 +9,7 @@
 <meta property="og:description" content="Crie seu pirata e solte no mar. Você só sussurra.">
 <meta name="theme-color" content="#08182c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/icons/icons.css">
 <style>
 /* VOICE: jornal de porto lido à luz de lanterna numa taverna; histórias contadas, não botões de jogo
@@ -293,6 +293,7 @@ summary{font-weight:800;cursor:pointer}
 .dosJ{display:block;font-size:14px}.dosJ .seals{display:inline-flex;vertical-align:middle;margin-right:6px}.dosJ small{margin-top:4px}
 .pfFoot{position:sticky;bottom:-22px;margin:12px -22px -22px;padding:10px 22px 14px;background:var(--pan);border-top:1px solid var(--line);box-shadow:0 -10px 18px -8px rgba(0,0,0,.5);z-index:2}.pfFoot .nav{margin-top:8px}.pfFoot .pfAct{margin-top:0}
 @media(max-width:520px){.dosStrip b{font-size:15px}.dosStrip>div{padding:7px 9px}.dosStrip>div+div b{white-space:normal;font-size:13px}.pfFoot{position:static;box-shadow:none;margin:12px 0 0;padding:10px 0 0;background:none}}
+body:has(.btBox) #coach,body:has(.btBox) #toast{display:none}
 #coach{position:fixed;z-index:30;background:linear-gradient(180deg,#16365c,#0d2037);border:1px solid rgba(255,200,61,.55);border-radius:16px;padding:14px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:coIn .25s ease-out}#coach small{color:var(--gold);font-weight:900;font-size:11px;letter-spacing:.1em}#coach h3{font:20px "Alfa Slab One";margin:4px 0 6px}#coach p{margin:0 0 12px;font-size:14px;line-height:1.45}.coF{display:flex;align-items:center;justify-content:space-between;gap:8px}.coF .lnk{background:none;border:0;color:var(--mut);font:700 14px Nunito,sans-serif;cursor:pointer}.coD{display:flex;gap:5px}.coD i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25)}.coD i.on{width:18px;background:var(--gold)}
 .coachOn{outline:2px solid var(--gold)!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,200,61,.18),0 0 30px rgba(255,200,61,.35)!important;border-radius:14px}
 @keyframes coIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -310,25 +311,32 @@ summary{font-weight:800;cursor:pointer}
 .tdL .vdR>span.tdP{flex:0 0 auto}.tdL .vdN{flex:1;min-width:0}.tdL .vdN small{color:#c9c2b4;font-size:12px;margin:0;padding-left:0}.tdP{line-height:0;display:grid;place-items:center;width:64px}.tdP img,.tdP .espPic{max-width:64px;height:auto}.tdL .vdN small{display:block;white-space:normal;line-height:1.25}
 .enC{font:800 22px/1.3 monospace;letter-spacing:4px;text-align:center;background:#e8d7b0;color:#3a2610;border-radius:8px;padding:12px;margin:8px 0;word-break:break-all}.enQ{text-align:center;font-weight:700}.enO{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cbmT{display:flex;align-items:center;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.cbmT span{font-weight:800;margin-right:4px}.cbmT .btn.on{border-color:var(--gold,#ffcf3a);color:#ffcf3a}
-.tbBox{max-width:460px;padding:12px}.tb{user-select:none}
-.tbC{position:relative;height:236px;border-radius:12px;overflow:hidden;border:3px solid #0b1424;background:
- repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 4px,transparent 4px 8px),linear-gradient(#8fd3f7 0 38%,#cfeefc 38% 44%,#9ccf63 44% 46%,#7fb94c 46% 100%)}
-.tbC.mar{background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 4px,transparent 4px 10px),linear-gradient(#8fd3f7 0 36%,#e8f7ff 36% 40%,#3d8fd1 40% 100%)}
-.tbC:before{content:'';position:absolute;left:8%;top:8%;width:46px;height:12px;background:#fff;box-shadow:8px -6px 0 #fff,20px 0 0 #fff,120px 14px 0 #fff,132px 8px 0 #fff;opacity:.85}
-.tbE,.tbM{position:absolute;display:flex;align-items:flex-end;justify-content:center}.tbE{right:6%;top:18%;width:42%;height:44%}.tbM{left:4%;bottom:3%;width:44%;height:56%}
-.tbPl{position:absolute;bottom:2px;left:8%;right:8%;height:20px;border-radius:50%;background:rgba(40,70,20,.45);box-shadow:inset 0 -5px rgba(0,0,0,.18)}.tbC.mar .tbPl{background:rgba(255,255,255,.28)}
-.tbS{position:relative;z-index:1;image-rendering:pixelated;height:84px;width:auto;margin-bottom:10px;animation:tbBob 1.2s steps(2) infinite}.tbS.tbF{height:auto;line-height:0;margin-bottom:8px}.tbS.tbF svg{display:block;filter:drop-shadow(2px 0 0 #0b1424) drop-shadow(-2px 0 0 #0b1424) drop-shadow(0 2px 0 #0b1424) drop-shadow(0 -2px 0 #0b1424)}.tbS.eu{margin-bottom:4px}.tbS.mon{height:100px}.tbS.ic{line-height:0}
-.tbS.go{animation:tbGoE .45s steps(4)}.tbS.eu.go{animation:tbGoP .45s steps(4)}
-.hit .tbS{animation:tbHit .4s steps(4)}.caiu .tbS{animation:none;transform:rotate(90deg) translateX(22%);filter:grayscale(.6);opacity:.75}
-@keyframes tbBob{50%{transform:translateY(-3px)}}@keyframes tbGoP{40%{transform:translate(22px,-10px)}}@keyframes tbGoE{40%{transform:translate(-22px,8px)}}
-@keyframes tbHit{0%,50%{filter:brightness(3) saturate(0)}25%,75%{transform:translateX(-5px)}100%{filter:none}}
-.tbH{position:absolute;z-index:2;background:#f4ecd8;color:#2a1d10;border:3px solid #3a2a1a;border-radius:6px;padding:4px 8px 5px;width:46%;font-size:13px;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
-.tbHe{left:4%;top:7%}.tbHm{right:4%;bottom:7%}.tbH b{font-size:13.5px;display:inline-block;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}.tbH small{float:right;font-weight:800;color:#2a1d10}
-.tbBar{height:9px;background:#5a4a3a;border:2px solid #3a2a1a;margin-top:3px}.tbBar i{display:block;height:100%;width:100%;background:#4cd07d;transition:width .45s steps(6)}.tbBar i.low{background:#e5534b}
-.tbN{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px;margin-top:2px}.tbFo i{display:inline-block;width:8px;height:8px;margin-left:2px;background:#c9b896;border:1px solid #3a2a1a}.tbFo i.on{background:#ffb02e}
-.tbE .arnD,.tbM .arnD{top:0;z-index:3}
-.tbMsg{background:#101c30;border:3px solid #e8d7b0;border-radius:8px;padding:9px 12px;margin:8px 0;min-height:48px;font-weight:700;font-size:14.5px;line-height:1.35}.tbMsg .ok{color:#4cd07d}.tbMsg .no{color:#ff8b7b}
-.tbCmd{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:100px}.tbCmd .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;font-size:14px;gap:0}.tbCmd .btn small{font-size:11px;opacity:.75;font-weight:600}
+.box.btBox{width:min(820px,100%);max-height:98vh;padding:0;background:#0b0908;border:0;border-radius:3px;overflow-x:hidden;overflow-y:auto;box-shadow:0 0 0 2px #1a1410,0 0 0 4px #8a6e44,0 0 0 6px #1a1410,0 24px 60px rgba(0,0,0,.7)}
+.bt{font-family:"Pixelify Sans","Nunito",monospace;color:#eadfc6;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.btTela{position:relative;line-height:0;background:#000}
+#btCv{width:100%;height:auto;aspect-ratio:400/250;image-rendering:pixelated;image-rendering:crisp-edges;display:block;cursor:crosshair}
+.btEn{position:absolute;left:6px;top:6px;display:flex;flex-direction:column;gap:4px;width:min(44%,230px);line-height:1.1}
+.btPl{background:rgba(14,10,8,.86);border:2px solid #6e5634;box-shadow:inset 0 0 0 1px #2a1e12,2px 2px 0 rgba(0,0,0,.55);padding:3px 6px 4px;cursor:pointer}
+.btPl.alvo,.btRw.alvo{border-color:#ffd23a}.btPl.vez,.btRw.vez{box-shadow:inset 0 0 0 1px #ffd23a,2px 2px 0 rgba(0,0,0,.55)}.btPl.caido,.btRw.caido{opacity:.42;filter:grayscale(1)}
+.btPh{display:flex;align-items:baseline;gap:6px}.btPh b{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f4ead2;flex:1}.btPh small{font-size:11px;color:#c9a86a;flex:none}
+.btBar{position:relative;height:7px;background:#1a1210;border:1px solid #000;margin-top:2px;overflow:hidden}.btBar i{position:absolute;left:0;top:0;bottom:0;width:100%}
+.btBar .lag{background:#e8d7b0;transition:width .7s .35s steps(10)}
+.btBar .hp{background:linear-gradient(#9affa8 0 1px,#3ec25a 1px 4px,#24803a 4px);transition:width .32s steps(8)}.btBar .hp.mid{background:linear-gradient(#fff0a0 0 1px,#e6b02a 1px 4px,#a87a10 4px)}.btBar .hp.low{background:linear-gradient(#ffb0a0 0 1px,#e5391b 1px 4px,#8a1a10 4px)}
+.btTgs{display:flex;gap:2px;flex-wrap:wrap}.btTgs:not(:empty){margin-top:2px}.btTg{font-style:normal;font-size:9px;line-height:1;padding:1px 3px;color:#0b0908;background:var(--c);border:1px solid #000;font-weight:600}.btTg.alerta{animation:btPis .4s steps(2) infinite}
+@keyframes btPis{50%{opacity:.15}}
+.btMsg{border-top:3px solid #6e5634;padding:7px 12px 8px;min-height:50px;background:#110d0a;line-height:1.3;font-size:15px;box-shadow:inset 0 0 0 1px #2a1e12}.btMsg b{font-weight:600;color:#f4d890}.btMsg b.ok{color:#ffd23a}.btMsg b.no{color:#ff7a6a}
+.btPn{display:grid;grid-template-columns:minmax(150px,38%) 1fr;border-top:3px solid #6e5634;background:#0e0b09}
+.btCmd{display:flex;flex-direction:column;padding:6px 4px;gap:1px;border-right:3px solid #2a1e12;min-height:150px}
+.btC{display:grid;grid-template-columns:18px 1fr;align-items:center;column-gap:7px;text-align:left;background:transparent;border:1px solid transparent;color:#eadfc6;font:inherit;font-size:15px;line-height:1.15;padding:4px 6px 4px 16px;position:relative;cursor:pointer;border-radius:0}
+.btC small{grid-column:2;font-size:11px;color:#a8946a}.btC .ic{image-rendering:pixelated}
+.btC:hover:not([disabled]),.btC:focus-visible,.btC:focus{outline:0;background:rgba(201,168,106,.13);border-color:#6e5634}
+.btC:hover:not([disabled]):before,.btC:focus:not([disabled]):before{content:'';position:absolute;left:4px;top:50%;margin-top:-4px;border:4px solid transparent;border-left:6px solid #ffd23a}
+.btC[disabled]{opacity:.36;cursor:not-allowed}.btC.fim{border-color:#c9a86a;background:rgba(201,168,106,.16);margin-top:4px}
+.btHd{font-size:11px;color:#c9a86a;letter-spacing:1px;text-transform:uppercase;padding:2px 8px 3px}.btEsp{color:#6e5634;padding:8px 12px}
+.btGr{padding:7px 8px;display:flex;flex-direction:column;gap:6px}.btRw{border:1px solid #2a1e12;padding:4px 7px 5px;background:rgba(255,255,255,.02);cursor:default}.btRw.eu{border-color:#6e5634}.btRw .btPh .btTgs{margin:0}
+.btNum{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9b890;margin-top:3px}
+.btFo{display:flex;gap:2px}.btFo i{width:9px;height:9px;background:#2a1e12;border:1px solid #000}.btFo i.on{background:#ffb03a;box-shadow:inset 0 2px 0 #ffe07a}
+@media (max-width:560px){#modal:has(.btBox){padding:4px}.btPn{grid-template-columns:46% 1fr}.btC{font-size:14px;padding:3px 4px 3px 14px}.btMsg{font-size:13.5px;min-height:46px;padding:6px 9px}.btPh b{font-size:12px}.btEn{width:50%}.btGr{padding:6px 5px}}
 .cvBox{max-width:440px}.cvG{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#5a3a1c;padding:6px;border-radius:10px;border:3px solid #2e1d0d}
 .cvT{aspect-ratio:1;border:0;border-radius:3px;cursor:pointer;background:#d9b46a;background-image:linear-gradient(45deg,#c79c52 25%,transparent 25%,transparent 75%,#c79c52 75%),linear-gradient(45deg,#c79c52 25%,transparent 25%,transparent 75%,#c79c52 75%);background-size:8px 8px;background-position:0 0,4px 4px;box-shadow:inset 0 -3px #a77d3a;color:#fff;font:800 11px Nunito;display:grid;place-items:center;padding:0}
 .cvT:hover:not(:disabled){filter:brightness(1.12)}.cvT:disabled{cursor:default}.cvT.frio,.cvT.morno,.cvT.quente{background:#2b1a0c;box-shadow:inset 0 3px #160c04}
@@ -4185,7 +4193,7 @@ function grupoLuta(A,B){for(const x of [...A,...B]){const f=roll();x.pw*=f;x.v*=
  const tenta=(L,M,lado)=>{const ld=vivos(L)[0];if(!ld||!ld.fug)return false;if(!chance(querFugir(ld.fug,soma(M)/Math.max(1,soma(L)))))return false;
   if(chance(ld.fs==null?.55:ld.fs)){fug=lado;log.push(`${ld.n} viu que não ia dar e fugiu${vivos(L).length>1?' com os seus':''}`);return true}
   log.push(`${ld.n} tentou fugir e não conseguiu`);ld.fug=0;return false};
- while(rd<14&&vivos(A).length&&vivos(B).length){
+ while(!TFORCE&&rd<14&&vivos(A).length&&vivos(B).length){
   if(rd<2&&!TFORCE&&(tenta(B,A,'B')||tenta(A,B,'A')))break;rd++;
   for(const x of [...vivos(A),...vivos(B)].sort(()=>R()-.5)){if(x.down)continue;let y=x.al;if(!y||y.down){y=x.al=alvo(x);if(!y)break}
    if(y.vo&&chance(clamp(y.vo*.025-(x.vo||0)*.015,0,.3))){y.esq=(y.esq||0)+1;continue}
@@ -4193,8 +4201,11 @@ function grupoLuta(A,B){for(const x of [...A,...B]){const f=roll();x.pw*=f;x.v*=
    y.v-=x.pw*roll()*.42*gm*(1+(x.fe||0)*.025)*(1-(y.fe||0)*.015);
    if(y.v<=0){y.down=1;y.por=x.n;x.al=alvo(x);cena.push({x,y,foi:x.al?x.foi:null})}}}
  let won=fug==='B'||(!fug&&(vivos(B).length?vivos(A).length>0&&soma(A)>=soma(B):vivos(A).length>0));
- if(TFORCE){const T=TFORCE;TFORCE=null;won=T.won;fug=T.fug||null;const me=A.find(x=>x.me)||A[0];if(me)me.v=me.v0*clamp(T.vida,0,1);
-  if(won){for(const x of B)if(!x.down){x.down=1;x.por=me?me.n:''}}else if(!fug&&me)me.down=1}
+ if(TFORCE){const T=TFORCE;TFORCE=null;won=T.won;fug=T.fug||null;rd=Math.max(1,rd);const me=A.find(x=>x.me)||A[0];
+  for(const x of [...A,...B]){const h=T.hp&&T.hp[x.n];if(h==null)continue;x.v=x.v0*h;if(T.dn&&T.dn[x.n]){x.down=1;x.v=0;x.por=deA(x)?B[0].n:me?me.n:''}}
+  if(me)me.v=me.v0*clamp(T.vida,0,1);
+  if(won){for(const x of B)if(!x.down){x.down=1;x.por=me?me.n:''}}else if(!fug&&me){me.down=1;me.por=B[0].n}
+  for(const y of [...A,...B])if(y.down&&y!==me){const x=deA(y)?B.find(z=>!z.down)||B[0]:me;if(x)cena.push({x,y,foi:null})}}
  const dano=x=>clamp(1-x.v/x.v0,0,1);{const me=A.find(x=>x.me);if(me){vtGanho(me,sB/Math.max(1,sA),won,dano(me));if(!fug)evoLuta(won,sB/Math.max(1,sA));if(me.esq>=2&&me.vo)log.push(`${me.n} leu ${me.esq} golpes antes de virem`)}}
  return{won,fug,rd,log,cena,pares,A,B,dano}}
 // quantos do lado de lá aparecem no mapa atrás de quem comanda
@@ -8514,7 +8525,7 @@ function acao(op,al,nome,item){if(!P||readOnly||P.st==='preso'||P.st==='morto')r
  if(!ok){toast(`${P.n} não quis.`);PBACK=null;closeModal();persist();flush(true);dirty=true;return}
  P.cvT=0;const isl=I[P.isl];
  if(op==='falar'){if(al.t==='p'){const d=byUid(al.uid);if(d)cvTry(t,d)}else if(al.t==='f')figEncontro(t,al.id);else{const m=moradores(isl)[al.ix];if(m)cvTry(t,null,m)}}
- if(op==='brigar'&&tbOk()){const tb=tbAlvo(al,t);if(tb){PBACK=null;tbStart(tb,R=>{TFORCE={won:R.won,fug:R.fug,vida:R.a/R.a0};try{acaoBriga(al,gnow(),I[P.isl])}finally{TFORCE=null}persist();flush(true);dirty=true;renderDrawer()});persist();return}}
+ if(op==='brigar'&&tbOk()){const lados=tbLados(al,t);if(lados){PBACK=null;tbStart({lados},R=>{TFORCE={won:R.won,fug:R.fug,vida:R.vida,hp:R.hp,dn:R.dn};try{acaoBriga(al,gnow(),I[P.isl])}finally{TFORCE=null}persist();flush(true);dirty=true;renderDrawer()});persist();return}}
  if(op==='brigar')acaoBriga(al,t,isl);
  if(op==='presente'&&item&&item.startsWith('v:')){const id=item.slice(2),k=(P.vsB||[]).findIndex(e=>e.id===id);if(k>=0&&VS[id]){P.vsB.splice(k,1);const nn=VS[id].n,v=clamp(Math.round(6+Math.sqrt(vsPreco(id))*.5),6,40);
   if(al.t==='p'){const d=byUid(al.uid);if(d){const r=relGet(d.uid,nm(d),{k:'p'});r.a=clamp(r.a+Math.round(v*.8),-100,100);r.m='ganhou '+nn;pub(`${nm(P)} deu ${nn} pra ${nm(d)} em ${isl.n}.`,0,{to:d.uid,k:'presente',c:item})}}
@@ -8639,83 +8650,20 @@ function openMor(isl,ix,back){PBACK=back||null;const i=I[isl];const m=i&&morador
  pfWire({t:'m',isl,ix,mid:m.id},m.n);{const b=$('#mbox'),o=b.onclick;b.onclick=e=>{const x=e.target.closest('[data-mb]');if(x){openBalcao(isl,ix,()=>openMor(isl,ix,back));return}if(e.target.closest('#pfAsk')){enrFala(isl,ix);return}if(o)o(e)}}}
 
 /* ---------- combate por turnos (opcional): você escolhe cada golpe, o inimigo também pensa ---------- */
-const tbOk=()=>!!P&&P.cbM==='turno'&&live&&!readOnly&&!MOTOR&&!document.hidden;
-let TB=null;
-function tbAlvo(al,t){const isl=I[P.isl];
- if(al.t==='p'){const d=byUid(al.uid);return d?{n:nm(d),lv:Math.max(1,d.lvl||1),lk:d.look,uni:LAW(d.fac)?'mar':'',fr:!!d.fruta}:null}
- if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);if(!x||LAW(P.fac)&&corF(x.f))return null;return{n:x.f.n,lv:Math.max(1,x.lvl),lk:x.f.lk,uni:x.f.k==='mar'?'mar':'',fr:!!x.f.fr}}
- const m=moradores(isl)[al.ix];return m?{n:m.n,lv:Math.max(1,isl.dg),lk:m.lk,uni:m.k==='guar'?'mar':''}:null}
-const tbImg=(L,fr,uni)=>{try{return personSpr(L,fr,uni).toDataURL()}catch(e){return''}};
-// figura de batalha: o retrato 48px (cabeça e ombros) com cinto, calça e bota desenhados na mesma escala
-function tbFig(L,uni,h,cls){let v=avatar(L,1);v=v.replace(/<rect width="48" height="48" fill="url\(#[^)]+\)"\/>/,'').replace(/<rect [^>]*fill="rgba\((4,14,30,\.28|255,230,160,\.35)\)"\/>/g,'').replace(/<rect x="0" y="33" width="48" height="1" fill="rgba\(255,255,255,\.12\)"\/>/,'');
- const pt=uni==='mar'?'#2f4f9a':'#2b2d3a',p2=dkc(pt,.7),p3=dkc(pt,1.35),bt='#1b1414',b2='#3a2b24',bl=uni==='mar'?'#e8e3da':'#3a2a1a';
- let g='';const r=(x,y,w,hh,c)=>{g+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}"/>`};
- r(13,48,22,2,bl);r(22,48,4,2,'#c9a640');for(const x0 of [14,26]){r(x0,50,8,11,pt);r(x0,50,2,11,p3);r(x0+6,50,2,11,p2)}r(22,50,4,3,pt);r(22,52,4,1,p2);
- r(13,61,10,4,bt);r(25,61,10,4,bt);r(13,61,10,1,b2);r(25,61,10,1,b2);r(12,64,11,1,bt);r(25,64,11,1,bt);
- v=v.replace(/viewBox="0 0 48 48" width="1" height="1"/,`viewBox="0 0 48 66" width="${Math.round(h*48/66)}" height="${h}" class="${cls||''}"`).replace(/<\/svg>$/,g+'</svg>');return v}
-function tbStart(o,fim){if(TB)tbFim(true);const myP=power(P,{crew:1,mar:o.mar?1:0})*spM(P),fP=(8+o.lv*6)*(o.k||1.35)*difF(o.lv),e=Math.pow(clamp(myP/Math.max(1,fP),.08,12),.6);
- const a0=Math.max(15,Math.round(P.hp));const st={o,e,a0,a:a0,b:100,fo:2,def:0,bra:0,carga:0,abis:0,L:[],fim,fug:null,fimR:null,ocup:0,tn:0,mf:0,me:LAW(P.fac)?'mar':''};TB=st;
- let foe;if(o.mon){let fs=[];try{fs=monFrames(monId({n:o.mon}))}catch(e){}st.mfr=fs.map(c=>c.toDataURL());foe=`<img id="tbFi" class="tbS mon" src="${st.mfr[0]||''}" alt="">`}
- else if(o.lk){foe=`<span id="tbFi" class="tbS tbF">${tbFig(o.lk,o.uni||'',96)}</span>`}
- else foe=`<span class="tbS ic">${ic(o.img||'skull',72)}</span>`;
-
- modal(`<div class="tb"><div class="tbC ${o.mon||o.mar?'mar':''}" id="tbC">
-  <div class="tbH tbHe"><b>${esc(o.n)}</b><small>Nv ${o.lv}</small><div class="tbBar"><i id="tbBh"></i></div></div>
-  <div class="tbE" id="tbE"><div class="tbPl"></div>${foe}</div>
-  <div class="tbM" id="tbM"><div class="tbPl"></div><span id="tbPi" class="tbS eu tbF">${tbFig(P.look,st.me,124)}</span></div>
-  <div class="tbH tbHm"><b>${esc(nm(P))}</b><small>Nv ${P.lvl}</small><div class="tbBar me"><i id="tbAh"></i></div><div class="tbN"><span id="tbAn"></span><span class="tbFo" id="tbFo"></span></div></div>
- </div><div class="tbMsg" id="tbMsg"></div><div class="tbCmd" id="tbCmd"></div></div>`,'tbBox');
- $('#mbox').onclick=ev=>{const b=ev.target.closest('[data-tb]');if(b&&!b.disabled)tbClique(b.dataset.tb,b.dataset.a)};
- tbUi();tbMsg(`${esc(o.n)} ${o.mon?'sai da água':'encara '+esc(nm(P))}. O que ${esc(nm(P))} faz?`);tbMenu();
- st.anim=setInterval(()=>{if(TB!==st){clearInterval(st.anim);return}st.fk=(st.fk||0)+1;const f=$('#tbFi');if(f&&st.mfr&&st.mfr.length>1)f.src=st.mfr[st.fk%st.mfr.length]},420)}
-function tbUi(){const st=TB;if(!st||!$('#tbAh'))return;$('#tbAh').style.width=clamp(st.a/st.a0*100,0,100)+'%';$('#tbBh').style.width=clamp(st.b,0,100)+'%';
- $('#tbAh').className=st.a/st.a0<.25?'low':'';$('#tbBh').className=st.b<25?'low':'';$('#tbAn').textContent=`${Math.max(0,st.a)}/${st.a0}`;
- $('#tbFo').innerHTML=Array.from({length:4},(_,k)=>`<i class="${k<st.fo?'on':''}"></i>`).join('')}
-const tbMsg=h=>{const m=$('#tbMsg');if(m)m.innerHTML=h};
-function tbMenu(sub){const st=TB;const c=$('#tbCmd');if(!st||!c)return;const B=(k,txt,dis,a)=>`<button class="btn ${k==='fugir'?'':'tbB'}" data-tb="${k}"${a!=null?` data-a="${a}"`:''} ${dis?'disabled':''}>${txt}</button>`;
- const arma=P.esp&&P.esp.length&&ES[P.esp[0].id]?ES[P.esp[0].id].n:P.fog&&P.fog.length&&AF[P.fog[0].id]?AF[P.fog[0].id].n:null;
- if(sub==='atk')c.innerHTML=B('atk',`${ic('target')} Cabeça <small>difícil, dói mais</small>`,0,'cab')+B('atk',`${ic('fist')} Corpo <small>certeiro</small>`,0,'cor')+B('atk',`${ic('hand')} Braços <small>enfraquece</small>`,0,'bra')+B('volta',`${ic('back')} Voltar`);
- else if(sub==='item'){const rm=P.it.remedio||0,pd=P.it.pedra||0;c.innerHTML=B('rem',`${ic('medkit')} Remédio <small>tem ${rm}</small>`,!rm)+B('abis',`${ic('stone')} Pedra Abissal <small>${st.o.fr?'tira a força da fruta':'ele não tem fruta'}</small>`,!pd||!st.o.fr||st.abis)+B('volta',`${ic('back')} Voltar`)}
- else c.innerHTML=B('m_atk',`${ic('swords')} Atacar`)+B('golpe',`${ic('burst')} ${arma?'Golpe com '+esc(arma):'Golpe forte'} <small>2 fôlego</small>`,st.fo<2)+
-  (P.fruta?B('fruta',`${ic('fruit')} Poder da fruta <small>3 fôlego</small>`,st.fo<3):'')+B('def',`${ic('shield')} Defender <small>+fôlego</small>`)+B('m_item',`${ic('chest')} Item`)+B('fugir',`${ic('boot')} Fugir`)}
-function tbClique(k,a){const st=TB;if(st&&k==='fim'&&st.fimR){tbFim();return}if(!st||st.ocup||st.fimR)return;
- if(k==='m_atk'){tbMenu('atk');return}if(k==='m_item'){tbMenu('item');return}if(k==='volta'){tbMenu();return}if(k==='fim'){tbFim();return}
- st.ocup=1;$('#tbCmd').innerHTML='';const me=esc(nm(P)),ele=esc(st.o.n);let txt='',d=0,miss=false;
- const bate=(hit,mul,crx,nome)=>{if(!chance(hit)){miss=true;return 0}const cr=chance(.1+(crx||0));d=Math.max(1,Math.round(11*st.e*roll()*mul*(cr?1.7:1)));st.b=Math.max(0,st.b-d);txt=`${me} ${nome}${cr?' — em cheio!':'.'}`;return d};
- if(k==='atk'){const T={cab:[.58,1.55,.15,'mirou na cabeça'],cor:[.9,1,0,'acertou o corpo'],bra:[.8,.75,0,'acertou o braço']}[a];bate(T[0],T[1],T[2],T[3]);if(!miss&&a==='bra'&&st.bra<2){st.bra++;txt+=` ${ele} perdeu força no braço.`}st.fo=Math.min(4,st.fo+1);if(miss)txt=`${me} ${a==='cab'?'mirou na cabeça e':'atacou e'} errou.`}
- else if(k==='golpe'){st.fo-=2;const e0=estilo(P);bate(.8,2,.08,e0==='mira'?'disparou à queima-roupa':e0==='lamina'?'desceu a lâmina com tudo':'soltou o golpe mais forte que sabe');if(miss)txt=`${me} gastou o fôlego num golpe que passou longe.`;treino(e0,1)}
- else if(k==='fruta'){st.fo-=3;bate(.9,2.6,.1,'usou o poder da fruta');if(miss)txt=`O poder da fruta saiu torto e não pegou.`;else maestria(1)}
- else if(k==='def'){st.def=1;st.fo=Math.min(4,st.fo+1);txt=`${me} se defende e recupera o fôlego.`}
- else if(k==='rem'){P.it.remedio--;const c=Math.round((st.a0-st.a)*.5)+10;st.a=Math.min(st.a0,st.a+c);txt=`${me} tomou o remédio (+${c}).`}
- else if(k==='abis'){P.it.pedra--;st.abis=1;txt=`${me} encostou a Pedra Abissal em ${ele}. A fruta dele não responde mais.`}
- else if(k==='fugir'){const pf=clamp(.35+(st.e-1)*.25,.12,.85)*(st.o.boss?.6:1);if(chance(pf)){st.fug='A';txt=`${me} deu as costas e correu. Escapou.`;st.L.push([0,0,st.a,st.b,'fugiu']);tbMsg(txt);setTimeout(()=>tbAcaba(),700);return}txt=`${me} tentou fugir, mas ${ele} cortou o caminho.`}
- if(d){st.L.push([0,d,st.a,st.b,txt.replace(me+' ','')]);tbHit('#tbE',d)}else if(k==='atk'||k==='golpe'||k==='fruta')st.L.push([0,0,st.a,st.b]);
- tbAnda('#tbPi');tbMsg(txt);tbUi();
- setTimeout(()=>{if(TB!==st)return;if(st.b<=0){tbAcaba();return}tbVez();},900)}
-// a vez dele: às vezes prepara um golpe pesado (dá pra ver e se defender)
-function tbVez(){const st=TB;if(!st)return;const me=esc(nm(P)),ele=esc(st.o.n),dg=clamp(.08+pasV(P,'dodge')+LGv(P,'dodge',0)*.4,0,.45);let txt='',d=0;
- const forca=(1-.18*st.bra)*(st.abis?.7:1);
- if(st.carga){st.carga=0;if(st.def&&chance(.75))txt=`${ele} desceu o golpe pesado, mas ${me} já esperava e saiu da frente.`;
-  else{d=Math.max(1,Math.round(11/st.e*roll()*1.9*forca*(st.def?.5:1)));txt=`${ele} acertou o golpe pesado!`}}
- else if(chance(.2)&&st.tn>0){st.carga=1;txt=`${ele} ${st.o.mon?'recua e incha o peito':'firma o pé e prepara um golpe pesado'}… melhor se defender.`}
- else if(chance(dg+(st.def?.4:0)))txt=`${ele} ${pick(BGOL[st.o.gk]||['atacou com tudo'])}, mas ${me} esquivou.`;
- else{d=Math.max(1,Math.round(11/st.e*roll()*forca*(st.def?.5:1)));txt=`${ele} ${pick(BGOL[st.o.gk]||['atacou com tudo'])}.`}
- st.def=0;st.tn++;
- if(d){st.a=Math.max(0,st.a-d);tbHit('#tbM',d);st.L.push([1,d,st.a,st.b,txt.replace(ele+' ','').replace(/\.$/,'')])}else if(!st.carga)st.L.push([1,0,st.a,st.b]);
- tbAnda('#tbFi');tbMsg(txt);tbUi();
- setTimeout(()=>{if(TB!==st)return;if(st.a<=0||st.tn>=40){tbAcaba();return}st.ocup=0;tbMenu()},850)}
-function tbHit(sel,d){const el=$(sel);if(!el)return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');const f=document.createElement('em');f.className='arnD';f.textContent='-'+d;el.appendChild(f);setTimeout(()=>f.remove(),900)}
-function tbAnda(sel){const st=TB,el=$(sel);if(!el||!st)return;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');}
-function tbAcaba(){const st=TB;if(!st||st.fimR)return;const won=!st.fug&&(st.b<=0||st.a>0&&st.b/100<st.a/st.a0);
- st.fimR={won,a:Math.max(0,st.a),b:st.b,L:st.L,a0:st.a0,fug:st.fug};const me=esc(nm(P));
- $((won?'#tbE':'#tbM'))&&!st.fug&&$((won?'#tbE':'#tbM')).classList.add('caiu');
- tbMsg(st.fug?`${me} saiu inteiro, mas a luta fica sem dono.`:won?`<b class="ok">${ic('star')} ${me} venceu!</b>`:`<b class="no">${ic('skull')} ${esc(st.o.n)} venceu.</b>`);
- $('#tbCmd').innerHTML=`<button class="btn gold" data-tb="fim" style="grid-column:1/-1">Continuar</button>`;st.ocup=0}
-function tbFim(force){const st=TB;if(!st)return;if(!st.fimR){if(!force)return;st.fug=st.fug||null;st.ocup=1;
- // fechou no meio: o resto da luta corre sozinho
- while(st.a>0&&st.b>0&&st.tn<40){const d=Math.max(1,Math.round(11*st.e*roll()));if(chance(.85))st.b=Math.max(0,st.b-d);if(st.b<=0)break;const d2=Math.max(1,Math.round(11/st.e*roll()));st.a=Math.max(0,st.a-d2);st.tn++}
- st.fimR={won:st.b<=0||st.a>0&&st.b/100<st.a/st.a0,a:st.a,b:st.b,L:st.L,a0:st.a0,fug:null}}
- TB=null;clearInterval(st.anim);const R=st.fimR;if(!force)closeModal();P.hp=Math.max(1,Math.min(P.hp,R.a||1));st.fim(R)}
+const tbOk=()=>!!P&&P.cbM==='turno'&&live&&!readOnly&&!MOTOR&&!document.hidden&&typeof tbStart==='function';
+// os dois lados de verdade de uma briga começada no perfil (você, tripulação e aliados x ele, o bando e a escolta), com rosto, arma e fruta de cada um
+function tbLados(al,t){const isl=I[P.isl];let A,B;
+ const arma=a=>a&&a.esp&&a.esp.length?'esp':a&&a.fog&&a.fog.length?'fog':'mao';
+ const veste=(x,o)=>Object.assign(x,{lk:o.lk,uni:o.uni||'',arma:o.arma||'mao',el:o.el||null,lv:Math.max(1,o.lv||1),capitao:!!o.capitao});
+ if(al.t==='p'){const d=byUid(al.uid);if(!d)return null;const sk=new Set([P.uid,d.uid]);A=ladoMeu(t,{},sk);B=ladoDe(d,t,{},sk);
+  veste(B[0],{lk:d.look,uni:LAW(d.fac)?'mar':'',arma:arma(d),el:d.fruta?btElem(d.fruta.id):null,lv:d.lvl})}
+ else if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);if(!x||LAW(P.fac)&&corF(x.f))return null;A=ladoMeu(t);B=ladoFig(x,t,undefined,A.length);
+  const mar=x.f.k==='mar';for(const y of B){if(y.f)veste(y,{lk:y.f.lk,uni:y.f.k==='mar'?'mar':'',arma:arma(y.x),el:y.x&&y.x.fr?btElem(y.x.fr):null,lv:y.x?y.x.lvl:x.lvl,capitao:!!(y.f.cap||y.f.imp)});else veste(y,{lk:randLookSeed(y.n),uni:mar?'mar':'',arma:mar?'fog':(strH(y.n)%2?'esp':'mao'),lv:Math.max(1,x.lvl-3)})}}
+ else{const m=moradores(isl)[al.ix];if(!m)return null;A=ladoMeu(t);const gu=m.k==='guar',fl=clamp(isl.dg+(gu?2:0),1,80);
+  B=[veste(lutador(m.n,(8+fl*6)*difF(fl),{fug:gu?.12:.35,fs:.5}),{lk:m.lk,uni:gu?'mar':'',arma:gu?'esp':'mao',lv:fl})]}
+ veste(A[0],{lk:P.look,uni:LAW(P.fac)?'mar':'',arma:arma(P),el:P.fruta?btElem(P.fruta.id):null,lv:P.lvl});
+ for(const y of A.slice(1)){if(y.tm)veste(y,{lk:randLookSeed(y.tm.n+y.tm.q),arma:['esp','mao','fog'][y.tm.q%3],lv:y.tm.lvl});else if(y.u){const d=byUid(y.u);veste(y,d?{lk:d.look,uni:LAW(d.fac)?'mar':'',arma:arma(d),el:d.fruta?btElem(d.fruta.id):null,lv:d.lvl}:{lk:randLookSeed(y.n)})}}
+ return{A,B}}
 /* ---------- cartão do meu pirata (canto de baixo) ---------- */
 function meLoc(a){const t=gnow();if(a.st==='morto')return'Descansa no fundo do mar';if(a.st==='preso')return cap1(prNo(prisDe(a)))+(a.pby?', por '+a.pby:'');
  if(a.st==='mar'&&a.via&&t<a.via.t1)return'No mar, rumo a '+isleName(a.via.to);const i=I[a.isl];return i?'Em '+i.n+' · '+ZONES[i.z].n:'No mar'}
@@ -9522,7 +9470,7 @@ function renderDrawer(){
   <details><summary>Comércio, mercado clandestino e trocas</summary><p>Peixe e achados só viram dinheiro vendidos no comércio. A loja tem três abas: <b>Comprar</b>, <b>Vender</b> e <b>Trocar</b> (dá uma coisa sua e leva outra; a diferença sai em dobrões). Fruta maldita quase nunca aparece em loja comum, e loja comum não compra fruta.</p><p>O <b>mercado clandestino</b> aparece numa ilha só, a cada poucos dias: um mercador sozinho num canto afastado, parado no tapete roxo. Traz 2 a 4 frutas, nunca as mesmas, e compra fruta do baú por pouco mais da metade do preço. Fica dois dias de jogo e some. Os preços seguem o que um pirata ganha: rara por volta de 4 mil dobrões, épica 12 mil, lendária 40 mil, mítica 120 mil, e as mais famosas até umas 300 mil. Caro, mas dá pra juntar. Cavando no ponto certo ou pescando com as próprias mãos, existe uma chance pequenina de achar uma fruta.</p><p>Os moradores têm tendas: <b>taverna, cozinha, padaria e frutaria</b> vendem comida que cura e mata a fome, o <b>curandeiro</b> fecha os cortes, o <b>ferreiro</b> vende espadas, o <b>contrabandista</b> armas de fogo, a <b>alfaiataria</b> roupas e o <b>mercador</b> raridades que mudam todo dia. Toque no morador e em <b>Taverna</b>, <b>Raridades</b>… pra ver.</p><p>Na troca entre jogadores, cada um põe o que oferece. A troca só acontece se os dois concordarem com a mesma oferta.</p></details>
   <details><summary>Cartazes de PROCURA-SE</summary><p>O cartaz só sobe por <b>façanha</b>: derrubar alguém famoso, enfrentar a Marinha, ficar do lado do povo contra o governador, saquear palácio ou navio, fugir da cadeia. Uma vitória sozinha não muda o cartaz: a Marinha vai juntando os relatos e só imprime um novo, num amanhecer, quando eles se empilham. O primeiro sai com duas façanhas; os seguintes, com três ou mais que pesem perto do valor atual, e nunca dois em menos de dois dias. Uma façanha enorme fura a fila. Na ficha dá pra ver quantos relatos a Marinha já tem. Três dias sem dar o que falar e o valor começa a baixar.</p><p>Ninguém nasce com apelido: ele é escolhido no primeiro cartaz.</p></details>
   <details><summary>Prisão</summary><p>Ninguém vai preso sem briga: a lei aparece, rola a luta e só vai preso quem perde; quem ainda está de pé às vezes escapa no meio da confusão. Vai preso só quem caiu: o resto da tripulação segue solto e fica sabendo. Quem cai fica no chão até a briga acabar no mapa, e só então a Marinha leva. Companheiro que cai na luta vai junto e volta quando a pena acaba. Companheiros leais podem velejar até a cadeia e invadir pra tirar o capitão de lá; se perderem, quem caiu vai preso também. Colega de tripulação que é jogador também pode ir resgatar. Fora-da-lei preso vai pro presídio. Sai cumprindo a pena, pagando fiança, fugindo ou sendo resgatado, e a recompensa cai quando a dívida é paga. Cada mar tem cadeias regionais. A segurança máxima, o Presídio da Fossa Negra, é só pra cartaz de 100 milhões pra cima, execução marcada ou prisão perpétua; quem estiver lá sem isso é transferido pra uma cadeia regional. Quem tem cartaz acima de 100 milhões pode ser executado: a data é anunciada com 5 dias de antecedência.</p></details>
-  <details><summary>Lutas por turnos</summary><p>As lutas são automáticas, mas no seu perfil (Mais, <b>Lutas: Por turnos</b>) dá pra lutar você mesmo, golpe a golpe. Vale pra briga que você começa com <b>Brigar</b> no perfil de alguém e pra chefões, feras, crises e histórias. Na sua vez: <b>Atacar</b> (cabeça acerta menos e dói mais; braços enfraquecem o golpe dele), <b>Golpe forte</b> e <b>Poder da fruta</b> gastam fôlego, <b>Defender</b> recupera fôlego e quase sempre desvia quando o inimigo prepara um golpe pesado, <b>Item</b> (remédio ou Pedra Abissal) e <b>Fugir</b>. Fechar a janela no meio deixa o resto da luta no automático.</p></details>
+  <details><summary>Lutas por turnos</summary><p>As lutas são automáticas, mas no seu perfil (Mais, <b>Lutas: Por turnos</b>) dá pra lutar você mesmo, golpe a golpe. Vale pra briga que você começa com <b>Brigar</b> no perfil de alguém e pra chefões, feras, crises e histórias. A arena muda com o lugar (praia, mata, cidade, deserto, neve, vulcão, caverna, convés) e mostra todo mundo que está na briga: você e a tripulação na frente, os inimigos ao fundo. Na sua vez, escolha a ação e depois o alvo (tocando nele ou na lista): <b>Atacar</b> (cabeça acerta menos e dói mais; braços enfraquecem o golpe dele), <b>Golpe forte</b> e <b>Poder da fruta</b> gastam fôlego, <b>Defender</b> recupera fôlego e quase sempre desvia quando o inimigo prepara um golpe pesado, <b>Item</b> (remédio ou Pedra Abissal) e <b>Fugir</b>. Cada fruta tem seu elemento (fogo queima, raio paralisa, gelo congela, água molha, luz cega) e o estado aparece na barra de vida. O dano só cai quando o golpe acerta. Fechar a janela no meio deixa o resto da luta no automático.</p></details>
   <details><summary>Brigas</summary><p>Briga de bando é bando contra bando. Do seu lado entram os companheiros e quem da tripulação ou da aliança estiver na ilha; do outro, quem anda com quem você enfrenta: o capitão traz a tripulação, o oficial da Marinha traz a escolta da patente, o caçador às vezes um parceiro. Contra quem chega sozinho, esse pessoal fica olhando. Capitão pega capitão e cada um dos outros pega o seu. Quem derruba o seu vai ajudar: o capitão, se ele está apertado, ou quem do lado está pior. Quem cai está fora, e a briga só acaba quando um lado não tem mais ninguém de pé ou alguém foge. O diário conta quem pegou quem. Quem é muito mais forte nem pensa em fugir; no pau a pau, ou um pouco abaixo, tenta ou foge conforme o jeito. Quem saiu há pouco de outra briga entra machucado, e a ficha mostra. Dá pra se meter na briga dos outros pela ficha (botão <b>Ajudar</b>): quem é ajudado pode agradecer, nem ligar ou achar que foi por interesse.</p></details>
   <details><summary>Materiais e orbes</summary><p>Bandido, figura, fera, chefão e Imperador deixam <b>materiais</b> quando caem: couro, ferro-velho, pólvora, escamas, dentes, rubis… Cada tipo de ilha dá o seu (osso nas de caveira, pedra-brasa nas de fogo, pelo nas geladas, bala de vidro nas de doce, pena nas de nuvem). Tudo fica no <b>Baú</b>, em Materiais. Vende no comércio, e o morador certo paga 50% a mais (ferreiro paga pelo ferro, coveiro pelo osso, vidente pelo que é estranho). Todo dia uma ilha tem uma <b>encomenda</b> que paga duas a três vezes o preço. Os serviços também pedem material.</p><p>As <b>orbes</b> são raras: dos Mortos (caveira e assombração), de Brasa (fogo), da Geada (gelo), de Açúcar (doces) e das Marés (feras do mar). Com <b>3 iguais</b> no lugar certo, o pirata chama o chefão de lá (Rei dos Ossos, Titã de Lava, Rainha da Geada, Barão de Glacê, Mãe das Marés). Ganhando, leva tesouro e uma marca. Com as <b>5 diferentes</b>: <b>despertar</b> (mais força pra sempre, até 3 vezes) ou chamar o <b>Devorador de Estrelas</b>. O pirata usa sozinho quando acha que dá.</p></details>
   <details><summary>Ferreiro, aulas e balcões</summary><p>Cada morador tem o seu balcão: toque nele e use o botão dourado. O <b>ferreiro</b> afia o arsenal (+3% de força por nível, até +10) e forja espada com material. Velho marinheiro, guarda, contrabandista, cartógrafo e outros dão <b>aulas</b>: uma por perícia por dia. O carpinteiro naval leva ao <b>estaleiro</b>. O <b>coveiro</b> troca dez ossos por uma noite no cemitério, e de lá sai de tudo.</p></details>
@@ -10009,10 +9957,17 @@ async function boot(){
   const b=document.createElement('div');b.className='upd';b.innerHTML=`<span>${ic('ship')} Saiu uma versão nova do jogo.</span><button class="btn gold sm" id="updB">Atualizar</button>`;document.body.appendChild(b);
   $('#updB').onclick=()=>{if(P)try{persist();flush(true)}catch(e){}setTimeout(()=>location.reload(),400)}}catch(e){}};
  if(MOTOR)return;setTimeout(ver,20000);setInterval(ver,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver()})})();
+// ponte pro combate por turnos (combate/*.js): o que ele lê do jogo, só leitura (o jogo roda dentro de um bloco)
+{const J={$:()=>$,esc:()=>esc,P:()=>P,I:()=>I,clamp:()=>clamp,cut:()=>cut,roll:()=>roll,gnow:()=>gnow,dkc:()=>dkc,SKIN:()=>SKIN,HAIR:()=>HAIR,HATS:()=>HATS,CLR:()=>CLR,strH:()=>strH,mkS:()=>mkS,monId:()=>monId,FR:()=>FR,LAW:()=>LAW,nm:()=>nm,difF:()=>difF,hl:()=>hl,LGv:()=>LGv,estilo:()=>estilo,ES:()=>ES,AF:()=>AF};
+ for(const k in J)Object.defineProperty(window,k,{get:J[k],configurable:true})}
 window.__jogo={cv:{cvTry:(t,o)=>cvTry(t,o),moradores:i=>moradores(i),cvOn:(d,t)=>cvOn(d,t),CVLD},gnow:()=>gnow(),zo:{ZO,zoSpr:(i,f)=>zoSpr(i,f),drawZoan:(...a)=>drawZoan(...a),zoAura:(...a)=>zoAura(...a),zoAttack:(...a)=>zoAttack(...a)},dpr:()=>DPR,glPick:(x,y)=>glPick(x,y),camCenter:()=>({x:wrapX(cam.x+vw/2/cam.z),y:cam.y+vh/2/cam.z,z:cam.z}),ev:{now:()=>seaEvent(gnow()),at:s=>evAt(s),next:()=>nextEvent(gnow()),hour:t=>evHour(t),EVS},am:{get AM(){return AM},get AMP(){return AMP}},GL,avatar:(L,s)=>avatar(L,s),mon:{get MSPEC(){return MSPEC},monFrames:id=>monFrames(id)},get P(){return P},get OTH(){return OTH},get store(){return store},get I(){return I},look:(x,y,z)=>{anim=null;follow=false;cam.z=z;cam.x=x-vw/2/z;cam.y=y-vh/2/z},persist:()=>persist(),flush:f=>flush(f),get FER(){return FER},storms:t=>storms(t),sim:{step:()=>step(),setLive:v=>{live=v},hour:t=>hour(t),seaHour:t=>seaHour(t),cavar:t=>cavar(t),feraLuta:(t,n,l)=>feraLuta(t,n,l),naufragio:(t,w)=>naufragio(t,w),go:(to,w)=>go(to,w),crewInfo:c=>crewInfo(c),fundar:(n,c)=>fundar(n,c),tripDg:(a,b)=>tripDg(a,b),xMarks:()=>xMarks(),render:()=>renderDrawer(),surf:(t,b)=>surfNow(t,b),merchants:()=>merchants(),seaDg:(x,y)=>seaDg(x,y),zoneAt:(x,y)=>zoneAt(x,y),pathOf:(a,b)=>pathOf(a,b),seaPos:(v,t)=>seaPos(v,t),boss:()=>bossNow(),hydra:()=>hydraFrames().map(c=>c.toDataURL())},get cam(){return cam},get T(){return T},get OWN(){return OWN}}; // para testes e depuração no console
 boot();
 }
 
 </script>
+<script src="combate/dados.js?v=1"></script>
+<script src="combate/arte.js?v=1"></script>
+<script src="combate/fx.js?v=1"></script>
+<script src="combate/batalha.js?v=1"></script>
 </body>
 </html>
