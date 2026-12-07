@@ -118,7 +118,7 @@ async function btPrepara(st) {
   const jobs = [];
   for (const F of st.F) {
     if (F.tipo === 'mon') { let fr = []; try { fr = monFrames(F.monId) } catch (e) { } F.frames = fr.map(c => btOutline(c, '#0b0a10')); if (!F.frames.length) { F.tipo = 'rig'; F.lk = F.lk || randLookSeed(F.n) } else { F.mw = F.frames[0].width; F.mh = F.frames[0].height; F.alt = F.mh * .8; F.larg = F.mw * .7 } }
-    if (F.tipo === 'rig') { if (F.cabK) F.cab = btCabChefe(F.cabK, F); else jobs.push(btCabeca(F.lk).then(c => { F.cab = c })) }
+    if (F.tipo === 'rig') { if (F.cabK) F.cab = btCabChefe(F.cabK, F); else { let c = null; try { if (F.lk) c = btCabLado(F.lk) } catch (e) { } if (c) F.cab = c; else jobs.push(btCabeca(F.lk).then(c => { F.cab = c })) } }
   }
   await Promise.all(jobs)
 }

@@ -9998,18 +9998,18 @@ async function boot(){
   $('#updB').onclick=()=>{if(P)try{persist();flush(true)}catch(e){}setTimeout(()=>location.reload(),400)}}catch(e){}};
  if(MOTOR)return;setTimeout(ver,20000);setInterval(ver,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver()})})();
 // ponte pro combate por turnos (combate/*.js): o que ele lê do jogo, só leitura (o jogo roda dentro de um bloco)
-{const J={$:()=>$,esc:()=>esc,P:()=>P,I:()=>I,clamp:()=>clamp,cut:()=>cut,roll:()=>roll,gnow:()=>gnow,dkc:()=>dkc,SKIN:()=>SKIN,HAIR:()=>HAIR,HATS:()=>HATS,CLR:()=>CLR,strH:()=>strH,mkS:()=>mkS,monId:()=>monId,FR:()=>FR,LAW:()=>LAW,nm:()=>nm,difF:()=>difF,hl:()=>hl,LGv:()=>LGv,estilo:()=>estilo,ES:()=>ES,AF:()=>AF,msLv:()=>msLv,msB:()=>msB,vtL:()=>vtL};
+{const J={$:()=>$,lkFx:()=>lkFx,esc:()=>esc,P:()=>P,I:()=>I,clamp:()=>clamp,cut:()=>cut,roll:()=>roll,gnow:()=>gnow,dkc:()=>dkc,SKIN:()=>SKIN,HAIR:()=>HAIR,HATS:()=>HATS,CLR:()=>CLR,strH:()=>strH,mkS:()=>mkS,monId:()=>monId,FR:()=>FR,LAW:()=>LAW,nm:()=>nm,difF:()=>difF,hl:()=>hl,LGv:()=>LGv,estilo:()=>estilo,ES:()=>ES,AF:()=>AF,msLv:()=>msLv,msB:()=>msB,vtL:()=>vtL};
  for(const k in J)Object.defineProperty(window,k,{get:J[k],configurable:true})}
 window.__jogo={cv:{cvTry:(t,o)=>cvTry(t,o),moradores:i=>moradores(i),cvOn:(d,t)=>cvOn(d,t),CVLD},gnow:()=>gnow(),zo:{ZO,zoSpr:(i,f)=>zoSpr(i,f),drawZoan:(...a)=>drawZoan(...a),zoAura:(...a)=>zoAura(...a),zoAttack:(...a)=>zoAttack(...a)},dpr:()=>DPR,glPick:(x,y)=>glPick(x,y),camCenter:()=>({x:wrapX(cam.x+vw/2/cam.z),y:cam.y+vh/2/cam.z,z:cam.z}),ev:{now:()=>seaEvent(gnow()),at:s=>evAt(s),next:()=>nextEvent(gnow()),hour:t=>evHour(t),EVS},am:{get AM(){return AM},get AMP(){return AMP}},GL,avatar:(L,s)=>avatar(L,s),mon:{get MSPEC(){return MSPEC},monFrames:id=>monFrames(id)},get P(){return P},get OTH(){return OTH},get store(){return store},get I(){return I},look:(x,y,z)=>{anim=null;follow=false;cam.z=z;cam.x=x-vw/2/z;cam.y=y-vh/2/z},persist:()=>persist(),flush:f=>flush(f),get FER(){return FER},storms:t=>storms(t),sim:{step:()=>step(),setLive:v=>{live=v},hour:t=>hour(t),seaHour:t=>seaHour(t),cavar:t=>cavar(t),feraLuta:(t,n,l)=>feraLuta(t,n,l),naufragio:(t,w)=>naufragio(t,w),go:(to,w)=>go(to,w),crewInfo:c=>crewInfo(c),fundar:(n,c)=>fundar(n,c),tripDg:(a,b)=>tripDg(a,b),xMarks:()=>xMarks(),render:()=>renderDrawer(),surf:(t,b)=>surfNow(t,b),merchants:()=>merchants(),seaDg:(x,y)=>seaDg(x,y),zoneAt:(x,y)=>zoneAt(x,y),pathOf:(a,b)=>pathOf(a,b),seaPos:(v,t)=>seaPos(v,t),boss:()=>bossNow(),hydra:()=>hydraFrames().map(c=>c.toDataURL())},get cam(){return cam},get T(){return T},get OWN(){return OWN}}; // para testes e depuração no console
 boot();
 }
 
 </script>
-<script src="combate/dados.js?v=2"></script>
-<script src="combate/arte.js?v=2"></script>
-<script src="combate/fx.js?v=2"></script>
-<script src="combate/cenas.js?v=2"></script>
-<script src="combate/golpes.js?v=2"></script>
-<script src="combate/batalha.js?v=2"></script>
+<script src="combate/dados.js?v=3"></script>
+<script src="combate/arte.js?v=3"></script>
+<script src="combate/fx.js?v=3"></script>
+<script src="combate/cenas.js?v=3"></script>
+<script src="combate/golpes.js?v=3"></script>
+<script src="combate/batalha.js?v=3"></script>
 </body>
 </html>

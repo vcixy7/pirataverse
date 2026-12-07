@@ -48,6 +48,69 @@ function btCabeca(L) {
   });
   BT_CAB.set(key, pr); if (BT_CAB.size > 60) BT_CAB.delete(BT_CAB.keys().next().value); return pr
 }
+// cabeça da luta: o mesmo pirata do retrato, mas de três-quartos, olhando pro mesmo lado que o corpo (direita)
+const BT_CABL = new Map();
+function btCabLado(L0) {
+  const L = (typeof lkFx === 'function' ? lkFx(L0) : L0) || {}, key = JSON.stringify(L); if (BT_CABL.has(key)) return BT_CABL.get(key);
+  const c = btCanvas(48, 35), g = c.getContext('2d'), R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h) }, rows = (sp, col) => { for (const [y, a, b] of sp) R(a, y, b - a + 1, 1, col) };
+  const sk = SKIN[L.skin] || SKIN[2], sk2 = btSh(sk, .86), sk3 = btSh(sk, .72), hr = HAIR[L.hair] || HAIR[0], hr2 = btSh(hr, .72), hr3 = btSh(hr, 1.25);
+  const hc = L.hatC || '#8b5a2b', hc2 = btSh(hc, .72), hc3 = btSh(hc, 1.22), hs = L.hs != null ? L.hs : (L.g === 'f' ? 1 : 0), h = L.hat, dk = '#2a1a10';
+  // atrás de tudo: cabelo comprido, rabo de cavalo, black power
+  if (hs === 1) { R(9, 13, 9, 22, hr2); R(10, 13, 7, 21, hr); R(11, 15, 2, 16, hr3) }
+  if (hs === 2) { R(4, 16, 5, 14, hr); R(5, 17, 2, 11, hr3); R(4, 29, 4, 2, hr2); R(8, 14, 4, 4, '#c0392b'); R(8, 17, 4, 1, btSh('#c0392b', .7)) }
+  if (hs === 5) for (let y = 1; y < 27; y++) { const w = Math.sqrt(Math.max(0, 169 - (y - 12) * (y - 12))); if (!w) continue; const a = Math.round(22 - w - 1), b = y < 15 ? Math.round(22 + w + 1) : Math.min(Math.round(22 + w), 18); if (b >= a) R(a, y, b - a + 1, 1, hr) }
+  // pescoço e cabeça (a nuca à esquerda, o nariz à direita)
+  R(19, 27, 8, 8, sk); R(19, 28, 8, 2, sk3); R(19, 27, 2, 8, sk2);
+  rows([[9, 18, 29], [10, 15, 32], [11, 14, 33], [12, 13, 34], [13, 13, 34], [14, 13, 34], [15, 13, 34], [16, 13, 34], [17, 13, 34], [18, 13, 34], [19, 13, 34], [20, 13, 34], [21, 13, 35], [22, 13, 36], [23, 13, 35], [24, 14, 34], [25, 14, 34], [26, 15, 34], [27, 16, 33], [28, 17, 32], [29, 19, 31], [30, 21, 29]], sk);
+  R(13, 14, 2, 11, sk2); R(14, 25, 2, 2, sk2); R(17, 28, 4, 1, sk2); R(19, 29, 3, 1, sk2); R(29, 30, 1, 1, sk2);
+  // orelha
+  R(17, 18, 4, 6, sk); R(17, 18, 1, 6, sk2); R(18, 19, 2, 4, sk2); R(19, 20, 1, 2, sk3);
+  // olhos (os dois olham pra direita), sobrancelhas, nariz e boca
+  R(25, 19, 4, 3, '#f4f1ea'); R(27, 19, 2, 3, dk); R(27, 19, 1, 1, '#ffffff'); R(25, 22, 4, 1, sk2);
+  R(32, 19, 2, 3, '#f4f1ea'); R(33, 19, 1, 3, dk); R(32, 22, 2, 1, sk2);
+  R(24, 17, 5, 1, hs === 4 ? sk3 : hr2); R(31, 17, 3, 1, hs === 4 ? sk3 : hr2);
+  R(34, 21, 1, 2, sk3); R(33, 23, 3, 1, sk2);
+  R(26, 24, 3, 1, 'rgba(230,110,110,.35)');
+  R(29, 26, 4, 1, '#7a2e2a'); R(33, 25, 1, 1, '#7a2e2a'); R(30, 27, 3, 1, sk2);
+  // cabelo por cima (cobre a nuca, deixa a orelha e o rosto)
+  if (hs === 0 || hs === 1 || hs === 2 || hs === 6) {
+    rows([[8, 18, 29], [9, 15, 32], [10, 13, 34], [11, 12, 35], [12, 11, 35], [13, 11, 33], [14, 11, 31], [15, 11, 24], [16, 11, 22], [17, 11, 21], [18, 11, 16], [19, 11, 16], [20, 11, 16], [21, 11, 16], [22, 12, 16], [23, 12, 16], [24, 13, 16]], hr);
+    R(26, 15, 3, 1, hr); R(30, 15, 3, 1, hr); R(33, 14, 2, 2, hr); R(21, 16, 2, 4, hr);
+    R(11, 14, 2, 10, hr2); R(12, 24, 4, 1, hr2); R(18, 9, 8, 1, hr3); R(15, 10, 5, 1, hr3); R(28, 10, 4, 1, hr3);
+    if (hs === 1) { R(11, 18, 6, 13, hr); R(12, 20, 2, 9, hr3) }
+    if (hs === 6) { R(12, 3, 8, 6, hr); R(13, 2, 6, 1, hr); R(14, 4, 3, 1, hr3); R(12, 8, 8, 1, hr2) }
+  }
+  if (hs === 3) { R(13, 11, 21, 4, sk2); R(14, 5, 18, 7, hr); R(16, 4, 14, 1, hr); R(18, 3, 9, 1, hr); R(17, 5, 11, 2, hr3); R(14, 11, 18, 1, hr2) }
+  if (hs === 4) { R(25, 10, 5, 1, btSh(sk, 1.25)); R(28, 11, 3, 1, btSh(sk, 1.15)) }
+  if (hs === 5) { for (let y = 1; y < 16; y++) { const w = Math.sqrt(Math.max(0, 169 - (y - 12) * (y - 12))); const a = Math.round(22 - w - 1), b = Math.round(Math.min(22 + w + 1, y < 13 ? 40 : 30 - (y - 13) * 3)); if (b >= a) R(a, y, b - a + 1, 1, hr) } for (let k = 0; k < 16; k++) R(10 + ((k * 7) % 25), 3 + ((k * 5) % 19), 1, 1, hr2); for (let k = 0; k < 6; k++) R(16 + k * 3, 3 + (k % 2), 2, 1, hr3) }
+  // marcas
+  for (const m of [L.mark, L.mark2].filter((v, k, a) => v && v !== 'nada' && a.indexOf(v) === k)) {
+    if (m === 'barba') { rows([[24, 21, 23], [25, 21, 34], [26, 20, 34], [27, 18, 33], [28, 18, 32], [29, 19, 31], [30, 20, 29], [31, 22, 27]], hr); R(29, 26, 4, 1, '#7a2e2a'); R(28, 25, 6, 1, hr2); for (let k = 0; k < 5; k++) R(20 + k * 3, 29 + (k % 2), 1, 1, hr2) }
+    if (m === 'bigode') { R(28, 24, 7, 2, hr); R(27, 25, 1, 2, hr); R(29, 24, 5, 1, hr3) }
+    if (m === 'tapaolho') { R(24, 18, 6, 5, '#111111'); R(25, 19, 4, 3, '#2a2a2a'); btLine(g, 12, 14, 23, 18, '#111111'); R(30, 17, 5, 1, '#111111') }
+    if (m === 'cicatriz') { for (let k = 0; k < 7; k++) R(23 + k, 16 + k, 1, 1, '#9b3b2b'); R(26, 19, 1, 1, '#c86a5a') }
+    if (m === 'brinco') { R(18, 24, 2, 3, '#ffcf3a'); R(18, 25, 1, 1, '#b88a10') }
+    if (m === 'corte') { for (let k = 0; k < 5; k++) { R(21 + k, 22 + k, 1, 1, '#9b3b2b'); R(25 - k, 22 + k, 1, 1, '#9b3b2b') } }
+    if (m === 'sardas') for (const [x, y] of [[25, 23], [27, 24], [26, 25], [31, 23], [32, 24], [30, 21]]) R(x, y, 1, 1, btSh(sk, .62))
+  }
+  // chapéu
+  if (h === 'couro') { R(5, 11, 38, 3, hc2); R(4, 10, 4, 2, hc); R(40, 10, 4, 2, hc); R(7, 11, 34, 2, hc); R(13, 3, 22, 9, hc); R(14, 2, 20, 1, hc); R(13, 9, 22, 2, hc2); R(14, 3, 6, 2, hc3); R(24, 4, 6, 4, '#f4f1ea'); R(25, 5, 1, 1, '#111'); R(28, 5, 1, 1, '#111'); R(25, 8, 4, 1, '#f4f1ea') }
+  if (h === 'jangadeiro') { rows([[2, 23, 24], [3, 22, 25], [4, 21, 26], [5, 20, 27], [6, 18, 29], [7, 17, 30], [8, 15, 32], [9, 13, 34], [10, 11, 36], [11, 8, 39], [12, 5, 42], [13, 3, 44]], hc); rows([[6, 23, 25], [8, 22, 26], [10, 20, 28], [12, 18, 30]], hc3); R(12, 12, 24, 1, hc2); for (let k = 0; k < 6; k++) R(9 + k * 6, 13, 1, 1, hc2) }
+  if (h === 'bandana') { R(11, 8, 24, 7, hc); R(12, 7, 22, 1, hc); R(11, 14, 24, 1, hc2); for (let k = 0; k < 5; k++) R(15 + k * 4, 9 + (k % 2) * 2, 2, 2, '#f4f1ea'); R(7, 11, 5, 4, hc); R(5, 14, 3, 6, hc2); R(7, 15, 2, 6, hc) }
+  if (h === 'tricorne') { R(6, 9, 36, 5, hc); R(4, 7, 6, 4, hc); R(38, 7, 6, 4, hc); R(16, 4, 16, 6, hc); R(18, 3, 12, 1, hc); R(6, 13, 36, 1, '#ffcf3a'); R(4, 7, 6, 1, '#ffcf3a'); R(38, 7, 6, 1, '#ffcf3a'); R(18, 5, 6, 2, hc3); R(25, 9, 4, 3, '#f4f1ea') }
+  if (h === 'bone') { R(12, 5, 21, 10, hc); R(13, 4, 19, 1, hc); R(12, 13, 21, 2, hc2); R(30, 13, 12, 2, hc2); R(31, 12, 10, 1, hc); R(23, 6, 5, 4, '#f4f1ea'); R(14, 6, 5, 2, hc3) }
+  if (h === 'turbante') { R(11, 4, 25, 11, hc); R(12, 3, 23, 1, hc); R(11, 14, 25, 1, hc2); for (let k = 0; k < 4; k++) R(12 + k * 5, 5 + k * 2, 7, 1, hc2); R(13, 5, 6, 2, hc3); R(27, 8, 4, 4, '#ffcf3a'); R(28, 9, 2, 2, '#c0392b') }
+  if (h === 'palha') { const st2 = btSh(hc, .78), st3 = btSh(hc, 1.15); rows([[3, 18, 29], [4, 16, 31], [5, 15, 32], [6, 15, 32], [7, 14, 33], [8, 14, 33], [9, 14, 33]], hc); R(14, 9, 20, 3, L.hb || '#8b5a2b'); rows([[12, 4, 43], [13, 3, 44]], hc); R(5, 14, 38, 1, st2); for (let k = 0; k < 7; k++) R(17 + k * 2, 4 + (k % 3), 1, 1, st2); for (let k = 0; k < 9; k++) R(5 + k * 4, 12 + (k % 2), 2, 1, st3) }
+  if (h === 'pluma') { R(4, 11, 40, 3, hc); R(3, 12, 2, 1, hc); R(43, 12, 2, 1, hc); R(14, 4, 20, 7, hc); R(15, 3, 18, 1, hc); R(14, 9, 20, 2, hc2); R(16, 4, 6, 2, hc3); for (let k = 0; k < 9; k++) R(13 - k, 9 - k, 3, 2, '#f4f1ea'); R(10, 9, 6, 1, '#d8d2c4') }
+  if (h === 'cowboy') { R(15, 3, 18, 9, hc); R(16, 2, 16, 1, hc); R(23, 2, 2, 3, hc2); R(15, 9, 18, 2, '#2a2a30'); for (let k = 0; k < 6; k++) R(16 + k * 3, 10, 1, 1, '#c0392b'); R(8, 11, 32, 3, hc); R(4, 9, 5, 3, hc); R(39, 9, 5, 3, hc); R(8, 13, 32, 1, hc2); R(17, 5, 4, 3, hc3) }
+  if (h === 'cartola') { R(16, 0, 16, 12, hc); R(16, 0, 16, 1, hc3); R(16, 7, 16, 2, '#2f6fd0'); R(26, 6, 5, 4, '#c9a640'); R(27, 7, 3, 2, '#9ad8ff'); R(9, 11, 30, 3, hc); R(9, 13, 30, 1, hc2); R(17, 1, 3, 5, hc3) }
+  if (h === 'gorromed') { R(15, 1, 18, 11, hc); R(16, 0, 16, 1, hc); R(15, 9, 18, 2, hc2); R(10, 11, 28, 3, hc); R(10, 13, 28, 1, hc2); for (let k = 0; k < 5; k++) { R(22 + k, 2 + k, 2, 1, '#f4f1ea'); R(27 - k, 2 + k, 2, 1, '#f4f1ea') } }
+  if (h === 'bicorne') { rows([[3, 18, 29], [4, 15, 32], [5, 13, 34], [6, 11, 36], [7, 9, 38], [8, 6, 41], [9, 4, 43], [10, 3, 44], [11, 3, 44], [12, 4, 43]], hc); R(3, 12, 42, 1, '#ffcf3a'); R(6, 8, 6, 1, '#ffcf3a'); R(36, 8, 6, 1, '#ffcf3a'); R(24, 5, 6, 4, '#f4f1ea'); R(25, 6, 1, 1, '#111'); R(28, 6, 1, 1, '#111'); R(16, 4, 4, 2, hc3) }
+  // óculos
+  if (L.ol === 'oc') { const lc = L.oc || '#333'; R(24, 19, 6, 3, '#141418'); R(25, 19, 4, 2, lc); R(25, 19, 1, 1, btSh(lc, 1.4)); R(31, 19, 3, 3, '#141418'); R(32, 19, 1, 2, lc); R(30, 19, 1, 1, '#141418'); R(19, 19, 5, 1, '#141418') }
+  if (L.ol === 'gog') { R(11, 13, 23, 1, '#3a2a1a'); R(23, 11, 6, 4, '#c9a640'); R(24, 12, 4, 2, '#9ad8ff'); R(24, 12, 1, 1, '#fff'); R(30, 11, 4, 4, '#c9a640'); R(31, 12, 2, 2, '#9ad8ff') }
+  BT_CABL.set(key, c); if (BT_CABL.size > 80) BT_CABL.delete(BT_CABL.keys().next().value); return c
+}
 // cabeças de chefão desenhadas à mão
 function btCabChefe(k, F) {
   const c = btCanvas(48, 35), g = c.getContext('2d'), R = (x, y, w, h, col) => btRect(g, x, y, w, h, col);
