@@ -655,7 +655,7 @@ function tbFim(force) {
   if (!st.fimR) { if (!force) return; if (st.pv && st.pv.sai) try { st.pv.sai(st) } catch (e) { } btSimula(st) }
   TB = null; st.morto = 1; cancelAnimationFrame(st.raf);
   for (const w of st.esp) w.no(BT_PARA); if (st.cmd) st.cmd.no(BT_PARA);
-  const R = st.fimR; if (!force) closeModal();
+  const R = st.fimR; if (!force) closeModal(); window.__xpl = Date.now();
   if (st.o.boss) P.hp = Math.max(1, Math.min(P.hp, R.a || 1));
   st.fim(R)
 }
