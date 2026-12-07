@@ -2013,7 +2013,10 @@ function moradores0(i){const key=MAR+':'+i.id;let L=MORC.get(key);if(L)return L;
    const hat=['pad','coz'].includes(k)?'gorromed':k==='cur'?'turbante':k==='jard'||k==='frut'?'jangadeiro':k==='mus'?'tricorne':['bandana','nada','couro','jangadeiro','turbante','tricorne'][Math.floor(r2()*6)];
    const lk={g,skin:Math.floor(r2()*6),hair:Math.floor(r2()*8),hat,hatC:['pad','coz'].includes(k)?'#f4f1ea':CLR[Math.floor(r2()*CLR.length)],top:CLR[Math.floor(r2()*CLR.length)],
     mark:['hist','cov'].includes(k)?'barba':['nada','bigode','brinco','nada','cicatriz','nada'][Math.floor(r2()*6)],hs:g==='f'?1:0};
-   const ix=L.length;usados.add(tit+nome);L.push({id:i.id+'-'+ix,ix,isl:i.id,k,g,n:tit+nome,role:g==='f'?M.f:M.m,h:r2(),lk})}}
+   const ix=L.length;usados.add(tit+nome);L.push({id:i.id+'-'+ix,ix,isl:i.id,k,g,n:tit+nome,role:g==='f'?M.f:M.m,h:r2(),lk})}
+  // cidade grande sempre tem estaleiro: o carpinteiro naval entra no fim da lista (não mexe em quem já mora lá)
+  if(i.hub&&i.pier&&i.pier.length&&!L.some(m=>m.k==='carp')){const r3=mkS('morC'+key),g=r3()<.5?'f':'m',NS=g==='f'?NF.concat(NFX):NM.concat(NMX),nome=NS[Math.floor(r3()*NS.length)],M=MOR2.find(m=>m.k==='carp'),ix=L.length;
+   L.push({id:i.id+'-'+ix,ix,isl:i.id,k:'carp',g,n:(g==='f'?'Dona ':'Seu ')+nome,role:g==='f'?M.f:M.m,h:r3(),lk:{g,skin:Math.floor(r3()*6),hair:Math.floor(r3()*8),hat:'couro',hatC:CLR[Math.floor(r3()*CLR.length)],top:CLR[Math.floor(r3()*CLR.length)],mark:'nada',hs:g==='f'?1:0}})}}
  MORC.set(key,L);return L}
 const cvNpcOf=c=>{if(!c||c.u)return null;if(c.fg){const f=figById(c.fg);return f?{lk:f.lk,k:f.k==='mar'?'guar':''}:null}if(c.q)return{lk:lookOf(c.q),k:''};return c.k>=0&&I[c.w]?moradores(I[c.w])[c.k]:null};
 // quem está conversando, num formato só (jogador ou morador)
@@ -2594,17 +2597,19 @@ function navSt(b){b=b||navAtual();const B=BARCOS[b.k]||BARCOS.bote,u=b.up||{};re
 const navNome=b=>{b=b||navAtual();return(BARCOS[b.k]||BARCOS.bote).n+(b.nm?` “${b.nm}”`:'')};
 const upPreco=(b,k)=>Math.round(NAVUP[k].p*(((b.up||{})[k]||0)+1)*(1+(BARCOS[b.k].p||0)/3000));
 const consPreco=()=>Math.round(Math.max(0,100-(P.casco==null?100:P.casco))*1.2*navSt().hc);
-const estOK=()=>!!P&&P.st==='terra'&&!!I[P.isl]&&!!I[P.isl].pier&&I[P.isl].pier.length>0&&!I[P.isl].prisao;
+// estaleiro: só em ilha com cais e carpinteiro naval (nem toda ilha tem), com o pirata em terra
+const temCarp=i=>!!i&&!i.prisao&&!!i.pier&&i.pier.length>0&&moradores(i).some(m=>m.k==='carp');
+const estOK=()=>!!P&&P.st==='terra'&&temCarp(I[P.isl]);
 const navVal=b=>Math.round((BARCOS[b.k].p+Object.entries(b.up||{}).reduce((s,[k,l])=>{let v=0;for(let j=0;j<l;j++)v+=NAVUP[k].p*(j+1)*(1+BARCOS[b.k].p/3000);return s+v},0))*.5);
 function navTroca(i){if(!P.frota[i]||i===P.nav)return;const a=P.frota[P.nav];if(a)a.cs=P.casco;P.nav=i;const b=P.frota[i];P.casco=b.cs==null?100:b.cs;P.nvk=b.k}
 // comprar, trocar, vender, melhorar e consertar: só em ilha com cais, e o pirata em terra
-function navComprar(k,apel){const B=BARCOS[k];if(!B||k==='bote'||!estOK())return'Só num cais, com o pirata em terra.';if(P.lvl<B.lv)return`Precisa do nível ${B.lv}.`;if(P.gold<B.p)return'Falta dinheiro.';if(P.frota.length>=FROTAX)return`A frota já tem ${FROTAX} barcos. Venda um antes.`;
+function navComprar(k,apel){const B=BARCOS[k];if(!B||k==='bote'||!estOK())return'Só com o carpinteiro naval, com o pirata em terra.';if(P.lvl<B.lv)return`Precisa do nível ${B.lv}.`;if(P.gold<B.p)return'Falta dinheiro.';if(P.frota.length>=FROTAX)return`A frota já tem ${FROTAX} barcos. Venda um antes.`;
  P.gold-=B.p;const a=P.frota[P.nav];if(a)a.cs=P.casco;P.frota.push({k,up:{},nm:cut(String(apel||'').trim(),24),cs:100});P.nav=P.frota.length-1;P.casco=100;P.it.saveiro=1;P.nvk=k;
  pub(`${nm(P)} comprou ${navF(k)?'uma':'um'} ${B.n}${apel?` e batizou de “${cut(String(apel).trim(),24)}”`:''} no estaleiro de ${I[P.isl].n}.`,B.p>=6000?2:1);return null}
-function navMelhorar(k){const b=P.frota[P.nav];if(!b)return'Precisa de um barco de verdade primeiro.';if(!estOK())return'Só num cais, com o pirata em terra.';const u=NAVUP[k];if(!u)return'';const l=b.up[k]||0;if(l>=u.mx)return'Já está no máximo.';const c=upPreco(b,k);if(P.gold<c)return'Falta dinheiro.';
+function navMelhorar(k){const b=P.frota[P.nav];if(!b)return'Precisa de um barco de verdade primeiro.';if(!estOK())return'Só com o carpinteiro naval, com o pirata em terra.';const u=NAVUP[k];if(!u)return'';const l=b.up[k]||0;if(l>=u.mx)return'Já está no máximo.';const c=upPreco(b,k);if(P.gold<c)return'Falta dinheiro.';
  P.gold-=c;b.up[k]=l+1;diary(`${u.n} ${['','I','II','III'][l+1]} n${navF(b.k)?'a':'o'} ${navNome(b)}, no estaleiro de ${I[P.isl].n}: ${fmt(c)} dobrões.`);return null}
-function navVender(i){const b=P.frota[i];if(!b||i===P.nav)return'Não dá pra vender o barco em uso.';if(!estOK())return'Só num cais.';const v=navVal(b);P.gold+=v;P.frota.splice(i,1);if(P.nav>i)P.nav--;diary(`Vendeu ${navNome(b)} no estaleiro de ${I[P.isl].n} por ${fmt(v)} dobrões.`);return null}
-function navConsertar(){if(!estOK())return'Só num cais.';const c=consPreco();if(!c)return'O casco está inteiro.';if(P.gold<c)return'Falta dinheiro.';P.gold-=c;P.casco=100;diary(`Mandou consertar o casco no estaleiro de ${I[P.isl].n}: ${fmt(c)} dobrões.`);return null}
+function navVender(i){const b=P.frota[i];if(!b||i===P.nav)return'Não dá pra vender o barco em uso.';if(!estOK())return'Só com o carpinteiro naval.';const v=navVal(b);P.gold+=v;P.frota.splice(i,1);if(P.nav>i)P.nav--;diary(`Vendeu ${navNome(b)} no estaleiro de ${I[P.isl].n} por ${fmt(v)} dobrões.`);return null}
+function navConsertar(){if(!estOK())return'Só com o carpinteiro naval.';const c=consPreco();if(!c)return'O casco está inteiro.';if(P.gold<c)return'Falta dinheiro.';P.gold-=c;P.casco=100;diary(`Mandou consertar o casco no estaleiro de ${I[P.isl].n}: ${fmt(c)} dobrões.`);return null}
 // sozinho, o pirata também cuida do barco: conserta quando está ruim e, com dinheiro sobrando, melhora ou troca
 function navHora(t){if(!estOK()||!chance(.04))return;const b=P.frota[P.nav];
  if(P.casco<45&&consPreco()&&P.gold>consPreco()*3){navConsertar();return}
@@ -4762,23 +4767,18 @@ function tmSec(a){const L=a.tm||[];const me=a===P;if(!L.length)return me&&podeTm
  <div class="rels">${L.map(m=>`<div class="rel"><span class="re">${ic(TMEMO(m.a),24)}</span><span class="rn"><b>${esc(m.n)}${m.ev?` <span class="tmEv" title="${esc(TMEV[m.ev-1][m.g==='f'?2:1])}">${ic('star').repeat(m.ev)}</span>`:''}</b><small class="mut">${ic(OFIC[m.of])} ${esc((OFI.find(o=>o.k===m.of)||{n:''}).n)} · nível ${m.lvl} · ${esc(LEAL(m.le))}${m.ev?' · '+esc(TMEV[m.ev-1][m.g==='f'?2:1]):''}${m.de?' · veio '+deN(m.de)+' '+esc(m.de):''}</small></span><span class="rb"><i style="width:${Math.max(4,m.a)}%;background:${m.a>=45?'#4cd07d':'#e5a43b'}"></i></span>${me&&!readOnly?`<button class="tmX" data-tmx="${esc(m.i)}" title="Mandar embora" aria-label="Mandar ${esc(m.n)} embora">${ic('xmark')}</button>`:''}</div>`).join('')}</div>
  ${me&&!readOnly&&podeTm()?`<div class="row" style="margin-top:8px"><button class="btn gold" data-recruta="1" ${L.length>=tmMax()?'disabled':''}>${ic('anchor')} ${L.length>=tmMax()?'Sem vaga ('+tmMax()+')':'Chamar gente'}</button></div>`:''}
 `}
-// barco no Meu pirata: o que tem e o botão do estaleiro
-function navSec(){frotaIni();const b=navAtual(),st=navSt(),B=BARCOS[b.k];const cs=Math.round(P.casco==null?100:P.casco);
- return`<h3 class="sec">Barco</h3><div class="navC"><span class="navI">${ic('ship',22)}</span><span><b>${esc(navNome(b))}</b><small>${esc(B.d)}</small>
-  <small class="mut">Casco ${cs}% · ${st.vg} vaga${st.vg>1?'s':''} · ${st.cn} canh${st.cn===1?'ão':'ões'}${P.frota.length>1?` · frota de ${P.frota.length}`:''}</small></span></div>
-  <small class="mut">Barco novo e reforma: com o carpinteiro de uma cidade.</small>`}
 // o que saiu do painel do pirata: fica na ficha, guardado num "saiba mais"
 function pfMais(){const cap=P.crew&&P.crew===P.uid;const tm=P.cbM==='turno';
- return`<div class="cbmT"><span>${ic('swords')} Lutas</span><button class="btn sm" data-golpes="1">${ic('burst')} Golpes</button></div>${navSec()}${P.lost&&P.lost.length?`<p class="mut" style="font-size:13px;margin:8px 0 0">Perdidos: ${P.lost.map(x=>`${ic(x.sac?'candle':'cross')} ${esc(x.n)} (${esc(x.como)})`).join(' · ')}</p>`:''}
+ return`<div class="cbmT"><span>${ic('swords')} Lutas</span><button class="btn sm" data-golpes="1">${ic('burst')} Golpes</button></div>${P.lost&&P.lost.length?`<p class="mut" style="font-size:13px;margin:8px 0 0">Perdidos: ${P.lost.map(x=>`${ic(x.sac?'candle':'cross')} ${esc(x.n)} (${esc(x.como)})`).join(' · ')}</p>`:''}
  <details class="pfSm"><summary>Como funciona</summary>
  <p><b>Sussurro.</b> ${G(P,'Ele','Ela')} tem vida própria e nunca fica parad${G(P,'o','a')}. Você sussurra uma ideia; se topar, larga o que estava fazendo e vai. Na cadeia não adianta.</p>
  <p><b>Companheiros.</b> Cada um tem o seu jeito. Quem é fiel pode dar a vida pelo capitão; quem não confia em ninguém pode trair. Perder alguém mexe com os outros. Cabem ${tmMax()} no nível ${P.lvl}.</p>
  <p><b>Tripulação.</b> ${P.crew?cap?'Cada um tem uma função: o ofício. Quanto mais postos cobertos e mais variada a gente a bordo, maior a harmonia e mais forte a tripulação no mar. Jogadores são chamados pela ficha (até quem já está em outra tripulação); NPCs, em Chamar gente. Aliança se propõe na ficha da outra capitania.':'Quem decide o rumo é a capitania. Você segue junto.':'Não é obrigatória, mas no mar faz diferença: navegador desvia de tempestade, médico salva náufrago, carpinteiro segura o barco. Dá pra fundar a partir do nível 5.'}</p>
- <p><b>Barco.</b> Comprar outro, aumentar ou pôr canhão só com o carpinteiro de uma cidade. Ilha grande tem mais comércio.</p>
+ <p><b>Barco.</b> Comprar outro, aumentar, pôr canhão ou consertar só com o carpinteiro naval, e nem toda ilha tem um: procure o ${ic('ship')} na lista de quem está na ilha.</p>
  <p><b>Diário.</b> Fica no painel da ilha, no botão ${ic('scroll')} do canto de baixo do mapa.</p></details>`}
 function navStats(b){const st=navSt(b);const pc=v=>Math.round(v*100);return`<div class="navS"><span>${ic('crew')} <b>${st.vg}</b> vagas</span><span>${ic('shield')} casco <b>${pc(st.hc)}</b></span><span>${ic('target')} <b>${st.cn}</b> canhões</span><span>${ic('wind')} velocidade <b>${pc(st.sp)}</b></span><span>${ic('chest')} porão <b>${pc(2-st.pr)}</b></span></div>`}
-function openEstaleiro(){if(!P)return;frotaIni();const ok=estOK(),i=I[P.isl];const b=P.frota[P.nav];
- const why=ok?'':P.st==='mar'?`${P.n} está no mar. O estaleiro fica no cais.`:P.st!=='terra'?`${P.n} não pode ir ao estaleiro agora.`:`${i?i.n:'Aqui'} não tem cais.`;const dis=c=>!ok||readOnly||P.gold<c;
+function openEstaleiro(isl){if(!P)return;frotaIni();isl=isl==null?P.isl:+isl;const ok=estOK()&&P.isl===isl,i=I[isl];const b=P.frota[P.nav];
+ const why=ok?'':P.st==='mar'?`${P.n} está no mar. O estaleiro fica no cais.`:P.st!=='terra'?`${P.n} não pode ir ao estaleiro agora.`:P.isl!==isl?`${P.n} não está em ${i?i.n:'outra ilha'}.`:`${i?i.n:'Aqui'} não tem carpinteiro naval.`;const dis=c=>!ok||readOnly||P.gold<c;
  const ups=b?Object.entries(NAVUP).map(([k,u])=>{const l=b.up[k]||0,c=upPreco(b,k);return`<div class="vdR mjR"><span class="lkAv">${ic(u.i,22)}</span><span class="vdN"><b>${esc(u.n)}</b> <small class="navP">${'◆'.repeat(l)}${'◇'.repeat(u.mx-l)}</small><small class="mut">${esc(u.d)}</small></span>
    ${l>=u.mx?'<span class="mut">no máximo</span>':`<button class="btn sm ${dis(c)?'':'gold'}" data-nup="${k}" ${dis(c)?'disabled':''}>${fmt(c)} ${ic('coin')}</button>`}</div>`}).join(''):'<p class="mut">Sem barco próprio: o pirata se vira num bote remendado, com 2 vagas. Compre um barco abaixo.</p>';
  const cp=consPreco();
@@ -4794,7 +4794,7 @@ function openEstaleiro(){if(!P)return;frotaIni();const ok=estOK(),i=I[P.isl];con
  <h3 class="sec">Barcos à venda</h3><input id="nvNm" class="nvNm" maxlength="24" placeholder="Nome do barco novo (opcional)"><div class="vdL">${loja}</div>
  <p class="mut" style="font-size:12.5px">Barco maior leva mais companheiros. Casco forte sofre menos com tempestade e fera; canhões ajudam contra fera; vela nova encurta a viagem; porão cheio segura a fome. Sozinho, ${esc(P.n)} também conserta e melhora o barco quando sobra dinheiro.</p>
  <div class="nav"><span></span><button class="btn gold" id="nvOk">Fechar</button></div>`);
- const done=r=>{if(r){toast(r);return}persist();flush(true);dirty=true;renderDrawer();openEstaleiro()};
+ const done=r=>{if(r){toast(r);return}persist();flush(true);dirty=true;renderDrawer();openEstaleiro(isl)};
  $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)return;if(x.id==='nvX'||x.id==='nvOk'){closeModal();return}
   if(x.id==='nvFix')return done(navConsertar());if(x.dataset.nup)return done(navMelhorar(x.dataset.nup));if(x.dataset.nuse){navTroca(+x.dataset.nuse);diary(`Trocou de barco: agora navega n${navF(navAtual().k)?'a':'o'} ${navNome()}.`);return done(null)}
   if(x.dataset.nsell)return done(navVender(+x.dataset.nsell));
@@ -8317,7 +8317,7 @@ function feedItem(x){if(x.e)return diaItem(x.e);return`<div class="news${x.amb?'
 function pessoasAqui(id){const i=I[id];const t=gnow();const out=[];
  for(const d of everyone()){const p=posOf(d);if(p&&!p.sea&&p.isl===id)out.push(`<button class="pc" data-a="${esc(d.uid)}">${avatar(d.look,22)}<span>${esc(d.n)}${d===P?' (você)':''}</span></button>`)}
  for(const x of figsAt(id,t))out.push(`<button class="pc" data-fig="${x.f.id}" style="--pc:${fkO(x.f).c}">${avatar(x.f.lk,22)}<span>${ic(fkO(x.f).i)} ${esc(x.f.n)}</span></button>`);
- if(!i.prisao)moradores(i).forEach((m,k)=>m.ch&&gnow()<m.ch?0:out.push(`<button class="pc" data-mor="${id}:${k}">${avatar(m.lk,22)}<span>${esc(m.n)}</span></button>`));
+ if(!i.prisao)moradores(i).forEach((m,k)=>m.ch&&gnow()<m.ch?0:out.push(`<button class="pc" data-mor="${id}:${k}">${avatar(m.lk,22)}<span>${m.k==='carp'?ic('ship')+' ':''}${esc(m.n)}</span></button>`));
  if(i.npc)out.push(`<button class="pc loja" data-loja="${id}"><span>${ic(i.npc.k==='loja'?'cart':'scroll')} ${esc(i.npc.n)}</span></button>`);
  return out.join('')}
 let isleHtml='';
@@ -8916,7 +8916,7 @@ function tendaBuy(i,m,key){const o=tendaCat(i,m).find(x=>x.key===key);if(!o)retu
  else if(t==='r'){P.bau=P.bau||[];P.bau.push({id:k,t:Date.now()});P.fame+=5;pub(`${nm(P)} comprou uma fruta esquisita debaixo do balcão de ${m.n}, em ${i.n}. Era fruta maldita: ${FR[k].n}.`,2)}
  if(!ok){P.gold+=o.p;toast('Não deu: alguém já levou.');return false}
  diary(t==='c'?(k==='cur'||k==='tra'?`Foi cuidar dos machucados com ${m.n} (${fmt(o.p)} dobrões).`:`Comeu ${o.n.toLowerCase()} com ${m.n} (${fmt(o.p)} dobrões).`):`Comprou ${o.n} com ${m.n} por ${fmt(o.p)} dobrões.`);return t==='c'?o.n:'Comprou '+o.n}
-function openBalcao(isl,ix,back){const i=I[isl],m=i&&moradores(i)[ix];if(!m)return;if(m.k==='carp'&&P){closeModal();openEstaleiro();return}
+function openBalcao(isl,ix,back){const i=I[isl],m=i&&moradores(i)[ix];if(!m)return;if(m.k==='carp'&&P){closeModal();openEstaleiro(isl);return}
  const aqui=!!P&&!readOnly&&P.st==='terra'&&P.isl===isl,why=!P?'Crie um pirata.':readOnly?'Só o dono do pirata.':aqui?'':`${P.n} precisa estar em ${i.n}.`;
  const dis=w=>w||why?`disabled title="${esc(w||why)}"`:'';const mats=L=>L.map(([id,q])=>`<span class="mtC ${mtQ(P,id)>=q?'ok':''}">${ic(MAT[id].i)}${mtQ(P,id)}/${q}</span>`).join('');
  let h=`<h2>${ic(TENDA[m.k]?TENDA[m.k].i:BALN[m.k]?BALN[m.k][0]:TREINA[m.k]?'muscle':'coin',24)} ${esc(TENDA[m.k]?TENDA[m.k].n:m.n)}</h2><p class="mut" style="margin-top:0">${esc(m.n)}, ${esc(m.role)} de ${esc(i.n)}${P?` · ${ic('coin')} ${fmt(P.gold)}`:''}${P&&TENDA[m.k]&&TENDA[m.k].c?` · ${ic('heart')} ${Math.round(P.hp)} · fome ${Math.round(P.fome||0)}`:''}</p>`;
@@ -9473,7 +9473,6 @@ $('#dbody').addEventListener('click',e=>{
  const alb=e.target.closest('[data-ali]');if(alb&&P){const o=byUid(alb.dataset.ali);if(o)openAli(o);return}
  if(e.target.closest('#fundarBtn')){openFundar();return}
  if(e.target.closest('[data-recruta]')){openRecruta();return}
- if(e.target.closest('[data-estal]')){openEstaleiro();return}
  if(e.target.closest('[data-pff]')&&P){openPerfil(P.uid);return}
  if(e.target.closest('#sairCrew')){sairCrew();return}
  if(e.target.closest('#sairFb')){sairFb();return}
@@ -9821,7 +9820,7 @@ function renderDrawer(){
   <details><summary>Mares de jogo</summary><p>Cada mar de jogo, escolhido no topo da tela, tem o seu próprio mapa e a sua própria gente. Uns são mais duros que outros: só navegando pra saber.</p></details>
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, fraco e com 60 dobrões. Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo e ninguém avisa. Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos; a Rota Dourada é brava; o Novo Mundo, do outro lado da Muralha Carmesim, é quase mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35 (25 pra quem sonha com ela).</p></details>
   <details><summary>Mar bravo: tempestade, maremoto e feras</summary><p>As tempestades do mapa são de verdade: barco que atravessa uma apanha. Em mar perigoso tem maremoto, redemoinho e feras: umas rondam sempre as mesmas águas, outras andam de mar em mar, outras sobem do fundo sem aviso. No Cinturão Calmo elas são maiores e mais comuns.</p><p>Quem perde pra uma fera <b>naufraga</b>: perde dobrões, às vezes um item, e acorda quase sem vida na praia mais perto, com o barco em pedaços. Fora-da-lei que dá na praia de uma base da Marinha costuma acordar preso.</p></details>
-  <details><summary>Barcos e estaleiro</summary><p>Sem barco próprio, o pirata se vira num bote remendado. No cais fica o estaleiro (botão <b>Estaleiro</b>, em Meu pirata): dá pra comprar Chalupa, Escuna, Bergantim, Fragata e Galeão (os maiores pedem nível), guardar até 3 na frota, trocar de barco, vender e consertar o casco. Cada barco melhora em cinco coisas: <b>casco</b> (menos dano de tempestade e fera), <b>velas</b> (viagem mais curta), <b>canhões</b> (mais força contra fera), <b>alojamento</b> (mais vagas pra companheiro) e <b>porão</b> (menos fome no mar). Sozinho, o pirata conserta e melhora o barco quando sobra dinheiro.</p></details>
+  <details><summary>Barcos e estaleiro</summary><p>Sem barco próprio, o pirata se vira num bote remendado. Barco novo, reforma e conserto só com o <b>carpinteiro naval</b>, e nem toda ilha tem um (as cidades grandes sempre têm): na lista de quem está na ilha ele aparece com o ${ic('ship')}. Toque nele e use <b>Estaleiro</b>. Dá pra comprar Chalupa, Escuna, Bergantim, Fragata e Galeão (os maiores pedem nível), guardar até 3 na frota, trocar de barco, vender e consertar o casco. Cada barco melhora em cinco coisas: <b>casco</b> (menos dano de tempestade e fera), <b>velas</b> (viagem mais curta), <b>canhões</b> (mais força contra fera), <b>alojamento</b> (mais vagas pra companheiro) e <b>porão</b> (menos fome no mar). Sozinho, o pirata conserta e melhora o barco quando sobra dinheiro, mas só se estiver numa ilha com carpinteiro naval.</p></details>
   <details><summary>Cavar</summary><p>Quase sempre sai só terra. Às vezes saem moedas, relíquias, um mapa ou um baú pequeno. Todo dia de jogo surgem uns <b style="color:#ff6b6b">X</b> vermelhos em algumas ilhas: quem cava no X naquele dia tem boa chance de achar um baú de verdade.</p></details>
   <details><summary>Habilidades</summary><p>São oito: luta, espada, pontaria, navegação, sobrevivência, escavação, lábia e furto. Só sobem com a prática ou quando um amigo ensina, e não têm teto: mestre no 10, grão-mestre no 25, lenda no 50. Cada nível a mais ainda ajuda, só que um pouco menos.</p></details>
   <details><summary>Vontade</summary><p>Uma força de dentro que todo mundo tem e quase ninguém acorda. São três, e só aparecem na ficha depois de acordar.</p><p><b>Olhar:</b> sente o golpe antes de ele vir e sai da frente. Quem também tem Olhar engana melhor quem tem. <b>Ferro:</b> o golpe pesa mais, o corpo aguenta mais, e acerta quem vira fumaça, fogo ou areia: contra Ferro, a Logia não escapa. <b>Rei:</b> só quem nasce com ela, um em cada trinta e poucos. Acorda num aperto, quando a briga está perdida, e no começo de cada luta quem é fraco demais perto do dono cai desmaiado sem levar um golpe.</p><p>Olhar e Ferro acordam em brigas duras a partir do nível 12 (Ferro, a partir do 14); briga fácil não ensina nada. Depois de acordadas, crescem com brigas duras e com treino, sem teto, como as habilidades. As figuras do mar de nível alto já têm Olhar e Ferro, e os Imperadores têm a do Rei.</p></details>
