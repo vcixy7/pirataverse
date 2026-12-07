@@ -129,7 +129,7 @@ function randLookSeed(n) { const r = mkS('lk:' + n); const g = r() < .35 ? 'f' :
 /* ---------- PvP: a mesma sorte nos dois aparelhos ---------- */
 // sorteio com semente (as duas telas tiram os mesmos números na mesma ordem)
 function btRng(seed) { const s = {a: seed >>> 0}; const f = () => { s.a = s.a + 0x6D2B79F5 | 0; let t = Math.imul(s.a ^ s.a >>> 15, 1 | s.a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }; f.s = s; return f }
-const BT_SNAP = ['i', 'lado', 'n', 'nk', 'lv', 'lk', 'uni', 'arma', 'el', 'frId', 'fr', 'capitao', 'hp0', 'hp', 'atk', 'spd', 'dodge', 'fug', 'lead', 'boss', 'golpes', 'gear', 'msb', 'fo', 'pj', 'tipo'];
+const BT_SNAP = ['i', 'lado', 'n', 'nk', 'lv', 'lk', 'uni', 'arma', 'el', 'frId', 'fr', 'capitao', 'hp0', 'hp', 'atk', 'spd', 'dodge', 'fug', 'lead', 'boss', 'golpes', 'gear', 'msb', 'fo', 'pj', 'tipo', 'rv'];
 function btSnap(st) { return st.F.map(F => { const o = {}; for (const k of BT_SNAP) if (F[k] !== undefined) o[k] = F[k]; return o }) }
 // ação <-> mensagem (golpe pelo número na lista do lutador, alvo pelo número na luta)
 function btAcSer(st, F, a) { if (!a) return null; return {k: a.k, g: a.g ? F.golpes.indexOf(a.g) : -1, alvo: a.alvo ? st.F.indexOf(a.alvo) : -1} }
@@ -374,7 +374,7 @@ function btMontaGolpes(F) {
   const N = L.filter(btGolpeNormal).slice(0, 4), X = L.filter(g => !btGolpeNormal(g));
   // sempre tem um golpe de graça que dá pra usar com a arma de agora
   if (!N.some(g => !g.c && !btPodeGolpe(Object.assign({}, F, {fo: 0}), g))) { const b = btBasico(F); const i = N.findIndex(g => btPodeGolpe(F, g).startsWith('precisa')); if (i >= 0) N[i] = b; else if (N.length < 4) N.unshift(b); else N[N.length - 1] = b }
-  F.golpes = [...N, ...X]; F.rei = F.eu ? btGolpeRei(P) : null
+  F.golpes = [...N, ...X]; F.rei = F.eu ? btGolpeRei(P) : null; if (F.eu) { try { F.rv = vtL(P, 'r') || 0 } catch (e) { F.rv = 0 } }
 }
 
 // o olho da Vontade do Rei, em pixel art (16x12)
@@ -399,6 +399,22 @@ async function btExec(st, A, a) {
   await btGolpeExec(st, A, a)
 }
 
+// choque de Reis: quem tem mais Vontade (e mais vida de pé) vence; perto demais, ninguém cede.
+// devolve 'A' (quem soltou vence e o golpe segue), 'R' (volta contra quem soltou) ou 'empate' (os dois recuam)
+async function btChoqueRei(st, A, R) {
+  const X = st.X, pa = btPeito(A), pr = btPeito(R);
+  fxEscuro(X, .6, 300); fxAura(X, A, 'trevas', 1600, 1); fxAura(X, R, 'trevas', 1600, 1);
+  btMsg(st, `${esc(R.n)} também tem a Vontade do Rei. <b>As duas se chocam!</b>`); btFaixa('Choque de Reis', '#e5391b', A.vl || A.lado);
+  fxChoqueRei(X, pa.x, pa.y, pr.x, pr.y, 1700); await btEspera(1800); fxEscuro(X, 0, 300);
+  const f = F => Math.max(1, btReiNv(F)) * (.55 + .45 * clamp(F.hp / F.hp0, 0, 1)) * (.8 + st.R() * .4);
+  const a = f(A), r = f(R), dif = (a - r) / Math.max(a, r);
+  if (Math.abs(dif) < .12) { A.fo = Math.max(0, (A.fo || 0) - 1); R.fo = Math.max(0, (R.fo || 0) - 1); btClarao(X, '#ffffff', .3, 200);
+    btMsg(st, `Nenhum dos dois cedeu. ${esc(A.n)} e ${esc(R.n)} recuam um passo, sem fôlego.`); btLog(st, A, R, 0, 'choque de Reis'); await btEspera(900); return 'empate' }
+  if (dif > 0) { R.fo = Math.max(0, (R.fo || 0) - 1); if (R.tipo === 'rig' && !R.down) btAnima(R, 'dano');
+    btMsg(st, `A vontade de ${esc(A.n)} venceu o choque. ${esc(R.n)} vacilou.`); await btEspera(800); return 'A' }
+  btDaEstado(st, A, 'atordoado'); if (A.tipo === 'rig' && !A.down) btAnima(A, 'dano'); fxNum(X, A.x, A.y - A.alt - 6, 'TONTO', '#f2c230');
+  btMsg(st, `A vontade de ${esc(R.n)} era maior. A pressão voltou contra ${esc(A.n)}, que ficou tonto.`); btLog(st, A, R, 0, 'perdeu o choque de Reis'); await btEspera(1000); return 'R'
+}
 // o golpe: cada forma tem sua coreografia; o dano só entra no quadro do impacto
 async function btGolpeExec(st, A, a) {
   const X = st.X, g = a.g;
@@ -428,6 +444,8 @@ async function btGolpeExec(st, A, a) {
     btMsg(st, `${esc(A.n)} usou <b>${esc(g.n)}</b>! ${extra.trim()}`); await btEspera(500); return
   }
 
+  // choque de Reis: se do lado de lá alguém também tem a do Rei, as duas vontades se encontram antes
+  if (g.rv) { const R = btVivos(st, lado).filter(btTemRei).sort((x, y) => btReiNv(y) - btReiNv(x))[0]; if (R && await btChoqueRei(st, A, R) !== 'A') return }
   const alvos = g.area ? btVivos(st, lado) : [a.alvo];
   const n = g.hits || 1;
   // um sorteio por alvo; quem leva a sequência leva os outros socos sem novo sorteio de acerto

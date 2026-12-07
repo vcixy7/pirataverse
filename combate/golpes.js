@@ -106,7 +106,9 @@ const btGolpeNormal = g => !!g && !g.fruta && !g.espId && !g.fogId && !g.efl && 
 // a do Rei de um NPC (nível 1 a 10): igual à do jogador
 function btGolpeReiNv(L) { if (!(L >= 1)) return null; const g = L >= 5 ? Object.assign({id: 'reiF'}, BT_GOLPE.reiF) : Object.assign({id: 'rei'}, BT_GOLPE.rei); return Object.assign(g, {c: 3, rv: 1}) }
 // tem a própria do Rei? (aguenta a do outro)
-function btTemRei(T) { if (!T) return false; if (T.eu) { try { return vtL(P, 'r') >= 1 } catch (e) { return false } } return (T.rv || 0) >= 1 }
+// o nível da do Rei de um lutador
+function btReiNv(F) { if (!F) return 0; if (F.rv != null) return F.rv; if (F.eu) { try { return vtL(P, 'r') || 0 } catch (e) { return 0 } } return F.rv || 0 }
+function btTemRei(T) { return btReiNv(T) >= 1 }
 function btGolpeRei(a) { let L = 0; try { L = vtL(a, 'r') } catch (e) { } return btGolpeReiNv(L) }
 function btGolpesTodos(a) {
   btSigInit(); const L = [], gear = btGear(a), comp = new Set((a && a.gC) || []);

@@ -258,6 +258,18 @@ function fxRei(X, x, y, ms) {
   btFx(X, ms, (g, t) => { const k = t / ms; for (let j = 0; j < 4; j++) { const kk = (k * 1.6 - j * .18); if (kk < 0 || kk > 1) continue; const r = 20 + kk * 380; g.globalAlpha = (1 - kk) * .9; for (let a = 0; a < 6.3; a += 1.5 / r) btRect(g, x + Math.cos(a) * r, y + Math.sin(a) * r * .55, 3, 3, j % 2 ? '#e5391b' : '#1a0505') } g.globalAlpha = 1 });
   btClarao(X, '#2a0000', .55, 500); btTreme(X, 6, 600);
 }
+// choque de Reis: as duas vontades se encontram no meio; raios pretos e vermelhos estalam entre os dois
+function fxChoqueRei(X, ax, ay, bx, by, ms) {
+  const mx = (ax + bx) / 2, my = (ay + by) / 2; let pts = null, tk = -1;
+  const novo = () => { pts = []; for (let j = 0; j < 3; j++) { const L = [[ax, ay]]; for (let i = 1; i < 9; i++) { const k = i / 9; L.push([ax + (bx - ax) * k + btRand(-6, 6), ay + (by - ay) * k + btRand(-18, 18)]) } L.push([bx, by]); pts.push(L) } };
+  btFx(X, ms, (g, t) => { const k = t / ms, s = Math.floor(t / 70); if (s !== tk) { tk = s; novo() }
+    for (const [x, y, c] of [[ax, ay, '#1a0505'], [bx, by, '#e5391b']]) for (let j = 0; j < 3; j++) { const kk = ((t / 500) + j / 3) % 1, r = 12 + kk * 70; g.globalAlpha = (1 - kk) * .8 * (1 - k * .5); for (let a = 0; a < 6.3; a += 1.5 / r) btRect(g, x + Math.cos(a) * r, y + Math.sin(a) * r * .6, 2, 2, j % 2 ? c : '#5a0a0a') }
+    g.globalAlpha = k > .8 && Math.random() < .5 ? 0 : 1;
+    pts.forEach((L, j) => { for (let i = 1; i < L.length; i++) { const [a, b] = L[i - 1], [c, d] = L[i]; btLine(g, a, b + 1, c, d + 1, '#000000'); btLine(g, a, b, c, d, j ? '#e5391b' : '#1a0505') } });
+    const r = 9 + Math.sin(t / 30) * 3 + k * 6; btDisc(g, mx, my, r + 4, '#e5391b', 2); btDisc(g, mx, my, r, '#0a0000', 2); g.globalAlpha = 1 });
+  btClarao(X, '#2a0000', .6, 700); btTreme(X, 8, ms * .8);
+  btSolta(X, 26, {c: '#e5391b', life: 700, g: .0002, s: 2}, () => { const a = btRand(0, 6.3); return {x: mx, y: my, vx: Math.cos(a) * btRand(.05, .25), vy: Math.sin(a) * btRand(.05, .2)} });
+}
 // o fundo escurece (despertar, golpe final): só os lutadores e o poder ficam claros
 function fxEscuro(X, alvo, ms) { X.escuro = {de: X.escuro ? X.escuro.a : 0, para: alvo, a: X.escuro ? X.escuro.a : 0, t: 0, ms: ms || 400} }
 // estrelinhas girando em volta da cabeça (tonto)

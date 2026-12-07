@@ -1175,9 +1175,17 @@ function golpeMeu(){if(P.fruta&&chance(.3))return'usou o poder da fruta';return 
 function lutaRodadas(ml,mar,k,gk){const myP=power(P,{crew:1,mar:mar?1:0})*spM(P),fP=(8+ml*6)*(k||1.35)*difF(ml),e=Math.pow(clamp(myP/Math.max(1,fP),.08,12),.6);
  const a0=Math.max(15,Math.round(P.hp));let a=a0,b=100;const L=[],dg=clamp(.1+pasV(P,'dodge')+LGv(P,'dodge',0)*.4,0,.5),ini=chance(.5);
  const meu=()=>{if(!chance(.85)){L.push([0,0,a,b]);return}const cr=chance(.12),d=Math.max(1,Math.round(11*e*roll()*(cr?1.8:1)));b=Math.max(0,b-d);L.push([0,d,a,b,(cr?'em cheio: ':'')+golpeMeu()])};
- // todo chefão tem a Vontade do Rei: uma vez na briga ela vem; quem tem a própria aguenta, quem não tem perde a vez
- let rei=0,tonto=0;const meuR=vtL(P,'r')>=1;
- const dele=()=>{if(!rei&&a<a0*.85+5&&chance(.6)){rei=1;if(meuR){L.push([1,0,a,b,'soltou a Vontade do Rei, mas você aguentou de pé',1]);return}const d=Math.max(1,Math.round(11/e*roll()*.6));a=Math.max(0,a-d);tonto=1;L.push([1,d,a,b,'soltou a Vontade do Rei e você ficou tonto']);return}
+ // todo chefão tem a Vontade do Rei: uma vez na briga ela vem. Sem a própria, você fica tonto;
+ // com a própria, as duas se chocam: a maior faz o outro vacilar, e perto demais ninguém cede
+ let rei=0,tonto=0,bTonto=0;const meuR=vtL(P,'r'),bR=clamp(Math.floor((ml-10)/8),1,10);
+ const dele=()=>{if(bTonto){bTonto=0;L.push([1,0,a,b,'ficou tonto e não conseguiu atacar',1]);return}
+  if(!rei&&a<a0*.85+5&&chance(.6)){rei=1;
+   if(meuR>=1){const x=meuR*(.8+R()*.4),y=bR*(.8+R()*.4),df=(x-y)/Math.max(x,y);
+    if(Math.abs(df)<.12)L.push([1,0,a,b,'soltou a Vontade do Rei, a sua respondeu e as duas se chocaram: ninguém cedeu',1]);
+    else if(df>0){bTonto=1;L.push([1,0,a,b,'soltou a Vontade do Rei, mas a sua era maior: no choque, quem vacilou foi ele',1])}
+    else{const d=Math.max(1,Math.round(11/e*roll()*.4));a=Math.max(0,a-d);tonto=1;L.push([1,d,a,b,'soltou a Vontade do Rei e venceu o choque com a sua: você ficou tonto'])}
+    return}
+   const d=Math.max(1,Math.round(11/e*roll()*.6));a=Math.max(0,a-d);tonto=1;L.push([1,d,a,b,'soltou a Vontade do Rei e você ficou tonto']);return}
   if(chance(dg)){L.push([1,0,a,b]);return}const d=Math.max(1,Math.round(11/e*roll()));a=Math.max(0,a-d);L.push([1,d,a,b,pick(BGOL[gk]||['atacou com tudo'])])};
  const vez=()=>{if(tonto){tonto=0;L.push([0,0,a,b,'ficou tonto e não conseguiu atacar',1]);return}meu()};
  for(let n=0;n<16&&a>0&&b>0;n++){if(ini){vez();if(b>0)dele()}else{dele();if(a>0)vez()}}
@@ -4331,7 +4339,13 @@ const figVtTxt=(f,lv)=>{const o=figVt(f,lv);return[o.vo?'Olhar':'',o.fe?'Ferro':
 // a do Rei no começo da briga: quem é fraco demais perto do dono cai
 function vtRei(L,M,log,sL,sM){const ld=L[0];if(!ld||ld.down)return;let rei=ld.rei||0;
  if(!rei&&ld.reiN&&sM>sL*1.3&&chance(.35)){rei=ld.rei=1;ld.reiAw=1;log.push(`${ld.n} soltou um grito que ninguém ali esqueceu`)}
- if(!rei)return;const lim=ld.pw*(.22+Math.min(10,rei)*.03);const caiu=[];
+ if(!rei)return;
+ // o líder de lá também tem: as duas se chocam. Quem perde o choque não derruba ninguém e sai abalado; perto demais, ninguém cede
+ const ot=M[0];if(ot&&!ot.down&&ot.rei){if(!L.vtC){const x=rei*(.55+.45*ld.c)*(.8+R()*.4),y=ot.rei*(.55+.45*ot.c)*(.8+R()*.4),df=(x-y)/Math.max(x,y);
+   if(Math.abs(df)<.12){L.vtC=M.vtC='p';log.push(`as Vontades do Rei de ${ld.n} e ${ot.n} se chocaram no ar; ninguém cedeu`)}
+   else{const [g,p]=df>0?[ld,ot]:[ot,ld];p.v*=.9;L.vtC=g===ld?'g':'p';M.vtC=g===ld?'p':'g';log.push(`as Vontades do Rei de ${ld.n} e ${ot.n} se chocaram no ar; ${p.n} vacilou`)}}
+  if(L.vtC!=='g')return}
+ const lim=ld.pw*(.22+Math.min(10,rei)*.03);const caiu=[];
  for(const y of M){if(y.down||y.rei)continue;if(y.pw<lim&&chance(.85)){y.down=1;y.por=ld.n;y.v=Math.min(y.v,y.v0*.3);caiu.push(y.n)}}
  if(caiu.length)log.push(`${ld.n} soltou a Vontade do Rei: ${caiu.length>1?caiu.length+' caíram desmaiados':caiu[0]+' desmaiou'} sem levar um golpe`)}
 // o que o pirata ganha de Vontade numa briga dura (as fáceis não ensinam nada)
@@ -5097,10 +5111,15 @@ function lazer(t,night){ndIni();
  if(k==='festa'||k==='dados'||k==='nadar'||k==='cantar'||k==='passear')y=y||(P.animo<40?'pra espairecer':null);
  P.ac={k,t,d,o,y};if(live)dirty=true;
 }
+// a tela de briga está aberta? (a escolha, a luta por turnos ou a arena)
+let LUTA0=null;const emLuta=()=>!!(typeof TB!=='undefined'&&TB||ARN||!$('#modal').hidden&&$('#mbox .bgEsc'));
 function step(){
  if(P.st==='morto')return;
  // avança hora a hora até agora; acima de 36 h fora, o pirata lança âncora e o resto do tempo não conta
  const nowH=Math.floor(gnow()/60);if(P.tk==null)P.tk=nowH;
+ // brigando (escolhendo, por turnos ou vendo a arena): o pirata não faz mais nada; o tempo da briga não conta e o barco espera
+ if(live&&!MOTOR&&!readOnly){if(emLuta()){if(LUTA0==null)LUTA0=gnow();P.tk=nowH;return}
+  if(LUTA0!=null){const dt=Math.max(0,gnow()-LUTA0);LUTA0=null;if(P.via&&P.st==='mar'){P.via.t0+=dt;P.via.t1+=dt}P.tbF=gnow();P.tk=nowH;persist()}}
  // dono fora: o pirata vira NPC e vive pelo caminho que os amigos viram na tela (mesma sombra)
  SB=nowH-P.tk>12&&P.seen&&P.st!=='morto'?{uid:P.uid,seen:P.seen,st:P.st,isl:P.isl,via:P.via?Object.assign({},P.via):null,lvl:P.lvl,crew:null}:null;
  if(nowH-P.tk>36*60*RATE){P.tk=nowH-36*60*RATE;if(SB)sbSync(P.tk*60,1)}
@@ -5175,6 +5194,7 @@ function hour(t){
  if(live)bossHour(t);
  if(live)impHour(t);
  if(P.st!=='terra')return;
+ if(live&&P.tbF&&t<P.tbF+90)return; // acabou de brigar: fica ali recuperando o fôlego
  evHour(t);if(P.st!=='terra')return;
  const night=h>=22||h<6;
  if(P.vgF&&t-P.vgF.t>10*1440)P.vgF=null;
@@ -9871,7 +9891,7 @@ function renderDrawer(){
   <details><summary>Barcos e estaleiro</summary><p>Sem barco próprio, o pirata se vira num bote remendado. Barco novo, reforma e conserto só com o <b>carpinteiro naval</b>, e nem toda ilha tem um (as cidades grandes sempre têm): na lista de quem está na ilha ele aparece com o ${ic('ship')}. Toque nele e use <b>Estaleiro</b>. Dá pra comprar Chalupa, Escuna, Bergantim, Fragata e Galeão (os maiores pedem nível), guardar até 3 na frota, trocar de barco, vender e consertar o casco. Cada barco melhora em cinco coisas: <b>casco</b> (menos dano de tempestade e fera), <b>velas</b> (viagem mais curta), <b>canhões</b> (mais força contra fera), <b>alojamento</b> (mais vagas pra companheiro) e <b>porão</b> (menos fome no mar). Sozinho, o pirata conserta e melhora o barco quando sobra dinheiro, mas só se estiver numa ilha com carpinteiro naval.</p></details>
   <details><summary>Cavar</summary><p>Quase sempre sai só terra. Às vezes saem moedas, relíquias, um mapa ou um baú pequeno. Todo dia de jogo surgem uns <b style="color:#ff6b6b">X</b> vermelhos em algumas ilhas: quem cava no X naquele dia tem boa chance de achar um baú de verdade.</p></details>
   <details><summary>Habilidades</summary><p>São oito: luta, espada, pontaria, navegação, sobrevivência, escavação, lábia e furto. Só sobem com a prática ou quando um amigo ensina, e não têm teto: mestre no 10, grão-mestre no 25, lenda no 50. Cada nível a mais ainda ajuda, só que um pouco menos.</p></details>
-  <details><summary>Vontade</summary><p>Uma força de dentro que todo mundo tem e quase ninguém acorda. São três, e só aparecem na ficha depois de acordar.</p><p><b>Olhar:</b> sente o golpe antes de ele vir e sai da frente. Quem também tem Olhar engana melhor quem tem. <b>Ferro:</b> o golpe pesa mais, o corpo aguenta mais, e acerta quem vira fumaça, fogo ou areia: contra Ferro, a Logia não escapa. <b>Rei:</b> só quem nasce com ela, um em cada trinta e poucos. Acorda num aperto, quando a briga está perdida, e no começo de cada luta quem é fraco demais perto do dono cai desmaiado sem levar um golpe.</p><p><b>Como acordar:</b> sozinho é raro (a partir do nível 12 o Olhar, 14 o Ferro, e só em briga dura). Com um <b>mestre de Vontade</b> é bem mais fácil: o Olhar a partir do nível 10, o Ferro a partir do 12, uma aula de cada por dia, e a chance sobe a cada tentativa. O mestre também treina até o nível 5; dali pra frente ela cresce só com o uso: toda briga conta um pouco, briga dura conta mais. A do Rei não se ensina: quem nasceu com ela acorda num aperto ou na provação do mestre; quem não nasceu pode arrancar na marra, bem mais difícil, a partir do nível 25, depois de muitas brigas muito duras (contra gente bem mais forte, e Imperador conta muito). Na luta por turnos, quem acordou a do Rei ganha um botão à parte, o olho no meio dos golpes: não ocupa nenhum dos 4, gasta 3 de fôlego e pega todos de lá, deixando os mais fracos tontos (do nível 5 da do Rei em diante, bate bem mais forte). Todo chefão tem a do Rei, e alguns capitães fortes e os Imperadores também: uma vez ou outra eles soltam, e quem não tem a própria fica tonto e perde a vez; quem tem aguenta muito melhor. Mestres são raros, um ou dois por mar, e aparecem com o ${ic('thought')} na lista de quem está na ilha. ${vontOnde()}</p></details>
+  <details><summary>Vontade</summary><p>Uma força de dentro que todo mundo tem e quase ninguém acorda. São três, e só aparecem na ficha depois de acordar.</p><p><b>Olhar:</b> sente o golpe antes de ele vir e sai da frente. Quem também tem Olhar engana melhor quem tem. <b>Ferro:</b> o golpe pesa mais, o corpo aguenta mais, e acerta quem vira fumaça, fogo ou areia: contra Ferro, a Logia não escapa. <b>Rei:</b> só quem nasce com ela, um em cada trinta e poucos. Acorda num aperto, quando a briga está perdida, e no começo de cada luta quem é fraco demais perto do dono cai desmaiado sem levar um golpe.</p><p><b>Como acordar:</b> sozinho é raro (a partir do nível 12 o Olhar, 14 o Ferro, e só em briga dura). Com um <b>mestre de Vontade</b> é bem mais fácil: o Olhar a partir do nível 10, o Ferro a partir do 12, uma aula de cada por dia, e a chance sobe a cada tentativa. O mestre também treina até o nível 5; dali pra frente ela cresce só com o uso: toda briga conta um pouco, briga dura conta mais. A do Rei não se ensina: quem nasceu com ela acorda num aperto ou na provação do mestre; quem não nasceu pode arrancar na marra, bem mais difícil, a partir do nível 25, depois de muitas brigas muito duras (contra gente bem mais forte, e Imperador conta muito). Na luta por turnos, quem acordou a do Rei ganha um botão à parte, o olho no meio dos golpes: não ocupa nenhum dos 4, gasta 3 de fôlego e pega todos de lá, deixando os mais fracos tontos (do nível 5 da do Rei em diante, bate bem mais forte). Todo chefão tem a do Rei, e alguns capitães fortes e os Imperadores também: uma vez ou outra eles soltam, e quem não tem a própria fica tonto e perde a vez; quem tem aguenta muito melhor. Quando os dois lados têm, as vontades se chocam: a maior faz o outro vacilar e passa; a menor volta contra quem soltou, que fica tonto; se forem parecidas, ninguém cede. Mestres são raros, um ou dois por mar, e aparecem com o ${ic('thought')} na lista de quem está na ilha. ${vontOnde()}</p></details>
   <details><summary>Espadas</summary><p>As espadas famosas têm grau: <b>12 de Grau Supremo</b>, <b>21 de Grande Grau</b>, <b>50 de Bom Grau</b> e as <b>de Grau</b>. Cada uma com grau é única no mar. Vêm do ferreiro, de escavação, de baú, do que sobra de um monstro ou de quem o pirata derrubar.</p><p>O pirata decide como lutar: uma espada, duas (espada 2) ou três, uma na boca (espada 5). Espada grande só se usa sozinha. Quanto mais habilidade, mais a lâmina corta; cada estilo tem três golpes, liberados com espada 3, 6 e 9. Algumas lâminas têm efeito (negras, frias, envenenadas, em brasa, trovejantes) e algumas são malditas.</p></details>
   <details><summary>Armas de fogo</summary><p>Pistolas, mosquetes, rifles, bacamartes, canhões de mão, bazucas e metralhadoras. As com nome são únicas no mar. O pirata leva até duas e decide como atirar; quanto mais pontaria, mais a arma rende, e cada jeito tem três golpes (pontaria 3, 6 e 9). Quem tem espada e pistola luta com as duas.</p></details>
   <details><summary>Frutas Malditas</summary><p>São ${FRUTAS.length} frutas, em três famílias: <b>Logia</b> (vira um elemento), <b>Paramecia</b> (poder estranho no corpo) e <b>Zoan</b> (vira bicho). Quem come ganha o poder e nunca mais consegue nadar. Cada fruta tem um dono só por mar.</p><p>Logia: o golpe comum atravessa o corpo (menos contra Pedra Abissal e Dark-Dark), e cada uma tem seu jeito fora da luta. Zoan: o pirata se transforma na briga; as antigas são força bruta, as míticas são as mais raras.</p><p><b>Maestria:</b> quanto mais usa, mais a fruta rende; golpes novos nas maestrias 3, 6 e 9, sem teto depois da 10.</p><p><b>Baú:</b> guarda até 3 frutas. Comer outra troca o poder, e o antigo volta pro mar. A fruta só se perde de vez quando o pirata <b>morre</b>.</p><p><b>Rubber-Rubber</b> estica o corpo de borracha. Dizem que, à beira da morte, um tambor pode tocar no peito de quem comeu e ele levanta como o <b>Deus do Sol</b>. É raro e não se escolhe.</p></details>
@@ -10362,11 +10382,11 @@ boot();
 </script>
 <script src="combate/dados.js?v=6"></script>
 <script src="combate/arte.js?v=5"></script>
-<script src="combate/fx.js?v=6"></script>
+<script src="combate/fx.js?v=7"></script>
 <script src="combate/cenas.js?v=5"></script>
-<script src="combate/golpes.js?v=9"></script>
+<script src="combate/golpes.js?v=10"></script>
 <script src="combate/golpes_mais.js?v=7"></script>
 <script src="combate/frutas.js?v=1"></script>
-<script src="combate/batalha.js?v=10"></script>
+<script src="combate/batalha.js?v=11"></script>
 </body>
 </html>
