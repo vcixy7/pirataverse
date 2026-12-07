@@ -103,8 +103,11 @@ const BT_REQN = {luta: 'Luta', lamina: 'Lâmina', mira: 'Mira', lv: 'Nível', fr
 // normal = um dos 4 do Lutar (fora os da fruta e os que vêm de uma espada ou arma)
 const btGolpeNormal = g => !!g && !g.fruta && !g.espId && !g.fogId && !g.efl && !g.rv;
 // a Vontade do Rei não ocupa lugar dos 4: é um botão à parte (o olho), pra quem acordou. Sempre 3 de fôlego; do nível 5 em diante bate como o Rei Envolvido
-function btGolpeRei(a) { let L = 0; try { L = vtL(a, 'r') } catch (e) { } if (L < 1) return null;
-  const g = L >= 5 ? Object.assign({id: 'reiF'}, BT_GOLPE.reiF) : Object.assign({id: 'rei'}, BT_GOLPE.rei); return Object.assign(g, {c: 3, rv: 1}) }
+// a do Rei de um NPC (nível 1 a 10): igual à do jogador
+function btGolpeReiNv(L) { if (!(L >= 1)) return null; const g = L >= 5 ? Object.assign({id: 'reiF'}, BT_GOLPE.reiF) : Object.assign({id: 'rei'}, BT_GOLPE.rei); return Object.assign(g, {c: 3, rv: 1}) }
+// tem a própria do Rei? (aguenta a do outro)
+function btTemRei(T) { if (!T) return false; if (T.eu) { try { return vtL(P, 'r') >= 1 } catch (e) { return false } } return (T.rv || 0) >= 1 }
+function btGolpeRei(a) { let L = 0; try { L = vtL(a, 'r') } catch (e) { } return btGolpeReiNv(L) }
 function btGolpesTodos(a) {
   btSigInit(); const L = [], gear = btGear(a), comp = new Set((a && a.gC) || []);
   for (const [id, g] of Object.entries(BT_GOLPE)) if (g.req && btGolpeNormal(g)) L.push(Object.assign({id}, g));

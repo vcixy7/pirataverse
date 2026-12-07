@@ -169,7 +169,7 @@ function tbStart(o, fim) {
     const vFull = x => x.v / (.6 + .4 * clamp(x.c == null ? 1 : x.c, .15, 1)), K = 100 / Math.max(1e-6, vFull(me));
     const mk = (x, lado, i) => btLutador({n: x.n, nk: x.n, lv: x.lv || 1, lk: x.lk || randLookSeed(x.n), uni: x.uni, arma: x.arma || 'mao', el: x.el || null, frId: x.frId || null, fr: !!x.el, capitao: x.capitao, eu: !!x.me,
       hp0: Math.round(vFull(x) * K), hp: Math.max(1, Math.round(x.v * K)), atk: x.pw * .3 * K, spd: (x.lv || 1) + (x.me ? hl(P, 'luta') * .5 : 0), dodge: x.me ? clamp(.06 + pasV(P, 'dodge') + LGv(P, 'dodge', 0) * .4, 0, .4) : .05 + Math.min(.12, (x.vo || 0) * .012),
-      fug: x.fug || 0, lead: i === 0, boss: 0, pid: x.pid || null}, lado, i);
+      fug: x.fug || 0, lead: i === 0, boss: 0, pid: x.pid || null, rv: x.me ? 0 : (x.rei || 0)}, lado, i);
     A.slice(0, 4).forEach((x, i) => st.F.push(mk(x, 'A', i)));
     B.slice(0, 4).forEach((x, i) => st.F.push(mk(x, 'B', i)));
     st.me = st.F[0]; st.me.fo = 2; st.me.el = meEl; st.me.fr = !!P.fruta; st.me.gear = btGear(P); try { st.me.msb = msB(P) } catch (e) { }
@@ -182,7 +182,7 @@ function tbStart(o, fim) {
     const fP = (8 + o.lv * 6) * (o.k || 1.35) * difF(o.lv), e = Math.pow(clamp(myP / Math.max(1, fP), .08, 12), .6);
     st.me = btLutador({n: nm(P), lv: P.lvl, lk: meLk, uni: LAW(P.fac) ? 'mar' : '', arma: btArma(P), el: meEl, fr: !!P.fruta, eu: 1, hp0: 100, hp: Math.max(15, Math.round(P.hp)), atk: 11 * e, spd: P.lvl + 3, dodge: clamp(.08 + pasV(P, 'dodge') + LGv(P, 'dodge', 0) * .4, 0, .45), lead: 1}, 'A', 0);
     st.me.fo = 2; st.me.gear = btGear(P); try { st.me.msb = msB(P) } catch (e) { } st.F.push(st.me);
-    const C = o.img && BT_CHEFE[o.img], base = {n: o.n, lv: o.lv, hp0: 100, hp: 100, atk: 11 / e, spd: o.lv, dodge: .05, lead: 1, boss: 1, gk: o.gk, fr: !!o.fr, frId: o.fr || null, el: o.fr ? btElem(o.fr) : null};
+    const C = o.img && BT_CHEFE[o.img], base = {n: o.n, lv: o.lv, hp0: 100, hp: 100, atk: 11 / e, spd: o.lv, dodge: .05, lead: 1, boss: 1, rv: clamp(Math.floor(((o.lv || 1) - 10) / 8), 1, 10), gk: o.gk, fr: !!o.fr, frId: o.fr || null, el: o.fr ? btElem(o.fr) : null};
     let foe;
     if (o.mon || (C && C.mon)) foe = Object.assign(base, {tipo: 'mon', monId: o.mon ? monId({n: o.mon}) : C.mon, el: 'agua'});
     else if (C && C.cosmo) foe = Object.assign(base, {tipo: 'cosmo', el: 'trevas'});
@@ -193,7 +193,7 @@ function tbStart(o, fim) {
   st.A0 = st.F[0]; for (const F of st.F) { F.vl = st.flip ? (F.lado === 'A' ? 'B' : 'A') : F.lado; F.dir = F.vl === 'A' ? 1 : -1 }
   st.e = Math.pow(clamp(st.F.filter(f => f.lado === 'A').reduce((s, f) => s + f.atk, 0) / Math.max(.01, st.F.filter(f => f.lado === 'B').reduce((s, f) => s + f.atk, 0)), .08, 12), .6);
   // golpes e fôlego de cada um
-  for (const F of st.F) { if (F.fo == null) F.fo = 2; if (!F.golpes) btMontaGolpes(F) }
+  for (const F of st.F) { if (F.fo == null) F.fo = 2; if (!F.golpes) btMontaGolpes(F); if (!F.eu && !F.pj && F.rv > 0 && !F.rei) F.rei = btGolpeReiNv(F.rv) }
   // lugares na arena
   const nA = st.F.filter(f => f.vl === 'A'), nB = st.F.filter(f => f.vl === 'B');
   nA.forEach((F, k) => { const [x, y] = BT_POS.A[k]; F.hx = x; F.hy = y });
@@ -351,7 +351,7 @@ function btCalc(st, A, T, g, o) {
     * (A.abis && g.fruta ? .4 : 1) * (A.abisE ? .7 : 1) * (btK(el) === 'raio' && T.st.molhado ? 1.5 : 1) * (1 + ms);
   const d = Math.max(1, Math.round(A.atk * (1 + st.R() * .8 - .4) * mult));
   const novo = []; let s = g.st || (g.fruta && el && BT_EL[el].st);
-  if (s && !o.semSt) { let ch = s[1]; if (g.f === 'rei') ch *= clamp((A.lv || 1) / Math.max(1, T.lv || 1), .2, 1.3) * (T.boss ? .4 : 1); if (st.R() < ch) novo.push(s[0]) }
+  if (s && !o.semSt) { let ch = s[1]; if (g.f === 'rei') ch *= clamp((A.lv || 1) / Math.max(1, T.lv || 1), .2, 1.3) * (T.boss ? .4 : 1) * (g.rv && btTemRei(T) ? .25 : 1); if (st.R() < ch) novo.push(s[0]) }
   return {d, cr, novo, el}
 }
 function btDaEstado(st, T, k) { if (k === 'fraco') { T.st.fraco = Math.min(2, (T.st.fraco || 0) + 1); return } T.st[k] = Math.max(T.st[k] || 0, BT_ST[k].t) }
@@ -532,6 +532,7 @@ function btIA(st, F) {
   const alvo = F.lado === 'B' ? (R() < .65 || deles.length === 1 ? deles.find(x => x.eu || x.pj) || deles[0] : deles[Math.floor(R() * deles.length)]) : (R() < .6 ? [...deles].sort((a, b) => a.hp / a.hp0 - b.hp / b.hp0)[0] : deles[0]);
   if ((F.lado === 'A' || F.pj) && F.hp / F.hp0 < .3 && R() < .25) return {k: 'def'};
   if (F.lado === 'B' && !F.pj && (F.lead || F.boss) && st.tn > 0 && R() < .18) return {k: 'prep', alvo};
+  if (F.rei && !F.pj && !btPodeGolpe(F, F.rei) && st.rd - (F.reiR == null ? -9 : F.reiR) >= 3 && R() < (F.reiR == null ? .7 : .4)) { F.reiR = st.rd; return {k: 'atk', g: F.rei, alvo} }
   const L = (F.golpes || []).filter(g => !btPodeGolpe(F, g) && !(g.buff && F.st[g.buff]));
   if (!L.length) return {k: 'atk', g: btBasico(F), alvo};
   // peso: força, mais se pega vários; o de graça quando o fôlego está baixo
