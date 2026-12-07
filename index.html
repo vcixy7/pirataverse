@@ -295,6 +295,7 @@ summary{font-weight:800;cursor:pointer}
 @media(max-width:520px){.dosStrip b{font-size:15px}.dosStrip>div{padding:7px 9px}.dosStrip>div+div b{white-space:normal;font-size:13px}.pfFoot{position:static;box-shadow:none;margin:12px 0 0;padding:10px 0 0;background:none}}
 body:has(.btBox) #coach,body:has(.btBox) #toast{display:none}
 #coach{position:fixed;z-index:30;background:linear-gradient(180deg,#16365c,#0d2037);border:1px solid rgba(255,200,61,.55);border-radius:16px;padding:14px 16px 12px;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:coIn .25s ease-out}#coach small{color:var(--gold);font-weight:900;font-size:11px;letter-spacing:.1em}#coach h3{font:20px "Alfa Slab One";margin:4px 0 6px}#coach p{margin:0 0 12px;font-size:14px;line-height:1.45}.coF{display:flex;align-items:center;justify-content:space-between;gap:8px}.coF .lnk{background:none;border:0;color:var(--mut);font:700 14px Nunito,sans-serif;cursor:pointer}.coD{display:flex;gap:5px}.coD i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25)}.coD i.on{width:18px;background:var(--gold)}
+body:has(#modal:not([hidden])) #coach{visibility:hidden;pointer-events:none}
 .coachOn{outline:2px solid var(--gold)!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,200,61,.18),0 0 30px rgba(255,200,61,.35)!important;border-radius:14px}
 @keyframes coIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sent{text-align:center;padding:6px 4px}.sent>small{color:var(--gold);font-weight:900;letter-spacing:.12em;font-size:11px}.sAv{width:96px;height:96px;margin:12px auto 8px;border-radius:14px;overflow:hidden;border:3px solid #3a4a60;filter:grayscale(.35);position:relative}.sAv:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(20,24,32,.75) 13px 17px)}.sN{display:block;font:22px "Alfa Slab One"}.sB{color:var(--mut);font-size:13px;margin-top:2px}.sV{display:inline-block;margin:14px 0 8px;padding:8px 18px;border:3px double currentColor;border-radius:8px;font:26px "Alfa Slab One";text-transform:uppercase;letter-spacing:.04em;color:#ffc83d;transform:rotate(-2deg)}.sent.perp .sV,.sent.exec .sV{color:#ff6b5e}.sent p{margin:4px 0 0;font-size:15px}
@@ -311,6 +312,7 @@ body:has(.btBox) #coach,body:has(.btBox) #toast{display:none}
 .tdL .vdR>span.tdP{flex:0 0 auto}.tdL .vdN{flex:1;min-width:0}.tdL .vdN small{color:#c9c2b4;font-size:12px;margin:0;padding-left:0}.tdP{line-height:0;display:grid;place-items:center;width:64px}.tdP img,.tdP .espPic{max-width:64px;height:auto}.tdL .vdN small{display:block;white-space:normal;line-height:1.25}
 .enC{font:800 22px/1.3 monospace;letter-spacing:4px;text-align:center;background:#e8d7b0;color:#3a2610;border-radius:8px;padding:12px;margin:8px 0;word-break:break-all}.enQ{text-align:center;font-weight:700}.enO{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cbmT{display:flex;align-items:center;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.cbmT span{font-weight:800;margin-right:4px}.cbmT .btn.on{border-color:var(--gold,#ffcf3a);color:#ffcf3a}
+.pvW{font-size:17px;margin:6px 0 4px}.pvInv{display:flex;gap:14px;align-items:center}.pvInv p{margin:0}
 .bgEsc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}.bgB{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border:2px solid var(--line,#3a2c1a);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer;border-radius:12px}.bgB:hover{border-color:#ffcf3a}.bgB.gold{border-color:#ffcf3a;background:rgba(255,207,58,.1)}.bgB span{display:flex;flex-direction:column;gap:3px}.bgB b{font-size:17px}.bgB small{font-size:13px;opacity:.8}@media(max-width:560px){.bgEsc{grid-template-columns:1fr}}
 .box.btBox{width:min(820px,100%);max-height:98vh;padding:0;background:#0b0908;border:0;border-radius:3px;overflow-x:hidden;overflow-y:auto;box-shadow:0 0 0 2px #1a1410,0 0 0 4px #8a6e44,0 0 0 6px #1a1410,0 24px 60px rgba(0,0,0,.7)}
 .bt{font-family:"Pixelify Sans","Nunito",monospace;color:#eadfc6;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -1476,7 +1478,7 @@ function clean(uid,d){
   imp:d.imp&&typeof d.imp==='object'?{id:num(d.imp.id,0,1e9,-1),dmg:num(d.imp.dmg,0,1e9,0)}:null,
   imD:Array.isArray(d.imD)?d.imD.filter(k=>typeof k==='string'&&IMK[k]).slice(0,5):[],
   cv:Array.isArray(d.cv)?d.cv.slice(0,3).filter(c=>c&&typeof c==='object'&&Array.isArray(c.L)).map(c=>({i:str(c.i,24),t:num(c.t,0,1e9,0),w:num(c.w,0,500,0),a:str(c.a,16),b:str(c.b,40),u:typeof c.u==='string'?c.u.slice(0,64):null,k:num(c.k,-1,20,-1),tp:str(c.tp,10),fg:str(c.fg,16)||null,q:num(c.q,0,4294967296,0),s:str(c.s,140),m:str(c.m,80),da:num(c.da,-60,60,0),L:c.L.slice(0,8).filter(l=>Array.isArray(l)).map(l=>[l[0]?1:0,str(l[1],160)])})):[],
-  seen:num(d.seen,0,1e15,0),born:num(d.born,0,1e15,0),fr:Array.isArray(d.fr)?d.fr.filter(x=>typeof x==='string').slice(0,60):[],
+  seen:num(d.seen,0,1e15,0),born:num(d.born,0,1e15,0),gB:Array.isArray(d.gB)?d.gB.filter(x=>typeof x==='string').slice(0,4).map(x=>x.slice(0,24)):null,fr:Array.isArray(d.fr)?d.fr.filter(x=>typeof x==='string').slice(0,60):[],
   news:Array.isArray(d.news)?d.news.slice(0,30).filter(e=>e&&typeof e==='object').map(e=>({t:num(e.t,0,1e9,0),txt:str(e.txt,260),imp:num(e.imp,0,3,0),to:typeof e.to==='string'?e.to:null,k:str(e.k,10),w:!!e.w,d:num(e.d,0,100,0),r:num(e.r,0,1e6,0),p:!!e.p,j:num(e.j,0,1e5,0),c:typeof e.c==='string'?e.c:null,al:alC(e.al),a:typeof e.a==='string'?e.a.slice(0,40):null,m:e.m?1:0,nc:typeof e.nc==='string'?e.nc.slice(0,128):null,nn:typeof e.nn==='string'?e.nn.slice(0,40):null,de:typeof e.de==='string'?e.de.slice(0,40):null,rm:typeof e.rm==='string'?e.rm.slice(0,60):null,lw:e.lw?1:0,es:typeof e.es==='string'&&ES[e.es]?e.es:null,fg:typeof e.fg==='string'&&AF[e.fg]?e.fg:null})):[]};
  o.look=lkClean(L,o.g);{const gv=eqGv(o.eq);if(gv)o.look.gv=gv}
  return o;
@@ -8590,7 +8592,93 @@ function acaoBriga(al,t,isl){P.ac=null;if(al.t==='p'){const d=byUid(al.uid);if(d
   else{const m=moradores(isl)[al.ix];if(m){const r=relGet('m'+m.id,m.n,{k:'m',isl:isl.id,role:m.role});r.a=clamp(r.a-20,-100,100);r.lf=1;pub(`${nm(P)} arrumou briga com ${m.n}, ${m.role} de ${isl.n}.`,0);cvBrawl(t,cvM(m))}}}
 // a briga por turnos de verdade: o resultado da sua luta vira o resultado da briga (mesmas consequências da simulada)
 function brigaTurno(al,t,o2){const lados=tbLados(al,t);if(!lados){acaoBriga(al,t,I[P.isl]);persist();flush(true);dirty=true;return}PBACK=null;
- tbStart(Object.assign({lados},o2||{}),R=>{TFORCE={won:R.won,fug:R.fug,vida:R.vida,hp:R.hp,dn:R.dn};try{acaoBriga(al,gnow(),I[P.isl])}finally{TFORCE=null}persist();flush(true);dirty=true;renderDrawer()});persist()}
+ if(o2&&o2.pv){lados.A=lados.A.slice(0,1);lados.B=lados.B.slice(0,1)}
+ tbStart(Object.assign({lados},o2||{}),R=>{const D=o2&&o2.pv&&o2.pv.D;if(D&&PV.D===D){pvSend({t:'fim',id:D.id,to:D.to,R:{won:R.won,fug:R.fug}});PV.D=null}TFORCE={won:R.won,fug:R.fug,vida:R.vida,hp:R.hp,dn:R.dn};try{acaoBriga(al,gnow(),I[P.isl])}finally{TFORCE=null}persist();flush(true);dirty=true;renderDrawer()});persist()}
+/* ---------- PvP AO VIVO: chamar outro jogador pra briga por turnos ----------
+ Os dois estão com o jogo aberto: quem chama manda o convite; o outro aceita ou recusa.
+ Aceitou: cada um escolhe a própria ação a cada rodada. Quem chamou é o dono da luta:
+ manda a semente da sorte, os lutadores e, a cada rodada, as duas ações e o estado de todos.
+ Fora do jogo, sem responder ou ocupado: o pirata dele luta sozinho (o de sempre).
+ Recusou: não tem briga. Caminho: canal "duelos" do Supabase; sem servidor, entre abas do navegador. */
+const PV={ok:0,ch:null,bc:null,D:null,conv:null,inv:null};
+function pvNet(){if(PV.ok)return true;if(MOTOR||!store.uid||store.uid==='solo')return false;
+ try{if(store.mode==='sb'&&store.sb){PV.ch=store.sb.channel('duelos',{config:{broadcast:{self:false}}});PV.ch.on('broadcast',{event:'m'},r=>pvRecv(r&&r.payload)).subscribe(s=>{if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){const c=PV.ch;PV.ch=null;PV.ok=0;try{store.sb.removeChannel(c)}catch(e){}}});PV.ok=1;return true}
+  if('BroadcastChannel' in window){PV.bc=new BroadcastChannel('duelos-'+(store.mode||''));PV.bc.onmessage=e=>pvRecv(e.data);PV.ok=1;return true}}catch(e){}
+ return false}
+function pvSend(m){m.de=store.uid;try{if(PV.ch)PV.ch.send({type:'broadcast',event:'m',payload:m});else if(PV.bc)PV.bc.postMessage(m)}catch(e){}}
+const pvId=()=>store.uid.slice(0,8)+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+// esperar uma mensagem (com prazo)
+function pvEspera(D,k,ms){return new Promise(ok=>{const v=D.buf.get(k);if(v){D.buf.delete(k);ok(v);return}const tm=setTimeout(()=>{if(D.w&&D.w.k===k)D.w=null;ok(null)},ms);D.w={k,ok:m=>{clearTimeout(tm);D.w=null;ok(m)}}})}
+function pvPoe(D,k,m){if(D.w&&D.w.k===k)D.w.ok(m);else D.buf.set(k,m)}
+// quem chama
+function pvBriga(al,nome){const d=byUid(al.uid);if(!d)return;
+ const sozinho=por=>{if(PV.conv)PV.conv=null;diary(`${nome} ${por}: o pirata ${G(d,'dele','dela')} briga sozinho, e ${nm(P)} encara por turnos.`);acao('brigar',al,nome,'turno')};
+ if(!onlineNow(d)||!pvNet()){sozinho('não está com o jogo aberto');return}
+ const id=pvId(),C=PV.conv={id,al,nome,to:d.uid,fase:'chama'};let fim=0;
+ const tela=(txt,sub)=>{if(PV.conv!==C)return;modal(`<div class="crTop"><small>${ic('swords')} DESAFIO</small><h2>${esc(nm(P))} x ${esc(nome)}</h2></div><p class="pvW">${txt}</p>${sub?`<p class="mut" style="font-size:13px">${sub}</p>`:''}<div class="nav"><button class="btn" id="pvC">Desistir</button><span></span></div>`);
+  MCLOSE=()=>{if(PV.conv===C){PV.conv=null;pvSend({t:'cancela',id,to:d.uid})}};$('#pvC').onclick=()=>closeModal()};
+ tela(`Chamando ${esc(nome)} pra briga…`,`Se ${G(d,'ele','ela')} não estiver olhando o jogo agora, o pirata ${G(d,'dele','dela')} luta sozinho.`);
+ pvSend({t:'conv',id,to:d.uid,n:nm(P),lv:P.lvl,isl:P.isl});
+ C.res=m=>{if(PV.conv!==C||fim)return;
+  if(m.t==='visto'){C.fase='visto';C.t1=Date.now();tela(`${esc(nome)} viu o desafio. Esperando a resposta…`,'Até 30 segundos.')}
+  else if(m.t==='nao'){fim=1;PV.conv=null;MCLOSE=null;diary(`${nm(P)} chamou ${nome} pra briga. ${nome} recusou.`);modal(`<div class="crTop"><small>${ic('swords')} DESAFIO</small><h2>${esc(nome)} recusou</h2></div><p>Sem briga desta vez.</p><div class="nav"><span></span><button class="btn gold" id="okc">Ok</button></div>`);$('#okc').onclick=()=>closeModal();persist()}
+  else if(m.t==='ausente'||m.t==='ocupado'){fim=1;PV.conv=null;MCLOSE=null;sozinho(m.t==='ocupado'?'está no meio de outra coisa':'não está olhando o jogo agora')}
+  else if(m.t==='sim'){fim=1;PV.conv=null;MCLOSE=null;pvHost(al,nome,d,id,m.eu)}};
+ setTimeout(()=>{if(PV.conv===C&&!fim&&C.fase==='chama'){fim=1;PV.conv=null;MCLOSE=null;sozinho('não respondeu')}},6000);
+ setTimeout(()=>{if(PV.conv===C&&!fim){fim=1;PV.conv=null;MCLOSE=null;pvSend({t:'cancela',id,to:d.uid});sozinho('não respondeu a tempo')}},36000)}
+// quem chamou monta a luta e manda pro outro
+function pvHost(al,nome,d,id,eu){if(!alvoAqui(al)){toast(`${nome} não está mais aqui.`);return}
+ const D=PV.D={id,role:'host',to:d.uid,n:nome,buf:new Map(),w:null,gone:0};const seed=(Math.random()*4294967296)>>>0;
+ diary(`${nm(P)} chamou ${nome} pra briga e ${G(d,'ele','ela')} aceitou. Cada um escolhe os próprios golpes.`);
+ brigaTurno(al,gnow(),{pv:{seed,rem:eu||{},troca:pvTroca,sai:pvSai,D,acabou:st=>{if(PV.D===D&&st.fimR)pvSend({t:'fim',id:D.id,to:D.to,R:{won:st.fimR.won,fug:st.fimR.fug}})}}});
+ if(TB&&TB.pv&&TB.pv.D===D){D.st=TB;pvSend({t:'ini',id,to:d.uid,seed,F:btSnap(TB),cena:TB.cz,n:nm(P)})}else PV.D=null}
+// a cada rodada: juntar as duas escolhas
+async function pvTroca(st,esc0){const D=st.pv.D,me=st.me,ou=st.F.find(F=>F.pj&&F!==me)||st.F.find(F=>F!==me&&F.lado!==me.lado),rd=st.rd;const M=new Map([[me,esc0]]);
+ if(!D||D.gone||PV.D!==D){if(ou)M.set(ou,btIA(st,ou));return M}
+ if(D.role==='host'){
+  let m=await pvEsperaVis(st,D,'c'+rd,45000,`Esperando ${esc(D.n)} escolher…`);
+  let a=m&&m.a?btAcDes(st,ou,m.a):null;if(!a)a=btIA(st,ou);M.set(ou,a);
+  pvSend({t:'rd',id:D.id,to:D.to,rd,A:btAcSer(st,me,esc0),B:btAcSer(st,ou,a),S:btEstado(st),ra:st.R.s.a});return M}
+ // quem foi chamado: manda a escolha e segue o que o dono da luta mandar
+ pvSend({t:'cmd',id:D.id,to:D.to,rd,a:btAcSer(st,me,esc0)});
+ const m=await pvEsperaVis(st,D,'r'+rd,70000,`Esperando ${esc(D.n)}…`);
+ if(!m){D.gone=1;btMsg(st,`${esc(D.n)} sumiu da luta. Daqui pra frente o pirata ${esc(D.n)} luta sozinho.`);if(ou)M.set(ou,btIA(st,ou));return M}
+ if(m.t==='fim'){btAcaba(st,m.R.won,m.R.fug);return M}
+ btAplicaEstado(st,m.S);st.R.s.a=m.ra;const host=st.F.find(F=>F.lado==='A'&&F.pj)||st.F[0],gu=st.F.find(F=>F.lado==='B'&&F.pj);
+ M.clear();const aA=btAcDes(st,host,m.A),aB=btAcDes(st,gu,m.B);if(aA)M.set(host,aA);if(aB)M.set(gu,aB);return M}
+async function pvEsperaVis(st,D,k,ms,txt){if(!D.buf.has(k)){btMsg(st,txt);const c=$('#btCmd');if(c)c.classList.add('espera')}return pvEspera(D,k,ms)}
+function pvSai(st){const D=st.pv&&st.pv.D;if(D&&PV.D===D){pvSend({t:'bye',id:D.id,to:D.to});PV.D=null}}
+// recebendo
+function pvRecv(m){if(!m||!P||m.to!==store.uid||m.de===store.uid)return;
+ const C=PV.conv;if(C&&m.id===C.id&&m.de===C.to&&C.res){C.res(m);return}
+ const D=PV.D;
+ if(D&&m.id===D.id&&m.de===D.to){
+  if(m.t==='cmd'&&D.role==='host')pvPoe(D,'c'+m.rd,m);
+  else if(m.t==='rd'&&D.role==='guest'){pvPoe(D,'r'+m.rd,m);const st=D.st;if(st&&st===TB&&st.cmd&&st.rd===m.rd){btMsg(st,'O tempo pra escolher acabou.');btConfirma(st,{k:'def'})}}
+  else if(m.t==='fim'&&D.role==='guest'){D.fimR=m.R;if(D.w)D.w.ok(m)}
+  else if(m.t==='bye'){D.gone=1;if(D.w)D.w.ok(null);if(D.st&&D.st===TB&&!D.st.fimR)btMsg(D.st,`${esc(D.n)} saiu da luta. O pirata ${esc(D.n)} segue lutando sozinho.`)}
+  return}
+ if(m.t==='conv')pvConvite(m);
+ else if(m.t==='cancela'&&PV.inv&&PV.inv.id===m.id){PV.inv=null;MCLOSE=null;closeModal();toast(`${m.n||'O outro pirata'} desistiu da briga.`,'swords')}
+ else if(m.t==='ini'&&PV.inv&&PV.inv.id===m.id&&PV.inv.ok)pvGuest(m)}
+function pvConvite(m){const d=byUid(m.de);
+ if(readOnly||TB||ARN||P.st==='preso'||P.st==='morto'||!live||PV.D||PV.inv){pvSend({t:readOnly||!live?'ausente':'ocupado',id:m.id,to:m.de});return}
+ if(document.hidden){pvSend({t:'ausente',id:m.id,to:m.de});return}
+ pvSend({t:'visto',id:m.id,to:m.de});
+ const I0=PV.inv={id:m.id,de:m.de,n:m.n||(d?nm(d):'Alguém'),ok:0};let s=30;
+ const tela=()=>{if(PV.inv!==I0)return;modal(`<div class="crTop"><small>${ic('swords')} DESAFIO</small><h2>${esc(I0.n)} quer brigar!</h2></div>
+  <div class="pvInv">${d?avatar(d.look,64):ic('swords',48)}<p><b>${esc(I0.n)}</b>${m.lv?` (nível ${m.lv})`:''} chamou ${esc(nm(P))} pra uma briga por turnos${I[m.isl]?` em ${esc(I[m.isl].n)}`:''}. Cada um escolhe os próprios golpes.</p></div>
+  <div class="bgEsc"><button class="bgB gold" id="pvS">${ic('swords',28)}<span><b>Aceitar</b><small>Vai pra luta agora.</small></span></button><button class="bgB" id="pvN">${ic('close',28)}<span><b>Recusar</b><small>Sem briga.</small></span></button></div>
+  <p class="mut" style="font-size:13px;margin-bottom:0">Responde em <b id="pvT">${s}</b> s</p>`);
+  MCLOSE=()=>nao();$('#pvS').onclick=sim;$('#pvN').onclick=()=>{MCLOSE=null;nao();closeModal()}};
+ const nao=()=>{if(PV.inv!==I0)return;PV.inv=null;pvSend({t:'nao',id:m.id,to:m.de});diary(`${I0.n} chamou ${nm(P)} pra briga. ${nm(P)} recusou.`);persist()};
+ const sim=()=>{if(PV.inv!==I0)return;I0.ok=1;MCLOSE=null;pvSend({t:'sim',id:m.id,to:m.de,eu:btMeuLutador()});
+  modal(`<div class="crTop"><small>${ic('swords')} DESAFIO</small><h2>${esc(nm(P))} x ${esc(I0.n)}</h2></div><p class="pvW">Entrando na briga…</p>`);
+  setTimeout(()=>{if(PV.inv===I0){PV.inv=null;closeModal();toast('A briga não começou: a conexão caiu.','swords')}},15000)};
+ tela();const tk=setInterval(()=>{if(PV.inv!==I0||I0.ok){clearInterval(tk);return}s--;const el=$('#pvT');if(el)el.textContent=s;if(s<=0){clearInterval(tk);PV.inv=null;MCLOSE=null;closeModal()}},1000)}
+function pvGuest(m){const I0=PV.inv;PV.inv=null;const D=PV.D={id:m.id,role:'guest',to:m.de,n:I0.n,buf:new Map(),w:null,gone:0};
+ diary(`${nm(P)} aceitou a briga com ${I0.n}.`);
+ tbStart({n:I0.n,pv:{seed:m.seed,F:m.F,cena:m.cena,lado:'B',troca:pvTroca,sai:pvSai,D}},R=>{if(PV.D===D)PV.D=null;persist();dirty=true});D.st=TB}
 function acao(op,al,nome,item){if(!P||readOnly||P.st==='preso'||P.st==='morto')return;const t=gnow();
  if(!alvoAqui(al)){toast(`${P.n} não está na mesma ilha que ${nome}.`);return}
  if(op==='brigar'&&!item&&tbOk()){const vb=PBACK;brigaEsc(`${nm(P)} x ${nome}`,'',()=>{if(al.t==='p'&&typeof pvBriga==='function')pvBriga(al,nome);else acao('brigar',al,nome,'turno')},()=>acao('brigar',al,nome,'sim'),()=>{if(vb)vb()});return}
@@ -8742,13 +8830,13 @@ function tbLados(al,t){const isl=I[P.isl];let A,B;
  const arma=a=>a&&a.esp&&a.esp.length?'esp':a&&a.fog&&a.fog.length?'fog':'mao';
  const veste=(x,o)=>Object.assign(x,{lk:o.lk,uni:o.uni||'',arma:o.arma||'mao',el:o.el||null,frId:o.frId||null,lv:Math.max(1,o.lv||1),capitao:!!o.capitao});
  if(al.t==='p'){const d=byUid(al.uid);if(!d)return null;const sk=new Set([P.uid,d.uid]);A=ladoMeu(t,{},sk);B=ladoDe(d,t,{},sk);
-  veste(B[0],{lk:d.look,uni:LAW(d.fac)?'mar':'',arma:arma(d),el:d.fruta?btElem(d.fruta.id):null,frId:d.fruta&&d.fruta.id,lv:d.lvl})}
+  veste(B[0],{lk:d.look,uni:LAW(d.fac)?'mar':'',arma:arma(d),el:d.fruta?btElem(d.fruta.id):null,frId:d.fruta&&d.fruta.id,lv:d.lvl});B[0].pid=d.uid}
  else if(al.t==='f'){const x=figsNow(t).find(y=>y.f.id===al.id);if(!x||LAW(P.fac)&&corF(x.f))return null;A=ladoMeu(t);B=ladoFig(x,t,undefined,A.length);
   const mar=x.f.k==='mar';for(const y of B){if(y.f)veste(y,{lk:y.f.lk,uni:y.f.k==='mar'?'mar':'',arma:arma(y.x),el:y.x&&y.x.fr?btElem(y.x.fr):null,frId:y.x&&y.x.fr,lv:y.x?y.x.lvl:x.lvl,capitao:!!(y.f.cap||y.f.imp)});else veste(y,{lk:randLookSeed(y.n),uni:mar?'mar':'',arma:mar?'fog':(strH(y.n)%2?'esp':'mao'),lv:Math.max(1,x.lvl-3)})}}
  else{const m=moradores(isl)[al.ix];if(!m)return null;A=ladoMeu(t);const gu=m.k==='guar',fl=clamp(isl.dg+(gu?2:0),1,80);
   B=[veste(lutador(m.n,(8+fl*6)*difF(fl),{fug:gu?.12:.35,fs:.5}),{lk:m.lk,uni:gu?'mar':'',arma:gu?'esp':'mao',lv:fl})]}
  veste(A[0],{lk:P.look,uni:LAW(P.fac)?'mar':'',arma:arma(P),el:P.fruta?btElem(P.fruta.id):null,lv:P.lvl});
- for(const y of A.slice(1)){if(y.tm)veste(y,{lk:randLookSeed(y.tm.n+y.tm.q),arma:['esp','mao','fog'][y.tm.q%3],lv:y.tm.lvl});else if(y.u){const d=byUid(y.u);veste(y,d?{lk:d.look,uni:LAW(d.fac)?'mar':'',arma:arma(d),el:d.fruta?btElem(d.fruta.id):null,lv:d.lvl}:{lk:randLookSeed(y.n)})}}
+ for(const y of A.slice(1)){if(y.tm)veste(y,{lk:randLookSeed(y.tm.n+y.tm.q),arma:['esp','mao','fog'][y.tm.q%3],lv:y.tm.lvl});else if(y.u){const d=byUid(y.u);if(d)y.pid=d.uid;veste(y,d?{lk:d.look,uni:LAW(d.fac)?'mar':'',arma:arma(d),el:d.fruta?btElem(d.fruta.id):null,lv:d.lvl}:{lk:randLookSeed(y.n)})}}
  return{A,B}}
 /* ---------- cartão do meu pirata (canto de baixo) ---------- */
 function meLoc(a){const t=gnow();if(a.st==='morto')return'Descansa no fundo do mar';if(a.st==='preso')return cap1(prNo(prisDe(a)))+(a.pby?', por '+a.pby:'');
@@ -9556,7 +9644,9 @@ function renderDrawer(){
   <details><summary>Comércio, mercado clandestino e trocas</summary><p>Peixe e achados só viram dinheiro vendidos no comércio. A loja tem três abas: <b>Comprar</b>, <b>Vender</b> e <b>Trocar</b> (dá uma coisa sua e leva outra; a diferença sai em dobrões). Fruta maldita quase nunca aparece em loja comum, e loja comum não compra fruta.</p><p>O <b>mercado clandestino</b> aparece numa ilha só, a cada poucos dias: um mercador sozinho num canto afastado, parado no tapete roxo. Traz 2 a 4 frutas, nunca as mesmas, e compra fruta do baú por pouco mais da metade do preço. Fica dois dias de jogo e some. Os preços seguem o que um pirata ganha: rara por volta de 4 mil dobrões, épica 12 mil, lendária 40 mil, mítica 120 mil, e as mais famosas até umas 300 mil. Caro, mas dá pra juntar. Cavando no ponto certo ou pescando com as próprias mãos, existe uma chance pequenina de achar uma fruta.</p><p>Os moradores têm tendas: <b>taverna, cozinha, padaria e frutaria</b> vendem comida que cura e mata a fome, o <b>curandeiro</b> fecha os cortes, o <b>ferreiro</b> vende espadas, o <b>contrabandista</b> armas de fogo, a <b>alfaiataria</b> roupas e o <b>mercador</b> raridades que mudam todo dia. Toque no morador e em <b>Taverna</b>, <b>Raridades</b>… pra ver.</p><p>Na troca entre jogadores, cada um põe o que oferece. A troca só acontece se os dois concordarem com a mesma oferta.</p></details>
   <details><summary>Cartazes de PROCURA-SE</summary><p>O cartaz só sobe por <b>façanha</b>: derrubar alguém famoso, enfrentar a Marinha, ficar do lado do povo contra o governador, saquear palácio ou navio, fugir da cadeia. Uma vitória sozinha não muda o cartaz: a Marinha vai juntando os relatos e só imprime um novo, num amanhecer, quando eles se empilham. O primeiro sai com duas façanhas; os seguintes, com três ou mais que pesem perto do valor atual, e nunca dois em menos de dois dias. Uma façanha enorme fura a fila. Na ficha dá pra ver quantos relatos a Marinha já tem. Três dias sem dar o que falar e o valor começa a baixar.</p><p>Ninguém nasce com apelido: ele é escolhido no primeiro cartaz.</p></details>
   <details><summary>Prisão</summary><p>Ninguém vai preso sem briga: a lei aparece, rola a luta e só vai preso quem perde; quem ainda está de pé às vezes escapa no meio da confusão. Vai preso só quem caiu: o resto da tripulação segue solto e fica sabendo. Quem cai fica no chão até a briga acabar no mapa, e só então a Marinha leva. Companheiro que cai na luta vai junto e volta quando a pena acaba. Companheiros leais podem velejar até a cadeia e invadir pra tirar o capitão de lá; se perderem, quem caiu vai preso também. Colega de tripulação que é jogador também pode ir resgatar. Fora-da-lei preso vai pro presídio. Sai cumprindo a pena, pagando fiança, fugindo ou sendo resgatado, e a recompensa cai quando a dívida é paga. Cada mar tem cadeias regionais. A segurança máxima, o Presídio da Fossa Negra, é só pra cartaz de 100 milhões pra cima, execução marcada ou prisão perpétua; quem estiver lá sem isso é transferido pra uma cadeia regional. Quem tem cartaz acima de 100 milhões pode ser executado: a data é anunciada com 5 dias de antecedência.</p></details>
-  <details><summary>Lutas por turnos</summary><p>As lutas são automáticas, mas no seu perfil (Mais, <b>Lutas: Por turnos</b>) dá pra lutar você mesmo, golpe a golpe. Vale pra briga que você começa com <b>Brigar</b> no perfil de alguém e pra chefões, feras, crises e histórias. O cenário é o da ilha onde a briga acontece (doces, festa, deserto, neve, mata, cidade, vulcão...) e no mar a luta é no convés. Na sua vez: <b>Lutar</b> abre seus 4 golpes, <b>Item</b> (remédio ou Pedra Abissal), <b>Defender</b> e <b>Fugir</b>. Golpes fortes gastam <b>fôlego</b>; os de graça e o Defender devolvem um, e todo mundo ganha um por rodada. Golpes novos vêm treinando Luta, Lâmina e Mira, subindo de nível, dominando a fruta e acordando a Vontade; escolha quais 4 levar em Perfil, Mais, <b>Golpes</b>. Cada fruta tem seu elemento e seus golpes (fogo queima, raio paralisa, gelo congela, água molha, luz cega). Fechar a janela no meio deixa o resto da luta no automático.</p></details>
+  <details><summary>Lutas por turnos</summary><p>Ao tocar em <b>Brigar</b> no perfil de alguém (ou enfrentar chefão, fera, crise) o jogo pergunta: <b>Lutar</b> (você escolhe cada golpe, turno a turno, até o fim) ou <b>Só simular</b> (a luta corre sozinha e o resultado sai no diário, como antes). Na sua vez: <b>Lutar</b> abre seus 4 golpes, <b>Item</b> (remédio ou Pedra Abissal), <b>Defender</b> e <b>Fugir</b>. Golpes fortes gastam <b>fôlego</b>; os de graça e o Defender devolvem um. O cenário é o da ilha (no mar, o convés).</p>
+  <p><b>Golpes:</b> o pirata sabe 4 de cada vez. Golpe novo (treino, nível, maestria da fruta, Vontade, ou pegar outra espada ou arma) pede pra <b>esquecer um</b> dos 4, ou não aprender. O que ele já soube volta com um <b>treinador</b> (guarda do porto ou ferreiro: Golpes, Relembrar), que também <b>vende golpes</b> que não se aprendem sozinho. Tem golpe pra cada estilo: duas espadas, três espadas, espada grande, cada espada e arma lendária com o seu próprio, armas de fogo por tipo (par de pistolas, rifle, canhão de mão) e por efeito (brasa, gelo, raio, gás, bala abissal). Os mais fortes vêm da fruta, das espadas lendárias e das armas lendárias. Veja tudo em Perfil, Mais, <b>Golpes</b>.</p>
+  <p><b>Contra outro jogador:</b> se ele estiver com o jogo aberto, recebe o desafio e aceita ou recusa (recusou, não tem briga). Aceitou: cada um escolhe os próprios golpes, ao vivo. Se ele não estiver olhando o jogo, o pirata dele luta sozinho e você joga a sua parte por turnos. Quem sair no meio deixa o pirata lutando sozinho.</p></details>
   <details><summary>Brigas</summary><p>Briga de bando é bando contra bando. Do seu lado entram os companheiros e quem da tripulação ou da aliança estiver na ilha; do outro, quem anda com quem você enfrenta: o capitão traz a tripulação, o oficial da Marinha traz a escolta da patente, o caçador às vezes um parceiro. Contra quem chega sozinho, esse pessoal fica olhando. Capitão pega capitão e cada um dos outros pega o seu. Quem derruba o seu vai ajudar: o capitão, se ele está apertado, ou quem do lado está pior. Quem cai está fora, e a briga só acaba quando um lado não tem mais ninguém de pé ou alguém foge. O diário conta quem pegou quem. Quem é muito mais forte nem pensa em fugir; no pau a pau, ou um pouco abaixo, tenta ou foge conforme o jeito. Quem saiu há pouco de outra briga entra machucado, e a ficha mostra. Dá pra se meter na briga dos outros pela ficha (botão <b>Ajudar</b>): quem é ajudado pode agradecer, nem ligar ou achar que foi por interesse.</p></details>
   <details><summary>Materiais e orbes</summary><p>Bandido, figura, fera, chefão e Imperador deixam <b>materiais</b> quando caem: couro, ferro-velho, pólvora, escamas, dentes, rubis… Cada tipo de ilha dá o seu (osso nas de caveira, pedra-brasa nas de fogo, pelo nas geladas, bala de vidro nas de doce, pena nas de nuvem). Tudo fica no <b>Baú</b>, em Materiais. Vende no comércio, e o morador certo paga 50% a mais (ferreiro paga pelo ferro, coveiro pelo osso, vidente pelo que é estranho). Todo dia uma ilha tem uma <b>encomenda</b> que paga duas a três vezes o preço. Os serviços também pedem material.</p><p>As <b>orbes</b> são raras: dos Mortos (caveira e assombração), de Brasa (fogo), da Geada (gelo), de Açúcar (doces) e das Marés (feras do mar). Com <b>3 iguais</b> no lugar certo, o pirata chama o chefão de lá (Rei dos Ossos, Titã de Lava, Rainha da Geada, Barão de Glacê, Mãe das Marés). Ganhando, leva tesouro e uma marca. Com as <b>5 diferentes</b>: <b>despertar</b> (mais força pra sempre, até 3 vezes) ou chamar o <b>Devorador de Estrelas</b>. O pirata usa sozinho quando acha que dá.</p></details>
   <details><summary>Ferreiro, aulas e balcões</summary><p>Cada morador tem o seu balcão: toque nele e use o botão dourado. O <b>ferreiro</b> afia o arsenal (+3% de força por nível, até +10) e forja espada com material. Velho marinheiro, guarda, contrabandista, cartógrafo e outros dão <b>aulas</b>: uma por perícia por dia. O carpinteiro naval leva ao <b>estaleiro</b>. O <b>coveiro</b> troca dez ossos por uma noite no cemitério, e de lá sai de tudo.</p></details>
@@ -9707,7 +9797,7 @@ function roModal(){modal(`<button class="x" id="rox" aria-label="Fechar"><i clas
  $('#rox').onclick=closeModal;$('#rook').onclick=closeModal;const tb=$('#mbox [data-take]');if(tb)tb.onclick=async()=>{closeModal();await takeOver()}}
 // a outra aba fechou ou o aparelho dormiu: depois de um tempo sem sinal dela, o pirata volta a viver aqui
 function roCheck(){if(!P||!readOnly||store.canWrite===false)return;const r=mineRemote||P;if(r.sess===SESS||r.sess==='motor'||Date.now()-(r.seen||0)>200e3){takeOver(true);toast('A outra aba parou de comandar. Seu pirata voltou a viver aqui.')}}
-setInterval(roCheck,20e3);setInterval(gqCheck,7e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roCheck()});
+setInterval(roCheck,20e3);setInterval(()=>{gqCheck();if(P&&live&&!readOnly)pvNet()},7e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roCheck()});
 
 let cr;
 function openCreator(){
@@ -10052,12 +10142,12 @@ boot();
 }
 
 </script>
-<script src="combate/dados.js?v=4"></script>
-<script src="combate/arte.js?v=4"></script>
-<script src="combate/fx.js?v=4"></script>
-<script src="combate/cenas.js?v=4"></script>
-<script src="combate/golpes.js?v=4"></script>
-<script src="combate/golpes_mais.js?v=4"></script>
-<script src="combate/batalha.js?v=4"></script>
+<script src="combate/dados.js?v=5"></script>
+<script src="combate/arte.js?v=5"></script>
+<script src="combate/fx.js?v=5"></script>
+<script src="combate/cenas.js?v=5"></script>
+<script src="combate/golpes.js?v=5"></script>
+<script src="combate/golpes_mais.js?v=5"></script>
+<script src="combate/batalha.js?v=5"></script>
 </body>
 </html>
