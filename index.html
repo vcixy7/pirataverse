@@ -3908,7 +3908,7 @@ function noChaoBolso(t,x){const f=x.f,isl=I[P.isl],tr=P.tr;
  Quem perde a briga fica um tempo no chão, tonto. Com o jogo aberto, você escolhe: acabar com ele, revirar os bolsos ou deixar.
  Se ninguém escolher, o pirata decide do jeito dele. Alguém do lado do caído pode entrar na frente.
  Furtar alguém acordado abre os bolsos dele: cada coisa tem a sua chance, e as raras são mais difíceis. Errar pode virar briga. */
-const DNW=150;
+const DNW=600; // ~5 minutos reais caído (furtando: o dobro)
 const FUD={gold:.25,s:.93,o:.85,r:.72,w:.6,c:.45,l:.92,f:.8,b:.65,comum:.4,rara:.6,lend:.85};
 const FUDI={ferrugem:.12,quebrada:.12,bugiganga:.2,remedio:.25,rede:.3,peixeira:.35,mapa:.4,joia:.45,bussola:.55,patua:.55,idolo:.65,pedra:.78,saveiro:.99};
 const FUDF={rara:.8,epica:.86,lend:.92,mit:.96};
@@ -4021,7 +4021,13 @@ function dnProt(o){const t=gnow(),isl=I[P.isl];
  if(o.k==='p'){const d=byUid(o.uid);if(!d)return null;const L=here().filter(y=>y.uid!==d.uid&&ally(y,d));return L.length&&chance(.7)?{t:'p',uid:L[0].uid,n:nm(L[0])}:null}
  return null}
 function dnSet(t,o){if(!live||readOnly||MOTOR||!P||P.st!=='terra'||P.dn)return false;const c=P.cb,isl=I[P.isl];
- P.dn=Object.assign({t,isl:P.isl,x:Math.round(((c&&c.x!=null?c.x:isl.x)+2.4)*10)/10,y:Math.round(((c&&c.y!=null?c.y:isl.y)+1.1)*10)/10},o);P.dn.pr=dnProt(P.dn);dirty=true;return true}
+ // às vezes quem cai ainda acha forças pra fugir (figura pega o primeiro barco)
+ if(o.k!=='p'&&chance(o.k==='f'?.2:.12)){const fx=o.k==='f'?figsNow(t).find(y=>y.f.id===o.id):null;
+  if(fx)figFoge(t,fx.f);else diary(`${cap1(o.n)} levantou cambaleando e sumiu correndo antes que ${nm(P)} decidisse alguma coisa.`);
+  toast(`${cap1(o.n)} ${o.k==='f'?'fugiu da ilha':'fugiu'} ainda ${G(o,'tonto','tonta')}.`,'boot');dirty=true;return true}
+ P.dn=Object.assign({t,isl:P.isl,x:Math.round(((c&&c.x!=null?c.x:isl.x)+2.4)*10)/10,y:Math.round(((c&&c.y!=null?c.y:isl.y)+1.1)*10)/10},o);P.dn.pr=dnProt(P.dn);dirty=true;
+ // abre a escolha sozinho depois que a briga assenta (e o botão no cartão fica até decidir)
+ const d0=P.dn;setTimeout(()=>{if(P&&P.dn===d0&&!d0.f&&$('#modal').hidden&&!document.hidden&&!ARN)dnModal()},2200);return true}
 // toque em quem está no chão: as escolhas (ou os bolsos, se já estava revirando)
 function dnToque(){if(!P||!P.dn||readOnly)return;if(P.dn.f)bolsoModal(dnAl(P.dn),true);else dnModal()}
 const dnEh=(k,id)=>!!(P&&P.dn&&P.dn.k===k&&P.dn.id===id&&P.st==='terra'&&P.isl===P.dn.isl);
@@ -4878,7 +4884,7 @@ function hour(t){
  if(P.rsT&&P.rsT.r&&t>P.rsT.ft+CBD+120)P.rsT=null;
  if(P.conv){if(P.st!=='terra')P.hp=Math.min(100,P.hp+2);if(P.hp>=100){P.conv=0;diary(`${nm(P)} tirou o último curativo. Inteir${G(P,'o','a')} de novo, só com a cicatriz pra contar a história.`);if(live)dirty=true}}
  if(P.frP&&(t-P.frP.t>360||!live)){const x=P.frP;P.frP=null;if(FR[x.id]&&!(fruitOwners()[x.id]&&fruitOwners()[x.id].uid!==P.uid)){diary('Cansou de esperar sua opinião e decidiu '+G(P,'sozinho','sozinha')+' o que fazer com a fruta.');frAuto(x.id,t,x.onde)}}
- if(P.dn){const d=P.dn;if(!live||P.st!=='terra'||P.isl!==d.isl||t-d.t>(d.f?DNW*4:DNW))dnAuto(t)}
+ if(P.dn){const d=P.dn;if(!live||P.st!=='terra'||P.isl!==d.isl||t-d.t>(d.f?DNW*2:DNW))dnAuto(t)}
  const h=Math.floor(t/60)%24;
  if(P.corC&&(t>=P.corC.ate||!corPode()))corCarta(corPode()?'prazo':'nao',t);
  if(P.cor>0&&P.fac!=='cor'){P.cor=0;P.corX=t;pub(`${nm(P)} mudou de lado e devolveu a carta de corso ao Governo Central.`,2)}
@@ -7817,7 +7823,7 @@ function draw(){
     {const F=praia(i,gt0);if(F&&F.vivo&&inV(F.x,F.y,3))push(F.y,()=>{drawMonster({n:F.n,fe:1},F.x,F.y,now,.55+Math.min(.6,F.ml/40),1);const [X,Y]=w2s(F.x,F.y);HIT.push({x:X,y:Y-z,r:Math.max(14,z*2),cr:i.id});if(z>=3.5)tagC(X,Y-Math.max(24,z*3),F.n,'#ffb0a8')})}
     if(CRI[i.n]&&i.plaza){const C=crSt(i,gt0);if(C&&C.on&&(C.k!=='seca'||C.causa==='barao')){const pl=i.lm.find(o=>o.k==='palacio'),bx=pl?pl.x:i.plaza[0]+2.6,by=pl?pl.y+1.2:i.plaza[1]-1.2;if(inV(bx,by,2))push(by,()=>{drawPerson(crLook(i,C),bx,by,0,1,'',C.boss.g==='f'?5:4);const [X,Y]=w2s(bx,by);HIT.push({x:X,y:Y-z*.75,r:Math.max(10,z*.8),cr:i.id});
      if(z>=8){cx.font=`800 ${Math.max(10,z*.36)|0}px Nunito`;cx.textAlign='center';const tw=cx.measureText(C.boss.n).width,lh=Math.max(14,z*.5),ly=Y-z*2.25-lh*.8;cx.fillStyle='rgba(60,8,16,.85)';cx.fillRect(X-tw/2-6-lh*.5,ly,tw+12+lh,lh);icDraw(cx,CRIK[C.k].i,X-tw/2-lh*.5,ly+lh*.1,lh*.8);cx.fillStyle='#ffb3ae';cx.fillText(C.boss.n,X+lh*.4,ly+lh*.78)}})}}
-    if(P&&P.dn&&P.dn.isl===i.id&&P.mar===MAR&&P.st==='terra'&&P.isl===i.id&&P.dn.x!=null&&inV(P.dn.x,P.dn.y,2)){const d=P.dn,L=dnLook(d);if(L)push(d.y,()=>{drawDown(L[0],d.x,d.y,L[1]);const [X,Y]=w2s(d.x,d.y);HIT.push({x:X,y:Y-z*.3,r:Math.max(12,z*.9),dn:1})});push(d.y+6,()=>{const [X,Y]=w2s(d.x,d.y);if(z>=6){cx.font=`800 ${Math.max(10,z*.32)|0}px Nunito`;cx.textAlign='center';cx.fillStyle='rgba(8,24,44,.8)';const tw=cx.measureText('no chão').width,lh=Math.max(14,z*.45),ly=Y+z*.35;cx.fillRect(X-tw/2-5,ly,tw+10,lh);cx.fillStyle='#ffcf3a';cx.fillText('no chão',X,ly+lh*.78)}})}
+    if(P&&P.dn&&P.dn.isl===i.id&&P.mar===MAR&&P.st==='terra'&&P.isl===i.id&&P.dn.x!=null&&inV(P.dn.x,P.dn.y,2)){const d=P.dn,L=dnLook(d);if(L)push(d.y,()=>{drawDown(L[0],d.x,d.y,L[1]);const [X,Y]=w2s(d.x,d.y);HIT.push({x:X,y:Y-z*.3,r:Math.max(26,z*1.1),dn:1})});push(d.y+6,()=>{const [X,Y]=w2s(d.x,d.y);if(z>=6){cx.font=`800 ${Math.max(10,z*.32)|0}px Nunito`;cx.textAlign='center';cx.fillStyle='rgba(8,24,44,.8)';const tw=cx.measureText('no chão').width,lh=Math.max(14,z*.45),ly=Y+z*.35;cx.fillRect(X-tw/2-5,ly,tw+10,lh);cx.fillStyle='#ffcf3a';cx.fillText('no chão',X,ly+lh*.78)}})}
     for(const x of figsAt(i.id,gt0)){if(busy.has(x.f.id)||dnEh('f',x.f.id))continue;const q=wander(i,'fig'+MAR+':'+x.f.id,pool);if(!inV(q.x,q.y,2))continue;
      push(q.y,()=>{drawPerson(x.f.lk,q.x,q.y,q.mv,q.f,x.f.k==='mar'?'mar':'',x.f.g==='f'?5:4);const [X,Y]=w2s(q.x,q.y);HIT.push({x:X,y:Y-z*.75,r:Math.max(10,z*.8),fig:x.f.id});
       if(z>=10&&lblFree(tsec,X,Y-z*2.25,Math.max(x.f.n.length*Math.max(10,z*.36)*.55+34,x.f.bnd!=null&&z>=14?bndF(x.f).n.length*Math.max(9,z*.28)*.55+8:0),Math.max(14,z*.5)+(x.f.bnd!=null&&z>=14?Math.max(9,z*.28)+4:0))){cx.font=`800 ${Math.max(10,z*.36)|0}px Nunito`;cx.textAlign='center';cx.fillStyle='rgba(8,24,44,.75)';const BB=bndF(x.f);const tk=BB?bndIco(BB):fkO(x.f).i,tx=x.f.n;if(BB&&z>=14){cx.font=`700 ${Math.max(9,z*.28)|0}px Nunito`;cx.fillStyle=BB.cor;cx.fillText(BB.n,X,Y-z*2.25-Math.max(10,z*.36)-4);cx.font=`800 ${Math.max(10,z*.36)|0}px Nunito`}const th=Math.max(14,z*.5),is=th>=20?16:Math.round(th),tw=cx.measureText(tx).width+14+is;cx.fillRect(X-tw/2,Y-z*2.25-Math.max(10,z*.36),tw,th);icDraw(cx,tk,X-tw/2+3,Y-z*2.25-Math.max(10,z*.36)+(th-is)/2,is);cx.fillStyle=fkO(x.f).c;cx.fillText(tx,X+(is+2)/2,Y-z*2.25)}})}}
@@ -8515,7 +8521,7 @@ function meCard(){const el=$('#me');if(!P||P.mar!==MAR){if(!el.hidden){el.hidden
   <small>${esc(meLoc(a))}</small></div>
  <button class="meDia" id="meDia" title="Diário e o que acontece na ilha" aria-label="Diário">${ic('scroll')}</button>
  <div class="meL"><span>Nível ${a.lvl}</span><span class="bar"><i style="width:${pc}%"></i></span><span>${pc}%</span></div>
- <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button></div>`;
+ <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button>${dnEh(P.dn&&P.dn.k,P.dn&&P.dn.id)&&!readOnly?`<button class="btn red" id="meDn" style="grid-column:1/-1">${ic('zzz')} ${esc(cap1(P.dn.n))} no chão — ${P.dn.f?'bolsos':'decidir'}</button>`:''}</div>`;
  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}if(el.hidden){el.hidden=false}meH()}
 function meH(){const el=$('#me');const hh=el.hidden?0:el.getBoundingClientRect().height;document.documentElement.style.setProperty('--meh',Math.round(hh)+'px')}
 $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!P)return;
@@ -8524,6 +8530,7 @@ $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||
  if(x.id==='meF'){if(follow){follow=false}else{if(GL.M){glOff();fit()}follow=true;const p=posOf(P);if(p)animZoom(p.x,p.y,Math.max(cam.z,14))}meCard();return}
  if(readOnly&&x.id==='meW'){roModal();return}
  if(x.id==='meW'){whPop();return}
+ if(x.id==='meDn'){dnToque();return}
  });
 // menu de sussurro em cima do cartão
 function whPop(force){const el=$('#whPop');if(!force&&!el.hidden){el.hidden=true;return}if(!P)return;if(readOnly){el.hidden=true;roModal();return}
