@@ -1614,7 +1614,7 @@ const store={mode:'solo',db:null,sb:null,user:null,uid:'solo',err:'',rows:new Ma
   if(this.mode==='sb'){
    const {dia,...pub}=JSON.parse(JSON.stringify(p));enxuga(pub);const now=Date.now();
    // só publica quando muda algo que os outros enxergam (ou a cada 2,5 min, pra dizer que está vivo)
-   const sig=JSON.stringify([pub.news[0]&&pub.news[0].t,pub.st,pub.isl,pub.via,pub.lvl,pub.bounty,pub.crew,pub.cap,pub.fruta,pub.boss,pub.fac,pub.n,pub.ep,pub.look,pub.sess,pub.mar,pub.fr.length,pub.ac&&pub.ac.k+pub.ac.t,pub.cb&&pub.cb.t,pub.cv&&pub.cv[0]&&pub.cv[0].i,(pub.tm||[]).length,(pub.bau||[]).length,pub.nk,pub.npx&&pub.npx[0]&&pub.npx[0].id+pub.npx[0].st,pub.dead&&pub.dead.t,pub.exec]);
+   const sig=JSON.stringify([pub.news[0]&&pub.news[0].t,pub.st,pub.isl,pub.via,pub.lvl,pub.bounty,pub.crew,pub.cap,pub.fruta,pub.boss,pub.fac,pub.n,pub.ep,pub.look,pub.sess,pub.mar,pub.fr.length,pub.ac&&pub.ac.k+pub.ac.t,pub.cb&&pub.cb.t,pub.cv&&pub.cv[0]&&pub.cv[0].i,(pub.tm||[]).length,(pub.bau||[]).length,pub.nk,pub.npx&&pub.npx[0]&&pub.npx[0].id+pub.npx[0].st,pub.dead&&pub.dead.t,pub.exec,pub.tq&&[pub.tq.id,pub.tq.u,pub.tq.ok,pub.tq.done,pub.tq.o]]);
    if(force||(sig!==this.sig&&now-this.lastPub>12e3)||now-this.lastPub>150e3){
     const {error}=await this.sb.from('piratas').upsert({id:this.uid,mar:pub.mar,data:pub});if(error)throw error;this.sig=sig;this.lastPub=now}
    const ds=dia&&dia[0]?dia[0].t+':'+dia.length:'';
@@ -1649,13 +1649,15 @@ const store={mode:'solo',db:null,sb:null,user:null,uid:'solo',err:'',rows:new Ma
  },
  async logout(){this.leaving=true;await flush(true);try{sessionStorage.removeItem('eraPiratas-criar')}catch(e){}await this.sb.auth.signOut();location.reload()},
 };
-let wDirty=false,writing=false,lastW=0;
+let wDirty=false,writing=false,lastW=0,wAgain=false;
 const persist=()=>{wDirty=true};
 async function flush(force){
+ if(writing&&force){wAgain=true;return}
  if(!P||readOnly||!wDirty||writing)return;if(!force&&Date.now()-lastW<6000)return;
  writing=true;wDirty=false;lastW=Date.now();P.seen=Date.now();P.sess=SESS;P.donoT=Date.now();P.vtm=gnow();
  try{await store.set(P,force);if(store.saveErr){store.saveErr='';store.err='';dirty=true}}catch(e){wDirty=true;if(store.mode==='sb'){const m=dbMsg(e);if(store.err!==m){store.err=store.saveErr=m;dirty=true;console.error(e)}}if(e&&e.code==='invalid_argument'){readOnly=true;toast('Você só pode assistir este mar: peça ao dono para te convidar como Editor.')}}
  writing=false;
+ if(wAgain){wAgain=false;if(wDirty)flush(true)}
 }
 
 /* ---------------- MUNDO (mapa determinístico por mar) ---------------- */
@@ -8751,8 +8753,14 @@ function trCheck(){if(!P||readOnly)return;
     persist();flush(true);dirty=true;if(TRO===d.uid)openTroca(d.uid);return}}}
  // pedido de troca chegando
  for(const d of OTH.values()){if(d.mar!==P.mar)continue;const th=trDele(d);if(!th||th.done||(P.tq&&P.tq.u===d.uid))continue;
-  if(P.trN!==th.id){P.trN=th.id;diary(`${nm(d)} quer fazer uma troca com ${nm(P)}. Abra a ficha de ${d.n} (ou o aviso no painel do pirata) pra ver.`);if(live)toast(`${d.n} quer trocar com você`,'handshake')}}}
-function trBox(){if(!P||readOnly)return'';const L=[];for(const d of OTH.values()){if(d.mar!==P.mar)continue;const th=trDele(d);if(!th||th.done)continue;
+  if(P.trN!==th.id){P.trN=th.id;diary(`${nm(d)} quer fazer uma troca com ${nm(P)}. Toque em “${d.n} quer trocar” no cartão do pirata pra ver.`);if(live)toast(`${d.n} quer trocar com você`,'handshake')}}}
+// a troca mais importante agora, pro botão do cartão: alguém pedindo, ou a minha aberta
+function trAviso(){if(!P||readOnly||P.mar!==MAR)return null;
+ for(const d of OTH.values()){if(d.mar!==P.mar)continue;const th=trDele(d);if(!th||th.done||P.tq&&P.tq.u===d.uid&&P.tq.done)continue;const mine=P.tq&&P.tq.u===d.uid&&!P.tq.done;
+  const H=mine?trHash(P.uid,P.tq.o,d.uid,th.o):'';return{u:d.uid,txt:mine?(th.ok===H&&H?`${d.n} concordou com a troca: ver`:`Troca com ${d.n}: abrir`):`${d.n} quer trocar: ver`}}
+ if(P.tq&&!P.tq.done&&Date.now()-P.tq.t<TRMS){const d=byUid(P.tq.u);if(d)return{u:d.uid,txt:`Troca com ${d.n}: esperando`}}
+ return null}
+function trBox(){if(!P||readOnly)return'';const L=[];for(const d of OTH.values()){if(d.mar!==P.mar)continue;const th=trDele(d);if(!th||th.done||P.tq&&P.tq.u===d.uid&&P.tq.done)continue;
   const mine=P.tq&&P.tq.u===d.uid;L.push(`<div class="inb"><b>${ic('handshake')} ${esc(nm(d))} ${mine?'está negociando uma troca com você':'quer trocar com você'}</b><small class="mut">Oferece: ${esc(trTxt(th.o))}</small><div class="row"><button class="btn gold sm" data-trab="${esc(d.uid)}">Abrir troca</button></div></div>`)}
  if(P.tq&&!P.tq.done&&!trDele(byUid(P.tq.u))){const d=byUid(P.tq.u);if(d)L.push(`<div class="inb"><b>${ic('handshake')} Troca com ${esc(nm(d))}</b><small class="mut">Esperando ${esc(d.n)} abrir. Você oferece: ${esc(trTxt(P.tq.o))}</small><div class="row"><button class="btn sm" data-trab="${esc(d.uid)}">Abrir troca</button></div></div>`)}
  return L.join('')}
@@ -9152,7 +9160,7 @@ function meCard(){const el=$('#me');if(!P||P.mar!==MAR){if(!el.hidden){el.hidden
   <small>${esc(meLoc(a))}</small></div>
  <button class="meDia" id="meDia" title="Diário e o que acontece na ilha" aria-label="Diário">${ic('scroll')}</button>
  <div class="meL"><span>Nível ${a.lvl}</span><span class="bar"><i style="width:${pc}%"></i></span><span>${pc}%</span></div>
- <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button>${(()=>{const f=enrAqui('fala'),g=enrAqui('enig');return f?`<button class="btn gold" id="meEF" style="grid-column:1/-1">${ic('chat')} Falar com ${esc(f.mn)}</button>`:g?`<button class="btn gold" id="meEG" style="grid-column:1/-1">${ic('scroll')} Resolver: ${esc(g.txt.toLowerCase())}</button>`:''})()}${whAOk()&&WHM[P.whA.k]?`<button class="btn gold" id="meWA" style="grid-column:1/-1">${ic(WHM[P.whA.k][0])} ${WHM[P.whA.k][1]}</button>`:''}${dnEh(P.dn&&P.dn.k,P.dn&&P.dn.id)&&!readOnly?`<button class="btn red" id="meDn" style="grid-column:1/-1">${ic('zzz')} ${esc(cap1(P.dn.n))} no chão — ${P.dn.f?'bolsos':'decidir'}</button>`:''}</div>`;
+ <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button>${(()=>{const f=enrAqui('fala'),g=enrAqui('enig');return f?`<button class="btn gold" id="meEF" style="grid-column:1/-1">${ic('chat')} Falar com ${esc(f.mn)}</button>`:g?`<button class="btn gold" id="meEG" style="grid-column:1/-1">${ic('scroll')} Resolver: ${esc(g.txt.toLowerCase())}</button>`:''})()}${whAOk()&&WHM[P.whA.k]?`<button class="btn gold" id="meWA" style="grid-column:1/-1">${ic(WHM[P.whA.k][0])} ${WHM[P.whA.k][1]}</button>`:''}${(()=>{const T=trAviso();return T?`<button class="btn gold" id="meTr" data-u="${esc(T.u)}" style="grid-column:1/-1">${ic('handshake')} ${esc(T.txt)}</button>`:''})()}${dnEh(P.dn&&P.dn.k,P.dn&&P.dn.id)&&!readOnly?`<button class="btn red" id="meDn" style="grid-column:1/-1">${ic('zzz')} ${esc(cap1(P.dn.n))} no chão — ${P.dn.f?'bolsos':'decidir'}</button>`:''}</div>`;
  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}if(el.hidden){el.hidden=false}meH()}
 function meH(){const el=$('#me');const hh=el.hidden?0:el.getBoundingClientRect().height;document.documentElement.style.setProperty('--meh',Math.round(hh)+'px')}
 $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!P)return;
@@ -9162,6 +9170,7 @@ $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||
  if(readOnly&&x.id==='meW'){roModal();return}
  if(x.id==='meW'){whPop();return}
  if(x.id==='meDn'){dnToque();return}
+ if(x.id==='meTr'){trIniciar(x.dataset.u);return}
  if(x.id==='meWA'){whMenuAbre();return}
  if(x.id==='meEF'){const f=enrAqui('fala');if(f)openMor(f.isl,f.mix);return}
  if(x.id==='meEG'){openEnig();return}
