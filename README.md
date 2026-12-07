@@ -75,6 +75,7 @@ Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele
 - **Crises de ilha:** rei tirano, seca e mercado de gente. Quem resolve liberta a ilha para todos.
 - **Capital:** a Cidade da Bússola é uma cidade enorme, com palácio e torres.
 - **Sussurro na hora:** se o pirata topa, larga tudo e faz; no mar, vai à ilha mais perto.
+- **Sussurro que pede escolha:** comprar, pegar serviço, vender, cavar e pescar pedidos por você abrem a loja, o quadro, a venda, o puzzle de cavar (frio/morno/quente) ou a pescaria pra você decidir. Sem você olhando, vira um botão no cartão. Caído no chão também ganha botão no cartão e fica uns 5 minutos esperando; às vezes foge.
 - **Lutas de chefão:** orbes, crises e o Devorador viram luta golpe a golpe, com replay no Baú.
 - **Feras na praia:** às vezes uma fera sobe na costa de uma ilha e dá para enfrentar em terra.
 - **Pescaria:** sussurre Pescar e, se o pirata topar, abre o minigame de acertar o verde, com fôlego que cansa e volta com descanso.

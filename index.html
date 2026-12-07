@@ -307,6 +307,11 @@ summary{font-weight:800;cursor:pointer}
 .encU{color:#9fd8ff!important}.encB{display:flex;gap:12px;align-items:flex-start;padding:8px;border-radius:10px;background:#ffffff08;margin-bottom:8px}.encB>div{display:flex;flex-direction:column;gap:2px}.encB .ic{flex:none}
 .encP{display:flex;flex-direction:column;gap:2px;padding:6px 9px;border-radius:9px;margin-bottom:5px;border:1px solid rgba(95,209,122,.35);background:rgba(95,209,122,.07);font-size:13.5px}.encP.m{border-color:rgba(229,83,75,.4);background:rgba(229,83,75,.07)}
 .efB{color:#5fd38a;font-weight:700;font-size:12.5px;margin-right:6px}.efM{color:#ff8b7b;font-weight:700;font-size:12.5px;margin-right:6px}
+.cvBox{max-width:440px}.cvG{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#5a3a1c;padding:6px;border-radius:10px;border:3px solid #2e1d0d}
+.cvT{aspect-ratio:1;border:0;border-radius:3px;cursor:pointer;background:#d9b46a;background-image:linear-gradient(45deg,#c79c52 25%,transparent 25%,transparent 75%,#c79c52 75%),linear-gradient(45deg,#c79c52 25%,transparent 25%,transparent 75%,#c79c52 75%);background-size:8px 8px;background-position:0 0,4px 4px;box-shadow:inset 0 -3px #a77d3a;color:#fff;font:800 11px Nunito;display:grid;place-items:center;padding:0}
+.cvT:hover:not(:disabled){filter:brightness(1.12)}.cvT:disabled{cursor:default}.cvT.frio,.cvT.morno,.cvT.quente{background:#2b1a0c;box-shadow:inset 0 3px #160c04}
+.cvT.frio small{color:#7fc4ff}.cvT.morno small{color:#ffcf3a}.cvT.quente small{color:#ff7a4d}.cvT.achou{background:#3a2610;box-shadow:inset 0 0 0 3px #4cd07d}.cvT.era{box-shadow:inset 0 0 0 3px #ffcf3a}
+.cvI{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-weight:700;font-size:14px;flex-wrap:wrap}
 .pjBox{max-width:440px}.pjF{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:13px;margin-bottom:10px}.pjF .arnB i{background:#5fd1c1}
 .pjAg{position:relative;background:linear-gradient(#1b4f7a,#0d2d4d);border-radius:12px;padding:14px 12px 12px;text-align:center;margin-bottom:10px;min-height:150px}
 .pjBo{display:inline-block;line-height:0}.pjBo.boia{animation:pjBoia 1.1s ease-in-out infinite}.pjBo.puxa{animation:pjPuxa .18s linear infinite}
@@ -4744,6 +4749,28 @@ function pjPega(o){const t=gnow(),mar=P.st==='mar',isl=mar&&P.via?I[P.via.to]:I[
  else if(x[1]>=95)pub(`${nm(P)} fisgou ${pxArt(x[0])} ${x[0]} ${onde}. Peixe raro.`,1);
  return solt.length?`O cesto encheu: devolveu ${solt[0]} pro mar.`:''}
 let PJ=null;
+// cavar com as próprias mãos: o ponto bom está escondido; cada buraco diz se está frio, morno ou quente
+let CVJ=null;const CVW=6,CVH=5;
+function openCava(){if(!P||P.st!=='terra')return;const isl=I[P.isl];const e=hl(P,'escav');const xm=xMarks().has(isl.id);
+ const n=Math.min(7,4+Math.floor(e/4)+(xm?1:0));const r=mkS('cvj'+P.uid+':'+Math.floor(gnow()));
+ CVJ={n,alvo:Math.floor(r()*CVW*CVH),cav:new Map(),fim:0,isl:P.isl,xm};
+ modal(`<div class="cvj"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${ic('pickaxe',24)} Cavar</h2><button class="x" id="cvX" aria-label="Fechar">${ic('close')}</button></div>
+ <p class="mut" style="margin:4px 0 10px;font-size:13px">${esc(isl.n)}. Escolha onde a pá entra. Cada buraco diz se o ponto bom está <b style="color:#7fc4ff">frio</b>, <b style="color:#ffcf3a">morno</b> ou <b style="color:#ff7a4d">quente</b>.${xm?' Hoje tem um X nessa ilha.':''}</p>
+ <div class="cvG" id="cvG">${Array.from({length:CVW*CVH},(_,j)=>`<button class="cvT" data-cv="${j}" aria-label="Cavar aqui"></button>`).join('')}</div>
+ <div class="cvI"><span id="cvN"></span><span id="cvM"></span></div></div>`,'cvBox');
+ cvjUi();$('#cvX').onclick=()=>{cvjFim(false);closeModal()};$('#cvG').onclick=e=>{const b=e.target.closest('[data-cv]');if(b)cvjCava(+b.dataset.cv)}}
+function cvjUi(){const s=CVJ;if(!s||!$('#cvN'))return;$('#cvN').innerHTML=`${ic('pickaxe')} ${s.n-s.cav.size} ${s.n-s.cav.size===1?'pazada':'pazadas'}`}
+function cvjCava(j){const s=CVJ;if(!s||s.fim||s.cav.has(j))return;if(P.st!=='terra'||P.isl!==s.isl){cvjFim(false);closeModal();return}
+ const ax=s.alvo%CVW,ay=(s.alvo/CVW)|0,x=j%CVW,y=(j/CVW)|0,d=Math.max(Math.abs(ax-x),Math.abs(ay-y));
+ const q=d===0?'achou':d===1?'quente':d===2?'morno':'frio';s.cav.set(j,q);
+ const b=$('#cvG').querySelector(`[data-cv="${j}"]`);b.className='cvT '+q;b.innerHTML=q==='achou'?ic('chest',28):`<small>${q}</small>`;b.disabled=true;
+ P.ac={k:'cavar',t:gnow(),d:60,wh:1};cvjUi();
+ if(q==='achou'){$('#cvM').innerHTML=`<b style="color:#4cd07d">A pá bateu em algo!</b>`;cvjFim(true)}
+ else if(s.cav.size>=s.n){const B=$('#cvG').querySelector(`[data-cv="${s.alvo}"]`);if(B)B.classList.add('era');$('#cvM').innerHTML=`<span class="mut">Era ali. Ficou pra próxima.</span>`;cvjFim(false)}}
+function cvjFim(ok){const s=CVJ;if(!s||s.fim)return;s.fim=1;if(P.st!=='terra'||P.isl!==s.isl)return;const t=gnow();
+ // quanto menos pazadas sobrou, menos sorte no que sai
+ cavar(t,ok?.18+(s.n-s.cav.size)*.03:-1);persist();flush(true);dirty=true;
+ const m=$('#cvM'),e=P.dia&&P.dia[0];if(m&&ok&&e)m.innerHTML+=`<p style="margin:6px 0 0;font-size:13.5px">${icTxt(esc(e.txt))}</p>`}
 function openPesca(){if(!P)return;const why=pjPode();folIni();
  modal(`<div class="pj"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${ic('fishing',24)} Pescaria</h2><button class="x" id="pjX" aria-label="Fechar">${ic('close')}</button></div>
  <p class="mut" style="margin:4px 0 10px;font-size:13px">${P.st==='mar'?'Do convés, navegando.':'Na beira de '+esc(I[P.isl].n)+'.'} Quando morder, puxe com o ponteiro na faixa verde.</p>
@@ -5100,14 +5127,15 @@ function vender(t,forca){const isl=I[P.isl];if(P.st!=='terra'||!temComercio(isl)
  diary(`Levou tudo até ${onde} e vendeu: ${vendaLista(L)}. Ganhou ${fmt(g)} dobrões.`);if(L.some(x=>x.t==='px'&&'lm'.includes(x.r)))pub(`${nm(P)} vendeu um peixe ${L.some(x=>x.r==='m')?'mítico':'lendário'} em ${isl.n} por uma fortuna.`,1);return true}
 // troca: sem dinheiro, paga com o que tem no cesto e no baú (cada coisa vale a sua raridade). Troco volta em dobrões.
 function trocaPlano(isl,falta){const L=vendaItens(isl);const use=[];let v=0;for(const x of L){if(v>=falta)break;const q=Math.min(x.q,Math.ceil((falta-v)/x.p));if(q<=0)continue;use.push(Object.assign({},x,{q}));v+=q*x.p}return v>=falta?{use,v}:null}
-function cavar(t){
+function cavar(t,bn){bn=bn||0;
  const isl=I[P.isl];const e=hl(P,'escav')+(perk('pesq')?2:0)+LGv(P,'dig',0)+(W8('cavar')||W8('tesouro')?3:0);treino('escav',ri(1,3));P.xp+=3;
+ if(bn<0){if(!(chance(.25)&&matDrop('cavar').length))diary(pick([`Abriu buraco atrás de buraco em ${isl.n} e não achou o ponto certo.`,`A terra de ${isl.n} não entregou nada dessa vez.`]));return}
  const d=dayOf(t);if(!P.xd||P.xd.d!==d)P.xd={d,l:[]};
- if(xMarks().has(isl.id)&&!P.xd.l.includes(isl.id)&&chance(.3+e*.05)){P.xd.l.push(isl.id);
+ if(xMarks().has(isl.id)&&!P.xd.l.includes(isl.id)&&chance(.3+e*.05+bn)){P.xd.l.push(isl.id);
   if(chance(DROP.tesouro)){findFruit(t,'num baú marcado com X em '+isl.n);return}
   const g=Math.round(ri(80,400)*(1+isl.dg/4)*(1+e*.05));P.gold+=g;P.xp+=15+isl.dg;P.fame+=1;P.last=t;pub(`${nm(P)} achou o X de ${isl.n} e desenterrou um baú com ${fmt(g)} dobrões.`,g>1500?2:1);return}
  if(chance(DROP.explorar)){findFruit(t,'cavando em '+isl.n);return}
- const r=R()+e*.025,dz=1+isl.dg/5;
+ const r=R()+e*.025+bn,dz=1+isl.dg/5;
  if(r<.06&&isl.dg>P.lvl){const dmg=Math.round(ri(5,15)*(1+(isl.dg-P.lvl)/8)*dmgMod());P.hp=Math.max(1,P.hp-dmg);diary(`Cavou bem em cima de ${pick(['um ninho de caranguejos-de-fogo','um formigueiro gigante','uma cobra enrolada','uma armadilha antiga'])} em ${isl.n} (-${dmg} de saúde).`)}
  else if(r<.76){if(chance(.3)&&matDrop('cavar').length){}else if(chance(.35))diary(pick([`Cavou a tarde toda em ${isl.n} e só achou pedra.`,`Abriu um buraco fundo em ${isl.n}. Só tinha raiz e minhoca.`,`Procurou, procurou e não achou nada em ${isl.n}.`,`Cavou na praia de ${isl.n} e achou… um osso de peixe.`,`A pá voltou vazia. ${isl.n} não quis dar nada hoje.`]))}
  else if(r<.86){const g=Math.max(1,Math.round(ri(1,12)*dz*(1+e*.05)));P.gold+=g;diary(`Cavou em ${isl.n} e achou ${g} ${g>1?'dobrões perdidos':'dobrão perdido'}.`)}
@@ -5832,7 +5860,7 @@ function applyIncoming(){
 const WHIS=[
  {k:'tesouro',n:'Procurar tesouro',d:'Com mapa, tenta achar o baú. Sem mapa, sai atrás de pistas.'},
  {k:'explorar',n:'Explorar a ilha',d:'Anda pela ilha atrás de moedas, achados, ruínas, mapas e pedras antigas.'},
- {k:'cavar',n:'Cavar',d:'Cava aqui. Quase sempre sai só terra; no X do dia a chance é maior.'},
+ {k:'cavar',n:'Cavar',d:'Você escolhe onde a pá entra: cada buraco diz frio, morno ou quente.'},
  {k:'amigos',n:'Fazer amigos',d:'Puxa conversa pra fazer amizade. Pode dar certo, ficar morno ou azedar.'},
  {k:'briga',n:'Arrumar briga',d:'Procura briga. Pode ganhar fama ou apanhar.'},
  {k:'cuidado',n:'Tomar cuidado',d:'Evita briga e lugar perigoso, e se machuca menos enquanto durar.'},
@@ -5842,8 +5870,8 @@ const WHIS=[
  {k:'descansar',n:'Descansar',d:'Recupera saúde mais rápido enquanto durar.'},
  {k:'diversao',n:'Se divertir',d:'Festa, dados, música e mar: levanta o ânimo.'},
  {k:'conversar',n:'Conversar com o pessoal',d:'Ouve as fofocas do cais. Às vezes vem uma dica que presta.'},
- {k:'missao',n:'Pegar um serviço',d:'Pega um serviço do quadro, onde tiver.'},
- {k:'comprar',n:'Ir às compras',d:'Compra o que achar que precisa e couber no bolso.'},
+ {k:'missao',n:'Pegar um serviço',d:'Vai até o quadro de serviços e você escolhe qual pegar.'},
+ {k:'comprar',n:'Ir às compras',d:'Vai até a loja e abre o balcão pra você escolher.'},
  {k:'vender',n:'Vender no comércio',d:'Leva peixe e achados ao comércio. Sem comércio aqui, vai até o mais perto.'},
  {k:'chefe',n:'Caçar o monstro',d:'Vai atrás do monstro do mar que estiver por perto.'},
  {k:'pescar',n:'Pescar no mar',d:'Pesca mais vezes enquanto durar. O peixe vai pro cesto.'},
@@ -5879,9 +5907,10 @@ function whisper(k,arg){
    if(k==='viajar'&&P.casco!=null&&P.casco<15)diary(`O barco está aos pedaços (casco ${Math.round(P.casco)}%). Sem conserto, ${nm(P)} não sai do porto.`);
    else if(P.st==='terra'||k==='rumo'&&P.st==='mar'&&P.via)whRun(k,arg,t)}
   else if(k==='pescar'&&pjUI()){if(P.st==='terra')whRun('pescar','pj',t);else P.whQ=null;pjAbre=1}
+  else if(k==='cavar'&&P.st==='terra'&&!cbOn(P,t)&&whUI()){whRun('cavar','cj',t);pjAbre=2}
   else whFaz(k,arg,t)}
  persist();flush(true);dirty=true;renderDrawer();
- if(pjAbre)setTimeout(openPesca,40);
+ if(pjAbre)setTimeout(pjAbre===2?openCava:openPesca,40);
 }
 // pescaria na mão: só quando o pirata topa o sussurro de pescar, com você olhando
 function pjUI(){return live&&!readOnly&&!MOTOR&&!document.hidden&&!P.prA&&!cbOn(P,gnow())&&(P.st==='mar'||P.st==='terra'&&!!(I[P.isl].coast||[]).length)}
@@ -5917,15 +5946,16 @@ function whRun(k,arg,t){const capt0=()=>!(P.crew&&P.crew!==P.uid);
   if(k==='briga'&&!cbOn(P,t))briga(t);
   if(k==='bandeira'&&!cbOn(P,t))fincar(t,true);
   if(k==='conversar'&&!cbOn(P,t))fofoca(t);
-  if(k==='vender'&&!vender(t,1)){const L=vendaItens(I[P.isl]);if(!L.length)diary('Não tem nada pra vender: cesto e baú vazios.');else if(P.crew&&P.crew!==P.uid)diary('Aqui não tem comércio, e o rumo quem decide é a capitania.');else{const alvo=I.filter(i=>i.id!==P.isl&&!i.prisao&&temComercio(i)&&tripDg(P.isl,i.id)<=P.lvl+dangerTol()).sort((a,b)=>Math.hypot(wdx(a.x,I[P.isl].x),a.y-I[P.isl].y)-Math.hypot(wdx(b.x,I[P.isl].x),b.y-I[P.isl].y))[0];if(alvo)go(alvo.id,'Foi vender o que tinha no comércio de '+alvo.n+'.');else diary('Não achou comércio por perto que desse pra ir.')}}
+  if(k==='vender'&&temComercio(I[P.isl])&&I[P.isl].npc&&I[P.isl].npc.k==='loja'&&vendaItens(I[P.isl]).length)whMenu('vender',t);
+  else if(k==='vender'&&!vender(t,1)){const L=vendaItens(I[P.isl]);if(!L.length)diary('Não tem nada pra vender: cesto e baú vazios.');else if(P.crew&&P.crew!==P.uid)diary('Aqui não tem comércio, e o rumo quem decide é a capitania.');else{const alvo=I.filter(i=>i.id!==P.isl&&!i.prisao&&temComercio(i)&&tripDg(P.isl,i.id)<=P.lvl+dangerTol()).sort((a,b)=>Math.hypot(wdx(a.x,I[P.isl].x),a.y-I[P.isl].y)-Math.hypot(wdx(b.x,I[P.isl].x),b.y-I[P.isl].y))[0];if(alvo)go(alvo.id,'Foi vender o que tinha no comércio de '+alvo.n+'.');else diary('Não achou comércio por perto que desse pra ir.')}}
   if(k==='missao'&&P.mis&&P.mis.tp==='enredo'){const a=misAlvo();P.mis.wb=t+240;if(a!=null&&a!==P.isl&&P.st==='terra'){if(capt0())go(a,`Foi cuidar do serviço “${P.mis.txt}”.`);else diary('Mas o rumo quem decide é a capitania.')}else enrHour(t);k='_'}
   if((k==='missao'||k==='comprar')){const nk=k==='missao'?'mis':'loja',ok2=i=>i.npc&&i.npc.k===nk;
-   if(ok2(I[P.isl])){if(k==='missao'){if(P.mis)diary(`Já está com um serviço de ${P.mis.npc}. Primeiro termina esse.`);else{missao(t);if(!P.mis)diary(`${I[P.isl].npc.n} não tinha serviço que prestasse hoje.`)}}else comprar(t)}
+   if(ok2(I[P.isl])){if(k==='missao'&&P.mis)diary(`Já está com um serviço de ${P.mis.npc}. Primeiro termina esse.`);else whMenu(k,t)}
    else if(!capt0())diary(`Aqui não tem ${k==='missao'?'quadro de serviços':'loja'}, e o rumo quem decide é a capitania.`);
    else{const alvo=I.filter(i=>i.id!==P.isl&&!i.prisao&&ok2(i)&&tripDg(P.isl,i.id)<=P.lvl+dangerTol()).sort((a,b)=>Math.hypot(wdx(a.x,I[P.isl].x),a.y-I[P.isl].y)-Math.hypot(wdx(b.x,I[P.isl].x),b.y-I[P.isl].y))[0];
     if(alvo){P.whQ={k,arg,t};go(alvo.id,`Aqui não tem ${k==='missao'?'quadro de serviços':'loja'}.`)}else diary('Não achou nenhuma ilha por perto com isso.')}}
-  if(k==='cavar')cavar(t);
-  if(k==='pescar'&&arg!=='pj'&&P.st==='terra'&&I[P.isl].coast.length)pescaAto(t);
+  if(k==='cavar'&&arg!=='cj')whMenu('cavar',t);
+  if(k==='pescar'&&arg!=='pj'&&P.st==='terra'&&I[P.isl].coast.length)whMenu('pescar',t);
   if(k==='chefe'&&P.st==='terra'&&praia(I[P.isl],t)&&praia(I[P.isl],t).vivo){feraTerra(t,I[P.isl],praia(I[P.isl],t))}
   else if(k==='chefe'){const b=bossNow();if(b.active&&!b.dead&&P.st==='terra'&&b.isl!==P.isl&&capt0())go(b.isl,`Foi atrás de ${b.b.n}.`);else{bossHour(t);impHour(t)}}
   if(k==='bau'&&P.bau&&P.bau.length){const rk=id=>['rara','epica','lend','mit'].indexOf(FR[id].rar);comerBau(P.bau.reduce((b,x,j)=>rk(x.id)>rk(P.bau[b].id)?j:b,0))}
@@ -5933,6 +5963,16 @@ function whRun(k,arg,t){const capt0=()=>!(P.crew&&P.crew!==P.uid);
  const AK={tesouro:'tesouro',explorar:'explorar',cavar:'cavar',amigos:'taverna',briga:'briga',treinar:'treinar',descansar:'descansar',diversao:'festa',conversar:'conversar',missao:'missao',comprar:'comprar',vender:'vender',pescar:'pescar',bandeira:'briga'};
  if(P.st==='terra'&&AK[k]&&!P.whQ&&P.isl!=null&&!(P.via&&P.st==='mar')){if(!P.ac||!ACTS[P.ac.k])P.ac={k:AK[k],t,d:150};P.ac.t=t;P.ac.d=Math.max(P.ac.d||0,120);P.ac.wh=1}
 }
+// sussurro que pede escolha sua (loja, quadro, venda, pá, linha): o pirata chega lá e espera você decidir
+const WHM={comprar:['cart','Abrir a loja','chegou na loja e espera você escolher o que levar'],missao:['scroll','Ver os serviços','está na frente do quadro, esperando você escolher o serviço'],
+ vender:['coin','Vender no comércio','chegou no comércio e espera você dizer o que vender'],cavar:['pickaxe','Cavar','está com a pá na mão, esperando você dizer onde cavar'],pescar:['fishing','Pescar','está com a linha pronta, esperando você']};
+function whUI(){return live&&!readOnly&&!MOTOR&&!document.hidden&&!(P&&P.prA)&&$('#modal').hidden}
+function whMenu(k,t){P.whA={k,isl:P.isl,t};if(whUI()){setTimeout(whMenuAbre,60);return}diary(`${nm(P)} ${WHM[k][2]}.`);dirty=true}
+function whAOk(){const a=P&&P.whA;return!!a&&P.st==='terra'&&P.isl===a.isl&&gnow()-a.t<3*1440&&!readOnly}
+function whMenuAbre(){if(!whAOk()){if(P)P.whA=null;return}const k=P.whA.k,i=I[P.isl];P.whA=null;meCard();
+ if(k==='comprar'||k==='missao'){if(i.npc)openLoja(P.isl)}
+ else if(k==='vender'){LJS=null;LJT='vender';openLoja(P.isl,true)}
+ else if(k==='cavar')openCava();else if(k==='pescar')openPesca()}
 // sussurro guardado (estava no mar ou no meio de uma briga): faz assim que der
 function whFila(t){const q=P.whQ;if(!q||P.st!=='terra'||cbOn(P,t)||P.prA)return;if(t-q.t>3*1440){P.whQ=null;return}
  diary(`Pisou em ${I[P.isl].n} e foi direto fazer o que você tinha pedido.`);whRun(q.k,q.arg,t)}
@@ -8521,7 +8561,7 @@ function meCard(){const el=$('#me');if(!P||P.mar!==MAR){if(!el.hidden){el.hidden
   <small>${esc(meLoc(a))}</small></div>
  <button class="meDia" id="meDia" title="Diário e o que acontece na ilha" aria-label="Diário">${ic('scroll')}</button>
  <div class="meL"><span>Nível ${a.lvl}</span><span class="bar"><i style="width:${pc}%"></i></span><span>${pc}%</span></div>
- <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button>${dnEh(P.dn&&P.dn.k,P.dn&&P.dn.id)&&!readOnly?`<button class="btn red" id="meDn" style="grid-column:1/-1">${ic('zzz')} ${esc(cap1(P.dn.n))} no chão — ${P.dn.f?'bolsos':'decidir'}</button>`:''}</div>`;
+ <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button>${whAOk()&&WHM[P.whA.k]?`<button class="btn gold" id="meWA" style="grid-column:1/-1">${ic(WHM[P.whA.k][0])} ${WHM[P.whA.k][1]}</button>`:''}${dnEh(P.dn&&P.dn.k,P.dn&&P.dn.id)&&!readOnly?`<button class="btn red" id="meDn" style="grid-column:1/-1">${ic('zzz')} ${esc(cap1(P.dn.n))} no chão — ${P.dn.f?'bolsos':'decidir'}</button>`:''}</div>`;
  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}if(el.hidden){el.hidden=false}meH()}
 function meH(){const el=$('#me');const hh=el.hidden?0:el.getBoundingClientRect().height;document.documentElement.style.setProperty('--meh',Math.round(hh)+'px')}
 $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!P)return;
@@ -8531,6 +8571,7 @@ $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||
  if(readOnly&&x.id==='meW'){roModal();return}
  if(x.id==='meW'){whPop();return}
  if(x.id==='meDn'){dnToque();return}
+ if(x.id==='meWA'){whMenuAbre();return}
  });
 // menu de sussurro em cima do cartão
 function whPop(force){const el=$('#whPop');if(!force&&!el.hidden){el.hidden=true;return}if(!P)return;if(readOnly){el.hidden=true;roModal();return}
@@ -9284,7 +9325,7 @@ function renderDrawer(){
   h=`<h3 class="sec" style="margin-top:0">Como funciona</h3>
   <p>Cada conta é um pirata de um jogador de verdade. Ele vive sozinho: decide aonde ir, o que fazer, com quem brigar e de quem ficar amigo. Você não controla o pirata; você sussurra.</p>
   <p class="mut" style="font-size:13.5px">Um mundo inspirado em <b>One Piece</b>: frutas malditas, Vontade, Imperadores, Corsários do Mar, Marinha, revolucionários, cartazes de procura-se e um tesouro no fim do horizonte. Os nomes, as pessoas e a história daqui são próprios.</p>
-  <details><summary>Sussurros</summary><p>O sussurro é uma sugestão, e o pirata aceita ou recusa conforme o jeito dele: leal e disciplinado escuta mais, cabeça-dura escuta menos. O ânimo também conta, e muitos sussurros seguidos cansam.</p><p>Se ele recusa, insistir logo depois quase nunca funciona. Duas recusas seguidas e ele não faz de jeito nenhum por um dia de jogo. Passado o tempo, volta a escutar normalmente.</p><p>Aceitar não garante nada: às vezes ele se distrai e deixa pra depois, e o que ele tenta pode dar certo ou errado. O foco de um sussurro aceito dura meio dia de jogo.</p></details>
+  <details><summary>Sussurros</summary><p>O sussurro é uma sugestão, e o pirata aceita ou recusa conforme o jeito dele: leal e disciplinado escuta mais, cabeça-dura escuta menos. O ânimo também conta, e muitos sussurros seguidos cansam.</p><p>Se ele recusa, insistir logo depois quase nunca funciona. Duas recusas seguidas e ele não faz de jeito nenhum por um dia de jogo. Passado o tempo, volta a escutar normalmente.</p><p>Aceitar não garante nada: às vezes ele se distrai e deixa pra depois, e o que ele tenta pode dar certo ou errado. O foco de um sussurro aceito dura meio dia de jogo.</p><p>Compras, serviços, venda, cavar e pescar pedidos por você não acontecem sozinhos: ele vai até lá e abre a loja, o quadro, a pá ou a linha pra <b>você</b> escolher. Se você não estiver olhando, aparece um botão no cartão dele. Quando é ele que decide fazer sozinho, faz do jeito dele.</p></details>
   <details><summary>Necessidades: barriga, barco e ânimo</summary><p>Tudo o que o pirata faz no tempo livre tem um motivo, que aparece junto do que ele está fazendo. As três barras ficam na ficha dele.</p><p><b>Barriga:</b> a fome cresce com o tempo. Ele pesca, cozinha o peixe do cesto ou paga um prato na taverna. Com muita fome, perde saúde.</p><p><b>Barco:</b> o casco se gasta no mar, em tempestade e em briga com fera. Casco ruim faz água no meio da viagem; quase destruído, o barco não sai do porto até ser consertado.</p><p><b>Ânimo:</b> cai com o tempo e com derrotas; sobe com festa, dados, música, mar e passeio. Com ânimo alto ele escuta mais sussurros e faz amizade com mais facilidade; com ânimo baixo, arruma mais briga.</p><p>O resto também tem razão de ser: cava quando a ilha tem o X do dia, quando seguiu uma dica ou quando precisa de dinheiro; explora a ilha que ainda não conhece; pesca pra comer ou pra vender; afia a lâmina quando tem cartaz.</p></details>
   <details><summary>Amizade e rivalidade</summary><p>Cada pessoa que o pirata conhece tem um laço com ele, mostrado numa barra. Cheia de verde é o máximo de amizade; cheia de vermelho, o máximo de rixa. Os níveis são: <b>arqui-inimigos</b>, <b>inimigos</b>, <b>rivais</b>, <b>desafetos</b>, <b>conhecidos</b>, <b>colegas</b>, <b>amigos</b>, <b>super amigos</b> e <b>melhores amigos</b>.</p><p>Conversa, festa, taverna e o sussurro “Fazer amigos” mexem no laço. Cada tentativa pode dar certo, ficar morna ou azedar; briga sempre esfria. Só a partir de amigos um morador ensina alguma coisa (língua antiga, pesca, navegação, golpes, lábia…) e dá presente ou dica, e quanto maior o nível, maior a chance.</p></details>
   <details><summary>Conversas</summary><p>O pirata puxa conversa com quem estiver por perto: outros jogadores e os moradores de cada ilha, que têm nome, ofício e humor e são os mesmos pra todo mundo do mesmo mar.</p><p>O assunto vem do que está acontecendo: evento do mar, jornal, cartaz, fruta, tripulação, tesouro, briga antiga. A conversa pode virar amizade ou rixa, dica de tesouro, desconto, convite pra tripulação ou briga. O outro jogador recebe a conversa e o pirata dele lembra dela.</p><p>A conversa inteira fica no diário, e o Jornal mostra o papo no cais de todo o mar.</p></details>
