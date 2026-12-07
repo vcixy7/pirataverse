@@ -385,7 +385,8 @@ body:has(#modal:not([hidden])) #coach{visibility:hidden;pointer-events:none}
 @keyframes pjBoia{50%{transform:translateY(6px)}}@keyframes pjPuxa{25%{transform:translate(-3px,2px) rotate(-4deg)}75%{transform:translate(3px,-2px) rotate(4deg)}}
 .pjMsg{margin:8px 0;font-weight:700;font-size:14.5px}.pjMsg.go{color:#ffcf3a}.pjMsg.ok{color:#4cd07d}.pjMsg.no{color:#ff8b7b}
 .svC{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px}.svC button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;border-radius:10px;border:1px solid #ffffff22;background:#0003;color:var(--ink);font:inherit;font-size:11.5px;line-height:1.15;text-align:center;cursor:pointer;min-height:58px}.svR .btn{min-width:64px;min-height:40px}.svC button.on{border-color:var(--gold,#f2c230);background:#f2c23022}
-.svL{display:grid;gap:6px}.svR{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:#0003}.svR b{display:block}.svR small{color:var(--mut,#9aa);font-size:12.5px}
+.svL{display:grid;gap:6px}.svA{flex:none;border:0;padding:2px;border-radius:12px;background:#0004;line-height:0;cursor:pointer}.svA[tabindex]{cursor:default}.svT{flex:1;min-width:0}.svT i{display:block;font-style:normal;font-size:13px;color:var(--gold,#f2c230)}
+.svR{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:#0003}.svR b{display:block}.svR small{color:var(--mut,#9aa);font-size:12.5px}
 .pjBox #pjPu{display:block;width:100%;margin-top:10px;background:#c8452f;color:#fff;border-color:#7a1f12;box-shadow:0 4px 0 #7a1f12;min-height:68px;font-size:24px;font-weight:800;letter-spacing:.5px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.pjBox #pjPu[hidden]{display:none}.pjBox #pjPu:active{transform:scale(.97)}.pjAg{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .pjBar{position:relative;height:40px;border-radius:8px;background:#0008;border:2px solid #0006;cursor:pointer;margin-top:6px;overflow:hidden}
 .pjZ{position:absolute;top:0;bottom:0;background:#4cd07d;box-shadow:inset 0 0 0 2px #2b8a4c}.pjC{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2px;background:#fff;box-shadow:0 0 6px #fff}
@@ -6301,6 +6302,12 @@ function whMenuAbre(){if(!whAOk()){if(P)P.whA=null;return}const k=P.whA.k,i=I[P.
  else if(k==='cavar')openCava();else if(k==='pescar')openPesca()}
 // ir até um serviço: carpinteiro, ferreiro, loja, comércio, mestre… os mais perto de onde o pirata está, com o tempo de mar e o perigo
 const morIx=(i,k)=>moradores(i).findIndex(m=>m.k===k);
+// o rosto do dono da loja ou do quadro de serviços (o mesmo que anda na ilha)
+function npcLk(i){const h=strH('npc'+i.id);return{skin:h%6,hair:(h>>>3)%5,hat:i.npc.k==='loja'?'bandana':'couro',hatC:i.npc.k==='loja'?'#1fae63':'#ffcf3a',top:i.npc.k==='loja'?'#e8e3da':'#8b5a2b',mark:(h>>>7)%2?'barba':'nada'}}
+// quem atende o serviço naquela ilha: morador (com ficha) ou o dono da loja/quadro
+function servQuem(S,i){const mor=k=>{const ix=morIx(i,k);if(ix<0)return null;const m=moradores(i)[ix];return{lk:m.lk,n:m.n,role:m.role,ix}};
+ const npc=()=>i.npc?{lk:npcLk(i),n:i.npc.n,role:i.npc.k==='loja'?'dono da loja':'quem cuida do quadro',ix:null}:null;
+ if(S.k==='loja'||S.k==='mis')return npc();if(S.k==='vend')return(i.npc&&i.npc.k==='loja'?npc():null)||mor('merc')||mor('ferr')||mor('pesc');return mor(S.k)}
 const SERV=[
  {k:'carp',n:'Carpinteiro naval',i:'ship',d:'Barco maior, equipamento e barco novo',tem:i=>temCarp(i),abre:x=>openEstaleiro(x)},
  {k:'ferr',n:'Ferreiro',i:'hammer',d:'Forjar e melhorar armas',tem:i=>morIx(i,'ferr')>=0,abre:x=>openBalcao(x,morIx(I[x],'ferr'))},
@@ -6323,10 +6330,11 @@ function openServ(k){if(!P||readOnly)return;if(k)SRV=k;const S=SERV.find(x=>x.k=
  modal(`<div class="sv"><h2 style="margin:0 0 4px">${ic('pin',24)} Ir até um serviço</h2><p class="mut" style="margin:0 0 10px;font-size:13px">Os mais perto de ${P.st==='mar'?'onde o barco está':esc(I[P.isl].n)}. ${esc(P.n)} decide se topa a viagem.${capt?'':' O rumo quem decide é a capitania.'}</p>
  <div class="svC">${SERV.map(x=>`<button data-sv="${x.k}" class="${x.k===S.k?'on':''}">${ic(x.i,20)}<span>${esc(x.n)}</span></button>`).join('')}</div>
  <p class="mut" style="margin:10px 0 6px;font-size:13px">${esc(S.d)}.</p>
- <div class="svL">${L.length?L.map(o=>{const tg=dgTag(o.dg,P.lvl);return`<div class="svR"><span><b>${esc(o.i.n)}</b><small>${o.aqui?'Aqui mesmo':tempo(o.min)} · ${esc(ZONES[o.i.z].n)}${o.aqui?'':` · <em style="color:${tg.c};font-style:normal">${tg.n}</em>`}</small></span><button class="btn sm ${o.aqui?'gold':''}" data-svi="${o.i.id}" ${!capt&&!o.aqui||P.st==='preso'?'disabled':''}>${o.aqui?'Abrir':'Ir'}</button></div>`}).join(''):'<p class="mut">Nenhum lugar com isso neste mar.</p>'}</div>
+ <div class="svL">${L.length?L.map(o=>{const tg=dgTag(o.dg,P.lvl),q=servQuem(S,o.i);return`<div class="svR">${q?`<button class="svA" ${q.ix!=null?`data-svm="${o.i.id}:${q.ix}"`:'tabindex="-1"'} title="${esc(q.n)}">${avatar(q.lk,46)}</button>`:''}<span class="svT"><b>${esc(o.i.n)}</b>${q?`<i>${esc(q.n)}${q.n.includes(',')||q.n.toLowerCase().includes(q.role.split(' ').pop())?'':', '+esc(q.role)}</i>`:''}<small>${o.aqui?'Aqui mesmo':tempo(o.min)} · ${esc(ZONES[o.i.z].n)}${o.aqui?'':` · <em style="color:${tg.c};font-style:normal">${tg.n}</em>`}</small></span><button class="btn sm ${o.aqui?'gold':''}" data-svi="${o.i.id}" ${!capt&&!o.aqui||P.st==='preso'?'disabled':''}>${o.aqui?'Abrir':'Ir'}</button></div>`}).join(''):'<p class="mut">Nenhum lugar com isso neste mar.</p>'}</div>
  <div class="nav"><span></span><button class="btn gold" id="okc">Fechar</button></div></div>`);
  $('#mbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='okc'){closeModal();return}
   if(b.dataset.sv){openServ(b.dataset.sv);return}
+  if(b.dataset.svm){const [a,c]=b.dataset.svm.split(':').map(Number);openMor(a,c,()=>openServ());return}
   if(b.dataset.svi!=null){const id=+b.dataset.svi;if(P.st==='terra'&&P.isl===id){closeModal();S.abre(id);return}
    closeModal();whisper('rumo',id);if(P.wh&&P.wh.ok&&P.wh.k==='rumo'){P.vaiS={k:S.k,isl:id,t:gnow()};persist()}
    const d=P.dia[0];if(d)toast(cut(d.txt.replace(/^Você sussurrou: [^.]*\. /,''),110));follow=true}}}
@@ -8241,7 +8249,7 @@ function draw(){
     push(ny,()=>{drawPerson(lk,nx,ny,0,-1,'',0);const [HX,HY]=w2s(nx,ny);HIT.push({x:HX,y:HY-z*.75,r:Math.max(12,z*.9),cland:i.id});const [X,Y]=w2s(nx+.55,ny-1.1);const fl=.75+.25*Math.sin(now/260);cx.fillStyle=`rgba(170,110,255,${.25*fl})`;cx.beginPath();cx.arc(X,Y,Math.max(6,z*.55),0,7);cx.fill();cx.fillStyle='#c79bff';cx.beginPath();cx.arc(X,Y,Math.max(2.5,z*.16),0,7);cx.fill();
      if(z>=8){cx.font=`800 ${Math.max(10,z*.34)|0}px Nunito`;cx.textAlign='center';cx.fillStyle='rgba(20,8,36,.8)';const tx='Mercado clandestino',tw=cx.measureText(tx).width+12;cx.fillRect(HX-tw/2,HY-z*2.2-Math.max(10,z*.34),tw,Math.max(14,z*.48));cx.fillStyle='#d9b8ff';cx.fillText(tx,HX,HY-z*2.2)}
      if(z>=10&&now%16000<6000)SCB.push(()=>talkBubble(HX,HY-z*2.2-26,cap1(CLN.n),clFala(CLN,now),false))})}}
-   if(i.npcAt){const [nx,ny]=i.npcAt;const h=strH('npc'+i.id);const lk={skin:h%6,hair:(h>>>3)%5,hat:i.npc.k==='loja'?'bandana':'couro',hatC:i.npc.k==='loja'?'#1fae63':'#ffcf3a',top:i.npc.k==='loja'?'#e8e3da':'#8b5a2b',mark:(h>>>7)%2?'barba':'nada'};
+   if(i.npcAt){const [nx,ny]=i.npcAt;const lk=npcLk(i);
     push(ny,()=>{drawPerson(lk,nx,ny,0,1,i.npc.lado==='lei'?'mar':'',0);{const [HX,HY]=w2s(nx,ny);HIT.push({x:HX,y:HY-z*.75,r:Math.max(12,z*.9),loja:i.id})}const [X,Y]=w2s(nx,ny-1.6);cx.fillStyle=i.npc.k==='loja'?'#1fae63':'#ffcf3a';cx.beginPath();cx.arc(X,Y-z*.3,Math.max(7,z*.32),0,7);cx.fill();cx.fillStyle='#08182c';cx.font=`800 ${Math.max(10,z*.42)|0}px Nunito`;cx.textAlign='center';cx.fillText(i.npc.k==='loja'?'$':'!',X,Y-z*.3+Math.max(3.5,z*.15));HIT.push({x:X,y:Y,r:Math.max(14,z*.8),isle:i.id})})}}}
  // marcador do mercado clandestino: sempre visível e tocável, em qualquer zoom
  if(CLN&&I[CLN.isl]&&vis.includes(I[CLN.isl])){const ci=I[CLN.isl],pz=DET?clandPos(ci):null,mx=pz?pz[0]:ci.x,my=pz?pz[1]-(z>=DETZ?2.9:0):ci.y;
