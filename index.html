@@ -195,12 +195,12 @@ input[type=text],input[type=email],input[type=password]{width:100%;background:va
 @media(max-width:760px){.box.wide{padding:16px}.creator2{grid-template-columns:1fr;gap:12px}.crCard{position:relative;display:grid;grid-template-columns:120px 1fr;gap:4px 10px;align-items:center}.crCard canvas{grid-row:span 3}.crId{margin-top:0;padding:0}.crId .crPort{display:none}.crTags{margin-top:0}.crHint{display:none}.crSteps button{font-size:0;padding:6px 4px}.crSteps button span{font-size:12px}.crTop h2{font-size:24px}}
 .patua{background:var(--kraft);color:#1c140a;border-radius:14px;padding:16px;border:3px double #1c140a;margin-top:6px}
 .patua h3{font-size:20px}
-#evoB{position:fixed;left:50%;top:132px;transform:translate(-50%,-24px) scale(.96);opacity:0;pointer-events:none;z-index:19;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#1d2f55,#101a33);border:2px solid #ffcf3a;border-radius:16px;padding:12px 18px;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 24px rgba(255,207,58,.25);color:#fff;transition:opacity .4s,transform .5s cubic-bezier(.2,1.5,.4,1);max-width:min(92vw,460px)}
-#evoB.on{opacity:1;transform:translate(-50%,0) scale(1)}#evoB small{display:block;font-weight:900;letter-spacing:.16em;color:#ffcf3a;font-size:11px}#evoB b{display:block;font-size:20px;font-weight:900;line-height:1.15}#evoB i{display:block;font-style:normal;font-size:13px;color:#c9d6f0;margin-top:2px}
+#evoB{position:fixed;left:50%;top:132px;width:max-content;box-sizing:border-box;transform:translate(-50%,-24px) scale(.96);opacity:0;pointer-events:none;z-index:19;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#1d2f55,#101a33);border:2px solid #ffcf3a;border-radius:16px;padding:12px 18px;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 24px rgba(255,207,58,.25);color:#fff;transition:opacity .4s,transform .5s cubic-bezier(.2,1.5,.4,1);max-width:min(92vw,460px)}
+#evoB.on{opacity:1;transform:translate(-50%,0) scale(1)}#evoB small{display:block;font-weight:900;letter-spacing:.16em;color:#ffcf3a;font-size:11px}#evoB b{display:block;font-size:20px;font-weight:900;line-height:1.15}#evoB i{display:block;font-style:normal;font-size:13px;color:#c9d6f0;margin-top:2px}#evoB .evoI,.upd .btn{flex-shrink:0}.upd .btn{min-height:40px;touch-action:manipulation}
 .evo{display:grid;gap:8px}.evoR{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 11px}.evoR>span:last-child{flex:1;min-width:0}.evoR small{display:block}.evoR small:first-child{font-weight:900;letter-spacing:.08em;font-size:11px;color:#ffcf3a}.evoR b{display:block;font-size:16px}.evoR .bar{margin:4px 0}
 .evoT{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.evoT span{font-size:12px;background:rgba(255,207,58,.1);border:1px solid rgba(255,207,58,.3);border-radius:999px;padding:2px 8px}
 .tmX{margin-left:6px;background:none;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:3px 5px;cursor:pointer;opacity:.7}.tmX:hover{opacity:1;border-color:#e5534b}.tmEv{white-space:nowrap}
-#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--gold);color:#1a1200;font-weight:800;padding:10px 16px;border-radius:12px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;top:76px;width:max-content;box-sizing:border-box;transform:translateX(-50%);background:var(--gold);color:#1a1200;font-weight:800;padding:10px 16px;border-radius:12px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 #zoomBar{position:fixed;left:394px;top:74px;display:flex;flex-direction:column;gap:6px;z-index:5}
 #map.globe{cursor:grab}
@@ -477,7 +477,7 @@ h2 .ic.s24,h3 .ic{vertical-align:-4px}
 .eqA{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;cursor:pointer}.eqA input{width:18px;height:18px}
 .bzI.on{box-shadow:inset 0 0 0 2px rgba(76,208,125,.55)}.eqOn{color:#4cd07d;font-size:12px}.btn.sm{padding:5px 10px;font-size:13px;min-height:0}
 .it .nm .vsAv{float:left;margin-right:8px}
-.upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:#0d1f3a;border:1px solid #ffcf3a;color:#fff;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:92vw}
+.upd{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:max-content;box-sizing:border-box;transform:translateX(-50%);z-index:9999;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:#0d1f3a;border:1px solid #ffcf3a;color:#fff;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:92vw}
 .lkTop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:4px 0 10px}
 .lkC{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--lc);background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer}
 .lkC:hover{background:rgba(255,255,255,.06)}.lkT{display:flex;flex-direction:column;min-width:0}.lkT small:first-child{color:var(--lc);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.lkT b{font-size:15px;line-height:1.2}.lkT small.mut{font-size:12px}
@@ -10239,7 +10239,12 @@ async function boot(){
   if(!novo||novo===meu())return;avisou=true;
   if(document.hidden){if(P)try{persist();flush(true)}catch(e){}location.reload();return}
   const b=document.createElement('div');b.className='upd';b.innerHTML=`<span>${ic('ship')} Saiu uma versão nova do jogo.</span><button class="btn gold sm" id="updB">Atualizar</button>`;document.body.appendChild(b);
-  $('#updB').onclick=()=>{if(P)try{persist();flush(true)}catch(e){}setTimeout(()=>location.reload(),400)}}catch(e){}};
+  const bt=$('#updB');bt.onclick=async()=>{if(bt.disabled)return;bt.disabled=true;bt.textContent='Atualizando…';
+   if(P)try{persist();await Promise.race([flush(true),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+   // URL nova força o navegador (iOS principalmente) a buscar a página do servidor em vez do cache
+   const u=new URL(location.href);u.searchParams.set('v',Date.now().toString(36));location.replace(u.href)}}catch(e){}};
+ // limpa o ?v= da barra de endereço depois da atualização
+ try{const u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
  if(MOTOR)return;setTimeout(ver,20000);setInterval(ver,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ver()})})();
 // ponte pro combate por turnos (combate/*.js): o que ele lê do jogo, só leitura (o jogo roda dentro de um bloco)
 {const J={$:()=>$,lkFx:()=>lkFx,ESPEC:()=>ESPEC,espKit:()=>espKit,fogKit:()=>fogKit,esc:()=>esc,P:()=>P,I:()=>I,clamp:()=>clamp,cut:()=>cut,roll:()=>roll,gnow:()=>gnow,dkc:()=>dkc,SKIN:()=>SKIN,HAIR:()=>HAIR,HATS:()=>HATS,CLR:()=>CLR,strH:()=>strH,mkS:()=>mkS,monId:()=>monId,FR:()=>FR,LG:()=>LG,ZO:()=>ZO,PA:()=>PA,LAW:()=>LAW,nm:()=>nm,difF:()=>difF,hl:()=>hl,LGv:()=>LGv,estilo:()=>estilo,ES:()=>ES,AF:()=>AF,msLv:()=>msLv,msB:()=>msB,vtL:()=>vtL};
