@@ -2765,7 +2765,7 @@ function crAuto(t){const i=I[P.isl];const C=crSt(i,t);const bom=P.tr[2]>=6||P.tr
  if(!chance(.12))return false;return crResolve(i,t)}
 const CRLK=new Map();function crLook(i,C){const k=i.id+':'+C.g;let L=CRLK.get(k);if(L)return L;const R0=R;R=mkS('crl'+MAR+':'+k);L=randLook(C.boss.g);R=R0;L.hat=C.k==='tirano'?'turbante':C.k==='seca'?'tricorne':'couro';L.top=C.k==='tirano'?'#7a2a8a':C.k==='seca'?'#8a6a3a':'#3a3a44';CRLK.set(k,L);return L}
 /* ---------- figuras do mar: marinheiros, caçadores e piratas com nome ---------- */
-const FIGN0=124,FIGN1=340,CORN=7,CORNPC=5,FIGN=FIGN1+CORNPC*3,FLIFE=24*1440; // quantos por mar (os 124 primeiros são os de sempre) e quanto dura a "vida" de cada um no mapa (24 dias de jogo)
+const FIGN0=124,FIGN1=340,CORN=7,CORNPC=5,FIGN2=FIGN1+CORNPC*3,ALMN=3,FIGN=FIGN2+ALMN,FLIFE=24*1440; // quantos por mar (os 124 primeiros são os de sempre) e quanto dura a "vida" de cada um no mapa (24 dias de jogo)
 const FK={mar:{n:'Marinha',i:'anchor',c:'#4f9cf0'},cac:{n:'Caçador',i:'target',c:'#9b59b6'},pir:{n:'Pirata',i:'flag',c:'#e5534b'}};
 const FKR={n:'Revolucionário',i:'raised_fist',c:'#1fae63'};const fkO=f=>f.rev?FKR:FK[f.k];
 const PATM=['Recruta','Cabo','Sargento','Tenente','Capitão','Comodoro','Contra-Almirante','Vice-Almirante'];
@@ -3750,12 +3750,14 @@ function rumHTML(id,arma,ar,frId,viu){const a=viu&&arma?{n:arma,ar}:rumArma(id,a
  return L.length?`<div class="rum"><small>O QUE SE DIZ NO CAIS</small>${L.map(x=>`<p>${x}</p>`).join('')}${viu?'':'<i>Pode ser verdade. Pode não ser.</i>'}</div>`:''}
 const rumCurto=(id,arma,ar,frId)=>{const a=rumArma(id,arma,ar),f=rumFruta(id,frId);return[a?`<span style="color:${ARMC[a.ar]}">${esc(a.n)}?</span>`:'',f&&f.n?`<span style="color:${RAR[FR[f.n].rar].c}">${esc(FR[f.n].n)}?</span>`:''].filter(Boolean).join(' · ')};
 const FIGC=new Map();
-function figGen(k,g){const key=MAR+':'+k+':'+g;let f=FIGC.get(key);if(f)return f;if(FIGC.size>1600)FIGC.clear();const r=mkS('fig'+key);const ext=k>=FIGN0;
+// Imperadores, Corsários do Mar e os Três Almirantes são os mesmos em todos os mares
+const figGl=k=>{const s=bndOf(k);return!!(s&&(s.b.imp||s.b.crs||s.b.alm))};
+function figGen(k,g){const key=(figGl(k)?'G':MAR)+':'+k+':'+g;let f=FIGC.get(key);if(f)return f;if(FIGC.size>1600)FIGC.clear();const r=mkS('fig'+key);const ext=k>=FIGN0;
  const bs=bndOf(k),bb=bs&&bs.b;const kind00=ext?pickW({pir:3.2,mar:3,cac:2.4,rev:1.4},r):pickW({pir:4,mar:3.5,cac:2.5},r);const revF=kind00==='rev'?1:0;const kind0=revF?'pir':kind00;const kind=bb?(bb.k==='mar'?'mar':'pir'):kind0;const sex=r()<.4?'f':'m';const NS=ext?(sex==='f'?NFG:NMG):sex==='f'?NF:NM;const nome=NS[Math.floor(r()*NS.length)];
  const lvl0=Math.max(1,Math.round(1+Math.pow(r(),1.6)*62));const lvl=!bb?lvl0:bs.cap?bb.lv+Math.floor(r()*5):Math.max(3,Math.round(bb.lv*(.4+r()*.35)));const jeito=pickW(JW[kind],r);
- const ar=bb&&bb.imp&&bs.cap?'lend':bb&&bb.crs&&bs.cap&&r()<.6?'lend':r()<.04+lvl*.004?'lend':r()<.18+lvl*.006?'rara':'comum';const arma=ARMAS[ar][Math.floor(r()*ARMAS[ar].length)];
- let fr=null;if(r()<(bb&&bb.imp&&bs.cap?.8:bb&&bb.crs&&bs.cap?.6:.05+lvl*.002)){const L=FRUTAS.filter(x=>x[0]!=='rubber');let s=0;for(const x of L)s+=RAR[x[3]].w*(x[5]||1);let q=r()*s;for(const x of L){q-=RAR[x[3]].w*(x[5]||1);if(q<=0){fr=x[0];break}}}
- const ep=ext?wnG()[Math.floor(r()*wnG().length)]:WN_E[Math.floor(r()*WN_E.length)];const rank=kind==='mar'?PATM[clamp(Math.floor(lvl/8),0,7)]:null;
+ const ar=bb&&(bb.imp||bb.alm)&&bs.cap?'lend':bb&&bb.crs&&bs.cap&&r()<.6?'lend':r()<.04+lvl*.004?'lend':r()<.18+lvl*.006?'rara':'comum';const arma=ARMAS[ar][Math.floor(r()*ARMAS[ar].length)];
+ let fr=null;if(r()<(bb&&bb.alm?.85:bb&&bb.imp&&bs.cap?.8:bb&&bb.crs&&bs.cap?.6:.05+lvl*.002)){const L=FRUTAS.filter(x=>x[0]!=='rubber');let s=0;for(const x of L)s+=RAR[x[3]].w*(x[5]||1);let q=r()*s;for(const x of L){q-=RAR[x[3]].w*(x[5]||1);if(q<=0){fr=x[0];break}}}
+ const ep=ext?wnG()[Math.floor(r()*wnG().length)]:WN_E[Math.floor(r()*WN_E.length)];const rank=kind==='mar'?(bb&&bb.alm?'Almirante':PATM[clamp(Math.floor(lvl/8),0,7)]):null;
  const sob=ext&&kind==='mar'?' '+SOBR[Math.floor(r()*SOBR.length)]:'';const n=kind==='mar'?`${rank} ${nome}${sob}`:kind==='cac'?`${nome} “${ep}”`:`${nome} “${ep}”`;
  const b0=kind!=='pir'?0:bb&&bb.imp&&bs.cap?Math.round((22+bb.imp*4+r()*20)*1e8/1e6)*1e6:bb&&bb.crs&&bs.cap?Math.round((1.4+r()*3.4)*1e8/1e6)*1e6:Math.round((lvl*lvl*1.6+r()*lvl*20)*(fr?1.5:1)*(ar==='lend'?1.3:1)*(bb&&bb.k==='rev'&&bs.cap?1.6:1))*1e5;
  f={id:k+'.'+g,k:kind,n,nome,g:sex,lvl,jeito,ar,arma,fr,b0,bnd:bb?bb.id:null,cap:bs?bs.cap:0,rev:bb?(bb.k==='rev'?1:0):revF,imp:bb&&bs.cap?bb.imp:0,cor:bb&&bb.crs&&bs.cap?bb.crs:0,corM:bb&&bb.crs?1:0,of:OFI[Math.floor(r()*OFI.length)].k,born:g*figLife(k)-figOff(k),ph:Math.floor(r()*480),q:strH(key),uni:kind==='mar'?'mar':''};
@@ -3766,17 +3768,17 @@ function figGen(k,g){const key=MAR+':'+k+':'+g;let f=FIGC.get(key);if(f)return f
 const NMG=NM.concat(NMX),NFG=NF.concat(NFX);
 let WN_G=null;const WN_GX=(['Mão de Ferro','Olho-de-Tubarão','Bico Fino','Cicatriz','Ventania','Dois Facões','Pólvora','Sem Medo','Corvo Velho','Barba Branca','Rabo de Arraia','Caveirinha','Faca Cega','Lua Cheia','Brasa','Água-Viva','Ferrugem','Canhão','Maré Baixa','Tinta Preta','Dente Quebrado','Sorriso Torto','Mil Léguas','Areia Fina','Trovoada','Rede Furada','Sem Nome','Pé-Descalço','Garrafa','Lanterna','Gaivota','Vela Rasgada','Fumaça','Calmaria','Arpão','Bota Furada','Ponta-Firme','Sangue Frio','Café Forte','Peixe-Espada']);const wnG=()=>WN_G||(WN_G=WN_E.concat(WN_GX));
 const SOBR=['Barros','Duarte','Teixeira','Vidal','Moura','Sampaio','Leme','Faria','Rocha','Prado','Couto','Viana','Lobo','Cabral','Pires','Nóbrega','Aragão','Valente','Seixas','Tavares','Bastos','Quintela','Ramos','Matos'];
-const figOff=k=>Math.floor(mkS('fo'+MAR+':'+k)()*figLife(k));
+const figOff=k=>Math.floor(mkS('fo'+(figGl(k)?'G':MAR)+':'+k)()*figLife(k));
 const figG=(k,t)=>Math.floor((t+figOff(k))/figLife(k));
 // bandos das figuras: cada um com nome, bandeira, capitão e membros. Os Quatro Imperadores moram em cantos diferentes do Novo Mundo.
 const BN1=['Âncora','Caveira','Tubarão','Corvo','Serpente','Lua','Maré','Tormenta','Coral','Kraken','Farol','Polvo','Gaivota','Arpão','Leme','Sereia'],BN2=['Rubra','Negra','de Prata','Sangrenta','Dourada','Cinzenta','Partida','Uivante','Faminta','Sem Fim','de Ferro','Velha'];
 const BCOR=['#e5534b','#ffcf3a','#9b59b6','#1fae63','#ff8c3a','#4ad0e0','#e84393','#c8d6e5','#8b5a2b','#6c5ce7'];
 let BNDC=null;
-function bandos(){if(BNDC&&BNDC.mar===MAR)return BNDC;const r=mkS('bnd'+MAR);const L=[],slot=new Map();let sl=0;const used=new Set();
+function bandos(){if(BNDC&&BNDC.mar===MAR)return BNDC;const rM=mkS('bnd'+MAR),rG=mkS('bndG');let r=rG;const L=[],slot=new Map();let sl=0;const used=new Set();
  const nome=pre=>{for(let i=0;i<40;i++){const a=BN1[Math.floor(r()*BN1.length)],b=BN2[Math.floor(r()*BN2.length)];const fem=!/^(Tubarão|Corvo|Polvo|Leme|Farol|Kraken|Arpão|Coral)$/.test(a);const b2=fem?b:b.replace(/a$/,'o');const n=`${pre} ${fem?'da':'do'} ${a} ${b2}`;if(!used.has(n)){used.add(n);return n}}return pre+' '+L.length};
  const mk=(k,n,nm,lv,imp)=>{const b={id:L.length,k,n,cor:BCOR[L.length%BCOR.length],cap:sl,ms:[],lv,imp};slot.set(sl++,{b,cap:1});for(let j=0;j<nm;j++){b.ms.push(sl);slot.set(sl++,{b,cap:0})}L.push(b)};
  for(let i=0;i<4;i++)mk('pir',nome(['Piratas','Bando','Frota'][Math.floor(r()*3)]),3,62+Math.floor(r()*8),i+1);
- for(let i=0;i<6;i++)mk('pir',nome(['Piratas','Bando','Tripulação'][Math.floor(r()*3)]),2,18+Math.floor(r()*26),0);
+ r=rM;for(let i=0;i<6;i++)mk('pir',nome(['Piratas','Bando','Tripulação'][Math.floor(r()*3)]),2,18+Math.floor(r()*26),0);
  for(let i=0;i<3;i++)mk('mar',`Esquadrão ${['Norte','Leste','Sul','Oeste','Dourado','Branco'][Math.floor(r()*6)]} ${i+1} da Marinha`,3,26+Math.floor(r()*30),0);
  for(let i=0;i<2;i++)mk('rev',nome('Célula'),2,22+Math.floor(r()*28),0);
  // bandos novos: usam as vagas a partir da 124, então os de cima não mudam
@@ -3784,7 +3786,9 @@ function bandos(){if(BNDC&&BNDC.mar===MAR)return BNDC;const r=mkS('bnd'+MAR);con
  for(let i=0;i<4;i++)mk('mar',`Esquadrão ${['Norte','Leste','Sul','Oeste','Dourado','Branco','Azul','do Farol'][Math.floor(r()*8)]} ${i+4} da Marinha`,3,10+Math.floor(r()*40),0);
  for(let i=0;i<3;i++)mk('rev',nome('Célula'),2+Math.floor(r()*2),12+Math.floor(r()*30),0);
  // os Corsários do Mar: piratas com carta do Governo Central. Cinco cadeiras são de figuras; as outras ficam pra quem o Governo chamar.
- sl=FIGN1;for(let i=0;i<CORNPC;i++){mk('pir',nome(['Piratas','Frota','Bando'][Math.floor(r()*3)]),2,40+Math.floor(r()*18),0);L[L.length-1].crs=i+1}
+ r=rG;sl=FIGN1;for(let i=0;i<CORNPC;i++){mk('pir',nome(['Piratas','Frota','Bando'][Math.floor(r()*3)]),2,40+Math.floor(r()*18),0);L[L.length-1].crs=i+1}
+ // os Três Almirantes: o topo da Marinha, os mesmos em todos os mares
+ sl=FIGN2;for(let i=0;i<ALMN;i++){mk('mar','Almirantado',0,72+Math.floor(r()*7),0);L[L.length-1].alm=i+1}
  BNDC={mar:MAR,L,slot};return BNDC}
 const bndOf=k=>bandos().slot.get(k)||null;
 const bndF=f=>f&&f.bnd!=null?bandos().L[f.bnd]:null;
@@ -3794,7 +3798,7 @@ function bndMembros(b,t){const out=[];for(const k of [b.cap,...b.ms]){const f=fi
 // quem ainda segue o capitão (preso conta: o bando vai buscar)
 const bndSobrou=(b,t)=>bndMembros(b,t).filter(f=>!f.cap);
 const emN=n=>/^Piratas/.test(n)?'nos':/^(Célula|Tripulação|Frota|Corja|Marinha)/.test(n)?'na':'no',deN=n=>/^Piratas/.test(n)?'dos':/^(Célula|Tripulação|Frota|Corja|Marinha)/.test(n)?'da':'do';
-function figLife(k){const s=bndOf(k);return !s?FLIFE:s.cap?(s.b.imp?140:s.b.crs?90:56)*1440:FLIFE}
+function figLife(k){const s=bndOf(k);return !s?FLIFE:s.cap?(s.b.imp||s.b.alm?140:s.b.crs?90:56)*1440:FLIFE}
 // os Quatro Imperadores: cada um num quarto diferente do Novo Mundo
 let ABQ=null;function abQ(i){if(!ABQ){const L=I.filter(x=>x.z==='ab');const xs=L.map(x=>wrapX(x.x)).sort((a,b)=>a-b),ys=L.map(x=>x.y).sort((a,b)=>a-b);ABQ={mx:xs[xs.length>>1]||0,my:ys[ys.length>>1]||0}}return(wrapX(i.x)>=ABQ.mx?1:0)+(i.y>=ABQ.my?2:0)}
 // recompensa cresce com o tempo: cartaz novo a cada 3 dias de jogo
