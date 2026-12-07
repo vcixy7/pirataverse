@@ -44,7 +44,7 @@ const BT_GOLPE = {
   prever:  {n: 'Prever', d: 'Vontade do Olhar: vê o golpe antes de ele vir. Esquiva muito mais.', f: 'buff', a: 'foco', buff: 'foco', c: 1, req: ['v', 1]},
   ferro:   {n: 'Punho de Ferro', d: 'Vontade de Ferro: o punho fica negro e acerta até quem vira fumaça.', f: 'golpe', a: 'pesado', fx: 'ferro', pw: 1.75, ac: 1, ferro: 1, c: 2, tremor: 6, pausa: 100, req: ['f', 1]},
   armad:   {n: 'Armadura de Ferro', d: 'Vontade de Ferro: a pele endurece. Dói menos por três rodadas.', f: 'buff', a: 'grito', buff: 'guarda', c: 1, req: ['f', 5]},
-  rei:     {n: 'Pressão do Rei', d: 'Vontade do Rei: um olhar e os fracos caem tontos.', f: 'rei', a: 'rei', pw: .5, ac: 1, c: 3, area: 1, st: ['atordoado', .7], req: ['r', 1]},
+  rei:     {n: 'Pressão do Rei', d: 'Vontade do Rei: um olhar e os fracos caem tontos.', f: 'rei', a: 'rei', pw: .5, ac: 1, c: 3, area: 1, st: ['atordoado', .7], req: ['r', 1], rv: 1},
   // ---------- feras e inimigos ----------
   carga:   {n: 'Golpe Pesado', d: '', f: 'golpe', a: 'pesado', fx: 'tremor', pw: 1.9, ac: .95, c: 0, tremor: 8, pausa: 110, pesado: 1},
   mordida: {n: 'Mordida', d: '', f: 'golpe', a: 'bote', fx: 'mordida', pw: 1.1, ac: .85, c: 0, st: ['sangra', .3]},
@@ -101,7 +101,10 @@ function btNivel(a, k) {
 const BT_REQN = {luta: 'Luta', lamina: 'Lâmina', mira: 'Mira', lv: 'Nível', fruta: 'Maestria', v: 'Vontade do Olhar', f: 'Vontade de Ferro', r: 'Vontade do Rei'};
 // lista de tudo: aprendido ou não (pra mostrar o que falta)
 // normal = um dos 4 do Lutar (fora os da fruta e os que vêm de uma espada ou arma)
-const btGolpeNormal = g => !!g && !g.fruta && !g.espId && !g.fogId && !g.efl;
+const btGolpeNormal = g => !!g && !g.fruta && !g.espId && !g.fogId && !g.efl && !g.rv;
+// a Vontade do Rei não ocupa lugar dos 4: é um botão à parte (o olho), pra quem acordou. Sempre 3 de fôlego; do nível 5 em diante bate como o Rei Envolvido
+function btGolpeRei(a) { let L = 0; try { L = vtL(a, 'r') } catch (e) { } if (L < 1) return null;
+  const g = L >= 5 ? Object.assign({id: 'reiF'}, BT_GOLPE.reiF) : Object.assign({id: 'rei'}, BT_GOLPE.rei); return Object.assign(g, {c: 3, rv: 1}) }
 function btGolpesTodos(a) {
   btSigInit(); const L = [], gear = btGear(a), comp = new Set((a && a.gC) || []);
   for (const [id, g] of Object.entries(BT_GOLPE)) if (g.req && btGolpeNormal(g)) L.push(Object.assign({id}, g));

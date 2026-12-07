@@ -73,7 +73,7 @@ Object.assign(BT_GOLPE, {
   chuteF: {n: 'Chute de Ferro', d: 'Vontade de Ferro na perna: acerta até quem vira fumaça.', f: 'golpe', a: 'chute', fx: 'ferro', pw: 2, ac: .98, ferro: 1, c: 2, tremor: 5, req: ['f', 3]},
   interno: {n: 'Impacto Interno', d: 'Vontade de Ferro: o golpe explode por dentro. Ignora a defesa.', f: 'golpe', a: 'pesado', fx: 'ferro', pw: 2.6, ac: 1, ferro: 1, fura: 1, c: 3, tremor: 9, pausa: 140, req: ['f', 8]},
   futuro: {n: 'Ver o Futuro', d: 'Vontade do Olhar no auge: vê o golpe e ainda recupera o fôlego.', f: 'buff', a: 'foco', buff: 'foco', foG: 1, c: 1, req: ['v', 6]},
-  reiF: {n: 'Rei Envolvido', d: 'Vontade do Rei em volta do punho: nem os fortes aguentam.', f: 'rei', a: 'rei', pw: 1.7, ac: 1, c: 4, area: 1, st: ['atordoado', .8], req: ['r', 5]},
+  reiF: {n: 'Rei Envolvido', d: 'Vontade do Rei em volta do punho: nem os fortes aguentam.', f: 'rei', a: 'rei', pw: 1.7, ac: 1, c: 4, area: 1, st: ['atordoado', .8], req: ['r', 5], rv: 1},
   // ---------- só com o treinador (pagando) ----------
   respira: {n: 'Respirar Fundo', d: 'Para, respira e volta: recupera fôlego e um pouco de vida.', f: 'buff', a: 'foco', cura: .1, foG: 1, c: 0, loja: 300, req: ['lv', 3]},
   garrafa: {n: 'Garrafada', d: 'Uma garrafa na cabeça. Clássico de taverna.', f: 'golpe', a: 'soco', fx: 'estrelas', pw: 1.3, ac: .9, c: 1, st: ['atordoado', .5], loja: 350, req: ['lv', 2]},

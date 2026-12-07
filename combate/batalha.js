@@ -374,9 +374,14 @@ function btMontaGolpes(F) {
   const N = L.filter(btGolpeNormal).slice(0, 4), X = L.filter(g => !btGolpeNormal(g));
   // sempre tem um golpe de graça que dá pra usar com a arma de agora
   if (!N.some(g => !g.c && !btPodeGolpe(Object.assign({}, F, {fo: 0}), g))) { const b = btBasico(F); const i = N.findIndex(g => btPodeGolpe(F, g).startsWith('precisa')); if (i >= 0) N[i] = b; else if (N.length < 4) N.unshift(b); else N[N.length - 1] = b }
-  F.golpes = [...N, ...X]
+  F.golpes = [...N, ...X]; F.rei = F.eu ? btGolpeRei(P) : null
 }
 
+// o olho da Vontade do Rei, em pixel art (16x12)
+const BT_OLHO = (() => { const R = ['..k..........k..', '...kk......kk...', '....kkkkkkkk....', '..kkwwwwwwwwkk..', '.kwwwwrrrrwwwwk.', 'kwwwwrRRRRrwwwwk', 'kwwwrRppphRrwwwk', 'kwwwrRpppRRrwwwk', '.kwwwwrRRrwwwwk.', '..kkwwwwwwwwkk..', '....kkkkkkkk....', '................'];
+  const C = {k: '#1a0606', w: '#f4ead2', r: '#d0202a', R: '#7a0a10', p: '#0b0000', h: '#ffffff'}; let o = '';
+  R.forEach((l, y) => [...l].forEach((ch, x) => { if (C[ch]) o += `<rect x="${x}" y="${y}" width="1" height="1" fill="${C[ch]}"/>` }));
+  return `<svg viewBox="0 0 16 12" width="40" height="30" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>` })();
 /* ---------- uma ação, do começo ao fim (animação + lógica no tempo certo) ---------- */
 async function btExec(st, A, a) {
   const X = st.X;
@@ -590,7 +595,10 @@ function btUiCmd(st, sub) {
     h = `<div class="btHd">${fr ? 'Fruta' : 'Golpes'} <span class="btFoH">fôlego ${Array.from({length: 4}, (_, j) => `<i class="${j < me.fo ? 'on' : ''}"></i>`).join('')}</span></div><div class="btGolp">` + L.map(([g, i]) => { const nao = btPodeGolpe(me, g), cor = g.el ? BT_EL[g.el].c[2] : g.ferro ? '#8a8aa0' : g.buff ? '#ff9a5a' : '#c9a86a';
       const pips = Array.from({length: Math.max(1, g.c || 0)}, () => `<i class="${g.c ? '' : 'z'}"></i>`).join('');
       return `<button class="btG${g.tag ? ' arma' : ''}" data-c="g" data-a="${i}"${nao ? ' disabled' : ''} style="--c:${cor}"><b>${esc(g.n)}</b><small>${g.tag ? `<i class="btEt">${esc(cut(g.tag, 22))}</i>` : ''}${nao || btGolpeInfo(g)}</small><em class="btPp${g.c ? '' : ' livre'}" title="fôlego">${g.c ? pips : '+1'}</em></button>` }).join('') +
-      (fr ? '' : Array.from({length: Math.max(0, 4 - nN)}, () => `<button class="btG vazio" disabled><b>—</b><small>aprenda mais golpes</small></button>`).join('')) + `</div>` + B('volta', 'back', 'Voltar', '', 0, null, 'volta');
+      (fr ? '' : Array.from({length: Math.max(0, 4 - nN)}, () => `<button class="btG vazio" disabled><b>—</b><small>aprenda mais golpes</small></button>`).join('')) + `</div>`;
+    if (!fr && me.rei) { const g = me.rei, nao = btPodeGolpe(me, g), nC = L.length + Math.max(0, 4 - nN), rows = Math.max(2, Math.ceil(nC / 2));
+      h = h.replace('<div class="btGolp">', `<div class="btGolp comRei"><button class="btRei" data-c="rei"${nao ? ' disabled' : ''} style="grid-row:1 / span ${rows}" title="${esc(g.n)}: ${esc(g.d)}">${BT_OLHO}<b>Rei</b><em class="btPp">${'<i></i>'.repeat(g.c)}</em></button>`) }
+    h += `` + B('volta', 'back', 'Voltar', '', 0, null, 'volta');
   } else if (liv && sub === 'item') { const rm = P.it.remedio || 0, pd = P.it.pedra || 0, comFr = btVivos(st, btOp(st)).filter(F => F.fr && !F.abis);
     h = `<div class="btHd">Item</div>` + B('rem', 'medkit', 'Remédio', `tem ${rm}`, !rm || me.hp >= me.hp0) + B('abis', 'stone', 'Pedra Abissal', pd ? (comFr.length ? 'tira a força da fruta' : 'ninguém ali tem fruta') : 'não tem', !pd || !comFr.length) + B('volta', 'back', 'Voltar', '', 0, null, 'volta') }
   else if (liv && sub === 'alvo') h = `<div class="btHd">Em quem?</div>` + st.sel.ok.map(F => B('alvo', 'target', esc(cut(F.n, 18)), `${Math.ceil(F.hp)}/${F.hp0}`, 0, st.F.indexOf(F))).join('') + B('volta', 'back', 'Voltar', '', 0, null, 'volta');
@@ -615,6 +623,7 @@ function btClique(st, k, a) {
   if (k === 'm_item') { btUiCmd(st, 'item'); return }
   if (k === 'g') { const g = me.golpes[+a]; if (!g || btPodeGolpe(me, g)) return; st.volta = g.fruta ? 'fruta' : 'lutar';
     if (g.f === 'buff') btConfirma(st, {k: 'atk', g}); else if (g.area) btConfirma(st, {k: 'atk', g, alvo: btVivos(st, btOp(st))[0]}); else btPedeAlvo(st, {k: 'atk', g}); return }
+  if (k === 'rei') { const g = me.rei; if (!g || btPodeGolpe(me, g)) return; st.volta = 'lutar'; btConfirma(st, {k: 'atk', g, alvo: btVivos(st, btOp(st))[0]}); return }
   if (k === 'def') { btConfirma(st, {k: 'def'}); return }
   if (k === 'rem') { btConfirma(st, {k: 'rem'}); return }
   if (k === 'abis') { const ok = btVivos(st, btOp(st)).filter(F => F.fr && !F.abis); st.volta = 'item'; if (ok.length === 1) btConfirma(st, {k: 'abis', alvo: ok[0]}); else { st.sel = {acao: {k: 'abis'}, ok, alvo: ok[0]}; btUiCmd(st, 'alvo') } return }
