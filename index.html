@@ -1629,7 +1629,7 @@ let wDirty=false,writing=false,lastW=0;
 const persist=()=>{wDirty=true};
 async function flush(force){
  if(!P||readOnly||!wDirty||writing)return;if(!force&&Date.now()-lastW<6000)return;
- writing=true;wDirty=false;lastW=Date.now();P.seen=Date.now();P.sess=SESS;P.donoT=Date.now();P.vt=gnow();
+ writing=true;wDirty=false;lastW=Date.now();P.seen=Date.now();P.sess=SESS;P.donoT=Date.now();P.vtm=gnow();
  try{await store.set(P,force);if(store.saveErr){store.saveErr='';store.err='';dirty=true}}catch(e){wDirty=true;if(store.mode==='sb'){const m=dbMsg(e);if(store.err!==m){store.err=store.saveErr=m;dirty=true;console.error(e)}}if(e&&e.code==='invalid_argument'){readOnly=true;toast('Você só pode assistir este mar: peça ao dono para te convidar como Editor.')}}
  writing=false;
 }
@@ -10113,6 +10113,8 @@ $('#zDia').onclick=()=>{if(!$('#isle').hidden&&sel==='me'){$('#isle').hidden=tru
 $('#zIn').onclick=()=>{if(GL.M){exitGlobe();return}follow=false;zoomAt(vw/2,vh/2,cam.z*1.8)};$('#zOut').onclick=()=>{if(GL.M)return;follow=false;zoomAt(vw/2,vh/2,Math.max(cam.z/1.8,minZ*.9))};$('#zAll').onclick=()=>{follow=false;anim=null;if(GL.on&&!glBusy()){exitGlobe();return}if(GL.M)glOff();fit()};
 
 function normalize(p){
+ // P.vt é a Vontade ({v,f,r}); a hora da última gravação vivia no mesmo nome e apagava a Vontade a cada gravação: agora é P.vtm
+ if(typeof p.vt==='number'){p.vtm=p.vt;p.vt={v:0,f:0,r:0}}
  if(p.fk==null)p.fk=(p.bounty>0||(p.fame||0)>=20)?1:0;
  if(p.it&&p.it.bacamarte>0){p.fog=Array.isArray(p.fog)?p.fog:[];if(!p.fog.some(e=>e.id==='mosquete'))p.fog.push({id:'mosquete',t:Date.now()})}if(p.it)delete p.it.bacamarte;
  p.it=Object.assign(Object.fromEntries(Object.keys(ITENS).map(k=>[k,0])),p.it||{});
@@ -10140,7 +10142,7 @@ function normalize(p){
 }
 function catchUp(){
  if(!P||readOnly||P.mar!==MAR)return;
- const before=Math.min((P.tk||0)*60,P.vt||Infinity),gap=gnow()-before;
+ const before=Math.min((P.tk||0)*60,P.vtm||Infinity),gap=gnow()-before;
  AWS=null;step();
  if(gap>120){const n=P.dia.filter(e=>e.t>before).slice(0,14);if(n.length)showAway(n,gap)}
 }
@@ -10274,7 +10276,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden&&!$('#mb
 // a aba ficou parada e o servidor vivo seguiu com o pirata: pega o estado dele em vez de refazer o tempo
 let MSYNC=false;
 async function motorSync(){if(MSYNC||store.mode!=='sb'||!P)return;MSYNC=true;
- try{const m=await store.getMine();if(m&&m.n&&m.sess==='motor'&&(m.tk||0)>(P.tk||0)&&!readOnly){const vt=P.vt;P=normalize(m);if(vt&&!(P.vt>vt))P.vt=vt;mineRemote=null}}catch(e){console.error(e)}
+ try{const m=await store.getMine();if(m&&m.n&&m.sess==='motor'&&(m.tk||0)>(P.tk||0)&&!readOnly){const vtm=P.vtm;P=normalize(m);if(vtm&&!(P.vtm>vtm))P.vtm=vtm;mineRemote=null}}catch(e){console.error(e)}
  MSYNC=false;catchUp();dirty=true}
 /* ---------------- MOTOR (servidor vivo) ----------------
  O worker (motor/motor.mjs) abre esta página com ?motor=1, sem tela, e manda as fichas de um mar.
