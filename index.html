@@ -308,6 +308,7 @@ summary{font-weight:800;cursor:pointer}
 .encP{display:flex;flex-direction:column;gap:2px;padding:6px 9px;border-radius:9px;margin-bottom:5px;border:1px solid rgba(95,209,122,.35);background:rgba(95,209,122,.07);font-size:13.5px}.encP.m{border-color:rgba(229,83,75,.4);background:rgba(229,83,75,.07)}
 .efB{color:#5fd38a;font-weight:700;font-size:12.5px;margin-right:6px}.efM{color:#ff8b7b;font-weight:700;font-size:12.5px;margin-right:6px}
 .tdL .vdR>span.tdP{flex:0 0 auto}.tdL .vdN{flex:1;min-width:0}.tdL .vdN small{color:#c9c2b4;font-size:12px;margin:0;padding-left:0}.tdP{line-height:0;display:grid;place-items:center;width:64px}.tdP img,.tdP .espPic{max-width:64px;height:auto}.tdL .vdN small{display:block;white-space:normal;line-height:1.25}
+.enC{font:800 22px/1.3 monospace;letter-spacing:4px;text-align:center;background:#e8d7b0;color:#3a2610;border-radius:8px;padding:12px;margin:8px 0;word-break:break-all}.enQ{text-align:center;font-weight:700}.enO{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cvBox{max-width:440px}.cvG{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#5a3a1c;padding:6px;border-radius:10px;border:3px solid #2e1d0d}
 .cvT{aspect-ratio:1;border:0;border-radius:3px;cursor:pointer;background:#d9b46a;background-image:linear-gradient(45deg,#c79c52 25%,transparent 25%,transparent 75%,#c79c52 75%),linear-gradient(45deg,#c79c52 25%,transparent 25%,transparent 75%,#c79c52 75%);background-size:8px 8px;background-position:0 0,4px 4px;box-shadow:inset 0 -3px #a77d3a;color:#fff;font:800 11px Nunito;display:grid;place-items:center;padding:0}
 .cvT:hover:not(:disabled){filter:brightness(1.12)}.cvT:disabled{cursor:default}.cvT.frio,.cvT.morno,.cvT.quente{background:#2b1a0c;box-shadow:inset 0 3px #160c04}
@@ -5440,14 +5441,46 @@ const ENR=[
   et:A=>[{k:'ir',isl:A,txt:'Chegar em {A} sem chamar atenção',fim:'Desembarcou de chapéu baixo, junto com os pescadores.'},
    {k:'inv',isl:A,txt:'Descobrir a rotina da guarda',fim:'A guarda troca à meia-noite, e por cinco minutos ninguém olha a porta dos fundos.'},
    {k:'mat',mt:'polvora',n:2,txt:'Juntar 2 sacos de pólvora pra porta',fim:'Pólvora no saco. Agora é esperar a troca da guarda.'},
-   {k:'luta',isl:A,n:'Guarda do Governador',ml:4,txt:'Explodir a porta e encarar a guarda',fim:'A porta voou. O cofre tinha mais ouro do que cabia nos bolsos.'}],pr:[['sucata',3]],gx:2.4}];
+   {k:'luta',isl:A,n:'Guarda do Governador',ml:4,txt:'Explodir a porta e encarar a guarda',fim:'A porta voou. O cofre tinha mais ouro do que cabia nos bolsos.'}],pr:[['sucata',3]],gx:2.4},
+ // investigações: falar com quem viu e resolver o enigma (você resolve na hora; sozinho, o pirata demora)
+ {k:'sino',n:'O sumiço do sineiro',g:'O sino de {A} parou de tocar. O sineiro sumiu sem deixar recado.',lado:'',
+  et:(A,B)=>[{k:'ir',isl:A,txt:'Chegar em {A}',fim:'A torre do sino está trancada por fora.'},
+   {k:'fala',isl:A,mk:'tav',txt:'Perguntar a {M} o que viu',fim:'{M} lembra: o sineiro saiu de madrugada com um homem de capa, rumo ao cais.'},
+   {k:'fala',isl:B,mk:'pesc',txt:'Achar {M} em {B}, que viu o barco chegar',fim:'{M} viu o barco atracar e o sineiro ser levado pra casa velha do morro.'},
+   {k:'enig',isl:B,pz:'cifra',txt:'Decifrar o bilhete pregado na porta',fim:'O bilhete dizia onde procurar. Lá estava o sineiro, amarrado, mas vivo.'},
+   {k:'luta',isl:B,n:'O homem de capa',ml:3,txt:'Encarar o homem de capa',fim:'Era um cobrador de dívidas. O sineiro volta pra casa, e o sino toca de novo.'}],pr:[['tinta',1]],gx:1.6},
+ {k:'caldo',n:'O caldo da festa',g:'Meia vila de {A} passou mal depois da festa. Alguém pôs coisa no caldo.',lado:'',
+  et:A=>[{k:'fala',isl:A,mk:'coz',txt:'Ouvir {M}, que fez o caldo',fim:'{M} jura que o caldo saiu bom. Mas viu alguém mexendo na panela antes de servir.'},
+   {k:'fala',isl:A,mk:'cur',txt:'Mostrar o resto do caldo a {M}',fim:'{M} cheirou e torceu o nariz: erva-do-sono, da que só o contrabando traz.'},
+   {k:'enig',isl:A,pz:'charada',txt:'Juntar as pistas',fim:'Fechou: quem pôs a erva queria a vila dormindo pra esvaziar o armazém.'},
+   {k:'luta',isl:A,n:'Ladrões do armazém',ml:2,txt:'Pegar os ladrões no armazém',fim:'Pegos com as mãos nos sacos. A vila fez outra festa, dessa vez sem susto.'}],pr:[['esporo',2]],gx:1.5},
+ {k:'diario',n:'O diário do afogado',g:'Um diário boiou até {A}. As últimas páginas estão em código.',lado:'',
+  et:(A,B,C)=>[{k:'ir',isl:A,txt:'Buscar o diário em {A}',fim:'Couro inchado de água, letra miúda. As últimas páginas não fazem sentido.'},
+   {k:'enig',isl:A,pz:'seq',txt:'Achar o padrão nos números do diário',fim:'Os números eram passos contados a partir do cais de {C}.'},
+   {k:'fala',isl:B,mk:'velh',txt:'Mostrar o desenho a {M}, em {B}',fim:'{M} reconheceu o desenho: a pedra torta de {C}, onde o capitão escondia as coisas.'},
+   {k:'cavar',isl:C,txt:'Contar os passos e cavar em {C}',fim:'Debaixo da pedra torta, uma caixa de ferro com moedas e uma bússola que não aponta pro norte.'}],pr:[['cristal',1]],gx:1.8}];
+// enigmas das investigações: cifra (letras andaram), charada e sequência de números
+const ENC=['PORAO','FAROL','GRUTA','RECIFE','MASTRO','TORRE','ADEGA','MOINHO','CAPELA','POCO','ESTALEIRO','CEMITERIO'];
+const ENQ=[['Quanto mais se tira, maior fica.','O buraco',['A dívida','A sombra','O cabelo']],['Tem boca e não fala, tem leito e não dorme.','O rio',['O baú','A cama','O sino']],
+ ['Cai em pé e corre deitada.','A chuva',['A onda','A âncora','A cobra']],['Quanto mais seca, mais molhada fica.','A toalha',['A vela','O sal','A areia']],
+ ['Anda sem pernas, chora sem olhos e voa sem asas.','A nuvem',['O vento','O peixe','A fumaça']],['Tem dentes mas não morde.','O pente',['O tubarão','O cachorro','A cobra']],
+ ['Quem faz, faz pra vender; quem compra não usa; quem usa não vê.','O caixão',['O remo','O mapa','A vela']],['Tem cabeça e tem dente, não é bicho nem é gente.','O alho',['A âncora','O prego','O barril']]];
+function enigGen(x,r){const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ if(x.pz==='cifra'){const w=ENC[Math.floor(r()*ENC.length)],n=1+Math.floor(r()*3);const cod=[...w].map(c=>String.fromCharCode(65+(c.charCodeAt(0)-65+n)%26)).join('');
+  const op=sh([w,...sh(ENC.filter(y=>y!==w&&y.length===w.length).concat(ENC.filter(y=>y!==w))).filter((y,k,a)=>a.indexOf(y)===k).slice(0,3)]);
+  x.q=`Cada letra andou ${n} ${n>1?'casas':'casa'} pra frente no alfabeto.`;x.cod=cod;x.op=op;x.ok=op.indexOf(w)}
+ else if(x.pz==='charada'){const c=ENQ[Math.floor(r()*ENQ.length)];const op=sh([c[1],...c[2]]);x.q=c[0];x.op=op;x.ok=op.indexOf(c[1])}
+ else{const T=[[a=>[a,a*2,a*4,a*8],a=>a*16],[a=>[a,a+3,a+6,a+9],a=>a+12],[a=>[1,1,2,3,5,8].slice(0,5),()=>8],[a=>[1,4,9,16],()=>25],[a=>[a,a+1,a+3,a+6],a=>a+10],[a=>[a*10,a*10-2,a*10-6,a*10-12],a=>a*10-20]];
+  const k=Math.floor(r()*T.length),a=2+Math.floor(r()*4),sq=T[k][0](a),v=T[k][1](a);const op=sh([v,v+1,v-2,v+4].map(String));x.q='Qual número vem depois?';x.cod=sq.join(' · ')+' · ?';x.op=op;x.ok=op.indexOf(String(v))}}
 function enrGen(i,r,near,usd){if(!ENR.length)return null;const pk=a=>a[Math.floor(r()*a.length)];const lado=i.npc.lado||'';
  let ok=ENR.filter(e=>(!e.lado||e.lado===lado||!lado&&r()<.25)&&!usd.has(e.k));if(!ok.length)ok=ENR.filter(e=>!usd.has(e.k));const e=pk(ok.length?ok:ENR);const L=near.length?near:I.filter(x=>!x.prisao&&!x.lenda&&x.id!==i.id);
  let A=e.th?I.filter(x=>e.th.includes(x.th)&&!x.prisao&&!x.lenda&&x.dg<=Math.max(i.dg,3)+5&&wdist(x.x,x.y,i.x,i.y)<900):[];A=A.length?pk(A):pk(L);
  const resto=L.filter(x=>x.id!==A.id),B=resto.length?pk(resto):A,r2=resto.filter(x=>x.id!==B.id),C=r2.length?pk(r2):B;
  const et=e.et(A.id,B.id,C.id,i.id).map(x=>Object.assign({},x));
  const mx=Math.max(i.dg,A.dg,B.dg),mult=(1+mx/5)*(e.gx||1.4);
- for(const x of et){x.txt=fill(x.txt,A,B,C);if(x.fim)x.fim=fill(x.fim,A,B,C);if(x.a)x.a=fill(x.a,A,B,C);if(x.b)x.b=fill(x.b,A,B,C);if(x.k==='luta')x.ml=Math.max(2,mx+x.ml)}
+ for(const x of et){x.txt=fill(x.txt,A,B,C);if(x.fim)x.fim=fill(x.fim,A,B,C);if(x.a)x.a=fill(x.a,A,B,C);if(x.b)x.b=fill(x.b,A,B,C);if(x.k==='luta')x.ml=Math.max(2,mx+x.ml)
+  if(x.k==='fala'){const ms=moradores(I[x.isl]).filter(m=>m.k!=='cri'&&m.k!=='guar');const m=ms.find(m=>m.k===x.mk)||ms[Math.floor(r()*ms.length)];if(m){x.mix=m.ix;x.mn=m.n;x.txt=x.txt.replace('{M}',m.n+', '+m.role);x.fim=x.fim.replace(/\{M\}/g,m.n)}else x.k='inv'}
+  if(x.k==='enig')enigGen(x,r)}
  const f0=et.find(x=>x.isl!=null);
  return{tp:'enredo',ek:e.k,txt:e.n,gancho:fill(e.g,A,B,C),et,s:0,to:f0?f0.isl:i.id,n:et.length,g:Math.round((90+r()*90)*mult*et.length/3),xp:Math.round((80+r()*60)*mult*et.length/3),pr:e.pr,lado:e.lado||''}}
 function fill(s,A,B,C){return s.replace(/\{A\}/g,A.n).replace(/\{B\}/g,B.n).replace(/\{C\}/g,C.n)}
@@ -5467,6 +5500,8 @@ function enrHour(t){const m=P.mis,e=enrEt(m);if(!e||P.st==='preso'||P.prA||cbOn(
  if(e.k==='esc'){const bom=(P.tr[7]||5)+(P.tr[1]||5)-(P.tr[3]||5)+(R()*6-3)>=7;if(bom){P.fame+=2;m.g=Math.round(m.g*.7)}else{m.g=Math.round(m.g*1.8);P.fame=Math.max(0,P.fame-1)}enrPasso(t,bom?e.a:e.b);return}
  if(!aqui)return;
  if(e.k==='ir'){enrPasso(t,e.fim);return}
+ if(e.k==='fala'){P.ac={k:'conversar',t,d:40};if(chance(.06+pressa*.3+hl(P,'labia')*.01))enrPasso(t,`Achou ${e.mn} sozinho e puxou conversa. `+e.fim);return}
+ if(e.k==='enig'){if(e.lk&&t<e.lk)return;if(chance(.03+hl(P,'labia')*.006)){P.ac={k:'mapa',t,d:60};enrPasso(t,'Depois de muito quebrar a cabeça, matou a charada. '+e.fim)}return}
  if(e.k==='inv'||e.k==='cavar'){if(e.noite&&!noite){if(chance(.3))P.ac={k:'passear',t,d:60};return}
   P.ac={k:e.k==='cavar'?'cavar':'explorar',t,d:60};if(chance(.3+pressa+hl(P,e.k==='cavar'?'escav':'sobrev')*.02)){if(e.k==='cavar')treino('escav',1);enrPasso(t,e.fim)}return}
  if(e.k==='luta'){if(P.hp<45||!chance(.45+pressa))return;const R0=lutaRodadas(e.ml,0,1.25,'bando'),won=R0.won;const i=I[P.isl];
@@ -5474,6 +5509,17 @@ function enrHour(t){const m=P.mis,e=enrEt(m);if(!e||P.st==='preso'||P.prA||cbOn(
   const ui=live&&!readOnly&&!MOTOR&&!document.hidden&&$('#modal').hidden;
   arena({ui,n:e.n,lv:e.ml,img:'swords',R:R0},()=>{if(won){P.hp=Math.max(5,Math.min(P.hp,R0.a));P.xp+=10+e.ml;enrPasso(t,e.fim)}
    else{P.hp=Math.max(1,P.hp-ri(25,45));if(!quaseMorte(t,e.n,`Caiu enfrentando ${e.n} em ${i.n}.`,.03))diary(`Apanhou de ${e.n} em ${i.n}. Vai juntar forças e tentar de novo.`)}});return}}
+// você na investigação: perguntar ao morador e resolver o enigma
+const enrAqui=k=>{const e=enrEt(P&&P.mis);return e&&e.k===k&&P.st==='terra'&&P.isl===e.isl&&!readOnly?e:null};
+function enrFala(isl,ix){const e=enrAqui('fala');if(!e||e.isl!==isl||e.mix!==ix)return;const t=gnow();P.ac={k:'conversar',t,d:40};treino('labia',1);enrPasso(t,e.fim);persist();flush(true);dirty=true;closeModal();
+ modal(`<div style="text-align:center"><div class="frBig" style="--rc:#5fd1c1">${ic('chat',56)}</div><h2>${esc(e.mn)}</h2><p>${esc(e.fim)}</p></div><div class="nav"><span></span><button class="btn gold" id="okc">Seguir a pista</button></div>`);$('#okc').onclick=closeModal}
+function openEnig(){const e=enrAqui('enig');if(!e)return;const t=gnow(),lk=e.lk&&t<e.lk;
+ modal(`<h2>${ic('scroll',24)} ${esc(e.txt)}</h2>${e.cod?`<div class="enC">${esc(e.cod)}</div>`:''}<p class="enQ">${esc(e.q)}</p>
+ ${lk?`<p class="mut" style="text-align:center">Errou da última vez. Dá pra tentar de novo às ${hhmm(e.lk)}.</p>`:`<div class="enO">${e.op.map((o,k)=>`<button class="btn" data-en="${k}">${esc(o)}</button>`).join('')}</div>`}
+ <div class="nav"><span></span><button class="btn" id="okc">Depois</button></div>`);
+ $('#mbox').onclick=x=>{if(x.target.closest('#okc')){closeModal();return}const b=x.target.closest('[data-en]');if(!b)return;const e2=enrAqui('enig');if(e2!==e)return closeModal();const t=gnow();
+  if(+b.dataset.en===e.ok){treino('labia',2);P.xp+=8;enrPasso(t,e.fim);persist();flush(true);dirty=true;closeModal();toast('Resolvido!','check')}
+  else{e.lk=t+120;persist();dirty=true;b.classList.add('red');toast('Não era isso.','xmark');setTimeout(openEnig,700)}}}
 function completeMis(extra){const m=P.mis;if(!m)return;P.gold+=m.g;P.xp+=m.xp;P.fame+=1;P.mis=null;treino('labia',2);pub(`${nm(P)} cumpriu o serviço de ${m.npc}${extra?': '+extra.replace(/\.$/,''):''} e ganhou ${m.g} dobrões.`,0)}
 function checkMis(t){if(!P.mis)return;if(t>P.mis.ate){diary(`Não deu tempo de cumprir o serviço de ${P.mis.npc}. Ficou mal falado.`);P.mis=null;P.fame=Math.max(0,P.fame-1);return}if(P.mis.tp==='entrega'&&P.st==='terra'&&P.isl===P.mis.to)completeMis('entregou a encomenda')}
 // pode ir pra qualquer lugar; o pirata pesa a distância, a curiosidade e o perigo do caminho
@@ -8561,9 +8607,9 @@ function openMor(isl,ix,back){PBACK=back||null;const i=I[isl];const m=i&&morador
  modal(`<div class="pf"><div class="fhead"><div class="pfAv">${avatar(m.lk,88)}</div><div><h2>${esc(m.n)}</h2><div class="tag">${esc(cap1(m.role))} de ${esc(i.n)}</div><div class="mut" style="font-size:13px">Morador${m.g==='f'?'a':''} · ${bom?'gente boa, dizem no cais':'tem fama de não ser flor que se cheire'}</div></div></div>
  <div class="pfBox"><b>${S.k!=='paz'?'Preocupad'+(m.g==='f'?'a':'o')+' com: '+esc(SITU[S.k].n.toLowerCase())+'.':'Vida tranquila, por enquanto.'}</b><small>${morEmCasa(i,ix)?'Dentro de casa agora · ':''}Em ${esc(i.n)} (${esc(ZONES[i.z].n)})</small></div>
  ${r?`<p>Com ${esc(P.n)}: <b>${esc(relTxt(r.a))}</b> ${relBar(r.a,true)}${r.m?' · lembra que '+esc(r.m):''}.</p>`:P?`<p class="mut">Ainda não conhece ${esc(P.n)}.</p>`:''}
- ${pfActs({t:'m',isl,ix,mid:m.id},m.n)}<div class="pfAct">${morBalcao(i,m)}<button class="btn" id="pfMap">${ic('pin')} Ver no mapa</button></div>
+ ${pfActs({t:'m',isl,ix,mid:m.id},m.n)}<div class="pfAct">${(()=>{const e=enrAqui('fala');return e&&e.isl===isl&&e.mix===ix?`<button class="btn gold" id="pfAsk">${ic('chat')} Perguntar sobre ${esc(P.mis.txt.toLowerCase())}</button>`:''})()}${morBalcao(i,m)}<button class="btn" id="pfMap">${ic('pin')} Ver no mapa</button></div>
  <div class="nav"><span></span><button class="btn gold" id="okc">${PBACK?ic('back')+' Voltar':'Fechar'}</button></div></div>`);
- pfWire({t:'m',isl,ix,mid:m.id},m.n);{const b=$('#mbox'),o=b.onclick;b.onclick=e=>{const x=e.target.closest('[data-mb]');if(x){openBalcao(isl,ix,()=>openMor(isl,ix,back));return}if(o)o(e)}}}
+ pfWire({t:'m',isl,ix,mid:m.id},m.n);{const b=$('#mbox'),o=b.onclick;b.onclick=e=>{const x=e.target.closest('[data-mb]');if(x){openBalcao(isl,ix,()=>openMor(isl,ix,back));return}if(e.target.closest('#pfAsk')){enrFala(isl,ix);return}if(o)o(e)}}}
 /* ---------- cartão do meu pirata (canto de baixo) ---------- */
 function meLoc(a){const t=gnow();if(a.st==='morto')return'Descansa no fundo do mar';if(a.st==='preso')return cap1(prNo(prisDe(a)))+(a.pby?', por '+a.pby:'');
  if(a.st==='mar'&&a.via&&t<a.via.t1)return'No mar, rumo a '+isleName(a.via.to);const i=I[a.isl];return i?'Em '+i.n+' · '+ZONES[i.z].n:'No mar'}
@@ -8596,7 +8642,7 @@ function meCard(){const el=$('#me');if(!P||P.mar!==MAR){if(!el.hidden){el.hidden
   <small>${esc(meLoc(a))}</small></div>
  <button class="meDia" id="meDia" title="Diário e o que acontece na ilha" aria-label="Diário">${ic('scroll')}</button>
  <div class="meL"><span>Nível ${a.lvl}</span><span class="bar"><i style="width:${pc}%"></i></span><span>${pc}%</span></div>
- <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button>${whAOk()&&WHM[P.whA.k]?`<button class="btn gold" id="meWA" style="grid-column:1/-1">${ic(WHM[P.whA.k][0])} ${WHM[P.whA.k][1]}</button>`:''}${dnEh(P.dn&&P.dn.k,P.dn&&P.dn.id)&&!readOnly?`<button class="btn red" id="meDn" style="grid-column:1/-1">${ic('zzz')} ${esc(cap1(P.dn.n))} no chão — ${P.dn.f?'bolsos':'decidir'}</button>`:''}</div>`;
+ <div class="meA"><button class="btn ${follow?'on':''}" id="meF">${ic('target')} ${follow?'Seguindo':'Seguir'}</button><button class="btn gold" id="meW" ${a.st==='morto'?'disabled title="Pirata morto não ouve sussurro."':''}>${ic('sparkle')} Sussurrar</button>${(()=>{const f=enrAqui('fala'),g=enrAqui('enig');return f?`<button class="btn gold" id="meEF" style="grid-column:1/-1">${ic('chat')} Falar com ${esc(f.mn)}</button>`:g?`<button class="btn gold" id="meEG" style="grid-column:1/-1">${ic('scroll')} Resolver: ${esc(g.txt.toLowerCase())}</button>`:''})()}${whAOk()&&WHM[P.whA.k]?`<button class="btn gold" id="meWA" style="grid-column:1/-1">${ic(WHM[P.whA.k][0])} ${WHM[P.whA.k][1]}</button>`:''}${dnEh(P.dn&&P.dn.k,P.dn&&P.dn.id)&&!readOnly?`<button class="btn red" id="meDn" style="grid-column:1/-1">${ic('zzz')} ${esc(cap1(P.dn.n))} no chão — ${P.dn.f?'bolsos':'decidir'}</button>`:''}</div>`;
  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}if(el.hidden){el.hidden=false}meH()}
 function meH(){const el=$('#me');const hh=el.hidden?0:el.getBoundingClientRect().height;document.documentElement.style.setProperty('--meh',Math.round(hh)+'px')}
 $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!P)return;
@@ -8607,6 +8653,8 @@ $('#me').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||
  if(x.id==='meW'){whPop();return}
  if(x.id==='meDn'){dnToque();return}
  if(x.id==='meWA'){whMenuAbre();return}
+ if(x.id==='meEF'){const f=enrAqui('fala');if(f)openMor(f.isl,f.mix);return}
+ if(x.id==='meEG'){openEnig();return}
  });
 // menu de sussurro em cima do cartão
 function whPop(force){const el=$('#whPop');if(!force&&!el.hidden){el.hidden=true;return}if(!P)return;if(readOnly){el.hidden=true;roModal();return}
@@ -9374,7 +9422,7 @@ function renderDrawer(){
   <details><summary>Marcas: passivas, bênçãos e maldições</summary><p>Todo pirata nasce com uma marca boa e, às vezes, uma ruim (braço de ferro, pé-frio, enjoo do mar…). Outras se conquistam: voltar da beira da morte, derrubar dez feras, apanhar demais, ser preso três vezes. <b>Bênção e maldição</b> só vêm de seres antigos: a Baleia de Estrelas, o Olho Sem Pálpebra, a Velha da Maré Negra e o Devorador de Estrelas. Aparecem muito raramente no mar, de noite, ou quando alguém ergue o Cálice sem fundo. As marcas ficam na ficha do pirata.</p></details>
   <details><summary>Crises de ilha e a capital</summary><p>Algumas ilhas vivem um problema grande: um <b>rei tirano</b> com guarda própria, uma <b>seca</b> (explore para achar pistas da causa: um barão que represou o rio ou uma nascente quebrada que se conserta com engrenagens e orvalho) ou um <b>mercado de gente</b>. Quem resolve ganha ouro, fama e a marca de Libertador, e a ilha fica livre para todos por um bom tempo. Libertos às vezes entram na tripulação. Piratas de bom coração vão atrás dessas ilhas sozinhos. A <b>Cidade da Bússola</b> virou a grande capital: palácio, torres e ruas a perder de vista.</p></details>
   <details><summary>Sussurros, lutas, pesca e enciclopédia</summary><p>Quando seu pirata aceita um <b>sussurro</b>, ele larga o que estava fazendo e vai na hora. No mar, ele pesca do barco ou segue até a ilha mais perto e faz lá. Invocar um <b>chefão</b> com orbe, enfrentar uma crise ou uma <b>fera na praia</b> abre uma luta de verdade, golpe a golpe, até alguém cair; as últimas ficam no Baú para rever. Sussurre <b>Pescar</b>: se o pirata topar, abre a pescaria: acerte a barra no verde para puxar, peixes raros pedem mais puxadas, e cada lance gasta fôlego. A <b>Enciclopédia</b> (no menu da conta) lista onde cai cada material, com chances, os chefões e todas as marcas.</p></details>
-  <details><summary>Serviços em etapas e o mundo que não para</summary><p>Os quadros de serviço têm dois serviços simples (entrega, material, pesca, obra…) pra ganhar um dinheiro e duas <b>histórias</b>: um farol que acende sozinho, um mapa em três pedaços, uma carta sem remetente, ossos que cantam… Cada uma tem várias etapas em ilhas diferentes, com pistas, brigas e às vezes uma escolha que o pirata faz pelo jeito dele. Sussurrar "Pegar um serviço" com uma história em andamento faz ele ir atrás da próxima etapa. Barco novo e reforma só com o <b>carpinteiro</b> de uma cidade. Quando o dono sai, o pirata vira um NPC: anda, explora e navega sozinho, e todo mundo vê o mesmo caminho. Quando o dono volta, o pirata está exatamente onde os amigos viram, com o diário do que fez, e volta a ouvir sussurros. As figuras do mar também viajam de barco de verdade.</p></details>
+  <details><summary>Serviços em etapas e o mundo que não para</summary><p>Tem também <b>investigações</b>: perguntar a um morador o que ele viu (toque nele e em <b>Perguntar</b>, ou no botão que aparece no cartão) e resolver um <b>enigma</b> (bilhete cifrado, charada ou sequência de números). Errou, espera duas horas pra tentar de novo. Sozinho o pirata também chega lá, só que demora bem mais. Os quadros de serviço têm dois serviços simples (entrega, material, pesca, obra…) pra ganhar um dinheiro e duas <b>histórias</b>: um farol que acende sozinho, um mapa em três pedaços, uma carta sem remetente, ossos que cantam… Cada uma tem várias etapas em ilhas diferentes, com pistas, brigas e às vezes uma escolha que o pirata faz pelo jeito dele. Sussurrar "Pegar um serviço" com uma história em andamento faz ele ir atrás da próxima etapa. Barco novo e reforma só com o <b>carpinteiro</b> de uma cidade. Quando o dono sai, o pirata vira um NPC: anda, explora e navega sozinho, e todo mundo vê o mesmo caminho. Quando o dono volta, o pirata está exatamente onde os amigos viram, com o diário do que fez, e volta a ouvir sussurros. As figuras do mar também viajam de barco de verdade.</p></details>
   <details><summary>No chão e furto</summary><p>Quem perde uma briga fica deitado no mapa, tonto, com estrelinhas na cabeça. <b>Toque nele</b> e escolha: <b>Acabar</b> (morre e nunca mais aparece; é crime), <b>Furtar</b> (abre os bolsos) ou <b>Deixar</b>. Se você não escolher logo, o pirata decide sozinho. Se alguém do lado do caído estiver perto, entra na frente e tem briga antes.</p><p>Dá pra furtar acordado também, pelo botão <b>Furtar</b> da ficha. Cada coisa no bolso tem a sua chance: dobrões são fáceis, coisa rara é difícil. No chão, é quase certo. Errar acordado pode dar flagra, e flagra vira briga. A habilidade <b>furto</b> sobe com a prática.</p><p>Figura derrotada vai embora da ilha por uns dias. Morador morto não volta: dias depois chega gente nova pro lugar.</p></details>
   <details><summary>Mares de jogo</summary><p>Cada mar de jogo, escolhido no topo da tela, tem o seu próprio mapa e a sua própria gente. Uns são mais duros que outros: só navegando pra saber.</p></details>
   <details><summary>Onde nasce e quanto é perigoso</summary><p>Cada pirata nasce numa ilha sorteada, fraco e com 60 dobrões. Dá pra ir a qualquer lugar, mas cada ilha e cada mar tem seu perigo e ninguém avisa. Os quatro mares azuis (Norte, Leste, Oeste e Sul) são os mais calmos; a Rota Dourada é brava; o Novo Mundo, do outro lado da Muralha Carmesim, é quase mortal pra quem está começando. A Ilha do Último Horizonte só aparece na névoa a partir do nível 35 (25 pra quem sonha com ela).</p></details>
