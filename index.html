@@ -136,9 +136,10 @@ h3.sec{font-size:16px;margin:18px 0 8px;color:var(--gold)}
 #isle .idesc{margin:6px 0 0;font-size:13.5px;line-height:1.4;font-style:italic;color:#d9e6f5;border-left:3px solid rgba(255,200,61,.55);padding:2px 0 2px 10px}
 .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:10px;border:0;background:var(--pan2);font-size:20px;line-height:1}
 #newBtn{font-weight:800}
-#modal{position:fixed;inset:0;background:rgba(2,8,18,.72);z-index:20;display:grid;place-items:center;padding:14px}
+#modal{position:fixed;inset:0;background:rgba(2,8,18,.72);z-index:20;display:grid;place-items:center;padding:14px;touch-action:manipulation;overscroll-behavior:contain}
+button,.btn{touch-action:manipulation}
 #modal[hidden]{display:none}
-.box{background:var(--pan);border:1px solid var(--line);border-radius:18px;width:min(620px,100%);max-height:92vh;overflow-y:auto;padding:22px;position:relative}
+.box{background:var(--pan);border:1px solid var(--line);border-radius:18px;width:min(620px,100%);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:22px;position:relative}
 .box h2{font-size:28px;margin-bottom:4px}
 .steps{display:flex;gap:6px;margin:10px 0 16px}
 .steps i{flex:1;height:5px;border-radius:3px;background:#24405f}
@@ -4901,7 +4902,7 @@ function openEstaleiro(isl){if(!P)return;frotaIni();isl=isl==null?P.isl:+isl;con
  <h3 class="sec">Barcos à venda</h3><input id="nvNm" class="nvNm" maxlength="24" placeholder="Nome do barco novo (opcional)"><div class="vdL">${loja}</div>
  <p class="mut" style="font-size:12.5px">Barco maior leva mais companheiros. Casco forte sofre menos com tempestade e fera; canhões ajudam contra fera; vela nova encurta a viagem; porão cheio segura a fome. Sozinho, ${esc(P.n)} também conserta e melhora o barco quando sobra dinheiro.</p>
  <div class="nav"><span></span><button class="btn gold" id="nvOk">Fechar</button></div>`);
- const done=r=>{if(r){toast(r);return}persist();flush(true);dirty=true;renderDrawer();openEstaleiro(isl)};
+ const done=r=>{if(r){toast(r);return}persist();dirty=true;openEstaleiro(isl);setTimeout(()=>flush(true),60)};
  $('#mbox').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)return;if(x.id==='nvX'||x.id==='nvOk'){closeModal();return}
   if(x.id==='nvFix')return done(navConsertar());if(x.dataset.nup)return done(navMelhorar(x.dataset.nup));if(x.dataset.nuse){navTroca(+x.dataset.nuse);diary(`Trocou de barco: agora navega n${navF(navAtual().k)?'a':'o'} ${navNome()}.`);return done(null)}
   if(x.dataset.nsell)return done(navVender(+x.dataset.nsell));
@@ -10312,7 +10313,12 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');con
  tab=t.dataset.t;view=null;renderDrawer();$('#dbody').scrollTop=0});
 
 let MCLOSE=null; // o que fazer se a janela fechar sem escolher
-function modal(html,cls){TRO=null;MCLOSE=null;const b=$('#mbox');b.onclick=null;b.className='box'+(cls?' '+cls:'');b.innerHTML=html;b.scrollTop=0;$('#modal').hidden=false}
+// redesenhar a mesma tela (comprar no estaleiro, na loja…) mantém a rolagem: no celular, voltar pro topo a cada toque atrapalha e o iOS pode travar a rolagem
+const mKey=(h,c)=>(c||'')+'|'+((h.match(/id="([^"]+)"/)||[])[1]||'')+'|'+((h.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)||[])[1]||'').slice(0,80);
+function modal(html,cls){TRO=null;MCLOSE=null;const b=$('#mbox'),k=mKey(html,cls),same=!$('#modal').hidden&&b.dataset.mk===k,sc=b.scrollTop;b.onclick=null;b.className='box'+(cls?' '+cls:'');b.innerHTML=html;b.dataset.mk=k;b.scrollTop=same?sc:0;$('#modal').hidden=false}
+// os toques da janela passam por aqui: se um botão der erro, a janela não fica morta (dá pra tentar de novo ou fechar)
+(()=>{const b=$('#mbox');let h=null;Object.defineProperty(b,'onclick',{configurable:true,get:()=>h,set:f=>{h=typeof f==='function'?f:null}});
+ b.addEventListener('click',e=>{const f=h;if(!f)return;try{f.call(b,e)}catch(err){console.error(err);if(!$('#modal').hidden&&!h)closeModal();toast('Algo falhou aqui. Tente de novo.')}})})();
 function closeModal(){TRO=null;const mc=MCLOSE;MCLOSE=null;if(ARN)arenaFim();$('#modal').hidden=true;if(TB)tbFim(true);if(mc)mc()}
 // o apelido só chega quando o pirata fica conhecido (primeiro cartaz de PROCURA-SE ou fama)
 // prévia do poder de uma fruta (aba Frutas)
@@ -10360,6 +10366,8 @@ function openApelido(){if(!P||readOnly||P.ep)return;P.epAsk=0;persist();const su
  ok.onclick=()=>{const v=val().slice(0,22);if(v.length<2)return;P.ep=v;pub(`Daqui pra frente o mar chama ${P.n} de “${P.ep}”.`,1);persist();flush(true);closeModal();dirty=true;toast(`${P.n} “${P.ep}”. Que soe alto!`)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-epk]'))openApelido()});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!$('#mbox').dataset.lock&&!TB)closeModal()});
+// o X sempre fecha: se o botão continua na tela depois do toque (nada respondeu), fecha a janela
+$('#modal').addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('button.x');if(!x||x.disabled||!x.isConnected||$('#modal').hidden||$('#mbox').dataset.lock||!$('#mbox').contains(x))return;closeModal()});
 function showAway(list,gm){
  modal(`<h2>Enquanto você estava fora…</h2><p class="mut">Passaram ${Math.round(gm/60)} horas no mar. ${esc(P.n)} viveu isto:</p>${AWS?`<div class="stats" style="margin:6px 0 12px"><div><small>Níveis</small><b>${AWS.lv>0?'+'+AWS.lv:'='}</b></div><div><small>Dobrões</small><b>${AWS.g>=0?'+':''}${fmt(AWS.g)}</b></div><div><small>Fama</small><b>${AWS.f>=0?'+':''}${AWS.f}</b></div></div><p class="mut" style="font-size:13px;margin-top:0">Sem você por perto ${G(P,'ele','ela')} vive no modo calmo: faz menos coisas, não se arrisca em mar perigoso e não sai atrás de fruta maldita.</p>`:''}${list.map(e=>`<div class="news mine"><small>Dia ${dayOf(e.t)} · ${hhmm(e.t)}</small>${esc(e.txt)}</div>`).join('')}<div class="nav"><span></span><button class="btn gold" id="okAway">Bora</button></div>`);
  $('#okAway').onclick=closeModal;try{localStorage.setItem('eraPiratas-fora',$('#mbox').innerHTML)}catch(e){}
