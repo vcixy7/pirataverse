@@ -81,6 +81,10 @@ Cada pessoa cria **um** pirata e solta num mar compartilhado. Daí em diante ele
 - **Feras na praia:** às vezes uma fera sobe na costa de uma ilha e dá para enfrentar em terra.
 - **Pescaria:** sussurre Pescar e, se o pirata topar, abre o minigame de acertar o verde, com fôlego que cansa e volta com descanso.
 - **Enciclopédia:** onde cai cada material e com que chance, chefões e passivas.
+- **Painel do serviço:** com serviço ou caça ao tesouro aceitos, um painel no canto de cima mostra os passos, o progresso e botões de Ir até / Ver no mapa / ação do passo. Bandidos do serviço aparecem num canto da ilha e contam um por um; buscas e tesouros usam pontos com **?** pra examinar.
+- **Caça ao tesouro em etapas:** boato → falar com o morador que sabe → ir até a ilha → achar a marca descrita na pista → cavar no X (minigame frio/morno/quente).
+- **Capturar:** Marinha, caçadores do Governo e Corsários capturam fora-da-lei derrotados (no chão ou na hora da vitória); o capturado vai preso de verdade e conta nas prisões.
+- **Coliseu mata-mata:** uns dez lutadores, duelos sorteados por rodada até sobrar um; o campeão leva ouro, remédios e às vezes fruta ou arma boa.
 - **Serviços:** cada quadro tem dois serviços simples pra ganhar dinheiro e duas histórias em etapas, com mistério, pistas, brigas e escolhas.
 - **Pirata vira NPC quando você sai:** continua vivendo (anda, explora, navega) e todo mundo vê o mesmo caminho; ao voltar, ele está onde os amigos viram. As figuras viajam de barco.
 - **Painel do pirata enxuto:** detalhes e explicações ficam na ficha; barco só no carpinteiro da cidade.
