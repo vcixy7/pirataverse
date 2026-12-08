@@ -60,6 +60,8 @@ const BT_ST = {
   molhado:   {n: 'Encharcado', cor: '#6fd0f2', t: 2, txt: 'está encharcado'},
   veneno:    {n: 'Envenenado', cor: '#7ad04a', t: 3, dano: .05, txt: 'sente o veneno'},
   fraco:     {n: 'Enfraquecido', cor: '#a873c9', t: 9, txt: 'perdeu força'},
+  exausto:   {n: 'Exausto',    cor: '#b0a090', t: 2, txt: 'está sem ar depois da marcha'},
+  encolhido: {n: 'Encolhido',  cor: '#ffb07a', t: 2, txt: 'encolheu feito criança'},
   // os que a gente põe em si mesmo (Grito, Prever, Armadura)
   forte:     {n: 'Furioso',    cor: '#ff6a3a', t: 3, bom: 1, txt: 'está com o sangue fervendo', msg: 'Os próximos golpes doem mais.'},
   guarda:    {n: 'Blindado',   cor: '#8a8aa0', t: 3, bom: 1, txt: 'está com a pele dura', msg: 'Vai doer bem menos nele.'},
