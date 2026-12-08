@@ -1519,6 +1519,7 @@ function clean(uid,d){
   nvk:typeof d.nvk==='string'&&BARCOS[d.nvk]?d.nvk:null,evo:d.evo&&typeof d.evo==='object'?{p:num(d.evo.p,0,9,0),g:num(d.evo.g,0,5,0),gw:num(d.evo.gw,0,1e6,0),gl:num(d.evo.gl,0,1e6,0),tr:Object.fromEntries(Object.keys(EVTR).map(k=>[k,num(d.evo.tr&&d.evo.tr[k],0,3,0)])),gs:Array.isArray(d.evo.gs)?d.evo.gs.slice(0,6).filter(x=>x&&typeof x.n==='string').map(x=>({n:str(x.n,40),a:x.a==='a'?'a':'o'})):[]}:null,
   evf:d.evf&&typeof d.evf==='object'?{t:num(d.evf.t,0,1e9,0),k:['l','p','g'].includes(d.evf.k)?d.evf.k:'l',x:str(d.evf.x,40)}:null,exp:Array.isArray(d.exp)?d.exp.slice(0,20).filter(u=>typeof u==='string').map(u=>u.slice(0,64)):[],terr:Array.isArray(d.terr)?d.terr.slice(0,14).filter(e=>e&&Number.isFinite(+e.i)).map(e=>({i:num(e.i,0,500,0),t:num(e.t,0,1e9,0),x:e.x==='m'||e.x==='b'?e.x:null})):[],vt:d.vt&&typeof d.vt==='object'?{v:num(d.vt.v,0,1e7,0),f:num(d.vt.f,0,1e7,0),r:num(d.vt.r,0,1e7,0)}:null,
   fh:Array.isArray(d.fh)?d.fh.slice(0,12).filter(e=>e&&typeof e.id==='string').map(e=>({id:str(e.id,16),t:num(e.t,0,1e9,0),h:num(e.h,0,1,0)})):[],
+  rb:Array.isArray(d.rb)?d.rb.slice(0,40).filter(x=>x&&typeof x.id==='string').map(x=>({id:str(x.id,24),k:['esp','fog','fr'].includes(x.k)?x.k:'esp',t:num(x.t,0,1e9,0)})):[],
   npx:Array.isArray(d.npx)?d.npx.slice(0,60).filter(x=>x&&typeof x.id==='string').map(x=>{const o={id:str(x.id,24),st:['morto','preso','fug'].includes(x.st)?x.st:'preso',t:num(x.t,0,1e9,0)};if(x.st==='fug'&&Number.isFinite(x.to))o.to=num(x.to,0,1e5,0);return o}):[],
   dead:d.dead&&typeof d.dead==='object'?{t:num(d.dead.t,0,1e9,0),por:str(d.dead.por,60),como:str(d.dead.como,160),onde:str(d.dead.onde,40),lvl:num(d.dead.lvl,1,99,1),b:num(d.dead.b,0,1e12,0),dia:num(d.dead.dia,0,1e6,0)}:null,
   ac:d.ac&&typeof d.ac==='object'&&ACTS[d.ac.k]?{k:d.ac.k,t:num(d.ac.t,0,1e9,0),d:num(d.ac.d,0,2000,60),o:str(d.ac.o,30)||null,y:str(d.ac.y,30)||null}:null,
@@ -2076,6 +2077,14 @@ const oa=S=>G(S,'o','a');
 // memória: o que o pirata acha de cada um que já conheceu
 // a ficha no banco tem limite de tamanho: enxuga o que é lembrança (laços fracos, marcos e notícias antigas) antes de salvar
 const FICHA_MAX=14000;
+// conserto: o bolso das figuras se enchia de novo e deu pra levar quase todas as espadas de grau. Elas voltam pro mundo; fica uma de Grande Grau.
+function espDevolve(p){if(!p||p.fx1||!/^maru$/i.test(String(p.n||'').trim()))return;const all=[...(p.esp||[]),...(p.espB||[])];
+ const top=all.filter(e=>ES[e.id]&&(ES[e.id].g==='s'||ES[e.id].g==='o'));p.fx1=1;if(top.length<3)return;
+ const fica=all.find(e=>ES[e.id]&&ES[e.id].g==='o')||null,sai=new Set(top.filter(e=>e!==fica).map(e=>e.id));
+ p.esp=(p.esp||[]).filter(e=>!sai.has(e.id));p.espB=(p.espB||[]).filter(e=>!sai.has(e.id));if(fica&&!p.esp.length){p.espB=p.espB.filter(e=>e!==fica);p.esp=[fica]}
+ const fg=[...(p.fog||[]),...(p.fogB||[])].filter(e=>AF[e.id]&&AF[e.id].g==='l');if(fg.length>=3){const s2=new Set(fg.slice(1).map(e=>e.id));p.fog=(p.fog||[]).filter(e=>!s2.has(e.id));p.fogB=(p.fogB||[]).filter(e=>!s2.has(e.id))}
+ if(Array.isArray(p.dia))p.dia.unshift({t:Math.floor((Date.now()-EPOCH)/1000*RATE),txt:`As ${sai.size} espadas de grau levadas por um bolso que não esvaziava voltaram pro mundo: estão com figuras, enterradas ou esquecidas em lojas.${fica?' Ficou só '+ES[fica.id].n+'.':''}`});
+ EOWc=null;FIGNC=null}
 function enxuga(d){const sz=()=>JSON.stringify(d).length;if(sz()<=FICHA_MAX)return d;
  if(d.rel)for(const r of Object.values(d.rel))if(r&&typeof r.m==='string'&&r.m.length>60)r.m=r.m.slice(0,60);
  const relN=n=>{if(!d.rel)return;const ks=Object.keys(d.rel);if(ks.length<=n)return;ks.sort((x,y)=>(d.rel[y].lt+Math.abs(d.rel[y].a)*60)-(d.rel[x].lt+Math.abs(d.rel[x].a)*60));for(const k of ks.slice(n))delete d.rel[k]};
@@ -3126,10 +3135,15 @@ let EOWc=null,EOWt=0;
 function espOwners(){const now=Date.now();if(EOWc&&now-EOWt<700)return EOWc;const o={};
  for(const d of everyone()){if(d.st==='morto')continue;if(now-d.seen>FRUTA_MS&&d!==P)continue;for(const e of [...(d.esp||[]),...(d.espB||[])]){if(!espUni(e.id))continue;const c=o[e.id];if(!c||e.t<c.t)o[e.id]={d,t:e.t}}}
  EOWc=Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v.d]));EOWt=now;return EOWc}
+// quem já teve a espada, a arma ou a fruta roubada não ganha outra no lugar (senão o bolso enche de novo sem fim)
+const RBD=10*1440;let RBc=null,RBt=0;
+function robSet(){const now=Date.now();if(RBc&&now-RBt<700)return RBc;const t=gnow(),o=new Set();for(const d of everyone())for(const x of d.rb||[])if(t<x.t+RBD)o.add(x.id+':'+x.k);RBc=o;RBt=now;return o}
+function robAdd(id,k){const t=gnow();P.rb=[{id,k,t},...(P.rb||[]).filter(x=>!(x.id===id&&x.k===k)&&t<x.t+RBD)].slice(0,40);RBc=null;FIGNC=null;EOWc=null;FOWc=null}
+const robEh=(id,k)=>robSet().has(id+':'+k);
 // as figuras do mar com espada: as mais fortes ficam com as melhores, uma de cada
 function espAssign(L){const own=espOwners();const used=new Set(Object.keys(own));const by={s:[],o:[],r:[],w:[]};for(const e of ESPL)if(e[2]!=='c')by[e[2]].push(e[0]);
  const S=L.filter(x=>x.st==='ok').sort((a,b)=>b.lvl-a.lvl||(a.f.q>>>0)-(b.f.q>>>0));
- for(const x of S){const f=x.f,h=f.q>>>0;x.esp=null;if(!(f.of==='peix'||f.imp||(h%100)<18+Math.min(22,x.lvl/3)))continue;
+ for(const x of S){const f=x.f,h=f.q>>>0;x.esp=null;if(robEh('f'+f.id,'esp'))continue;if(!(f.of==='peix'||f.imp||(h%100)<18+Math.min(22,x.lvl/3)))continue;
   const n=x.lvl>=15?[1,1,1,2,2,3][(h>>>5)%6]:1;const out=[];
   for(let j=0;j<n;j++){let g=x.lvl>=55||f.imp?'s':x.lvl>=38?'o':x.lvl>=20?'r':x.lvl>=9?'w':null,got=null;
    while(g&&!got){const P0=by[g].filter(id=>!used.has(id)&&(j===0||espSz(id)===1));if(P0.length&&((h>>>(9+j*3))%100)<(g==='s'?40:g==='o'?45:55))got=P0[(h>>>(3+j*4))%P0.length];g=g==='s'?'o':g==='o'?'r':g==='r'?'w':null}
@@ -3642,7 +3656,7 @@ function fogOwners(){const now=Date.now();if(FOWc&&now-FOWt<700)return FOWc;cons
 // as figuras do mar com arma de fogo: atiradores sempre; a Marinha e os caçadores com frequência; piratas às vezes
 function fogAssign(L){const own=fogOwners();const used=new Set(Object.keys(own));const by={l:[],f:[],b:[]};for(const e of AFPL)if(e[2]!=='c')by[e[2]].push(e[0]);
  const S=L.filter(x=>x.st==='ok').sort((a,b)=>b.lvl-a.lvl||(a.f.q>>>0)-(b.f.q>>>0));
- for(const x of S){const f=x.f,h=((f.q>>>0)^0x5bd1e995)>>>0;x.fog=null;
+ for(const x of S){const f=x.f,h=((f.q>>>0)^0x5bd1e995)>>>0;x.fog=null;if(robEh('f'+f.id,'fog'))continue;
   if(!(f.of==='atir'||h%100<(f.k==='mar'?50:f.k==='cac'?40:20)+Math.min(15,x.lvl/4)))continue;
   const n=f.of==='atir'&&x.lvl>=15&&(h>>>7)%3===0?2:1,out=[];
   for(let j=0;j<n;j++){let g=x.lvl>=52||f.imp&&f.of==='atir'?'l':x.lvl>=32?'f':x.lvl>=14?'b':null,got=null;
@@ -4154,13 +4168,13 @@ function bolsoFig(x,t){const f=x.f,mar=f.k==='mar',r=mkS('bl'+MAR+':'+f.id+':'+M
  const w=Object.assign({},FUW,mar?{pedra:.9,remedio:4}:{});if(r()<.42)L.push(biIt(pickW(w,r)));if(r()<.12){const k=pickW(w,r);if(!L.some(i=>i.key==='it:'+k))L.push(biIt(k))}
  for(const id of x.esp||[])if(ES[id])L.push(biEs(id));for(const id of x.fog||[])if(AF[id])L.push(biFg(id));
  if(f.ar!=='comum')L.push(biAr(f.arma,f.ar));
- const fr=bolsoFr(r,.015+x.lvl*.0006);if(fr)L.push(biFr(fr));return L}
+ const fr=robEh('f'+f.id,'fr')?null:bolsoFr(r,.015+x.lvl*.0006);if(fr)L.push(biFr(fr));return L}
 function bolsoMor(m,t){const i=I[m.isl],r=mkS('blm'+MAR+':'+m.id+':'+Math.floor(t/1440)),L=[];const rico=m.k==='merc'||m.k==='tav'||m.k==='cont';
  if(r()>.4)L.push(biG(Math.max(1,Math.round((3+r()*25)*(1+i.dg/12)*(rico?2.2:1)))));
  if(r()<.28)L.push(biIt(pickW({bugiganga:3,remedio:2,rede:m.k==='pesc'?4:.5,joia:rico?1.2:.4,mapa:.4,ferrugem:1,quebrada:.6,idolo:.08},r)));
  if(m.k==='guar'&&r()<.5)L.push(biAr(ARMAS.comum[Math.floor(r()*ARMAS.comum.length)],'comum'));
- if(m.k==='ferr'&&ES.sabre&&r()<.25)L.push(biEs('sabre'));
- const fr=bolsoFr(r,.004);if(fr)L.push(biFr(fr));return L}
+ if(m.k==='ferr'&&ES.sabre&&r()<.25&&!robEh('m'+m.id,'esp'))L.push(biEs('sabre'));
+ const fr=robEh('m'+m.id,'fr')?null:bolsoFr(r,.004);if(fr)L.push(biFr(fr));return L}
 function bolsoN(d){const r=mkS('bln'+MAR+':'+d.t+':'+d.n),L=[],i=I[d.isl]||I[P.isl];
  if(r()>.3)L.push(biG(Math.max(1,Math.round((5+r()*30)*(1+i.dg/6)))));if(r()<.35)L.push(biIt(pickW(FUW,r)));if(r()<.2)L.push(biAr(ARMAS.comum[Math.floor(r()*ARMAS.comum.length)],'comum'));return L}
 // jogador: o que ele tem de verdade
@@ -4179,7 +4193,8 @@ function fuTomou(k,ik){const t=gnow();P.fu=(P.fu||[]).filter(e=>t-e.t<2*1440);le
 const fuJa=(k,ik)=>(P.fu||[]).some(e=>e.k===k&&e.i.includes(ik));
 let BLS=null,FUTL=0;const fuT=()=>{FUTL=Math.max(gnow(),FUTL+1);return FUTL};
 // a chance de cada coisa: deitado e tonto é quase certo; acordado depende da raridade, da mão (perícia) e de quem é
-function fuCh(it,B,downed){if(downed)return clamp(.985-it.d*.1,.85,.99);const sk=hl(P,'furto');
+function fuCh(it,B,downed){const sk=hl(P,'furto');
+ if(downed)return clamp((1-it.d)*.55+.32+sk*.03+(P.tr[3]-5)*.02+(P.of==='masc'?.04:0)-Math.max(0,B.lvl-P.lvl)*.006-(BLS&&BLS.k===B.k?BLS.n*.05:0),.1,.9);
  return clamp((1-it.d)*(.5+sk*.055)+.03+(P.tr[3]-5)*.03+(P.of==='masc'?.05:0)-(B.lvl-P.lvl)*.006-(BLS&&BLS.k===B.k?BLS.n*.08:0),.02,.92)}
 function fuVigia(al){if(!P)return'';const k=al.t==='p'?al.uid:al.t==='f'?'f'+al.id:'m'+al.mid;const r=P.rel&&P.rel[k];return r&&r.fw&&gnow()<r.fw?`${r.n} está de olho no bolso desde o último flagra.`:''}
 function fuPorque(it,B){const [tp,id]=it.key.split(':');if(tp==='esp'&&espTem(id))return'Já tem uma igual.';if(tp==='fog'&&fogTem(id))return'Já tem uma igual.';if(tp==='fr'&&B.d&&(P.bau||[]).length>=BAUMAX)return'O baú de frutas está cheio.';return''}
@@ -4187,7 +4202,7 @@ function bolsoModal(al,downed){if(!P||readOnly)return;const t=gnow();const B=bol
  if(!BLS||BLS.k!==B.k||BLS.downed!==!!downed)BLS={al,downed:!!downed,k:B.k,n:0};else BLS.al=al;
  const L=B.L.filter(i=>!fuJa(B.k,i.key));const sk=hlR(P,'furto');
  modal(`<div style="text-align:center"><div class="frBig" style="--rc:#ffcf3a">${ic('hand',56)}</div><h2>Bolsos de ${esc(B.n)}</h2>
- <p class="mut">${downed?`${esc(B.n)} está no chão, ${G(B,'tonto','tonta')}. Quase não tem como dar errado.`:`${esc(B.n)} está ${G(B,'acordado','acordada')}. Se der errado, ${G(B,'ele','ela')} pode pegar ${esc(nm(P))} no flagra, e aí é briga.`}</p>
+ <p class="mut">${downed?`${esc(B.n)} está no chão, ${G(B,'tonto','tonta')}. Fica mais fácil, mas ${G(B,'ele','ela')} pode acordar ou alguém pode chegar.`:`${esc(B.n)} está ${G(B,'acordado','acordada')}. Se der errado, ${G(B,'ele','ela')} pode pegar ${esc(nm(P))} no flagra, e aí é briga.`}</p>
  <small class="mut">${ic('hand')} Furto: nível ${sk}. Quanto mais ${esc(P.n)} furta, mais leve fica a mão.</small></div>
  <div class="opts" style="margin-top:12px">${L.length?L.map(i=>{const w=fuPorque(i,B),p=Math.round(fuCh(i,B,downed)*100);return`<button class="opt" data-fu="${esc(i.key)}" ${w?'disabled':''}><i>${ic(i.ic,24)}</i><b style="color:${i.c}">${esc(i.n)}</b><small>${w||p+'% de chance'}</small></button>`}).join(''):`<p class="mut" style="text-align:center">Bolsos vazios. Nada que valha a pena.</p>`}</div>
  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="fuOk">${downed?'Pronto, pode deixar':'Deixar pra lá'}</button></div>`);
@@ -4199,16 +4214,19 @@ function fuTenta(ik){const s=BLS;if(!s||!P||readOnly)return;const t=gnow();const
  const it=B.L.find(i=>i.key===ik);if(!it||fuJa(B.k,ik)||fuPorque(it,B))return;
  const ok=R()<fuCh(it,B,s.downed);treino('furto',ok?Math.round(4+it.d*12):2);
  if(ok){const w=fuLeva(it,B,s.downed,t);if(w){fuTomou(B.k,ik);toast(`${nm(P)} pegou ${w}.`,'hand')}s.n++;persist();flush(true);dirty=true;bolsoModal(s.al,s.downed);return}
- if(s.downed){toast(`${B.n} se mexeu na hora. Não deu.`);bolsoModal(s.al,s.downed);return}
+ if(s.downed){s.n++;const ex=pick([`${B.n} acordou bem na hora e segurou o bolso.`,`${B.n} se mexeu, e a mão escorregou.`,`Gente do bando de ${B.n} apareceu na esquina.`,`${B.n} se arrastou pra longe antes que desse.`,`Um guarda olhou pra cá. Melhor não.`]);
+  if(chance(.35)){closeModal();BLS=null;diary(`Tentou revirar os bolsos de ${B.n} no chão, mas não deu: ${ex.charAt(0).toLowerCase()+ex.slice(1)}`);toast(ex+' Acabou o furto.','warn');if(P.dn)dnFim(t);persist();flush(true);dirty=true;return}
+  toast(ex,'warn');bolsoModal(s.al,s.downed);return}
  s.n++;if(chance(.3)){toast(`Quase! ${B.n} se virou e ${nm(P)} tirou a mão bem a tempo.`);bolsoModal(s.al,s.downed);return}
  closeModal();BLS=null;fuPego(t,B,s.al);persist();flush(true);dirty=true}
 // leva a coisa; com jogador, manda o aviso pra ficha dele tirar
-function fuLeva(it,B,downed,t){const isl=I[P.isl],d=B.d,[tp,id]=it.key.split(':');let what='',c=it.key,q=0;
+function fuLeva(it,B,downed,t){const isl=I[P.isl],d=B.d,[tp,id]=it.key.split(':');let what='',c=it.key,q=0;const rid=B.x?'f'+B.x.f.id:B.m?'m'+B.m.id:null;
  if(tp==='gold'){q=d?Math.min(downed?8000:3000,Math.round(it.q*(downed?.5+R()*.3:.2+R()*.3))):Math.round(it.q*(downed?1:.4+R()*.6));q=Math.max(1,q);P.gold+=q;what=fmt(q)+' dobrões'}
  else if(tp==='it'){P.it[id]=(P.it[id]||0)+1;what=ITENS[id].n.toLowerCase()}
  else if(tp==='esp'){const oe=d&&[...(d.esp||[]),...(d.espB||[])].find(e=>e.id===id);if(!espGive(id,d&&espUni(id)?Math.max(0,(oe&&oe.t||Date.now())-1):null))return null;what=ES[id].n;if(espUni(id))pub(`${ES[id].n}, ${EGR[ES[id].g].n}, sumiu da bainha de ${B.n} em ${isl.n}. Agora está com ${nm(P)}.`,ES[id].g==='s'||ES[id].g==='o'?3:2)}
  else if(tp==='fog'){const oe=d&&[...(d.fog||[]),...(d.fogB||[])].find(e=>e.id===id);if(!fogGive(id,d&&fogUni(id)?Math.max(0,(oe&&oe.t||Date.now())-1):null))return null;what=AF[id].n;if(fogUni(id))pub(`${AF[id].n} sumiu da cintura de ${B.n} em ${isl.n}. Agora está com ${nm(P)}.`,2)}
  else if(tp==='arma'){armaGanha({n:cut(it.n,40),ar:it.ar});what=it.n}
+ if(rid&&(tp==='esp'||tp==='fog'||tp==='fr'))robAdd(rid,tp);
  else if(tp==='fr'){if(d){const b=(d.bau||[]).find(x=>x.id===id);if((P.bau||[]).length>=BAUMAX)return null;P.bau=P.bau||[];P.bau.push({id,t:Math.max(0,(b&&b.t||Date.now())-1)});P.fame+=8;what='a fruta '+FR[id].n;pub(`A fruta ${FR[id].n} saiu do baú de ${B.n} e foi parar com ${nm(P)}.`,2)}
   else{what='a fruta '+FR[id].n;giveFruit(id,t,'no bolso de '+B.n)}}
  if(d)pub(downed?`${nm(P)} revirou os bolsos de ${B.n}, caíd${G(B,'o','a')} em ${isl.n}, e levou ${what}.`:`${nm(P)} esbarrou em ${B.n} no meio do povo de ${isl.n}.`,downed?1:0,{to:d.uid,k:'furto',c,r:q,w:!!downed,t:fuT()});
@@ -10484,6 +10502,7 @@ $('#zDia').onclick=()=>{if(!$('#isle').hidden&&sel==='me'){$('#isle').hidden=tru
 $('#zIn').onclick=()=>{if(GL.M){exitGlobe();return}follow=false;zoomAt(vw/2,vh/2,cam.z*1.8)};$('#zOut').onclick=()=>{if(GL.M)return;follow=false;zoomAt(vw/2,vh/2,Math.max(cam.z/1.8,minZ*.9))};$('#zAll').onclick=()=>{follow=false;anim=null;if(GL.on&&!glBusy()){exitGlobe();return}if(GL.M)glOff();fit()};
 
 function normalize(p){
+ espDevolve(p);
  // P.vt é a Vontade ({v,f,r}); a hora da última gravação vivia no mesmo nome e apagava a Vontade a cada gravação: agora é P.vtm
  if(typeof p.vt==='number'){p.vtm=p.vt;p.vt={v:0,f:0,r:0}}
  if(p.fk==null)p.fk=(p.bounty>0||(p.fame||0)>=20)?1:0;
