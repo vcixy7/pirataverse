@@ -1512,7 +1512,7 @@ function clean(uid,d){
   hab:d.hab&&typeof d.hab==='object'?Object.fromEntries(HABK.map(k=>[k,num(d.hab[k],0,1e7,0)])):{},naufr:num(d.naufr,0,1e5,0),
   it:d.it&&typeof d.it==='object'?Object.fromEntries(Object.keys(ITENS).map(k=>[k,num(d.it[k],0,99,0)])):{},
   fruta:d.fruta&&FR[FR[d.fruta.id]?d.fruta.id:FRMIG[d.fruta.id]]?{id:FR[d.fruta.id]?d.fruta.id:FRMIG[d.fruta.id],t:num(d.fruta.t,0,1e15,0),aw:!!d.fruta.aw,rv:d.fruta.rv?1:0,m:num(d.fruta.m,0,1e6,0)}:null,
-  bau:Array.isArray(d.bau)?d.bau.slice(0,3).filter(b=>b&&FR[b.id]).map(b=>({id:b.id,t:num(b.t,0,1e15,0)})):[],nk:num(d.nk,0,1e9,0),exec:num(d.exec,0,1e9,0),conv:num(d.conv,0,1,0),pT:num(d.pT,0,1e9,0),nkC:num(d.nkC,0,1e4,0),arrests:num(d.arrests,0,1e6,0),bwl:str(d.bwl,80),ttl:str(d.ttl,24),ofV:d.ofV?1:0,fb:d.fb&&Number.isFinite(+d.fb.id)?{id:+d.fb.id,n:str(d.fb.n,60)}:null,arma:d.arma&&ARMM[d.arma.ar]?{n:str(d.arma.n,40),ar:d.arma.ar}:null,esp:Array.isArray(d.esp)?d.esp.slice(0,3).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],espB:Array.isArray(d.espB)?d.espB.slice(0,ESBMAX).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fog:Array.isArray(d.fog)?d.fog.slice(0,2).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fogB:Array.isArray(d.fogB)?d.fogB.slice(0,FOBMAX).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],armaB:Array.isArray(d.armaB)?d.armaB.slice(0,ARBMAX).filter(a=>a&&ARMM[a.ar]).map(a=>({n:str(a.n,40),ar:a.ar})):[],eq:(()=>{const e=d.eq&&typeof d.eq==='object'?d.eq:{};const o={};for(const s of ['cab','cor','ace'])o[s]=typeof e[s]==='string'&&VS[e[s]]&&VS[e[s]].s===s?e[s]:null;return o})(),vsB:Array.isArray(d.vsB)?d.vsB.slice(0,VSBMAX).filter(e=>e&&VS[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],eqA:d.eqA?1:0,spx:d.spx&&ES[d.spx.id]?{t:num(d.spx.t,0,1e9,0),id:d.spx.id}:null,pby:str(d.pby,40),b1:num(d.b1,0,1e7,0),prim:num(d.prim,0,1e4,0),hunt:num(d.hunt,0,1e14,0),capMax:num(d.capMax,0,1e12,0),capMaxN:str(d.capMaxN,40),
+  bau:Array.isArray(d.bau)?d.bau.slice(0,3).filter(b=>b&&FR[b.id]).map(b=>({id:b.id,t:num(b.t,0,1e15,0)})):[],nk:num(d.nk,0,1e9,0),exec:num(d.exec,0,1e9,0),conv:num(d.conv,0,1,0),pz:Array.isArray(d.pz)?d.pz.slice(0,12).filter(x=>x&&typeof x.to==='string').map(x=>({to:x.to.slice(0,64),t:num(x.t,0,1e9,0),j:num(x.j,60,1e5,2880)})):[],pzA:num(d.pzA,0,1e9,0),pT:num(d.pT,0,1e9,0),nkC:num(d.nkC,0,1e4,0),arrests:num(d.arrests,0,1e6,0),bwl:str(d.bwl,80),ttl:str(d.ttl,24),ofV:d.ofV?1:0,fb:d.fb&&Number.isFinite(+d.fb.id)?{id:+d.fb.id,n:str(d.fb.n,60)}:null,arma:d.arma&&ARMM[d.arma.ar]?{n:str(d.arma.n,40),ar:d.arma.ar}:null,esp:Array.isArray(d.esp)?d.esp.slice(0,3).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],espB:Array.isArray(d.espB)?d.espB.slice(0,ESBMAX).filter(e=>e&&ES[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fog:Array.isArray(d.fog)?d.fog.slice(0,2).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],fogB:Array.isArray(d.fogB)?d.fogB.slice(0,FOBMAX).filter(e=>e&&AF[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],armaB:Array.isArray(d.armaB)?d.armaB.slice(0,ARBMAX).filter(a=>a&&ARMM[a.ar]).map(a=>({n:str(a.n,40),ar:a.ar})):[],eq:(()=>{const e=d.eq&&typeof d.eq==='object'?d.eq:{};const o={};for(const s of ['cab','cor','ace'])o[s]=typeof e[s]==='string'&&VS[e[s]]&&VS[e[s]].s===s?e[s]:null;return o})(),vsB:Array.isArray(d.vsB)?d.vsB.slice(0,VSBMAX).filter(e=>e&&VS[e.id]).map(e=>({id:e.id,t:num(e.t,0,1e15,0)})):[],eqA:d.eqA?1:0,spx:d.spx&&ES[d.spx.id]?{t:num(d.spx.t,0,1e9,0),id:d.spx.id}:null,pby:str(d.pby,40),b1:num(d.b1,0,1e7,0),prim:num(d.prim,0,1e4,0),hunt:num(d.hunt,0,1e14,0),capMax:num(d.capMax,0,1e12,0),capMaxN:str(d.capMaxN,40),
   caps:Array.isArray(d.caps)?d.caps.slice(0,6).filter(c=>c&&typeof c==='object').map(c=>({n:str(c.n,40),b:num(c.b,0,1e12,0),lk:c.lk&&typeof c.lk==='object'?lkClean(c.lk):null})):[],
   arW:d.arW&&typeof d.arW==='object'?{w:num(d.arW.w,0,1e6,0),n:num(d.arW.n,0,1e5,0),b:num(d.arW.b,0,1e12,0),bn:str(d.arW.bn,40)}:null,
   vis:Array.isArray(d.vis)?d.vis.slice(0,300).map(v=>num(v,0,500,0)):[],
@@ -4301,7 +4301,11 @@ function dnCaptura(t,d){const isl=I[P.isl];P.arrests=(P.arrests||0)+1;P.fame+=1;
   const g=P.fac==='cac'?Math.round(b/5000):Math.round(b/20000)+ri(20,60);P.gold+=g;pub(`${nm(P)} prendeu ${G(f,'o pirata','a pirata')} ${f.n} em ${isl.n}${b?`, recompensa de ${money(b)}`:''}.${g?` Ganhou ${fmt(g)} dobrões.`:''}`,b>3e7?2:1);return}
  if(d.k==='p'){const o=byUid(d.uid);if(!o)return;const dur=Math.round(ri(2,4)*1440*(1+Math.min(2,(o.bounty||0)/5e7)));capRec(nm(o),o.bounty,o.look);
   if(P.fac==='cac'||corOn(P)){const g=Math.round((o.bounty||0)/5000);P.gold+=g}
-  pub(`${nm(P)} algemou ${nm(o)} no chão, em ${isl.n}, e levou pra cadeia.`,2,{to:o.uid,k:'prende',j:dur})}}
+  prMand(o.uid,t,dur);pub(`${nm(P)} algemou ${nm(o)} no chão, em ${isl.n}, e levou pra cadeia.`,2,{to:o.uid,k:'prende',j:dur})}}
+// mandado de prisão: fica gravado com quem prendeu (as notícias passam rápido) até o preso cumprir; todo mundo já vê o preso na cela
+function prMand(uid,t,j){P.pz=[{to:uid,t:Math.round(t),j:Math.round(j)},...(P.pz||[]).filter(x=>x.to!==uid&&t-x.t<x.j)].slice(0,12)}
+function prVis(){const t=gnow();for(const d of OTH.values())for(const x of d.pz||[]){const o=OTH.get(x.to);if(!o||o.st==='preso'||o.st==='morto'||o.mar!==d.mar||t-x.t>=x.j||x.t<=(o.pzA||0)||x.t<=(o.pT||0))continue;
+ const from=o.st==='mar'&&o.via?o.via.to:o.isl;o.st='preso';o.isl=prisaoPara(from,false).id;o.via=null;o.jail=x.t+x.j;o.pT=x.t;o.pby=cut(nm(d),40)}}
 function dnModal(){const d=P.dn,pr=d.pr,me=esc(nm(P));
  modal(`<div style="text-align:center"><div class="frBig" style="--rc:#e5534b">${ic('zzz',56)}</div><h2>${esc(cap1(d.n))} está no chão</h2>
  <p class="mut">${cap1(G(d,'tonto','tonta'))}, sem conseguir levantar. O que ${me} faz?</p>${pr?`<p style="color:#ffb347">${ic('warn')} ${esc(cap1(pr.n))} está por perto e vai entrar na frente.</p>`:''}</div>
@@ -5573,7 +5577,7 @@ function fightP(o,t,ctx,xo){
  if(won){xpLuta(o.lvl,1.2);P.fame+=Math.max(1,Math.round(o.lvl/4))}else xpLuta(o.lvl,.3);
  const w=won?P:o,l=won?o:P;
  if((LAW(w.fac)||corOn(w))&&OUT(l.fac)&&(l.bounty>0||l.crimes>0)&&!corOn(l)){
-  if(won){p=true;jail=ri(2,5)*1440;P.fame+=2;P.arrests=(P.arrests||0)+1;capRec(nm(o),o.bounty,o.look);if(P.fac==='cac'){const g=Math.round(o.bounty/5000);P.gold+=g}
+  if(won){p=true;jail=ri(2,5)*1440;prMand(o.uid,t,jail);P.fame+=2;P.arrests=(P.arrests||0)+1;capRec(nm(o),o.bounty,o.look);if(P.fac==='cac'){const g=Math.round(o.bounty/5000);P.gold+=g}
    if(P.mis&&P.mis.tp==='prender')completeMis('Entregou o preso na cadeia.');}
   else{arrest(t,ri(2,5)*1440,nm(o),GR)}
   txt=`${nm(w)} derrotou e prendeu ${nm(l)} em ${where}.`;
@@ -6399,6 +6403,8 @@ function applyIncoming(){
   else if(e.k==='aliou'&&P.crew===P.uid&&P.cap&&e.al){P.cap.al=e.al;P.alp=null;diary(`${d.cap?d.cap.n:nm(d)} aceitou: agora vocês navegam juntos na ${e.al.n}.`)}}
   // conversa que outro pirata puxou com o meu
   for(const c of d.cv||[])if(c.u===P.uid&&c.t>(P.cvI||0)){P.cvI=Math.max(P.cvI||0,c.t);cvRecv(d,c);mx=Math.max(mx,t0)}}
+ for(const d of OTH.values()){if(d.mar!==P.mar)continue;for(const x of d.pz||[]){if(x.to!==P.uid||x.t<=(P.pzA||0))continue;P.pzA=x.t;persist();
+  if(P.st==='preso'||P.st==='morto'||P.prA||x.t<=(P.pT||0)||corOn(P))continue;arrest(x.t,x.j,nm(d));diary(`${nm(d)} derrotou ${nm(P)} e levou pra cadeia.`)}}
  if(mx>t0){P.apl=mx;persist()}
 }
 
@@ -10548,7 +10554,7 @@ let mineRemote=null;
 function onRows(rows){
  const m=new Map();
  for(const [id,d] of rows){if(id===store.uid){mineRemote=d;continue}const c=clean(id,d);if(c)m.set(id,c)}
- OTH=m;
+ OTH=m;prVis();
  // outra aba ou aparelho assumiu o meu pirata
  if(P&&!readOnly&&mineRemote&&mineRemote.sess==='motor'&&(mineRemote.tk||0)>(P.tk||0)+1)motorSync();
  else if(P&&mineRemote&&mineRemote.sess&&mineRemote.sess!==SESS&&mineRemote.sess!=='motor'&&(mineRemote.seen||0)>lastW+2000&&!readOnly){readOnly=true;const keep=P.dia;P=normalize(JSON.parse(JSON.stringify(mineRemote)));if(!P.dia.length)P.dia=keep;toast('Seu pirata foi aberto em outro lugar. Aqui ficou só pra assistir.')}
@@ -10683,7 +10689,7 @@ function motorRun(o){
  if(MAR!==o.mar||!I.length){MAR=o.mar;genWorld(MAR*1013);buildOff()}
  const rows=(o.rows||[]).filter(r=>r&&r.data&&r.data.n&&!r.data.gone);const out=[];
  OTH=new Map();for(const r of rows){const c=clean(r.id,r.data);if(c)OTH.set(r.id,c)}
- for(const r of rows){if(!r.go)continue;
+ prVis();for(const r of rows){if(!r.go)continue;
   const back=OTH.get(r.id);
   try{store.uid=r.id;OTH.delete(r.id);EOWc=null;FOWc=null;CIc.clear();FIGNC=null;TMC=null;LASTG=null;AW=null;AWS=null;readOnly=false;live=true;SIMT=null;
    P=normalize(JSON.parse(JSON.stringify(Object.assign({},r.data,{dia:Array.isArray(r.dia)?r.dia:[]}))));const tk0=P.tk;
