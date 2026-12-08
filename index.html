@@ -7366,6 +7366,24 @@ const ZH_={
  wasp(g,Z,fr){const c=Z.c;gE(g,42,8,5,4.5,c);gE(g,44.5,6.5,2.8,3.4,'#8a1414');gR(g,44,5,1,1,'#ff8080');zLine(g,[[40,4],[37,1],[34,1.5]],1.2,'#1a1408');zLine(g,[[42,4],[42,1],[45,1]],1.2,'#1a1408');
   zP(g,[[45,11],[50,12],[47,13]],'#1a1408');zP(g,[[44,12],[48,15],[44,14]],'#1a1408')},
  // vampiro: orelhão, nariz amassado, presas
+ // réptil: focinho comprido de dentes; chifres (tricerátops), cúpula (paquicefalossauro), chifre e bigode (dragão)
+ rept(g,Z,fr){const c=Z.c,b=Z.cx||Z.c4||'#e8d8b0';if(Z.hz==='tri')zP(g,[[35,12],[36,-1],[42,0.5],[44,8]],b);gE(g,42,8,5.5,5,c);
+  if(Z.hz==='pachy')gE(g,42,4.6,6,4.6,b);
+  zP(g,[[44,4],[57,6],[58,10],[46,12]],c);
+  if(fr){zP(g,[[46,12],[57,14],[55,17],[46,15]],c);gR(g,47,11,9,3,'#7a1a1a');for(let k=0;k<5;k++){gR(g,47+k*2,10,1,1,'#fff');gR(g,47+k*2,13,1,1,'#fff')}}
+  else{gR(g,46,10,11,1,'#2a1a1a');for(let k=0;k<4;k++)gR(g,47+k*2.5,11,1,1,'#fff')}
+  gR(g,55,6,1,1,'#111');zMad(g,44,5,'#ffd23a');
+  if(Z.hz==='tri'){zP(g,[[44,4],[51,-0.5],[47,6]],'#f2ead0');zP(g,[[54,6],[59,1.5],[57,7]],'#f2ead0')}
+  if(Z.hz==='drag'){zP(g,[[40,4],[35,-1],[41,2]],Z.c3);zP(g,[[44,3],[45,-2],[47,3]],Z.c3);zLine(g,[[57,10],[61,16],[59,22]],1,b);zLine(g,[[56,11],[58,17]],1,b)}},
+ // tromba: orelha enorme, tromba caída e presa
+ tromba(g,Z,fr){const c=Z.c,d=Z.c2;gE(g,38,9,6,7,d);gE(g,43,8,6,5.5,c);
+  zLine(g,fr?[[48,10],[54,9],[60,4],[61,1]]:[[48,10],[52,15],[51,21],[54,23]],3.4,c);zLine(g,[[46,12],[53,16],[56,13]],1.8,Z.cx||'#f2ead8');zMad(g,44,5,'#ffb03a');if(fr)gR(g,46,13,3,2,'#5a1414')},
+ // cobra: capuz aberto, língua de fora
+ cobra(g,Z,fr){const c=Z.c,b=Z.cx||Z.c4||'#e8d8a0';if(Z.hood||Z.f0==='oro'){gE(g,40,9,7,8,c);gE(g,40,10,4,5.5,b)}gE(g,44,7,5,4,c);zP(g,[[46,5],[54,7],[54,10],[46,11]],c);
+  if(fr){gR(g,47,9,7,2,'#7a1a1a');gR(g,48,9,1,3,'#fff');gR(g,52,9,1,3,'#fff');zLine(g,[[54,10],[58,11],[60,9]],1,'#e0304a')}else{gR(g,47,9,7,1,'#2a1a1a');zLine(g,[[54,9],[57,10]],1,'#e0304a')}zMad(g,45,4,'#ffe03a')},
+ // aranha: seis olhos vermelhos e quelíceras
+ aranha(g,Z,fr){const c=Z.c,e=Z.c3||'#1a1020';gE(g,43,8,6,5.5,c);for(const[x,y]of[[43,4],[46,4],[41,6],[48,6],[44,7],[47,8]])gR(g,x,y,1.6,1.6,Z.cx||'#ff3a5a');
+  zP(g,[[45,11],[48,17],[46,12]],e);zP(g,[[48,10],[52,15],[49,11]],e);if(fr){zP(g,[[44,12],[46,19],[43,13]],e)}},
  bat(g,Z,fr){const c=Z.c;zP(g,[[36,9],[35,1],[40,5]],c);zP(g,[[42,4],[46,0.6],[46,7]],c);gR(g,37,4,1,3,'#c06a8a');gR(g,44,3,1,3,'#c06a8a');gE(g,42,8,5,4.6,c);
   gE(g,47,9,2.6,2,'#6a4a6a');gR(g,48,8,1,1,'#111');gR(g,44,5,3,2,'#ff2a2a');gR(g,45,5,1,1,'#fff');gR(g,43,4,4,1,'#140a0a');
   gR(g,44,11,4,fr?3:1,'#3a0a14');gR(g,44,11,1,3,'#fff');gR(g,47,11,1,3,'#fff')},
@@ -7383,6 +7401,12 @@ function zHyb(g,Z,fr){const c=Z.c,d=Z.c2,b=Z.c4,h=Z.h,pant=Z.pants||'#2a2838';co
  if(h==='wolf'){g.save();g.translate(26,27);g.rotate(fr?-.9:-.6);gE(g,-7,0,8,3.6,c);gE(g,-13,0,3,2.6,b||'#e8e8ee');g.restore()}
  if(h==='cat')zLine(g,[[27,27],[17,26],[12,20],[13,13],[16,11]],2.6,c);
  if(h==='ox'){zLine(g,[[26,26],[19,30],[17,35]],1.6,c);gE(g,17,36,2,2.6,d)}
+ if(h==='rept'){if(Z.sail){zP(g,[[25,22],[24,6],[29,2],[35,4],[38,12]],Z.cx||d);for(let k=0;k<3;k++)zLine(g,[[27+k*4,14],[27+k*4,5+k]],1,'#7a2a10')}
+  if(Z.hz==='drag')for(let k=0;k<4;k++)zP(g,[[22-k*4,24+k*3],[19-k*4,19+k*3],[24-k*4,23+k*3]],Z.c3);
+  zP(g,[[28,23],[12,34],[3,38],[6,40],[16,38],[29,30]],c)}
+ if(h==='cobra')zLine(g,[[28,28],[18,36],[10,34],[4,40],[12,44]],4,c);
+ if(h==='aranha')for(let k=0;k<2;k++)zLimb(g,[[30,17+k*5],[20,12+k*8],[14,20+k*10]],[2.4,2],Z.c3||d);
+ if(h==='tromba')gE(g,28,20,4,6,d);
  // perna de trás (pé de fera: joelho pra frente, calcanhar pra trás)
  const sk=fr?2:0;
  zLimb(g,[[29,29],[25+sk,36],[23,41],[27,45]],[7,5,4],bug?legC:d);if(!bug)zLine(g,[[29,29],[25.5+sk,35]],8,pant);
@@ -7428,11 +7452,33 @@ const ZF={
  cat(g,Z,fr){const c=Z.c,d=Z.c2,b=Z.c4||'#f6e6c8';zLine(g,[[13,24],[8,22],[7,18]],3.4,c);
   zLimb(g,[[17,29],[14+(fr?3:0),36],[16,44]],[8,5],d);zLimb(g,[[40,29],[45-(fr?3:0),37],[44,44]],[8,6],d);
   gE(g,27,27,15,8,c);gE(g,40,24,10,10,c);gE(g,31,32,12,3,b);
-  for(const[x,y,l]of[[18,21,8],[23,20,9],[28,20,9],[33,19,8],[38,16,7],[14,24,6]])zLine(g,[[x,y],[x-1.5,y+l*.5],[x,y+l]],2,d);
+  if(Z.spot)for(const[x,y]of[[17,23],[22,27],[27,22],[32,26],[37,21],[42,25],[30,30],[20,31],[45,19],[35,17]])gR(g,x,y,2,1.6,d);
+  else for(const[x,y,l]of[[18,21,8],[23,20,9],[28,20,9],[33,19,8],[38,16,7],[14,24,6]])zLine(g,[[x,y],[x-1.5,y+l*.5],[x,y+l]],2,d);
   zLimb(g,[[22,30],[19,37],[22,44]],[8,5],c);zLimb(g,[[45,28],[49,36],[49,44]],[9,6],c);zClaw(g,51,43,1);zClaw(g,24,43,1);
   gE(g,51,22,8,7,c);gD(g,46,15.5,2.4,c);gD(g,52,14.5,2.4,c);gE(g,56,25,4.6,3.4,b);gR(g,58,22,2,1.5,'#d0607a');
-  if(fr){gR(g,52,27,7,3,'#7a1a1a')}zP(g,[[53,26],[55.5,26],[55,37],[54,37]],'#fffaf0');zP(g,[[57,26],[59,26],[58.6,35],[57.6,35]],'#fffaf0');
+  if(fr){gR(g,52,27,7,3,'#7a1a1a')}if(Z.semPresa){gR(g,54,27,1,2,'#fffaf0');gR(g,57,27,1,2,'#fffaf0')}else{zP(g,[[53,26],[55.5,26],[55,37],[54,37]],'#fffaf0');zP(g,[[57,26],[59,26],[58.6,35],[57.6,35]],'#fffaf0')}
   zMad(g,52,19,'#ffc23a');for(const[x,y]of[[49,17],[47,20]])gR(g,x,y,2,1,d)},
+ // bisão: corcova de pelo, cabeça baixa, chifre curto e barba
+ bov(g,Z,fr){const c=Z.c,d=Z.c2,s=fr?1.3:-1.3;zLine(g,[[12,24],[9,31]],2,c);gE(g,9,32,2,2.6,d);
+  zLeg(g,17,29,14,6,d,s);zLeg(g,39,29,14,6,d,-s);gE(g,26,26,14,8,c);gE(g,38,21,11,11,d);for(let k=0;k<8;k++)gD(g,30+k*2.6,12+(k%2)*2,3,d);
+  zLeg(g,22,30,13,6,c,-s);zLeg(g,44,30,13,6,d,s);gE(g,50,26,6.5,6,d);gE(g,55,29,4,3.4,c);
+  zP(g,[[47,22],[43,16],[44,13],[47,18],[50,21]],'#efe4c8');zP(g,[[52,21],[56,15],[58,14],[57,18],[54,23]],'#efe4c8');
+  zP(g,[[48,31],[52,40],[54,31]],d);zMad(g,51,24,'#ff5a3a');gR(g,57,28,2,1,'#111');if(fr)gR(g,54,31,4,2,'#5a1414')},
+ // inseto gigante: besouro de chifre ou vespa de ferrão
+ bug(g,Z,fr){const c=Z.c,d=Z.c2,e=Z.c3||'#1a1408';
+  for(let k=0;k<3;k++){const x=22+k*9,o=(fr?1:-1)*(k%2?2:-2);zLine(g,[[x,30],[x-4+o,37],[x-2+o,44]],2,e)}
+  if(Z.vesp){for(let k=0;k<2;k++){g.save();g.translate(30,18);g.rotate((fr?-1.1:-.5)-k*.35);gE(g,-10,0,12,4,k?'#bfe4ff':'#e8f8ff');g.restore()}
+   g.save();g.translate(19,28);g.rotate(.3);gE(g,0,0,10,6.5,c);for(let k=0;k<3;k++)gR(g,-6+k*4.5,-7,2,14,e);g.restore();zP(g,[[10,31],[2,36],[11,34]],e);
+   gE(g,33,26,6,5,c);gE(g,43,22,5.5,5,c);gE(g,45.5,21,2.8,3.4,'#8a1414');zP(g,[[47,26],[53,27],[48,29]],e);zLine(g,[[41,18],[38,12],[34,11]],1.2,e);zLine(g,[[44,18],[45,11],[48,10]],1.2,e)}
+  else{if(fr)for(let k=0;k<2;k++){g.save();g.translate(30,20);g.rotate(-1.2-k*.3);gE(g,-8,0,10,3.4,'#cfe0ff');g.restore()}
+   gE(g,28,25,15,9.5,c);gE(g,25,21,9,4,Z.c4||'#8a9ae0');gR(g,28,16,1,17,e);
+   gE(g,45,26,6,5,d);zP(g,[[46,24],[52,16],[58,11],[61,12],[55,18],[50,28]],e);zP(g,[[56,13],[57,8],[59,12]],e);gR(g,48,25,2,2,'#ff4040')}},
+ // morcego gigante: asas abertas de frente
+ morc(g,Z,fr){const c=Z.c,d=Z.c2,e=Z.c3||d,up=fr?-8:0;
+  for(const s of[-1,1]){const W=[[32,22],[32+s*12,8+up],[32+s*22,6+up],[32+s*30,14+up*.5],[32+s*26,21],[32+s*22,18],[32+s*18,25],[32+s*13,21],[32+s*8,27]];zP(g,W,s<0?e:d);for(const q of[W[1],W[2],W[3]])zLine(g,[[32,22],q],1.2,c)}
+  gE(g,32,25,6,8,c);gE(g,32,15,5,4.6,c);zP(g,[[28,13],[26,5],[31,11]],c);zP(g,[[33,11],[38,5],[36,13]],c);
+  gR(g,29,14,2,2,'#ff2a2a');gR(g,34,14,2,2,'#ff2a2a');gR(g,30,18,4,fr?3:1,'#3a0a14');gR(g,30,18,1,2,'#fff');gR(g,33,18,1,2,'#fff');
+  zLine(g,[[30,32],[29,40]],1.6,d);zLine(g,[[34,32],[35,40]],1.6,d)},
  // mamute: pelo comprido caindo, presa curvada
  mam(g,Z,fr){const a=fr?0:Math.PI,c=Z.c,d=Z.c2,h_=Z.c3||'#4a3020';zLeg(g,16,30,13,7,h_,a);zLeg(g,38,30,13,7,h_,-a);
   gE(g,27,23,19,14,c);gE(g,33,11,9,6,c);for(let k=0;k<12;k++)zLine(g,[[10+k*3.3,28+(k%3)],[9.5+k*3.3,36+(k%2)*2]],2.2,h_);
@@ -7519,6 +7565,15 @@ const ZF={
   if(fr){zLine(g,[[42,27],[50,22],[58,24],[63,22]],4,sk);gD(g,61,22,3.6,sk);zLine(g,[[22,27],[16,18],[13,10]],4,sk);gD(g,13,9,3,sk)}
   else{zLine(g,[[42,27],[48,20],[50,12]],4,sk);gD(g,50,11,3,sk);zLine(g,[[22,27],[16,20],[14,12]],4,sk);gD(g,14,11,3,sk)}},
 };
+// a outra forma de cada Zoan (luta por turnos): quem só tinha o homem-fera ganha a fera inteira, e quem só tinha a fera ganha o homem-fera
+const ZOFERA={wolf:{f:'can'},leopard:{f:'cat',semPresa:1},bison:{f:'bov'},falcon:{f:'bird',c3:'#c8a070'},beetle:{f:'bug'},hornet:{f:'bug',vesp:1},bat:{f:'morc'}};
+const ZOHIB={makami:'wolf',fox:'wolf',sabertooth:'cat',elephant:'tromba',allosaur:'rept',spino:'rept',tricera:'rept',brachio:'rept',pachy:'rept',ptera:'bird',anaconda:'cobra',cobra:'cobra',orochi:'cobra',spider:'aranha',phoenix:'bird',azure:'rept'};
+const ZOHZ={tricera:'tri',pachy:'pachy',azure:'drag'};
+const zTom=(h,k)=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(k>0?v+(255-v)*k:v*(1+k)));return'#'+c.map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')};
+function zoForma(id,fz){const Z=ZO[id];if(!Z||Z.f==='giant'||Z.f==='sun')return Z;
+ if(fz===1)return Z.f==='hyb'?Z:Object.assign({},Z,{f:'hyb',f0:Z.f,h:ZOHIB[id]||'wolf',hz:ZOHZ[id],cx:Z.c2,c2:zTom(Z.c,-.38),c4:Z.f==='can'||Z.f==='fox'?Z.c4||'#fff2d8':Z.c4&&Z.c4!==Z.c2?Z.c4:zTom(Z.c,.4)});
+ return Z.f!=='hyb'?Z:Object.assign({},Z,ZOFERA[id]||{f:'can'})}
+function zoSprF(id,fz,fr){const Z=zoForma(id,fz);return artSpr('zf'+id+fz+(fr?1:0),ZW,ZH,g=>{ZF[Z.f](g,Z,fr);zPix(g,ZW,ZH)},false)}
 function zoSpr(id,fr){const Z=ZO[id];return artSpr('zo'+id+(fr?1:0),ZW,ZH,g=>{ZF[Z.f](g,Z,fr);zPix(g,ZW,ZH)},false)}
 // tamanho na tela: fera comum ~3 casas de largura; os grandes crescem; o homem-fera é mais alto que gente
 const zoSize=id=>{const Z=ZO[id];return Z.big||1};
@@ -10251,7 +10306,7 @@ function renderDrawer(){
   <details><summary>Vontade</summary><p>Uma força de dentro que todo mundo tem e quase ninguém acorda. São três, e só aparecem na ficha depois de acordar.</p><p><b>Olhar:</b> sente o golpe antes de ele vir e sai da frente. Quem também tem Olhar engana melhor quem tem. <b>Ferro:</b> o golpe pesa mais, o corpo aguenta mais, e acerta quem vira fumaça, fogo ou areia: contra Ferro, a Logia não escapa. <b>Rei:</b> só quem nasce com ela, um em cada trinta e poucos. Acorda num aperto, quando a briga está perdida, e no começo de cada luta quem é fraco demais perto do dono cai desmaiado sem levar um golpe.</p><p><b>Como acordar:</b> sozinho é raro (a partir do nível 12 o Olhar, 14 o Ferro, e só em briga dura). Com um <b>mestre de Vontade</b> é bem mais fácil: o Olhar a partir do nível 10, o Ferro a partir do 12, uma aula de cada por dia, e a chance sobe a cada tentativa. O mestre também treina até o nível 5; dali pra frente ela cresce só com o uso: toda briga conta um pouco, briga dura conta mais. A do Rei não se ensina: quem nasceu com ela acorda num aperto ou na provação do mestre; quem não nasceu pode arrancar na marra, bem mais difícil, a partir do nível 25, depois de muitas brigas muito duras (contra gente bem mais forte, e Imperador conta muito). Na luta por turnos, quem acordou a do Rei ganha um botão à parte, o olho no meio dos golpes: não ocupa nenhum dos 4, gasta 3 de fôlego e pega todos de lá, deixando os mais fracos tontos (do nível 5 da do Rei em diante, bate bem mais forte). Todo chefão tem a do Rei, e alguns capitães fortes e os Imperadores também: uma vez ou outra eles soltam, e quem não tem a própria fica tonto e perde a vez; quem tem aguenta muito melhor. Quando os dois lados têm, as vontades se chocam: a maior faz o outro vacilar e passa; a menor volta contra quem soltou, que fica tonto; se forem parecidas, ninguém cede. Mestres são raros, um ou dois por mar, e aparecem com o ${ic('thought')} na lista de quem está na ilha. ${vontOnde()}</p></details>
   <details><summary>Espadas</summary><p>As espadas famosas têm grau: <b>12 de Grau Supremo</b>, <b>21 de Grande Grau</b>, <b>50 de Bom Grau</b> e as <b>de Grau</b>. Cada uma com grau é única no mar. Vêm do ferreiro, de escavação, de baú, do que sobra de um monstro ou de quem o pirata derrubar.</p><p>O pirata decide como lutar: uma espada, duas (espada 2) ou três, uma na boca (espada 5). Espada grande só se usa sozinha. Quanto mais habilidade, mais a lâmina corta; cada estilo tem três golpes, liberados com espada 3, 6 e 9. Algumas lâminas têm efeito (negras, frias, envenenadas, em brasa, trovejantes) e algumas são malditas.</p></details>
   <details><summary>Armas de fogo</summary><p>Pistolas, mosquetes, rifles, bacamartes, canhões de mão, bazucas e metralhadoras. As com nome são únicas no mar. O pirata leva até duas e decide como atirar; quanto mais pontaria, mais a arma rende, e cada jeito tem três golpes (pontaria 3, 6 e 9). Quem tem espada e pistola luta com as duas.</p></details>
-  <details><summary>Frutas Malditas</summary><p>São ${FRUTAS.length} frutas, em três famílias: <b>Logia</b> (vira um elemento), <b>Paramecia</b> (poder estranho no corpo) e <b>Zoan</b> (vira bicho). Quem come ganha o poder e nunca mais consegue nadar. Cada fruta tem um dono só por mar.</p><p>Logia: o golpe comum atravessa o corpo (menos contra Pedra Abissal e Dark-Dark), e cada uma tem seu jeito fora da luta. Zoan: o pirata se transforma na briga; as antigas são força bruta, as míticas são as mais raras.</p><p><b>Maestria:</b> quanto mais usa, mais a fruta rende; golpes novos nas maestrias 3, 6 e 9, sem teto depois da 10.</p><p><b>Baú:</b> guarda até 3 frutas. Comer outra troca o poder, e o antigo volta pro mar. A fruta só se perde de vez quando o pirata <b>morre</b>.</p><p><b>Rubber-Rubber</b> estica o corpo de borracha. Dizem que, à beira da morte, um tambor pode tocar no peito de quem comeu e ele levanta como o <b>Deus do Sol</b>. É raro e não se escolhe.</p></details>
+  <details><summary>Frutas Malditas</summary><p>São ${FRUTAS.length} frutas, em três famílias: <b>Logia</b> (vira um elemento), <b>Paramecia</b> (poder estranho no corpo) e <b>Zoan</b> (vira bicho). Quem come ganha o poder e nunca mais consegue nadar. Cada fruta tem um dono só por mar.</p><p>Logia: o golpe comum atravessa o corpo (menos contra Pedra Abissal e Dark-Dark), e cada uma tem seu jeito fora da luta. Zoan: o pirata se transforma na briga; as antigas são força bruta, as míticas são as mais raras. Na luta por turnos, em <b>Fruta</b>, dá pra virar a <b>forma híbrida</b> (mais rápida e certeira) ou a <b>fera</b> inteira (mais forte e resistente, mas sem armas), ou voltar a humano. Mudar gasta a vez, e cada forma tem os seus golpes.</p><p><b>Maestria:</b> quanto mais usa, mais a fruta rende; golpes novos nas maestrias 3, 6 e 9, sem teto depois da 10.</p><p><b>Baú:</b> guarda até 3 frutas. Comer outra troca o poder, e o antigo volta pro mar. A fruta só se perde de vez quando o pirata <b>morre</b>.</p><p><b>Rubber-Rubber</b> estica o corpo de borracha. Dizem que, à beira da morte, um tambor pode tocar no peito de quem comeu e ele levanta como o <b>Deus do Sol</b>. É raro e não se escolhe.</p></details>
   <details><summary>Marinha, caçadores e piratas NPC</summary><p>Cada mar tem dezenas de figuras com nome, nível, arma e jeito próprio: oficial que deixa passar e oficial que não perdoa, caçador que só vai atrás de cartaz gordo, pirata que paga rum e pirata que saqueia. Algumas comeram fruta. Inimigo cruel ou frio pode matar quem já está caído. Morreu, acabou: a fruta e o baú voltam pro mar e você cria outro pirata. Almirante é o posto mais alto: são no máximo 5 (os 3 da Marinha e até 2 jogadores, os de mais fama). Quem passar no mérito toma a vaga e quem perde vira Vice-Almirante.</p><p>Soldado raso não segura pirata forte. Quanto maior o cartaz, mais alta a patente que vem: de sargento a <b>almirante</b>. Quem anda sozinho com cartaz alto enfrenta mais soldados de uma vez. Entre NPCs, ganha quem é mais forte (nível, arma, fruta), com um pouco de sorte.</p></details>
   <details><summary>Ilhas e moradores</summary><p>Cada ilha passa por fases: seca, praga, peixe sumido, governador tirano, revolta, eleição, crise, febre, onda de crimes, festa ou comércio em alta. A fase muda o que o pirata faz lá e vira assunto. A maioria dos moradores é gente boa, mas tem quem bata carteira ou entregue pirata pra Marinha.</p></details>
   <details><summary>Companheiros</summary><p>São marujos NPC que navegam junto: um no começo e mais um a cada 4 níveis, até onde o barco comporta. Em terra cada um anda pela ilha por conta própria e corre pro lado do pirata quando ele entra numa briga. Em terra, <b>Chamar gente</b> mostra quem procura barco na ilha naquele dia. O marujo aceita ou recusa conforme o ofício que falta a bordo, o ouro, a fama e o jeito do pirata; quem recusou não volta atrás no mesmo dia. Quem já navega num bando cobra mais pra largar, e o capitão dele pode dar de ombros, ficar chateado ou ficar furioso e vir cobrar depois. Figuras com ficha também podem ser chamadas, pela ficha ou pela mesma lista: capitão só vem se o bando acabou e não sobrou ninguém pra comandar; Imperador do Mar nunca. Marinheiro quase nunca larga a farda: quem acredita na justiça raramente, quem é da justiça sem piedade nunca, o bondoso que vê a podridão lá de cima às vezes, e o corrupto só por muito ouro. Cada companheiro tem ofício, lealdade e afeto pelo capitão: o fiel pode se sacrificar, o desconfiado pode trair, o magoado abandona. O <b>×</b> ao lado do nome manda o companheiro embora: quem gostava muito do capitão sai magoado e os outros sentem; quem não é de confiança pode sair levando uns dobrões.</p></details>
@@ -10752,6 +10807,6 @@ boot();
 <script src="combate/golpes.js?v=10"></script>
 <script src="combate/golpes_mais.js?v=7"></script>
 <script src="combate/frutas.js?v=1"></script>
-<script src="combate/batalha.js?v=11"></script>
+<script src="combate/batalha.js?v=12"></script>
 </body>
 </html>

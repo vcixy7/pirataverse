@@ -93,7 +93,7 @@ function btAnima(F, k, o) {
 // interromper sem deixar ninguém esperando: quem aguardava a animação ou o passo segue em frente
 function btCorta(F, soAnim) { const A = F.anim; if (A) { for (const e of Object.values(A.ev)) e.ok(); A.fim.ok() } F.anim = null; if (!soAnim && F.mv) { F.mv.ok(); F.mv = null } }
 function btMove(F, x, y, ms, ease) { const st = TB; if (F.mv) F.mv.ok(); const m = {x0: F.x, y0: F.y, x, y, t0: st.now, ms: Math.max(1, ms), e: ease !== false}; F.mv = m; return new Promise((ok, no) => { m.ok = ok; m.no = no }) }
-const btFundo = (F, y) => { F.esc = F.esc0 * clamp(.8 + (y - 160) / 78 * .38, .78, 1.2); F.alt = 90 * F.esc; F.larg = 30 * F.esc };
+const btFundo = (F, y) => { F.esc = F.esc0 * clamp(.8 + (y - 160) / 78 * .38, .78, 1.2); F.alt = 90 * F.esc; F.larg = 30 * F.esc; if (F.zf) btZoDim(F) };
 function btTick(st, dt) {
   st.now += dt;
   st.esp = st.esp.filter(w => { if (st.now >= w.t) { w.ok(); return false } return true });
@@ -129,19 +129,19 @@ function randLookSeed(n) { const r = mkS('lk:' + n); const g = r() < .35 ? 'f' :
 /* ---------- PvP: a mesma sorte nos dois aparelhos ---------- */
 // sorteio com semente (as duas telas tiram os mesmos números na mesma ordem)
 function btRng(seed) { const s = {a: seed >>> 0}; const f = () => { s.a = s.a + 0x6D2B79F5 | 0; let t = Math.imul(s.a ^ s.a >>> 15, 1 | s.a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }; f.s = s; return f }
-const BT_SNAP = ['i', 'lado', 'n', 'nk', 'lv', 'lk', 'uni', 'arma', 'el', 'frId', 'fr', 'capitao', 'hp0', 'hp', 'atk', 'spd', 'dodge', 'fug', 'lead', 'boss', 'golpes', 'gear', 'msb', 'fo', 'pj', 'tipo', 'rv'];
+const BT_SNAP = ['i', 'lado', 'n', 'nk', 'lv', 'lk', 'uni', 'arma', 'el', 'frId', 'fr', 'capitao', 'hp0', 'hp', 'atk', 'spd', 'dodge', 'fug', 'lead', 'boss', 'golpes', 'gear', 'msb', 'fo', 'pj', 'tipo', 'rv', 'zoId'];
 function btSnap(st) { return st.F.map(F => { const o = {}; for (const k of BT_SNAP) if (F[k] !== undefined) o[k] = F[k]; return o }) }
 // ação <-> mensagem (golpe pelo número na lista do lutador, alvo pelo número na luta)
-function btAcSer(st, F, a) { if (!a) return null; return {k: a.k, g: a.g ? F.golpes.indexOf(a.g) : -1, alvo: a.alvo ? st.F.indexOf(a.alvo) : -1} }
-function btAcDes(st, F, o) { if (!o || !o.k) return null; const a = {k: o.k}; if (o.g >= 0 && F.golpes[o.g]) a.g = F.golpes[o.g]; else if (o.k === 'atk') a.g = btBasico(F); if (o.alvo >= 0 && st.F[o.alvo]) a.alvo = st.F[o.alvo];
+function btAcSer(st, F, a) { if (!a) return null; return {k: a.k, g: a.g ? F.golpes.indexOf(a.g) : -1, alvo: a.alvo ? st.F.indexOf(a.alvo) : -1, v: a.v} }
+function btAcDes(st, F, o) { if (!o || !o.k) return null; const a = {k: o.k}; if (o.v != null) a.v = o.v | 0; if (o.g >= 0 && F.golpes[o.g]) a.g = F.golpes[o.g]; else if (o.k === 'atk') a.g = btBasico(F); if (o.alvo >= 0 && st.F[o.alvo]) a.alvo = st.F[o.alvo];
   if (a.k === 'atk' && a.g && btPodeGolpe(F, a.g)) a.g = btBasico(F); return a }
 // o estado de todo mundo no começo da rodada (quem manda é quem chamou pra briga)
-function btEstado(st) { return st.F.map(F => [F.hp, F.fo, Object.assign({}, F.st), F.def || 0, F.down || 0, F.abis || 0, F.carga ? st.F.indexOf(F.carga) : -1, F.saiu || 0]) }
-function btAplicaEstado(st, S) { (S || []).forEach((s, i) => { const F = st.F[i]; if (!F || !s) return; F.hp = s[0]; F.fo = s[1]; F.st = s[2] || {}; F.def = s[3]; if (s[4] && !F.down) { F.down = 1; F.downT = st.now } else if (!s[4]) F.down = 0; F.abis = s[5]; F.carga = s[6] >= 0 ? st.F[s[6]] : null; F.saiu = s[7] }) }
+function btEstado(st) { return st.F.map(F => [F.hp, F.fo, Object.assign({}, F.st), F.def || 0, F.down || 0, F.abis || 0, F.carga ? st.F.indexOf(F.carga) : -1, F.saiu || 0, F.zf || 0]) }
+function btAplicaEstado(st, S) { (S || []).forEach((s, i) => { const F = st.F[i]; if (!F || !s) return; F.hp = s[0]; F.fo = s[1]; F.st = s[2] || {}; F.def = s[3]; if (s[4] && !F.down) { F.down = 1; F.downT = st.now } else if (!s[4]) F.down = 0; F.abis = s[5]; F.carga = s[6] >= 0 ? st.F[s[6]] : null; F.saiu = s[7]; if (s[8] != null && (F.zf || 0) !== s[8]) btZoSet(F, s[8]) }) }
 // o lado de lá (de quem está jogando nesta tela)
 const btOp = st => st.me && st.me.lado === 'B' ? 'A' : 'B';
 // os golpes que eu levaria pra uma luta (mandados pro outro jogador montar a luta)
-function btMeuLutador() { const F = {eu: 1, tipo: 'rig', arma: btArma(P), fo: 2, gear: btGear(P), st: {}}; btMontaGolpes(F); let msb = 0; try { msb = msB(P) } catch (e) { } return {golpes: F.golpes, gear: F.gear, msb} }
+function btMeuLutador() { const F = {eu: 1, tipo: 'rig', arma: btArma(P), fo: 2, gear: btGear(P), st: {}}; btMontaGolpes(F); let msb = 0; try { msb = msB(P) } catch (e) { } return {golpes: F.golpes, gear: F.gear, msb, zo: F.zoId || null} }
 
 /* ---------- início ---------- */
 // o: {n, lv, lk, uni, fr, mon, img, boss, k, mar, lados:{A,B}}  fim(R): devolve o resultado
@@ -174,7 +174,7 @@ function tbStart(o, fim) {
     B.slice(0, 4).forEach((x, i) => st.F.push(mk(x, 'B', i)));
     st.me = st.F[0]; st.me.fo = 2; st.me.el = meEl; st.me.fr = !!P.fruta; st.me.gear = btGear(P); try { st.me.msb = msB(P) } catch (e) { }
     // PvP, do lado de quem chamou: o outro joga com os golpes que ele mesmo mandou
-    if (o.pv && o.pv.rem) { const R = st.F.find(F => F.lado === 'B'); st.me.pj = 1; if (R) Object.assign(R, {pj: 1, golpes: o.pv.rem.golpes, gear: o.pv.rem.gear, msb: o.pv.rem.msb || 0}) }
+    if (o.pv && o.pv.rem) { const R = st.F.find(F => F.lado === 'B'); st.me.pj = 1; if (R) Object.assign(R, {pj: 1, golpes: o.pv.rem.golpes, gear: o.pv.rem.gear, msb: o.pv.rem.msb || 0, zoId: o.pv.rem.zo || null}) }
     // jogador que não está olhando: o pirata dele luta com os golpes dele
     for (const F of st.F) if (!F.eu && F.pid && !F.golpes) { try { const d = byUid(F.pid); if (d && d.gB) { const L = btGolpesLuta(d, F.arma).filter(g => g && !btPodeGolpe(Object.assign({}, F, {fo: 9, gear: btGear(d)}), g)); if (L.length) { F.golpes = L; F.gear = btGear(d) } } } catch (e) { } }
   } else {
@@ -194,6 +194,7 @@ function tbStart(o, fim) {
   st.e = Math.pow(clamp(st.F.filter(f => f.lado === 'A').reduce((s, f) => s + f.atk, 0) / Math.max(.01, st.F.filter(f => f.lado === 'B').reduce((s, f) => s + f.atk, 0)), .08, 12), .6);
   // golpes e fôlego de cada um
   for (const F of st.F) { if (F.fo == null) F.fo = 2; if (!F.golpes) btMontaGolpes(F); if (!F.eu && !F.pj && F.rv > 0 && !F.rei) F.rei = btGolpeReiNv(F.rv) }
+  for (const F of st.F) btZoIni(F);
   // lugares na arena
   const nA = st.F.filter(f => f.vl === 'A'), nB = st.F.filter(f => f.vl === 'B');
   nA.forEach((F, k) => { const [x, y] = BT_POS.A[k]; F.hx = x; F.hy = y });
@@ -249,7 +250,8 @@ function btDesenhaF(st, g, F, now) {
   let spr, sx, sy, w, h;
   // pulo alto: o corpo sai do quadro do boneco, então o resto da altura vai pra posição na tela
   if (F.tipo === 'rig' && P.jy > 12) { y -= Math.round((P.jy - 12) * F.esc); P = Object.assign({}, P, {jy: 12}) }
-  if (F.tipo === 'rig') { spr = btRigSprite(F, P); w = BT_RW * F.esc; h = BT_RW * F.esc; sx = -BT_CX * F.esc; sy = -BT_FY * F.esc }
+  if (F.tipo === 'rig' && F.zf && !F.down && !F.abis) { const S = btZoEsc(F); spr = zoSprF(F.zoId, F.zf, F.anim && F.anim.k !== 'defesa' ? 1 : 0); w = spr.width * S; h = spr.height * S; sx = -(F.zf === 1 ? 33 : 31) * S + (P.bx || 0) * F.esc; sy = -(spr.height - 3) * S + (P.by || 0) - (P.jy || 0) * F.esc }
+  else if (F.tipo === 'rig') { spr = btRigSprite(F, P); w = BT_RW * F.esc; h = BT_RW * F.esc; sx = -BT_CX * F.esc; sy = -BT_FY * F.esc }
   else if (F.tipo === 'mon') { spr = F.frames[Math.floor(Math.max(0, now) / 170) % F.frames.length]; w = spr.width; h = spr.height; sx = -w / 2 + (P.bx || 0); sy = -h + 6 - (P.jy || 0) }
   if (F.down) g.globalAlpha = .85;
   g.save(); g.translate(x, y);
@@ -342,13 +344,13 @@ function btCalc(st, A, T, g, o) {
   if (!o.certo) {
     const hit = (g.ac || .9) * (A.st.cego ? BT_ST.cego.mira : 1);
     if (hit < 1 && st.R() > hit) return {erro: 'errou'};
-    const dg = g.f === 'rei' ? 0 : g.pesado ? (T.def ? .75 : .1) : (T.dodge + (T.def ? .3 : 0) + (T.st.foco ? .45 : 0)) * (g.ferro ? .5 : 1);
+    const dg = g.f === 'rei' ? 0 : g.pesado ? (T.def ? .75 : .1) : (T.dodge + (T.zf === 1 ? .08 : T.zf === 2 ? -.03 : 0) + (T.def ? .3 : 0) + (T.st.foco ? .45 : 0)) * (g.ferro ? .5 : 1);
     if (st.R() < dg && T.tipo !== 'cosmo') return {erro: 'esquivou'};
   }
   const cr = st.R() < .07 + (g.cr || 0);
   const ms = g.fruta ? (A.msb || 0) : 0;
   const mult = (g.pw || 1) * (o.mult || 1) * (cr ? 1.7 : 1) * (T.def && !g.fura ? .5 : 1) * (1 - .18 * Math.min(2, A.st.fraco || 0)) * (A.st.forte ? 1.35 : 1) * (T.st.guarda && !g.fura ? .6 : 1)
-    * (A.abis && g.fruta ? .4 : 1) * (A.abisE ? .7 : 1) * (btK(el) === 'raio' && T.st.molhado ? 1.5 : 1) * (1 + ms);
+    * (A.abis && g.fruta ? .4 : 1) * (A.abisE ? .7 : 1) * (btK(el) === 'raio' && T.st.molhado ? 1.5 : 1) * (1 + ms) * btZoAtk(A) * (T.zf === 2 ? .85 : 1);
   const d = Math.max(1, Math.round(A.atk * (1 + st.R() * .8 - .4) * mult));
   const novo = []; let s = g.st || (g.fruta && el && BT_EL[el].st);
   if (s && !o.semSt) { let ch = s[1]; if (g.f === 'rei') ch *= clamp((A.lv || 1) / Math.max(1, T.lv || 1), .2, 1.3) * (T.boss ? .4 : 1) * (g.rv && btTemRei(T) ? .25 : 1); if (st.R() < ch) novo.push(s[0]) }
@@ -358,13 +360,15 @@ function btDaEstado(st, T, k) { if (k === 'fraco') { T.st.fraco = Math.min(2, (T
 function btLog(st, A, T, d, txt) { const me = st.me, lead = st.F.find(F => F.lado === 'B'); if (A === me || T === me) st.L.push([A === me ? 0 : 1, d, Math.round(me.hp), Math.round(clamp(lead.hp / lead.hp0, 0, 1) * 100), txt]) }
 // dá pra usar esse golpe agora? (devolve o motivo quando não dá)
 function btPodeGolpe(F, g) {
+  if (g.zf != null && (F.zf || 0) !== g.zf) return F.zf ? `só na forma ${BT_ZOF[g.zf]}` : 'transforme-se antes';
+  if (F.zf === 2 && g.arma && g.arma !== 'mao') return 'fera não segura arma';
   if (g.arma && g.arma !== 'mao' && g.arma !== F.arma) return g.arma === 'esp' ? 'precisa de lâmina' : 'precisa de arma de fogo';
   if (g.fruta && F.abis) return 'pedra abissal';
   if (btGolpeGear(g)) { const m = btGearOk(F.gear, g); if (m) return m }
   if ((g.c || 0) > (F.fo || 0)) return 'sem fôlego';
   return ''
 }
-const btBasico = F => btGolpeDe(null, F.tipo === 'mon' ? 'mordida' : F.arma === 'esp' ? 'corte' : F.arma === 'fog' ? 'tiro' : 'soco');
+const btBasico = F => btGolpeDe(null, F.tipo === 'mon' || F.zf === 2 ? 'mordida' : F.zf === 1 ? 'soco' : F.arma === 'esp' ? 'corte' : F.arma === 'fog' ? 'tiro' : 'soco');
 // os golpes de cada um na luta
 function btMontaGolpes(F) {
   let L = [];
@@ -374,7 +378,7 @@ function btMontaGolpes(F) {
   const N = L.filter(btGolpeNormal).slice(0, 4), X = L.filter(g => !btGolpeNormal(g));
   // sempre tem um golpe de graça que dá pra usar com a arma de agora
   if (!N.some(g => !g.c && !btPodeGolpe(Object.assign({}, F, {fo: 0}), g))) { const b = btBasico(F); const i = N.findIndex(g => btPodeGolpe(F, g).startsWith('precisa')); if (i >= 0) N[i] = b; else if (N.length < 4) N.unshift(b); else N[N.length - 1] = b }
-  F.golpes = [...N, ...X]; F.rei = F.eu ? btGolpeRei(P) : null; if (F.eu) { try { F.rv = vtL(P, 'r') || 0 } catch (e) { F.rv = 0 } }
+  F.golpes = [...N, ...X]; if (F.eu) { try { if (P.fruta && ZO[P.fruta.id]) F.zoId = P.fruta.id } catch (e) { } btZoPrep(F) } F.rei = F.eu ? btGolpeRei(P) : null; if (F.eu) { try { F.rv = vtL(P, 'r') || 0 } catch (e) { F.rv = 0 } }
 }
 
 // o olho da Vontade do Rei, em pixel art (16x12)
@@ -382,14 +386,67 @@ const BT_OLHO = (() => { const R = ['..k..........k..', '...kk......kk...', '...
   const C = {k: '#1a0606', w: '#f4ead2', r: '#d0202a', R: '#7a0a10', p: '#0b0000', h: '#ffffff'}; let o = '';
   R.forEach((l, y) => [...l].forEach((ch, x) => { if (C[ch]) o += `<rect x="${x}" y="${y}" width="1" height="1" fill="${C[ch]}"/>` }));
   return `<svg viewBox="0 0 16 12" width="40" height="30" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>` })();
+/* ---------- Zoan: forma humana, híbrida e fera, cada uma com os seus golpes ----------
+ Humana: os golpes de sempre, sem os da fruta. Híbrida: mais rápida e certeira (golpes "Híbrida").
+ Fera: mais forte e aguenta mais, mas não segura arma (golpes "Fera"). Mudar de forma gasta a vez. */
+const BT_ZOF = ['humana', 'híbrida', 'fera'];
+const BT_ZOMIT = ['phoenix', 'azure', 'buddha', 'sungod', 'makami', 'fox', 'orochi'];
+const BT_ZOFERA = {elephant: ['Pisada', 'pisar', 'tremor'], bison: ['Chifrada', 'cabecada', 'impactoG'], tricera: ['Chifrada', 'cabecada', 'furo'], brachio: ['Pisada', 'pisar', 'tremor'], pachy: ['Cabeçada', 'cabecada', 'estrelas'],
+  buddha: ['Palmada', 'empurrar', 'choque'], sungod: ['Soco Elástico', 'soco', 'impactoG'], falcon: ['Bicada', 'cabecada', 'furo'], phoenix: ['Bicada', 'cabecada', 'explosao'], ptera: ['Bicada', 'cabecada', 'furo'],
+  hornet: ['Ferroada', 'estocada', 'furo'], beetle: ['Chifrada', 'cabecada', 'impactoG'], spider: ['Picada', 'cabecada', 'mordida'], anaconda: ['Bote', 'cabecada', 'mordida'], cobra: ['Bote', 'cabecada', 'mordida'], orochi: ['Bote', 'cabecada', 'mordida']};
+const BT_ZOFN = {wolf: 'lobo', leopard: 'leopardo', bison: 'bisão', falcon: 'falcão', beetle: 'besouro', hornet: 'vespa gigante', bat: 'morcego gigante'};
+function btZoNome(F, v) { const Z = btZoZ(F); return v === 2 && Z.f === 'hyb' && BT_ZOFN[F.zoId] ? BT_ZOFN[F.zoId] : Z.t }
+function btZoZ(F) { try { return F && F.zoId && ZO[F.zoId] || null } catch (e) { return null } }
+function btZoEsc(F) { const Z = btZoZ(F) || {}, mit = Z.f === 'giant' || Z.f === 'sun'; return F.esc * (F.zf === 1 ? (mit ? 1.6 : 2) : mit ? 2.1 : 1.65 * clamp(Z.big || 1.1, 1, 1.35)) }
+function btZoDim(F) { const S = btZoEsc(F); F.alt = (F.zf === 1 ? 44 : 34) * S; F.larg = (F.zf === 1 ? 15 : 24) * S }
+function btZoSet(F, v) { F.zf = v; F.alt = 90 * F.esc; F.larg = 30 * F.esc; if (v) btZoDim(F) }
+function btZoAtk(A) { const Z = A.zf && btZoZ(A); return Z ? (A.zf === 2 ? Z.pw || 1.15 : 1 + ((Z.pw || 1.15) - 1) * .5) : 1 }
+function btZoAdj(id, n) { const Z = ZO[id] || {}, pl = /s$/.test(n.split(' ')[0]), mit = BT_ZOMIT.includes(id), big = (Z.big || 1) >= 1.25 || Z.heavy;
+  return n + ' ' + (mit ? (pl ? 'Ancestrais' : 'Ancestral') : big ? (pl ? 'Colossais' : 'Colossal') : (pl ? 'Selvagens' : 'Selvagem')) }
+// quem tem Zoan: descobre a fruta de cada lutador e monta os golpes das formas
+function btZoIni(F) {
+  if (F.tipo !== 'rig') return;
+  if (!F.zoId) { let id = null; try { if (F.eu) id = P.fruta && P.fruta.id; else if (F.frId) id = F.frId; else if (F.pid) { const d = byUid(F.pid); id = d && d.fruta && d.fruta.id } } catch (e) { } if (id && ZO[id]) F.zoId = id }
+  btZoPrep(F)
+}
+function btZoPrep(F) {
+  const Z = btZoZ(F); if (!Z || !F.golpes || F.golpes.some(g => g.zf != null)) return;
+  const id = F.zoId, fr = F.golpes.filter(g => g.fruta), nf = F.golpes.filter(g => !g.fruta), H = [], X = [];
+  for (const g of fr) {
+    if (g.f === 'buff') { H.push(Object.assign({}, g, {zf: 1, tag: 'Híbrida'})); X.push(Object.assign({}, g, {zf: 2, tag: 'Fera'})); continue }
+    H.push(Object.assign({}, g, {zf: 1, tag: 'Híbrida', ac: Math.min(.99, (g.ac || .9) + .06)}));
+    X.push(Object.assign({}, g, {zf: 2, tag: 'Fera', n: g.desp || /:/.test(g.n) ? g.n : btZoAdj(id, g.n), pw: (g.pw || 1) * 1.12, ac: Math.max(.6, (g.ac || .9) - .05)}))
+  }
+  const el = (fr[0] && fr[0].el) || F.el || null, big = (Z.big || 1) >= 1.3 || Z.f === 'giant', fe = BT_ZOFERA[id] || ['Mordida', 'cabecada', 'mordida'];
+  H.unshift({n: 'Garrada Rápida', f: 'golpe', a: 'garra', fx: 'garras', el, pw: 1.05, ac: .97, c: 0, fruta: 1, zf: 1, tag: 'Híbrida', d: 'Rápido e certeiro. Não gasta fôlego e devolve um.'},
+    {n: 'Fúria Híbrida', f: 'golpe', a: 'combo', fx: 'garras', el, pw: .62, ac: .96, c: 1, hits: 3, fruta: 1, zf: 1, tag: 'Híbrida', d: 'Três golpes seguidos, rápidos demais pra desviar.'});
+  X.unshift({n: fe[0] + ' Feroz', f: 'golpe', a: fe[1], fx: fe[2], el, pw: 1.25, ac: .9, c: 0, fruta: 1, zf: 2, tag: 'Fera', d: 'O ataque do bicho inteiro. Não gasta fôlego e devolve um.'},
+    big ? {n: 'Estouro Colossal', f: 'onda', a: 'pisar', fx: 'tremor', el, pw: 1.75, ac: .88, c: 3, area: 1, tremor: 12, fruta: 1, zf: 2, tag: 'Fera', st: ['atordoado', .3], d: 'O chão inteiro treme: pega todos e pode deixar atordoado.'}
+      : {n: 'Investida Selvagem', f: 'golpe', a: 'pesado', fx: 'impactoG', el, pw: 2.25, ac: .85, c: 3, tremor: 8, fruta: 1, zf: 2, tag: 'Fera', st: ['atordoado', .35], d: 'Corre com o corpo todo pra cima do alvo. Pode deixar atordoado.'});
+  F.golpes = [...nf, ...H, ...X]; F.zf = F.zf || 0
+}
+function btZoBotoes(me) { const Z = btZoZ(me);
+  return [0, 1, 2].filter(v => v !== (me.zf || 0)).map(v => `<button class="btG" data-c="zf" data-a="${v}"${me.abis ? ' disabled' : ''} style="--c:#b56cff"><b>${v ? 'Virar ' + (v === 2 ? esc(btZoNome(me, 2)) : 'forma híbrida') : 'Voltar a humano'}</b><small><i class="btEt">${v ? 'Forma ' + BT_ZOF[v] : 'Forma humana'}</i>${v === 1 ? 'mais rápido e certeiro' : v === 2 ? 'mais forte e resistente, sem armas' : 'volta a usar as armas'}</small><em class="btPp livre" title="gasta a vez">vez</em></button>`).join('') }
+async function btZoMuda(st, F, v) {
+  const X = st.X, Z = btZoZ(F); v = Math.max(0, Math.min(2, v)); if (!Z || F.abis || v === (F.zf || 0)) return;
+  const el = F.el && BT_EL[F.el] ? F.el : 'luz';
+  btAnima(F, 'carregar', {dur: 800}); fxAura(X, F, el, 1100, true); btTreme(X, 3, 350); await btEspera(500);
+  btZoSet(F, v); F.flash = st.now + 220; fxAnel(X, F.x, F.y - F.alt * .4, '#ffffff', F.larg * 2.4, 520); btTreme(X, v === 2 ? 6 : 3, 300);
+  for (let i = 0; i < 16; i++) btElPart(X, el, F.x + btRand(-F.larg, F.larg), F.y - btRand(0, F.alt), .8);
+  btFaixa(v ? 'Forma ' + BT_ZOF[v] : 'Forma humana', '#b56cff', F.vl || F.lado);
+  btMsg(st, v ? `${esc(F.n)} virou ${esc(btZoNome(F, v))}${v === 1 ? ' (forma híbrida)' : ''}!` : `${esc(F.n)} voltou à forma humana.`);
+  await btEspera(800)
+}
+
 /* ---------- uma ação, do começo ao fim (animação + lógica no tempo certo) ---------- */
 async function btExec(st, A, a) {
   const X = st.X;
   if (a.k === 'def') { A.def = 1; A.fo = Math.min(4, (A.fo || 0) + 1); btAnima(A, 'defesa'); fxEscudo(X, A); btMsg(st, `${esc(A.n)} se defende${A.eu ? ' e recupera o fôlego' : ''}.`); await btEspera(700); return }
   if (A.def) A.def = 0;
   if (a.k === 'prep') { A.carga = a.alvo; btAnima(A, A.tipo === 'rig' ? 'prep' : 'cuspe', {dur: 700}); fxAviso(X, A); btTreme(X, 2, 300); btMsg(st, `${esc(A.n)} ${A.tipo === 'mon' ? 'recua e incha o corpo' : 'firma o pé e prepara um golpe pesado'}… melhor se defender.`); await btEspera(1000); return }
+  if (a.k === 'zf') { await btZoMuda(st, A, a.v | 0); return }
   if (a.k === 'rem') { if (A.eu) P.it.remedio--; const c = Math.round((A.hp0 - A.hp) * .5) + 10; A.hp = Math.min(A.hp0, A.hp + c); fxCura(X, A.x, A.y - A.alt * .4); fxNum(X, A.x, A.y - A.alt - 6, '+' + c, '#7aff8a'); btMsg(st, `${esc(A.n)} tomou o remédio (+${c}).`); await btEspera(900); return }
-  if (a.k === 'abis') { if (A.eu) P.it.pedra--; const T = a.alvo; T.abis = 1; await btVai(st, A, T); btAnima(A, 'soco'); await btEspera(220); fxImpacto(X, T.x, T.y - T.alt * .5, '#6a7a8a'); for (let i = 0; i < 10; i++) btPart(X, {x: T.x, y: T.y - T.alt * .5, vx: (Math.random() - .5) * .1, vy: -Math.random() * .1, c: '#5a6a7a', life: 700, s: 2}); btMsg(st, `${esc(A.n)} encostou a Pedra Abissal em ${esc(T.n)}. A fruta não responde mais.`); await btEspera(500); await btVolta(st, A); return }
+  if (a.k === 'abis') { if (A.eu) P.it.pedra--; const T = a.alvo; T.abis = 1; if (T.zf) btZoSet(T, 0); await btVai(st, A, T); btAnima(A, 'soco'); await btEspera(220); fxImpacto(X, T.x, T.y - T.alt * .5, '#6a7a8a'); for (let i = 0; i < 10; i++) btPart(X, {x: T.x, y: T.y - T.alt * .5, vx: (Math.random() - .5) * .1, vy: -Math.random() * .1, c: '#5a6a7a', life: 700, s: 2}); btMsg(st, `${esc(A.n)} encostou a Pedra Abissal em ${esc(T.n)}. A fruta não responde mais.`); await btEspera(500); await btVolta(st, A); return }
   if (a.k === 'fugir') {
     const op = A.lado === 'A' ? 'B' : 'A', corre = () => { for (const F of btVivos(st, A.lado)) { F.dir = F.vl === 'A' ? -1 : 1; if (F.tipo === 'rig') btAnima(F, 'corre'); btMove(F, F.vl === 'A' ? -60 : BT_W + 80, F.y, 750, false) } };
     if (A.eu || A.pj) { const e = A.lado === 'A' ? st.e : 1 / Math.max(.01, st.e), pf = clamp(.35 + (e - 1) * .25, .12, .85) * (st.o.boss ? .6 : 1); if (st.R() < pf) { btMsg(st, `${esc(A.n)} deu as costas e correu. Escapou.`); corre(); await btEspera(850); btAcaba(st, A.lado === 'B', A.lado); return }
@@ -551,6 +608,7 @@ function btIA(st, F) {
   if ((F.lado === 'A' || F.pj) && F.hp / F.hp0 < .3 && R() < .25) return {k: 'def'};
   if (F.lado === 'B' && !F.pj && (F.lead || F.boss) && st.tn > 0 && R() < .18) return {k: 'prep', alvo};
   if (F.rei && !F.pj && !btPodeGolpe(F, F.rei) && st.rd - (F.reiR == null ? -9 : F.reiR) >= 3 && R() < (F.reiR == null ? .7 : .4)) { F.reiR = st.rd; return {k: 'atk', g: F.rei, alvo} }
+  if (F.zoId && !F.abis && !F.pj && !F.zf && R() < .75) return {k: 'zf', v: R() < .55 ? 2 : 1};
   const L = (F.golpes || []).filter(g => !btPodeGolpe(F, g) && !(g.buff && F.st[g.buff]));
   if (!L.length) return {k: 'atk', g: btBasico(F), alvo};
   // peso: força, mais se pega vários; o de graça quando o fôlego está baixo
@@ -610,10 +668,10 @@ function btUiCmd(st, sub) {
   const B = (k, ico, txt, nota, dis, a, cls, sty) => `<button class="btC${cls ? ' ' + cls : ''}" data-c="${k}"${a != null ? ` data-a="${a}"` : ''}${dis || !liv ? ' disabled' : ''}${sty ? ` style="${sty}"` : ''}>${ico ? ic(ico) : ''}<span>${txt}</span>${nota ? `<small>${nota}</small>` : ''}</button>`;
   let h;
   if (liv && (sub === 'lutar' || sub === 'fruta')) {
-    const fr = sub === 'fruta', L = me.golpes.map((g, i) => [g, i]).filter(([g]) => fr ? g.fruta : !g.fruta), nN = L.filter(([g]) => btGolpeNormal(g)).length;
-    h = `<div class="btHd">${fr ? 'Fruta' : 'Golpes'} <span class="btFoH">fôlego ${Array.from({length: 4}, (_, j) => `<i class="${j < me.fo ? 'on' : ''}"></i>`).join('')}</span></div><div class="btGolp">` + L.map(([g, i]) => { const nao = btPodeGolpe(me, g), cor = g.el ? BT_EL[g.el].c[2] : g.ferro ? '#8a8aa0' : g.buff ? '#ff9a5a' : '#c9a86a';
+    const fr = sub === 'fruta', zo = fr && btZoZ(me), L = me.golpes.map((g, i) => [g, i]).filter(([g]) => fr ? g.fruta && (!zo || g.zf === (me.zf || 0)) : !g.fruta), nN = L.filter(([g]) => btGolpeNormal(g)).length;
+    h = `<div class="btHd">${fr ? 'Fruta' + (zo ? ' · forma ' + BT_ZOF[me.zf || 0] : '') : 'Golpes'} <span class="btFoH">fôlego ${Array.from({length: 4}, (_, j) => `<i class="${j < me.fo ? 'on' : ''}"></i>`).join('')}</span></div><div class="btGolp">` + L.map(([g, i]) => { const nao = btPodeGolpe(me, g), cor = g.el ? BT_EL[g.el].c[2] : g.ferro ? '#8a8aa0' : g.buff ? '#ff9a5a' : '#c9a86a';
       const pips = Array.from({length: Math.max(1, g.c || 0)}, () => `<i class="${g.c ? '' : 'z'}"></i>`).join('');
-      return `<button class="btG${g.tag ? ' arma' : ''}" data-c="g" data-a="${i}"${nao ? ' disabled' : ''} style="--c:${cor}"><b>${esc(g.n)}</b><small>${g.tag ? `<i class="btEt">${esc(cut(g.tag, 22))}</i>` : ''}${nao || btGolpeInfo(g)}</small><em class="btPp${g.c ? '' : ' livre'}" title="fôlego">${g.c ? pips : '+1'}</em></button>` }).join('') +
+      return `<button class="btG${g.tag ? ' arma' : ''}" data-c="g" data-a="${i}"${nao ? ' disabled' : ''} style="--c:${cor}"><b>${esc(g.n)}</b><small>${g.tag ? `<i class="btEt">${esc(cut(g.tag, 22))}</i>` : ''}${nao || btGolpeInfo(g)}</small><em class="btPp${g.c ? '' : ' livre'}" title="fôlego">${g.c ? pips : '+1'}</em></button>` }).join('') + (zo ? btZoBotoes(me) : '') +
       (fr ? '' : Array.from({length: Math.max(0, 4 - nN)}, () => `<button class="btG vazio" disabled><b>—</b><small>aprenda mais golpes</small></button>`).join('')) + `</div>`;
     if (!fr && me.rei) { const g = me.rei, nao = btPodeGolpe(me, g), nC = L.length + Math.max(0, 4 - nN), rows = Math.max(2, Math.ceil(nC / 2));
       h = h.replace('<div class="btGolp">', `<div class="btGolp comRei"><button class="btRei" data-c="rei"${nao ? ' disabled' : ''} style="grid-row:1 / span ${rows}" title="${esc(g.n)}: ${esc(g.d)}">${BT_OLHO}<b>Rei</b><em class="btPp">${'<i></i>'.repeat(g.c)}</em></button>`) }
@@ -623,7 +681,7 @@ function btUiCmd(st, sub) {
   else if (liv && sub === 'alvo') h = `<div class="btHd">Em quem?</div>` + st.sel.ok.map(F => B('alvo', 'target', esc(cut(F.n, 18)), `${Math.ceil(F.hp)}/${F.hp0}`, 0, st.F.indexOf(F))).join('') + B('volta', 'back', 'Voltar', '', 0, null, 'volta');
   else if (st.fimR) h = '';
   else { const nF = me.golpes.filter(g => g.fruta).length, nL = me.golpes.length - nF;
-    h = `<div class="btMenu${nF ? ' cf' : ''}">` + B('lutar', 'swords', 'Lutar', `${nL} golpes`, 0, null, 'm1') + (nF ? B('m_fruta', 'fruit', 'Fruta', me.abis ? 'pedra abissal' : `${nF} golpes`, 0, null, 'm5', `--c:${me.el && BT_EL[me.el] ? BT_EL[me.el].c[2] : '#b56cff'}`) : '') + B('m_item', 'chest', 'Item', '', 0, null, 'm2') + B('def', 'shield', 'Defender', '+1 fôlego', 0, null, 'm3') + B('fugir', 'boot', 'Fugir', '', 0, null, 'm4') + `</div>` }
+    h = `<div class="btMenu${nF ? ' cf' : ''}">` + B('lutar', 'swords', 'Lutar', `${nL} golpes`, 0, null, 'm1') + (nF ? B('m_fruta', 'fruit', 'Fruta', me.abis ? 'pedra abissal' : btZoZ(me) ? 'forma ' + BT_ZOF[me.zf || 0] : `${nF} golpes`, 0, null, 'm5', `--c:${me.el && BT_EL[me.el] ? BT_EL[me.el].c[2] : '#b56cff'}`) : '') + B('m_item', 'chest', 'Item', '', 0, null, 'm2') + B('def', 'shield', 'Defender', '+1 fôlego', 0, null, 'm3') + B('fugir', 'boot', 'Fugir', '', 0, null, 'm4') + `</div>` }
   if (c.dataset.h !== h) { c.innerHTML = h; c.dataset.h = h }
   c.classList.toggle('espera', !liv); if (c.parentElement) c.parentElement.classList.toggle('largo', liv && (sub === 'lutar' || sub === 'fruta'));
   if (liv) { const f = c.querySelector('button:not([disabled])'); if (f && matchMedia('(hover:hover)').matches) f.focus({preventScroll: true}) }
@@ -638,11 +696,12 @@ function btClique(st, k, a) {
   if (!st.cmd) return; const me = st.me;
   if (k === 'volta') { st.sel = null; btMsg(st, `O que ${esc(me.n)} faz?`); btUiCmd(st, st.sub === 'alvo' && st.volta ? st.volta : null); st.volta = null; return }
   if (k === 'lutar') { btUiCmd(st, 'lutar'); btDica(st, 'Escolha um golpe.'); return }
-  if (k === 'm_fruta') { btUiCmd(st, 'fruta'); btDica(st, 'Os golpes da fruta que você comeu.'); return }
+  if (k === 'm_fruta') { btUiCmd(st, 'fruta'); btDica(st, btZoZ(me) ? 'Mude de forma (gasta a vez) ou use os golpes da forma atual.' : 'Os golpes da fruta que você comeu.'); return }
   if (k === 'm_item') { btUiCmd(st, 'item'); return }
   if (k === 'g') { const g = me.golpes[+a]; if (!g || btPodeGolpe(me, g)) return; st.volta = g.fruta ? 'fruta' : 'lutar';
     if (g.f === 'buff') btConfirma(st, {k: 'atk', g}); else if (g.area) btConfirma(st, {k: 'atk', g, alvo: btVivos(st, btOp(st))[0]}); else btPedeAlvo(st, {k: 'atk', g}); return }
   if (k === 'rei') { const g = me.rei; if (!g || btPodeGolpe(me, g)) return; st.volta = 'lutar'; btConfirma(st, {k: 'atk', g, alvo: btVivos(st, btOp(st))[0]}); return }
+  if (k === 'zf') { if (me.abis || !btZoZ(me)) return; st.volta = 'fruta'; btConfirma(st, {k: 'zf', v: +a}); return }
   if (k === 'def') { btConfirma(st, {k: 'def'}); return }
   if (k === 'rem') { btConfirma(st, {k: 'rem'}); return }
   if (k === 'abis') { const ok = btVivos(st, btOp(st)).filter(F => F.fr && !F.abis); st.volta = 'item'; if (ok.length === 1) btConfirma(st, {k: 'abis', alvo: ok[0]}); else { st.sel = {acao: {k: 'abis'}, ok, alvo: ok[0]}; btUiCmd(st, 'alvo') } return }
