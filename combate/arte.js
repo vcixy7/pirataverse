@@ -37,6 +37,7 @@ function btSil(src, col) { const s = btCanvas(src.width, src.height), g = s.getC
 /* ---------- cabeça: o próprio retrato do pirata, sem fundo e sem ombros ---------- */
 const BT_CAB = new Map();
 function btCabeca(L) {
+  if (window.pirateHead) return Promise.resolve(window.pirateHead(L));
   const key = JSON.stringify(L); if (BT_CAB.has(key)) return BT_CAB.get(key);
   const pr = new Promise(ok => {
     let v = avatar(L, 48).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
@@ -51,6 +52,7 @@ function btCabeca(L) {
 // cabeça da luta: o mesmo pirata do retrato, mas de três-quartos, olhando pro mesmo lado que o corpo (direita)
 const BT_CABL = new Map();
 function btCabLado(L0) {
+  if (window.pirateHead) return window.pirateHead(L0);
   const L = (typeof lkFx === 'function' ? lkFx(L0) : L0) || {}, key = JSON.stringify(L); if (BT_CABL.has(key)) return BT_CABL.get(key);
   const c = btCanvas(48, 35), g = c.getContext('2d'), R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h) }, rows = (sp, col) => { for (const [y, a, b] of sp) R(a, y, b - a + 1, 1, col) };
   const sk = SKIN[L.skin] || SKIN[2], sk2 = btSh(sk, .86), sk3 = btSh(sk, .72), hr = HAIR[L.hair] || HAIR[0], hr2 = btSh(hr, .72), hr3 = btSh(hr, 1.25);
