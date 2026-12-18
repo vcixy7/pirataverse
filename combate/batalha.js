@@ -129,19 +129,39 @@ function randLookSeed(n) { const r = mkS('lk:' + n); const g = r() < .35 ? 'f' :
 /* ---------- PvP: a mesma sorte nos dois aparelhos ---------- */
 // sorteio com semente (as duas telas tiram os mesmos números na mesma ordem)
 function btRng(seed) { const s = {a: seed >>> 0}; const f = () => { s.a = s.a + 0x6D2B79F5 | 0; let t = Math.imul(s.a ^ s.a >>> 15, 1 | s.a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }; f.s = s; return f }
-const BT_SNAP = ['i', 'lado', 'n', 'nk', 'lv', 'lk', 'uni', 'arma', 'el', 'frId', 'fr', 'capitao', 'hp0', 'hp', 'atk', 'spd', 'dodge', 'fug', 'lead', 'boss', 'golpes', 'gear', 'msb', 'fo', 'pj', 'tipo', 'rv', 'zoId'];
+const BT_SNAP = ['i', 'lado', 'n', 'nk', 'lv', 'lk', 'uni', 'arma', 'el', 'frId', 'fr', 'capitao', 'hp0', 'hp', 'atk', 'spd', 'dodge', 'fug', 'lead', 'boss', 'golpes', 'gear', 'msb', 'fo', 'pj', 'tipo', 'rv', 'zoId', 'rei', 'bag', 'abisE'];
 function btSnap(st) { return st.F.map(F => { const o = {}; for (const k of BT_SNAP) if (F[k] !== undefined) o[k] = F[k]; return o }) }
 // ação <-> mensagem (golpe pelo número na lista do lutador, alvo pelo número na luta)
-function btAcSer(st, F, a) { if (!a) return null; return {k: a.k, g: a.g ? F.golpes.indexOf(a.g) : -1, alvo: a.alvo ? st.F.indexOf(a.alvo) : -1, v: a.v} }
-function btAcDes(st, F, o) { if (!o || !o.k) return null; const a = {k: o.k}; if (o.v != null) a.v = o.v | 0; if (o.g >= 0 && F.golpes[o.g]) a.g = F.golpes[o.g]; else if (o.k === 'atk') a.g = btBasico(F); if (o.alvo >= 0 && st.F[o.alvo]) a.alvo = st.F[o.alvo];
-  if (a.k === 'atk' && a.g && btPodeGolpe(F, a.g)) a.g = btBasico(F); return a }
+function btAcSer(st, F, a) { if (!a) return null; return {k: a.k, g: a.g && a.g === F.rei ? -2 : a.g ? F.golpes.indexOf(a.g) : -1, alvo: a.alvo ? st.F.indexOf(a.alvo) : -1, v: a.v} }
+function btAcDes(st, F, o) {
+  if (!F || F.down || F.saiu || !o) return null;
+  const def = {k:'def'}, a = {k:o.k}, T = Number.isInteger(o.alvo) && st.F[o.alvo];
+  const enemy = T && T.lado !== F.lado && !T.down && !T.saiu;
+  switch (a.k) {
+    case 'def': case 'fugir': return a;
+    case 'rem': return F.bag?.remedio > 0 && F.hp < F.hp0 ? a : def;
+    case 'abis': return F.bag?.pedra > 0 && enemy && T.fr && !T.abis ? {...a, alvo:T} : def;
+    case 'mc': return btMchPode(F).includes(o.v) ? {...a,v:o.v} : def;
+    case 'zf': return !F.abis && btZoZ(F) && [0,1,2].includes(o.v) && (F.zf||0)!==o.v ? {...a,v:o.v} : def;
+    case 'atk':
+      a.g = o.g === -2 ? F.rei : o.g === -1 ? btBasico(F) : Number.isInteger(o.g) && F.golpes[o.g];
+      if (!a.g || btPodeGolpe(F,a.g)) return def;
+      if (a.g.f !== 'buff') { if (!enemy) return def; a.alvo=T }
+      return a;
+    default: return def
+  }
+}
+function btBolsa(it={}) {
+  return {remedio:Math.max(0,it.remedio|0),pedra:Math.max(0,it.pedra|0)}
+}
+
 // o estado de todo mundo no começo da rodada (quem manda é quem chamou pra briga)
-function btEstado(st) { return st.F.map(F => [F.hp, F.fo, Object.assign({}, F.st), F.def || 0, F.down || 0, F.abis || 0, F.carga ? st.F.indexOf(F.carga) : -1, F.saiu || 0, F.zf || 0, F.mch || 0, F.mchT || 0]) }
-function btAplicaEstado(st, S) { (S || []).forEach((s, i) => { const F = st.F[i]; if (!F || !s) return; F.hp = s[0]; F.fo = s[1]; F.st = s[2] || {}; F.def = s[3]; if (s[4] && !F.down) { F.down = 1; F.downT = st.now } else if (!s[4]) F.down = 0; F.abis = s[5]; F.carga = s[6] >= 0 ? st.F[s[6]] : null; F.saiu = s[7]; if (s[8] != null && (F.zf || 0) !== s[8]) btZoSet(F, s[8]); if (s[9] != null) { F.mch = s[9]; F.mchT = s[10] || 0; btMchDim(F) } }) }
+function btEstado(st) { return st.F.map(F => [F.hp, F.fo, Object.assign({}, F.st), F.def || 0, F.down || 0, F.abis || 0, F.carga ? st.F.indexOf(F.carga) : -1, F.saiu || 0, F.zf || 0, F.mch || 0, F.mchT || 0, F.bag ? {...F.bag} : null]) }
+function btAplicaEstado(st, S) { (S || []).forEach((s, i) => { const F = st.F[i]; if (!F || !s) return; if (s[11]) F.bag=btBolsa(s[11]); F.hp = s[0]; F.fo = s[1]; F.st = s[2] || {}; F.def = s[3]; if (s[4] && !F.down) { F.down = 1; F.downT = st.now } else if (!s[4]) F.down = 0; F.abis = s[5]; F.carga = s[6] >= 0 ? st.F[s[6]] : null; F.saiu = s[7]; if (s[8] != null && (F.zf || 0) !== s[8]) btZoSet(F, s[8]); if (s[9] != null) { F.mch = s[9]; F.mchT = s[10] || 0; btMchDim(F) } }) }
 // o lado de lá (de quem está jogando nesta tela)
 const btOp = st => st.me && st.me.lado === 'B' ? 'A' : 'B';
 // os golpes que eu levaria pra uma luta (mandados pro outro jogador montar a luta)
-function btMeuLutador() { const F = {eu: 1, tipo: 'rig', arma: btArma(P), fo: 2, gear: btGear(P), st: {}}; btMontaGolpes(F); let msb = 0; try { msb = msB(P) } catch (e) { } return {golpes: F.golpes, gear: F.gear, msb, zo: F.zoId || null} }
+function btMeuLutador() { const F = {eu: 1, tipo: 'rig', arma: btArma(P), fo: 2, gear: btGear(P), st: {}}; btMontaGolpes(F); let msb = 0; try { msb = msB(P) } catch (e) { } return {rv:F.rv, bag:btBolsa(P.it), golpes: F.golpes, gear: F.gear, msb, zo: F.zoId || null} }
 
 /* ---------- início ---------- */
 // o: {n, lv, lk, uni, fr, mon, img, boss, k, mar, lados:{A,B}}  fim(R): devolve o resultado
@@ -161,7 +181,7 @@ function tbStart(o, fim) {
   const meLk = P.look, meEl = P.fruta ? btElem(P.fruta.id) : null;
   if (o.pv && o.pv.F) {
     // PvP, do lado de quem foi chamado: os lutadores vêm prontos de quem chamou; eu fico do meu lado da tela
-    for (const s of o.pv.F) st.F.push(btLutador(Object.assign({}, s, {eu: s.lado === o.pv.lado ? 1 : 0}), s.lado, s.i));
+    for (const s of o.pv.F) st.F.push(btLutador(Object.assign({}, s, {eu: s.pj && s.lado === o.pv.lado ? 1 : 0}), s.lado, s.i));
     st.me = st.F.find(F => F.eu) || st.F[0]; st.flip = st.me.lado === 'B' ? 1 : 0;
   } else if (o.lados) {
     // briga de verdade: os dois lados que o jogo montou (você, tripulação, aliados x ele, bando, escolta)
@@ -174,7 +194,7 @@ function tbStart(o, fim) {
     B.slice(0, 4).forEach((x, i) => st.F.push(mk(x, 'B', i)));
     st.me = st.F[0]; st.me.fo = 2; st.me.el = meEl; st.me.fr = !!P.fruta; st.me.gear = btGear(P); try { st.me.msb = msB(P) } catch (e) { }
     // PvP, do lado de quem chamou: o outro joga com os golpes que ele mesmo mandou
-    if (o.pv && o.pv.rem) { const R = st.F.find(F => F.lado === 'B'); st.me.pj = 1; if (R) Object.assign(R, {pj: 1, golpes: o.pv.rem.golpes, gear: o.pv.rem.gear, msb: o.pv.rem.msb || 0, zoId: o.pv.rem.zo || null}) }
+    if (o.pv && o.pv.rem) { const R = st.F.find(F => F.lado === 'B'); st.me.pj = 1; if (R) Object.assign(R, {pj: 1, rv:clamp(o.pv.rem.rv|0,0,10), rei:btGolpeReiNv(o.pv.rem.rv|0), bag:btBolsa(o.pv.rem.bag), golpes: o.pv.rem.golpes, gear: o.pv.rem.gear, msb: o.pv.rem.msb || 0, zoId: o.pv.rem.zo || null}) }
     // jogador que não está olhando: o pirata dele luta com os golpes dele
     for (const F of st.F) if (!F.eu && F.pid && !F.golpes) { try { const d = byUid(F.pid); if (d && d.gB) { const L = btGolpesLuta(d, F.arma).filter(g => g && !btPodeGolpe(Object.assign({}, F, {fo: 9, gear: btGear(d)}), g)); if (L.length) { F.golpes = L; F.gear = btGear(d) } } } catch (e) { } }
   } else {
@@ -193,6 +213,7 @@ function tbStart(o, fim) {
   st.A0 = st.F[0]; for (const F of st.F) { F.vl = st.flip ? (F.lado === 'A' ? 'B' : 'A') : F.lado; F.dir = F.vl === 'A' ? 1 : -1 }
   st.e = Math.pow(clamp(st.F.filter(f => f.lado === 'A').reduce((s, f) => s + f.atk, 0) / Math.max(.01, st.F.filter(f => f.lado === 'B').reduce((s, f) => s + f.atk, 0)), .08, 12), .6);
   // golpes e fôlego de cada um
+  if (!st.me.bag) st.me.bag=btBolsa(P.it);
   for (const F of st.F) { if (F.fo == null) F.fo = 2; if (!F.golpes) btMontaGolpes(F); if (!F.eu && !F.pj && F.rv > 0 && !F.rei) F.rei = btGolpeReiNv(F.rv) }
   for (const F of st.F) btZoIni(F);
   // lugares na arena
@@ -203,7 +224,7 @@ function tbStart(o, fim) {
   for (const F of st.F) if (F.tipo === 'rig') { F.esc0 = F.esc; btFundo(F, F.hy) }
   for (const F of st.F) { F.x = F.hx + (F.vl === 'A' ? -170 : 170); F.y = F.hy; if (F.tipo === 'mon' && st.cena.k === 'navio') { F.x = F.hx; F.y = F.hy + 90 } }
   btUiMonta(st);
-  btPrepara(st).then(() => { if (TB !== st) return; btLoopArranca(st); btCiclo(st).catch(e => { if (e !== BT_PARA) console.error(e) }) });
+  btPrepara(st).catch(e=>console.warn(e)).then(() => { if (TB !== st) return; btLoopArranca(st); btCiclo(st).catch(e => { if (e !== BT_PARA && TB===st) {console.error(e);tbFim(true)} }) });
 }
 
 /* ---------- laço de desenho ---------- */
@@ -292,19 +313,19 @@ async function btCiclo(st) {
   while (!st.fimR) {
     st.rd++; if (st.rd > 1) for (const F of st.F) if (!F.down) F.fo = Math.min(4, (F.fo || 0) + 1); // o fôlego volta um pouco a cada rodada
     let esc0 = null;
-    if (st.me.down || st.me.saiu) { const v = btVivos(st, st.me.lado); btMsg(st, `${esc(st.me.n)} está no chão. ${v.length > 1 ? 'Os companheiros seguem' : esc(v[0].n) + ' segue'} na briga.`); btUiCmd(st, null); await btEspera(900) }
+    if (st.me.down || st.me.saiu) { const v = btVivos(st, st.me.lado); if(!v.length){btChecaFim(st);break} btMsg(st, `${esc(st.me.n)} está no chão. ${v.length > 1 ? 'Os companheiros seguem' : esc(v[0].n) + ' segue'} na briga.`); btUiCmd(st, null); await btEspera(900) }
     else { btMsg(st, `O que ${esc(st.me.n)} faz?`); esc0 = await btEscolha(st) }
     if (st.fimR) break;
     let acoes = new Map([[st.me, esc0]]);
     if (st.pv && st.pv.troca) { acoes = await st.pv.troca(st, esc0); if (st.fimR) break }
     // ordem: quem foge, defende ou usa item vai antes; o resto pela velocidade
     const fila = st.F.filter(F => !F.down && !F.saiu).map(F => ({F, a: acoes.get(F) || null, sp: F.spd + st.R() * 8}));
-    for (const q of fila) q.pri = q.a && ['fugir', 'def', 'item'].includes(q.a.k) ? 1 : 0;
+    for (const q of fila) q.pri = q.a && ['fugir', 'def', 'rem', 'abis'].includes(q.a.k) ? 1 : 0;
     fila.sort((a, b) => b.pri - a.pri || b.sp - a.sp);
     for (const q of fila) {
       if (st.fimR) break; const F = q.F; if (F.down || F.saiu) continue;
       st.ator = F;
-      if (await btPerdeVez(st, F)) { st.ator = null; continue }
+      if (await btPerdeVez(st, F)) { await btTickEstado(st,F); btChecaFim(st); st.ator = null; continue }
       const a = q.a || btIA(st, F); if (!a) continue;
       await btExec(st, F, a);
       await btTickEstado(st, F);
@@ -317,7 +338,7 @@ async function btCiclo(st) {
 }
 // estados que tiram a vez (choque, gelo, tontura)
 async function btPerdeVez(st, F) {
-  for (const k of ['congelado', 'choque', 'atordoado']) if (F.st[k] && st.R() < BT_ST[k].perde) { btMsg(st, `${esc(F.n)} ${BT_ST[k].txt}.`); btAnima(F, 'dano'); await btEspera(700); F.st[k]--; if (F.st[k] <= 0) delete F.st[k]; return true }
+  for (const k of ['congelado', 'choque', 'atordoado']) if (F.st[k] && st.R() < BT_ST[k].perde) { btMsg(st, `${esc(F.n)} ${BT_ST[k].txt}.`); btAnima(F, 'dano'); await btEspera(700); return true }
   return false
 }
 // fim da vez de cada um: queimadura e sangue doem, e os estados vão passando
@@ -325,7 +346,7 @@ async function btTickEstado(st, F) {
   if (F.down) return;
   if (F.mch && --F.mchT <= 0) { await btMchFim(st, F); if (F.down) return }
   for (const k of Object.keys(F.st)) {
-    const S = BT_ST[k]; if (S.dano) { const d = Math.max(1, Math.round(F.hp0 * S.dano)); btFere(st, F, d, S.cor); btMsg(st, `${esc(F.n)} ${S.txt} (-${d}).`); await btEspera(520); if (F.down) return }
+    const S = BT_ST[k]; if(!S){delete F.st[k];continue} if (S.dano) { const d = Math.max(1, Math.round(F.hp0 * S.dano)); btFere(st, F, d, S.cor); btMsg(st, `${esc(F.n)} ${S.txt} (-${d}).`); await btEspera(520); if (F.down) return }
     if (k !== 'fraco') { F.st[k]--; if (F.st[k] <= 0) { delete F.st[k]; if (k === 'encolhido') btMchDim(F) } }
   }
 }
@@ -510,13 +531,20 @@ function btMchFx(st, F, now, g) {
 /* ---------- uma ação, do começo ao fim (animação + lógica no tempo certo) ---------- */
 async function btExec(st, A, a) {
   const X = st.X;
+  if (A.down || A.saiu || !a) return;
+  if (a.k==='rem' || a.k==='abis') {
+    const key=a.k==='rem'?'remedio':'pedra', T=a.alvo;
+    if (!(A.bag?.[key]>0) || (a.k==='rem' ? A.hp>=A.hp0 : !T || T.down || T.saiu || T.lado===A.lado || !T.fr || T.abis)) a={k:'def'};
+    else { A.bag[key]--; if(A.eu) P.it[key]=Math.max(0,(P.it[key]||0)-1) }
+  }
+  if ((a.k==='mc'&&!btMchPode(A).includes(a.v)) || (a.k==='zf'&&(A.abis||!btZoZ(A)||![0,1,2].includes(a.v)))) a={k:'def'};
   if (a.k === 'def') { A.def = 1; A.fo = Math.min(4, (A.fo || 0) + 1); btAnima(A, 'defesa'); fxEscudo(X, A); btMsg(st, `${esc(A.n)} se defende${A.eu ? ' e recupera o fôlego' : ''}.`); await btEspera(700); return }
   if (A.def) A.def = 0;
   if (a.k === 'prep') { A.carga = a.alvo; btAnima(A, A.tipo === 'rig' ? 'prep' : 'cuspe', {dur: 700}); fxAviso(X, A); btTreme(X, 2, 300); btMsg(st, `${esc(A.n)} ${A.tipo === 'mon' ? 'recua e incha o corpo' : 'firma o pé e prepara um golpe pesado'}… melhor se defender.`); await btEspera(1000); return }
   if (a.k === 'zf') { await btZoMuda(st, A, a.v | 0); return }
   if (a.k === 'mc') { await btMchLiga(st, A, a.v | 0); return }
-  if (a.k === 'rem') { if (A.eu) P.it.remedio--; const c = Math.round((A.hp0 - A.hp) * .5) + 10; A.hp = Math.min(A.hp0, A.hp + c); fxCura(X, A.x, A.y - A.alt * .4); fxNum(X, A.x, A.y - A.alt - 6, '+' + c, '#7aff8a'); btMsg(st, `${esc(A.n)} tomou o remédio (+${c}).`); await btEspera(900); return }
-  if (a.k === 'abis') { if (A.eu) P.it.pedra--; const T = a.alvo; T.abis = 1; if (T.zf) btZoSet(T, 0); if (T.mch) { T.mch = 0; T.mchT = 0; btMchDim(T) } await btVai(st, A, T); btAnima(A, 'soco'); await btEspera(220); fxImpacto(X, T.x, T.y - T.alt * .5, '#6a7a8a'); for (let i = 0; i < 10; i++) btPart(X, {x: T.x, y: T.y - T.alt * .5, vx: (Math.random() - .5) * .1, vy: -Math.random() * .1, c: '#5a6a7a', life: 700, s: 2}); btMsg(st, `${esc(A.n)} encostou a Pedra Abissal em ${esc(T.n)}. A fruta não responde mais.`); await btEspera(500); await btVolta(st, A); return }
+  if (a.k === 'rem') { const c = Math.min(A.hp0-A.hp,Math.round((A.hp0 - A.hp) * .5) + 10); A.hp = Math.min(A.hp0, A.hp + c); fxCura(X, A.x, A.y - A.alt * .4); fxNum(X, A.x, A.y - A.alt - 6, '+' + c, '#7aff8a'); btMsg(st, `${esc(A.n)} tomou o remédio (+${c}).`); await btEspera(900); return }
+  if (a.k === 'abis') { const T = a.alvo; T.abis = 1; if (T.zf) btZoSet(T, 0); if (T.mch) { T.mch = 0; T.mchT = 0; btMchDim(T) } await btVai(st, A, T); btAnima(A, 'soco'); await btEspera(220); fxImpacto(X, T.x, T.y - T.alt * .5, '#6a7a8a'); for (let i = 0; i < 10; i++) btPart(X, {x: T.x, y: T.y - T.alt * .5, vx: (Math.random() - .5) * .1, vy: -Math.random() * .1, c: '#5a6a7a', life: 700, s: 2}); btMsg(st, `${esc(A.n)} encostou a Pedra Abissal em ${esc(T.n)}. A fruta não responde mais.`); await btEspera(500); await btVolta(st, A); return }
   if (a.k === 'fugir') {
     const op = A.lado === 'A' ? 'B' : 'A', corre = () => { for (const F of btVivos(st, A.lado)) { F.dir = F.vl === 'A' ? -1 : 1; if (F.tipo === 'rig') btAnima(F, 'corre'); btMove(F, F.vl === 'A' ? -60 : BT_W + 80, F.y, 750, false) } };
     if (A.eu || A.pj) { const e = A.lado === 'A' ? st.e : 1 / Math.max(.01, st.e), pf = clamp(.35 + (e - 1) * .25, .12, .85) * (st.o.boss ? .6 : 1); if (st.R() < pf) { btMsg(st, `${esc(A.n)} deu as costas e correu. Escapou.`); corre(); await btEspera(850); btAcaba(st, A.lado === 'B', A.lado); return }
@@ -544,7 +572,8 @@ async function btChoqueRei(st, A, R) {
 }
 // o golpe: cada forma tem sua coreografia; o dano só entra no quadro do impacto
 async function btGolpeExec(st, A, a) {
-  const X = st.X, g = a.g;
+  const X = st.X, g = !a.g || btPodeGolpe(A,a.g) ? btBasico(A) : a.g;
+  if(a.alvo && (a.alvo.lado===A.lado || !st.F.includes(a.alvo))) a.alvo=null;
   const lado = a.alvo ? a.alvo.lado : A.lado === 'A' ? 'B' : 'A';
   if (a.alvo && (a.alvo.down || a.alvo.saiu)) { const L = btVivos(st, lado); if (!L.length) return; a.alvo = L[0] }
   if (!a.alvo) a.alvo = btVivos(st, lado)[0];
@@ -556,6 +585,14 @@ async function btGolpeExec(st, A, a) {
   const el = g.el || null, Pl = btPal(el || (g.ferro ? 'ferro' : 'fisico')), rig = A.tipo === 'rig', fx0 = g.fx || (el ? BT_EL[el].fx : 'impacto');
   btMsg(st, `${esc(A.n)} usou <b>${esc(g.n)}</b>!`);
   btFaixa(g.n, el ? Pl[2] : g.ferro ? '#6a6a7a' : g.buff ? '#ff9a5a' : '#c9a86a', A.vl || A.lado);
+  if(g.sinal==='ressaca'){
+    for(let i=0;i<3;i++){fxAnel(X,A.x,A.y-i*13,'#43ebd5',22+i*9,360);await btEspera(75)}
+    delete A.st.sangra; delete A.st.queima
+  } else if(g.sinal==='corrente'){
+    for(let i=1;i<=5;i++){fxAnel(X,A.x+(a.alvo.x-A.x)*i/5,A.y-28-Math.sin(i*.63)*25,'#63d5ff',16,300);await btEspera(50)}
+  } else if(g.sinal==='mira'){
+    for(const r of [48,30,13]){fxAnel(X,a.alvo.x,a.alvo.y-a.alvo.alt*.5,'#ffb34e',r,310);await btEspera(65)}
+  }
   if (A.eu) { try { if (g.fruta) maestria(1); else if (g.c >= 2 && g.req && ['luta', 'lamina', 'mira'].includes(g.req[0])) treino(g.req[0], 1) } catch (e) { } }
 
   // golpes em si mesmo
@@ -758,9 +795,11 @@ function btUiCmd(st, sub) {
   if (liv) { const f = c.querySelector('button:not([disabled])'); if (f && matchMedia('(hover:hover)').matches) f.focus({preventScroll: true}) }
 }
 // esperar a escolha do jogador
-function btEscolha(st) { return new Promise((ok, no) => { st.cmd = {ok, no, k: null}; btUiCmd(st, null) }) }
-function btPedeAlvo(st, acao, lado) { const ok = btVivos(st, lado || btOp(st)); if (ok.length === 1) { btConfirma(st, Object.assign(acao, {alvo: ok[0]})); return } st.sel = {acao, ok, alvo: ok[0]}; btMsg(st, 'Escolha o alvo: toque nele na tela ou na lista.'); btUiCmd(st, 'alvo') }
-function btEscolheAlvo(st, F) { const s = st.sel; st.sel = null; btConfirma(st, Object.assign(s.acao, {alvo: F})) }
+function btEscolha(st) { const D=st.pv?.D;
+  if(D?.role==='guest' && (D.fimR||D.buf.has('r'+st.rd)))return Promise.resolve({k:'def'});
+  return new Promise((ok, no) => { st.cmd = {ok, no, k: null}; btUiCmd(st, null) }) }
+function btPedeAlvo(st, acao, lado) { const ok = btVivos(st, lado || btOp(st)); if(!ok.length)return; if (ok.length === 1) { btConfirma(st, Object.assign(acao, {alvo: ok[0]})); return } st.sel = {acao, ok, alvo: ok[0]}; btMsg(st, 'Escolha o alvo: toque nele na tela ou na lista.'); btUiCmd(st, 'alvo') }
+function btEscolheAlvo(st, F) { const s = st.sel; if(!st.cmd||!s||!s.ok.includes(F)||F.down||F.saiu)return; st.sel = null; btConfirma(st, Object.assign(s.acao, {alvo: F})) }
 function btConfirma(st, a) { const c = st.cmd; if (!c) return; st.cmd = null; st.sel = null; btUiCmd(st, null); c.ok(a) }
 function btClique(st, k, a) {
   if (k === 'fim') { tbFim(); return }
@@ -772,11 +811,11 @@ function btClique(st, k, a) {
   if (k === 'g') { const g = me.golpes[+a]; if (!g || btPodeGolpe(me, g)) return; st.volta = g.fruta ? 'fruta' : 'lutar';
     if (g.f === 'buff') btConfirma(st, {k: 'atk', g}); else if (g.area) btConfirma(st, {k: 'atk', g, alvo: btVivos(st, btOp(st))[0]}); else btPedeAlvo(st, {k: 'atk', g}); return }
   if (k === 'rei') { const g = me.rei; if (!g || btPodeGolpe(me, g)) return; st.volta = 'lutar'; btConfirma(st, {k: 'atk', g, alvo: btVivos(st, btOp(st))[0]}); return }
-  if (k === 'zf') { if (me.abis || !btZoZ(me)) return; st.volta = 'fruta'; btConfirma(st, {k: 'zf', v: +a}); return }
+  if (k === 'zf') { if (me.abis || !btZoZ(me)||![0,1,2].includes(+a)||(me.zf||0)===+a) return; st.volta = 'fruta'; btConfirma(st, {k: 'zf', v: +a}); return }
   if (k === 'mc') { if (!btMchPode(me).includes(+a)) return; st.volta = 'fruta'; btConfirma(st, {k: 'mc', v: +a}); return }
   if (k === 'def') { btConfirma(st, {k: 'def'}); return }
-  if (k === 'rem') { btConfirma(st, {k: 'rem'}); return }
-  if (k === 'abis') { const ok = btVivos(st, btOp(st)).filter(F => F.fr && !F.abis); st.volta = 'item'; if (ok.length === 1) btConfirma(st, {k: 'abis', alvo: ok[0]}); else { st.sel = {acao: {k: 'abis'}, ok, alvo: ok[0]}; btUiCmd(st, 'alvo') } return }
+  if (k === 'rem') { if(!(me.bag?.remedio>0)||me.hp>=me.hp0)return; btConfirma(st, {k: 'rem'}); return }
+  if (k === 'abis') { const ok = btVivos(st, btOp(st)).filter(F => F.fr && !F.abis); if(!ok.length||!(me.bag?.pedra>0))return; st.volta = 'item'; if (ok.length === 1) btConfirma(st, {k: 'abis', alvo: ok[0]}); else { st.sel = {acao: {k: 'abis'}, ok, alvo: ok[0]}; btUiCmd(st, 'alvo') } return }
   if (k === 'alvo') { btEscolheAlvo(st, st.F[+a]); return }
   if (k === 'fugir') { btConfirma(st, {k: 'fugir'}); return }
 }

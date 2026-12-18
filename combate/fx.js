@@ -9,7 +9,7 @@ function btFxNovo() { return {part: [], fx: [], shake: 0, shakeT: 0, flash: null
 
 // partícula: x,y em pixels de arte; v em px/ms; life em ms
 function btPart(X, o) {
-  if (X.part.length > 700) X.part.shift();
+  if (X.part.length >= (innerWidth<600 ? 320 : 700)) return;
   X.part.push(Object.assign({vx: 0, vy: 0, g: 0, drag: 0, life: 600, t: 0, s: 1, a: 1}, o));
 }
 function btSolta(X, n, o, f) { for (let i = 0; i < n; i++) btPart(X, Object.assign({}, o, f(i))) }
@@ -18,8 +18,8 @@ function btClarao(X, cor, alfa, ms) { X.flash = {cor, a: alfa, t: 0, ms: ms || 1
 const btRand = (a, b) => a + Math.random() * (b - a);
 
 function btFxPasso(X, dt) {
-  for (const p of X.part) { p.t += dt; p.vy += p.g * dt; if (p.drag) { p.vx *= 1 - p.drag * dt; p.vy *= 1 - p.drag * dt } p.x += p.vx * dt + (p.osc ? Math.sin(p.t / 400 + p.vy * 999) * .03 * dt : 0); p.y += p.vy * dt }
-  X.part = X.part.filter(p => p.t < p.life);
+  let keep=0;for (const p of X.part) { p.t += dt; p.vy += p.g * dt; if (p.drag) { p.vx *= 1 - p.drag * dt; p.vy *= 1 - p.drag * dt } p.x += p.vx * dt + (p.osc ? Math.sin(p.t / 400 + p.vy * 999) * .03 * dt : 0); p.y += p.vy * dt ; if(p.t<p.life)X.part[keep++]=p }
+  X.part.length=keep;
   if (X.shakeT > 0) { X.shakeT -= dt; if (X.shakeT <= 0) X.shake = 0 }
   if (X.flash) { X.flash.t += dt; if (X.flash.t > X.flash.ms) X.flash = null }
   if (X.escuro) { const E = X.escuro; E.t += dt; E.a = E.de + (E.para - E.de) * Math.min(1, E.t / E.ms); if (E.t >= E.ms && E.para <= 0) X.escuro = null }
@@ -29,7 +29,19 @@ function btFxPart(g, X, fundo) {
     g.globalAlpha = Math.max(0, a); const s = p.enc ? Math.max(1, Math.round(p.s * k)) : p.s; g.fillStyle = p.cs ? p.cs[Math.min(p.cs.length - 1, Math.floor((1 - k) * p.cs.length))] : p.c; if (p.risco) g.fillRect(Math.round(p.x), Math.round(p.y), 1, 5); else if (p.w) g.fillRect(Math.round(p.x - p.w / 2), Math.round(p.y - s / 2), p.w, s); else g.fillRect(Math.round(p.x - s / 2), Math.round(p.y - s / 2), s, s) }
   g.globalAlpha = 1
 }
-function btFxDesenha(g, X, t, dt) { X.fx = X.fx.filter(f => { f.t += dt; const vive = f.d(g, f.t, f) !== false && f.t < (f.ms || 99999); if (!vive && f.fim) { const k = f.fim; f.fim = null; k() } return vive }) }
+// Uma animação com erro não deve prender o turno esperando o impacto.
+function btFxDesenha(g, X, t, dt) {
+  if (!X.fx.length) return;
+  const list = X.fx; X.fx = [];
+  for (const f of list) {
+    f.t += dt;
+    let alive = false;
+    try { alive = f.d(g,f.t,f)!==false && f.t<(Number.isFinite(f.ms)&&f.ms>0?f.ms:99999) }
+    catch (e) { console.warn('Efeito interrompido',e) }
+    if(alive) X.fx.push(f);
+    else if(f.fim){const done=f.fim; f.fim=null; done()}
+  }
+}
 const btFx = (X, ms, d, o) => { const f = Object.assign({t: 0, ms, d}, o || {}); X.fx.push(f); return f };
 
 /* ---------- efeitos ---------- */
@@ -60,6 +72,7 @@ function fxExplosao(X, x, y, P) {
 }
 // bala: risco de luz rápido
 function fxBala(X, x0, y0, x1, y1, ms, fim) {
+  ms=Number.isFinite(ms)?Math.max(1,ms):250;
   btFx(X, ms, (g, t) => { const k = Math.min(1, t / ms), x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k, b = .08; btLine(g, x - (x1 - x0) * b, y - (y1 - y0) * b, x, y, '#fff2a0'); btRect(g, x - 1, y - 1, 2, 2, '#ffffff') }, {fim});
   // clarão da boca do cano
   btFx(X, 90, (g, t) => { const r = 5 * (1 - t / 90); btDisc(g, x0, y0, r + 2, '#ffb03a'); btDisc(g, x0, y0, r, '#fff6c2') });
