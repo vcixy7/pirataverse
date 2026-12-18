@@ -39,6 +39,9 @@ const BT_GOLPE = {
   bomba:   {n: 'Bala Explosiva', d: 'A bala estoura no alvo e queima.', f: 'tiro', a: 'tiro', fx: 'explosao', el: 'fogo', pw: 1.9, ac: .85, c: 2, st: ['queima', .45], tremor: 5, arma: 'fog', req: ['mira', 4]},
   chuvaB:  {n: 'Chuva de Balas', d: 'Atira pro alto e as balas caem em todos.', f: 'chuvaB', a: 'apontarC', fx: 'bala', pw: 1.15, ac: .85, c: 3, area: 1, arma: 'fog', req: ['mira', 5]},
   // ---------- de qualquer um ----------
+  salmar: {n:'Sal da Maré', d:'Lava queimaduras e estanca sangramento. Recupera 8% da vida.', sinal:'ressaca', f:'buff', a:'foco', c:2, cura:.08, req:['lv',8]},
+  corrente: {n:'Corrente de Retorno', d:'Um corte de água prepara o alvo para receber dano elétrico.', sinal:'corrente', f:'golpe', a:'corte', fx:'respingo', el:'agua', pw:1.55, ac:.94, c:2, st:['molhado',1], arma:'esp', req:['lamina',4]},
+  faroleiro: {n:'Sinal do Faroleiro', d:'Um clarão atrapalha a mira do inimigo por dois turnos.', sinal:'mira', f:'tiro', a:'tiro', fx:'bala', pw:1.35, ac:.94, c:2, st:['cego',.75], arma:'fog', req:['mira',5]},
   grito:   {n: 'Grito de Guerra', d: 'Enche o peito: os próximos golpes doem mais.', f: 'buff', a: 'grito', buff: 'forte', c: 1, req: ['lv', 5]},
   // ---------- Vontade ----------
   prever:  {n: 'Prever', d: 'Vontade do Olhar: vê o golpe antes de ele vir. Esquiva muito mais.', f: 'buff', a: 'foco', buff: 'foco', c: 1, req: ['v', 1]},
@@ -155,27 +158,43 @@ function btGolpesAuto(a, sabe) {
   for (const g of L) add(g);
   return out
 }
-// chamado pelo jogo quando o pirata treina, sobe de nível, domina a fruta ou compra no treinador.
-// Como num jogo de monstrinhos: com menos de 4 ele aprende na hora; com 4, o golpe fica na fila
-// e o jogo pergunta qual esquecer (ou se deixa pra lá) assim que você estiver olhando.
+// O repertório é permanente. A barra tem quatro espaços e não apaga o que saiu dela.
 function btGolpesNovos(a) {
   a = a || P; if (!a) return [];
-  const sabe = btGolpesSabe(a).map(g => g.id), vistos = new Set(a.gV || []);
-  if (!a.gB) a.gB = btGolpesAuto(a);
-  if (!a.gV) { a.gV = [...new Set([...sabe, ...a.gB])]; return [] } // primeira vez: o que já sabia não é novidade
-  const novos = sabe.filter(id => !vistos.has(id)); if (!novos.length) return [];
-  a.gV = [...vistos, ...novos];
-  const eq = btGolpesEquip(a).slice(); a.gQ = (a.gQ || []).filter(id => !eq.includes(id) && btGolpeNormal(btGolpeDe(a, id)));
-  for (const id of novos) { const g = btGolpeDe(a, id); if (!g) continue;
-    if (g.fruta) { try { diary(`${nm(a)} aprendeu ${g.n}, um golpe da fruta!`) } catch (e) { } continue }
-    if (eq.length < 4) { eq.push(id); try { diary(`${nm(a)} aprendeu ${g.n}!`) } catch (e) { } }
-    else { if (!a.gQ.includes(id)) a.gQ.push(id); try { diary(`${nm(a)} quer aprender ${g.n}, mas já sabe 4 golpes. Escolha um pra esquecer.`) } catch (e) { } } }
-  a.gB = eq;
+  const first = !Array.isArray(a.gV), eq = btGolpesEquip(a);
+  const seen = new Set([...(a.gV||[]), ...(a.gB||[]), ...(a.gQ||[])]);
+  const novos = [];
+  for(const g of btGolpesSabe(a)){
+    if(!first && !seen.has(g.id)){
+      novos.push(g.id);
+      try {diary(nm(a)+' desbloqueou '+g.n+(g.fruta||eq.includes(g.id)?'!':' no repertório de golpes.'))}catch(e){}
+    }
+    seen.add(g.id)
+  }
+  a.gB=eq; a.gV=[...seen]; a.gQ=[];
   return novos
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // aprender um golpe (o que vem da fila, do treinador ou de relembrar): com 4, esquece o 'sai'
 function btAprende(a, id, sai) {
-  const eq = btGolpesEquip(a).slice(), tira = () => { a.gQ = (a.gQ || []).filter(x => x !== id) }; if (eq.includes(id)) { tira(); return true }
+  if(!btGolpeNormal(btGolpeDe(a,id))) return false;
+  const eq = btGolpesEquip(a).slice(), tira = () => { a.gQ = (a.gQ || []).filter(x => x !== id) }; if (eq.includes(id)) { tira(); return false }
   if (eq.length < 4) eq.push(id); else { const i = eq.indexOf(sai); if (i < 0) return false; eq[i] = id }
   // sempre fica pelo menos um de graça
   if (!eq.some(x => { const g = btGolpeDe(a, x); return g && !g.c })) return false;
