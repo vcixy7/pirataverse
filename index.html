@@ -4027,8 +4027,69 @@ const ESPX={
 const ESHP={katana:{g:14,b:42,w:4,c:4,jp:1},tachi:{g:14,b:45,w:4,c:6,jp:1},waki:{g:10,b:26,w:4,c:2,jp:1},nodachi:{g:18,b:62,w:5,c:6,jp:1},
  sabre:{g:11,b:40,w:4,c:5},cimit:{g:11,b:36,w:5,c:8,wid:3},florete:{g:10,b:48,w:2,c:0,sym:1},bengala:{g:14,b:42,w:3,c:0,sym:1},
  cutelo:{g:10,b:24,w:8,c:0,sq:1},espadao:{g:16,b:52,w:7,c:0,sym:1},naginata:{g:48,b:30,w:5,c:5,jp:1},serra:{g:15,b:48,w:8,c:0,sq:1},cruz:{g:16,b:56,w:9,c:0,sym:1}};
+// Os pixels da peça são o molde. Preservar cada cor, gravura e ponto de encaixe.
+// A curva contínua desloca cada faixa da lâmina só pela fração perdida no arredondamento.
+function acabamentoArma(src,cores,lamina){
+ const w=src.width,h=src.height,W=w*3,H=h*3;
+ const out=document.createElement('canvas');out.width=W;out.height=H;
+ const g=out.getContext('2d'),im=g.createImageData(W,H);
+
+ const pix=new Uint32Array(cores.buffer),dest=new Uint32Array(im.data.buffer);
+ const desvio=new Int8Array(H);
+ if(lamina)for(let y=src.tip;y<=lamina.base;y++){
+  const t=(lamina.base-y)/(lamina.n-1),curva=lamina.curva;
+  const passo=Math.round(curva*Math.pow(t,lamina.z));
+  for(let j=0;j<3;j++){
+   const pos=Math.max(0,t+(1-j)/(3*(lamina.n-1)));
+   desvio[y*3+j]=Math.round((curva*Math.pow(pos,lamina.z)-passo)*3)
+  }
+ }
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const i=y*w+x,c=pix[i],l=x?pix[i-1]:0,r=x+1<w?pix[i+1]:0;
+  const a=pix[i-w]||0,b=pix[i+w]||0;
+  if(!c&&!a&&!b&&!l&&!r)continue;
+  // Unir diagonais sem apagar os pixels centrais das inscrições.
+  const canto=l!==r&&a!==b;
+  for(let j=0;j<3;j++){
+   const dx=desvio[y*3+j];
+   const p=(y*3+j)*W+3*x+dx;
+   if(p<(y*3+j)*W||p+2>=(y*3+j+1)*W)continue;
+   const viz=j===0?a:j===2?b:c;
+   dest[p]=canto&&j!==1&&l===viz?l:c;
+   dest[p+1]=c;
+   dest[p+2]=canto&&j!==1&&r===viz?r:c;
+  }
+ }
+ // Fio polido, reflexos no metal, veio na madeira e luz na borda do relevo.
+ const d=im.data,verde=new Uint8Array(dest.length);
+ for(let i=0;i<verde.length;i++)verde[i]=d[i*4+1];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const p=y*W+x,k=p*4;
+  if(!d[k+3])continue;
+  const R=d[k],G=d[k+1],B=d[k+2],v=Math.max(R,G,B);
+  if(v<26){d[k]=13;d[k+1]=15;d[k+2]=29;continue}
+  const steel=lamina&&y<lamina.base*3,wood=!lamina&&R>G*1.24&&G>B*1.18&&R<205;
+  const u=lamina?H-y:x, t=lamina?W-x:y;
+  const top=lamina?p+1:p-W,bot=lamina?p-1:p+W;
+  const high=!dest[top]||verde[top]<G-28;
+  const low=!dest[bot]||verde[bot]<G-28;
+  const f=(u+t*.43)/(lamina?H:W);
+  const spec=Math.max(0,1-Math.abs(f-.71)*14, .68-Math.abs(f-.38)*24);
+  const cold=Math.min(R,G,B)>145;
+  const shade=wood?1+.10*Math.sin(t*2.1+u*.13):1.03+.06*Math.cos(f*15)-.06*Math.sin(f*8);
+  const lit=(high?.26:0)+(wood?0:spec*(steel?.36:.29));
+  const m=shade*(low?.82:1)*(cold?.97:1);
+  d[k]=R*m+(255-R)*lit;
+  d[k+1]=G*m+(251-G)*lit;
+  d[k+2]=B*m+(wood?178-B:255-B)*lit+(cold?12:4);
+ }
+ g.putImageData(im,0,0);
+ for(const k of ['gx','gy','mx','my','tip'])if(src[k]!=null)out[k]=src[k]*3;
+ return out
+}
+
 const ESPR=new Map();
-function espSprite(id){if(ES[id])return Arsenal.blade(id,ES[id],ESHP[ES[id].tp],espSpec(id));let c=ESPR.get(id);if(c)return c;const e=ES[id],S=espSpec(id),T=ESHP[e.tp],W=27,X=13;const r=mkS('espd'+id);
+function espSprite(id){let c=ESPR.get(id);if(c)return c;const e=ES[id],S=espSpec(id),T=ESHP[e.tp],W=27,X=13;const r=mkS('espd'+id);
  const B=Math.round(T.b*S.lf),CV=T.c*S.cf,G=e.tp==='naginata'?T.g:Math.max(7,T.g+(S.gl||0)),ZR=S.zr||1.8,WB=Math.max(2,T.w+(e.tp==='florete'?0:S.wd||0)),tasH=S.tas?(S.tv===2?8:5):0;
  const H=3+G+3+B+3+tasH;c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const px=(x,y,col)=>{if(!col)return;g.fillStyle=col;g.fillRect(x,y,1,1)};const dk=(h,k)=>dkn(h,k||.6);
@@ -4152,7 +4213,7 @@ function espSprite(id){if(ES[id])return Arsenal.blade(id,ES[id],ESHP[ES[id].tp],
  const im=g.getImageData(0,0,W,H),d=im.data,o=new Uint8ClampedArray(d);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=(y*W+x)*4;if(d[k+3])continue;let n=0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X2=x+dx,Y2=y+dy;if(X2>=0&&Y2>=0&&X2<W&&Y2<H&&d[(Y2*W+X2)*4+3])n++}
   if(n){o[k]=10;o[k+1]=10;o[k+2]=18;o[k+3]=220}}
- g.putImageData(new ImageData(o,W,H),0,0);c.gy=yP-Math.round(G*.45);c.tip=yB0-B+1;ESPR.set(id,c);return c}
+ c.gy=yP-Math.round(G*.45);c.tip=yB0-B+1;c=acabamentoArma(c,o,{base:yB0,n:B,curva:CV,z:ZR});ESPR.set(id,c);return c}
 // deitada (ponta pra direita), pra lista, fichas, baú e loja
 const ESPI=new Map();
 function espImg(id){let u=ESPI.get(id);if(u)return u;const s=espSprite(id),c=document.createElement('canvas');c.width=s.height;c.height=s.width;const g=c.getContext('2d');g.translate(s.height,s.width);g.scale(1,-1);g.rotate(Math.PI/2);g.drawImage(s,0,0);
@@ -4455,7 +4516,7 @@ function fogSpec(id){const e=AF[id],r=mkS('fogk'+id),pk=a=>a[Math.floor(r()*a.le
  if(e.g==='l')o.tr=FM.our;if(e.fl.includes('p'))o.bal='#8a8f96';
  return Object.assign(o,FOGX[id]||{})}
 const FOGR=new Map();
-function fogSprite(id,one){if(AF[id])return Arsenal.gun(id,AF[id],fogSpec(id),one);const key=id+(one?':1':'');let cv=FOGR.get(key);if(cv)return cv;const e=AF[id],S=fogSpec(id),tp=e.tp,sz=fogSz(id);
+function fogSprite(id,one){const key=id+(one&&AF[id].tp==='par'?':1':'');let cv=FOGR.get(key);if(cv)return cv;const e=AF[id],S=fogSpec(id),tp=e.tp,sz=fogSz(id);
  const BW=80,BH=34,c0=document.createElement('canvas');c0.width=BW;c0.height=BH;const g=c0.getContext('2d');const OX=8,by=14;
  const px=(x,y,c)=>{if(!c)return;g.fillStyle=c;g.fillRect(Math.round(x)+OX,Math.round(y),1,1)},rc=(x,y,w,h,c)=>{if(!c||w<=0||h<=0)return;g.fillStyle=c;g.fillRect(Math.round(x)+OX,Math.round(y),Math.round(w),Math.round(h))};
  const wd=S.wd,wd1=fsh(wd,1.25),wd0=fsh(wd,.7),mt=S.mt,mt1=fsh(mt,1.35),mt0=fsh(mt,.65),tr=S.tr,tr0=fsh(tr,.7);
@@ -4567,10 +4628,17 @@ function fogSprite(id,one){if(AF[id])return Arsenal.gun(id,AF[id],fogSpec(id),on
  // contorno escuro e recorte
  const im=g.getImageData(0,0,BW,BH),d=im.data,A=(x,y)=>x>=0&&y>=0&&x<BW&&y<BH&&d[(y*BW+x)*4+3]>0;const out=[];
  for(let y=0;y<BH;y++)for(let x=0;x<BW;x++)if(!A(x,y)&&(A(x-1,y)||A(x+1,y)||A(x,y-1)||A(x,y+1)))out.push([x,y]);
- g.fillStyle='#120c08';for(const [x,y] of out)g.fillRect(x,y,1,1);
- const im2=g.getImageData(0,0,BW,BH).data;let x0=BW,y0=BH,x1=0,y1=0;for(let y=0;y<BH;y++)for(let x=0;x<BW;x++)if(im2[(y*BW+x)*4+3]>0){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
- cv=document.createElement('canvas');cv.width=x1-x0+1;cv.height=y1-y0+1;cv.getContext('2d').drawImage(c0,-x0,-y0);
- cv.gx=gx+OX-x0;cv.gy=gy-y0;cv.mx=mx+OX-x0;cv.my=my-y0;FOGR.set(key,cv);return cv}
+ for(const [x,y] of out){const k=(y*BW+x)*4;d[k]=18;d[k+1]=12;d[k+2]=8;d[k+3]=255}
+ let x0=BW,y0=BH,x1=0,y1=0;
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++)if(d[(y*BW+x)*4+3]){
+  x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)
+ }
+ cv={width:x1-x0+1,height:y1-y0+1};
+ const cores=new Uint8ClampedArray(cv.width*cv.height*4);
+ for(let j=0;j<cv.height;j++){
+  const k=((y0+j)*BW+x0)*4;cores.set(d.subarray(k,k+cv.width*4),j*cv.width*4)
+ }
+ cv.gx=gx+OX-x0;cv.gy=gy-y0;cv.mx=mx+OX-x0;cv.my=my-y0;cv=acabamentoArma(cv,cores);FOGR.set(key,cv);return cv}
 const FOGI=new Map();
 function fogImg(id){let u=FOGI.get(id);if(u)return u;const s=fogSprite(id);u={src:s.toDataURL(),w:s.width/3,h:s.height/3};FOGI.set(id,u);return u}
 const fogPic=(id,k)=>{const u=fogImg(id);k=k||2;return`<img class="espPic" src="${u.src}" width="${Math.round(u.w*k)}" height="${Math.round(u.h*k)}" alt="">`};
