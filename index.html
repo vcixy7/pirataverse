@@ -1206,6 +1206,18 @@ const Costa=(()=>{
    }
   })
  }
+ // Reduções compartilhadas por todas as árvores do mesmo desenho e liberadas com ele.
+ const copas=new WeakMap();
+ function copa(sp,w){
+  const size=Math.ceil(w*cam.z*DPR/16)*16;
+  if(size>=sp.width||size<16)return sp;
+  let sizes=copas.get(sp);
+  if(!sizes){sizes=new Map();copas.set(sp,sizes)}
+  if(sizes.has(size))return sizes.get(size);
+  const c=document.createElement('canvas');c.width=size;c.height=Math.ceil(size*sp.height/sp.width);
+  const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(sp,0,0,c.width,c.height);
+  sizes.set(size,c);return c
+ }
  function stamp(s,x,y,w,h){
   const [a,b]=w2s(x,y),z=cam.z;
   cx.save();cx.imageSmoothingEnabled=true;cx.drawImage(s,a-w*z/2,b-h*z,w*z,h*z);cx.restore()
@@ -1258,7 +1270,7 @@ const Costa=(()=>{
    const palm=o.t==='palma',dense=palm&&T[o.y*W+o.x]===4;
    if(dense&&hue<.52)return true;
    const w=palm?(dense?2.62+hue*.6:3.9):o.t==='pinho'?2.4:2.18+hue*.76;
-   put(tree(o.t,o.c,o.v),o.x+.32+hue*.36,o.y+1.03+hue*.24,w,w*(palm?1.15:1.19));return true
+   const sp=tree(o.t,o.c,o.v);put(put===stamp?copa(sp,w):sp,o.x+.32+hue*.36,o.y+1.03+hue*.24,w,w*(palm?1.15:1.19));return true
   }
   if(['casa','loja','taverna','armazem','capela','mercado','barraca'].includes(o.k)){
    stamp(cottage(o,night),o.x+o.w*.5,o.y+o.h+.21,o.w+.4,o.h+(o.k==='barraca'?1.1:1.3));return true
@@ -4701,10 +4713,18 @@ function figIsl0(f,t){const b=Math.floor((t+f.ph)/480);const key=f.id+':'+b;let 
  let ok=I.filter(i=>!i.prisao&&!i.lenda&&i.dg<=lv+4&&i.dg>=Math.min(lv-25,8)&&(i.z!=='ab'||lv>=30)&&(i.z!=='ba'||lv>=10));if(f.imp){const o2=ok.filter(i=>i.z==='ab'&&abQ(i)===f.imp-1);if(o2.length)ok=o2}const wt=ok.map(i=>(f.k==='mar'&&(i.base||i.npc&&i.npc.lado==='lei')?3:f.k==='pir'&&i.npc&&i.npc.lado==='fora'?3:1)*(i.hub?4:1)*(i.dg<=5&&lv<=18?1.8:1));
  let s=0;for(const x of wt)s+=x;let q=r()*s,ix=0;for(;ix<ok.length-1;ix++){q-=wt[ix];if(q<=0)break}v=ok.length?ok[ix].id:0;FIGL.set(key,v);return v}
 let FIGNC=null;
-function figsNow(t){t=Math.floor(t);if(FIGNC&&FIGNC.t===Math.floor(t/10)&&FIGNC.mar===MAR)return FIGNC.L;const mk=figMarks(),own=fruitOwnersP();
+// O mapa e as batalhas consultam instantes diferentes no mesmo quadro.
+function figsNow(t){
+ t=Math.floor(t);
+ if(!FIGNC||FIGNC.mar!==MAR)FIGNC={mar:MAR,slots:new Map()};
+ const slot=Math.floor(t/10),slots=FIGNC.slots;
+ if(slots.has(slot))return slots.get(slot);
+ const mk=figMarks(),own=fruitOwnersP();
  const L=[];const seen=new Set();for(let k=0;k<FIGN;k++){const f=figGen(k,figG(k,t));const st=figSt(f,t,mk);if(st==='morto'||st==='tm')continue;
   const fr=figFr(f,own);const fr2=fr&&!seen.has(fr)?fr:null;if(fr2)seen.add(fr2);const mx=mk.get(f.id);const fug=mx&&mx.st==='fug'&&t>=mx.t&&t<mx.t+FUGT&&mx.to!=null&&I[mx.to];const isl=fug?mx.to:figIsl(f,t);L.push({f,isl,st,fr:fr2,b:figB(f,t),lvl:figLvl(f,t),nav:fug||st!=='ok'?null:figNav(f,t,isl)})}
- espAssign(L);fogAssign(L);FIGNC={t:Math.floor(t/10),mar:MAR,L};return L}
+ espAssign(L);fogAssign(L);
+ if(slots.size>=3)slots.delete(slots.keys().next().value);
+ slots.set(slot,L);return L}
 const figsAt=(isl,t)=>figsNow(t).filter(x=>x.isl===isl&&x.st==='ok'&&!(x.nav&&t<x.nav.t1));
 // figura trocando de ilha: navega de verdade da ilha de antes até a nova (no começo do turno de 8 horas)
 function figNav(f,t,isl){const bs=Math.floor((t+f.ph)/480)*480-f.ph,prev=figIsl(f,bs-1);if(prev==null||prev===isl||!I[prev]||!I[isl])return null;
@@ -11295,7 +11315,7 @@ function pvSalaToque(s,x,y){
   if(s.menu==='it'){pvSeparar(s,j);return}
   const p=s.p,price=portoOferta(p).precos[j];
   if(p.estoque[j]<12&&portoPaga(p,price)){
-   p.estoque[j]++;portoSalva();pvNota(s,'Compra feita! '+PORTO_IT[j]+' × '+p.estoque[j])
+   p.estoque[j]++;portoSalva();pvNota(s,'−'+price+' dobrões · '+PORTO_IT[j]+' × '+p.estoque[j])
   }else pvNota(s,p.estoque[j]>=12?'Estoque cheio.':'Faltam dobrões.');
   return
  }
@@ -11311,20 +11331,27 @@ function pvInterface(k){
  if(cozinha&&(!pvTurno||!pvValido(pvTurno)))pvTurno=pvNovoTurno(w);
  const s=cozinha?pvTurno:pvPescaNova(w);
  if(s.w!==w){s.x*=w/s.w;s.w=w;s.bg=null;s.alvo=null}
- modal(pvCSS+'<canvas id="pvCook" tabindex="0" aria-label="'+(cozinha?'Café do Farol. Selecione as mesas com 1 a 3, e as estações com Q W E R T.':'Pescaria. Use espaço para lançar. Segure para puxar e solte para aliviar.')+'"></canvas><div class="pvActions"><button id="pvBase">Porto</button><button id="pvTrocaTela">'+(cozinha?'Pescar':'Cozinha')+'</button><button id="pvAbrirJ">Jornal</button><button id="pvSair">Fechar</button></div>','pvPlay');
- const cv=$('#pvCook'),d=Math.min(1.6,window.devicePixelRatio||1);
+ modal(pvCSS+'<canvas id="pvCook" tabindex="0" aria-label="'+(cozinha?'Café do Farol. Selecione as mesas com 1 a 3, e as estações com Q W E R T.':'Pescaria. Use espaço para lançar. Segure para puxar e solte para aliviar.')+'"></canvas><div class="pvActions"><button id="pvSair">'+(cozinha?'Sair da cozinha':'Sair da pesca')+'</button></div>','pvPlay');
+ const cv=$('#pvCook'),largura=cv.getBoundingClientRect().width||s.w;
+ const d=Math.min(1.6,Math.max(.65,largura/s.w*(window.devicePixelRatio||1)));
  if(!cozinha)cv.dataset.pesca='1';
  cv.width=Math.round(s.w*d);cv.height=Math.round(746*d);
  const g=cv.getContext('2d');g.scale(cv.width/s.w,cv.height/746);
  const active=()=>cv.isConnected&&!$('#modal').hidden&&P&&s.owner===P.uid&&!TB&&!ARN&&!readOnly&&P.mar===MAR;
  let last=performance.now(),pointer=null;
  function rodar(now){
-  if(!active()){if(cozinha)s.bg=null;return}
+   if(!active()||(cozinha&&!pvValido(s))||(!cozinha&&!pvPescaPode(s))){
+    if(cozinha)s.bg=null;
+    if(cv.isConnected&&!$('#modal').hidden&&$('#pvCook')===cv&&!TB&&!ARN){
+     closeModal();toast(cozinha?'A cozinha fechou.':'Pescaria interrompida.')
+    }
+    return
+   }
   const dt=Math.min(.16,(now-last)/1000);
   if(dt>=.029&&!document.hidden){
    last=now;
    if(cozinha){
-    if(!pvValido(s)){portoUI('cais','A situação do porto mudou. Reabra a cozinha quando estiver livre.');return}
+
     pvAvanca(s,dt);pvCenaSala(g,s)
    }else {pvPassaPesca(s,dt);pvCenaPesca(g,s)}
   }
@@ -11353,9 +11380,9 @@ function pvInterface(k){
   }
  };
  cv.onkeyup=e=>{if(e.code==='Space')s.segura=false};
- $('#pvSair').onclick=closeModal;$('#pvBase').onclick=()=>portoUI();
- $('#pvAbrirJ').onclick=()=>pvLerJornal();
- $('#pvTrocaTela').onclick=()=>pvInterface(cozinha?'pesca':'sala');
+ $('#pvSair').onclick=closeModal;
+
+
  if(cozinha)pvCenaSala(g,s);else pvCenaPesca(g,s);
  cv.focus({preventScroll:true});requestAnimationFrame(rodar)
 }
@@ -11886,12 +11913,12 @@ function socialActs(a){
  return out.join('')}
 function ficha(a,full){
  const c=a.crew?(a.crew===a.uid?a:byUid(a.crew)):null;const t=gnow();
- const loc=a.st==='mar'&&a.via&&t<a.via.t1?'navegando para '+isleName(a.via.to):a.st==='preso'?G(a,'preso','presa')+' '+prNo(prisDe(a)):'em '+isleName(a.st==='mar'&&a.via?a.via.to:a.isl);
+ const loc=a.st==='morto'?'Morreu':a.st==='mar'&&a.via&&t<a.via.t1?'navegando para '+isleName(a.via.to):a.st==='preso'?G(a,'preso','presa')+' '+prNo(prisDe(a)):'em '+isleName(a.st==='mar'&&a.via?a.via.to:a.isl);
  const so=SONHOS.find(s=>s.k===a.dr),of=OFI.find(o=>o.k===a.of);const fr=a.fruta&&FR[a.fruta.id];
  const it=Object.keys(ITENS).filter(k=>a.it&&a.it[k]&&k!=='saveiro').map(k=>ITENS[k].n+(a.it[k]>1?' ×'+a.it[k]:''));
- return`<div class="ficha"><div class="hd"><div class="av">${avatar(a.look,72)}</div><div><h2>${esc(nm(a))}</h2><div class="tag">${facDot(a)} ${esc(rankF(a))} · ${esc(facN(a))}</div><div class="mut" style="font-size:13px">${esc(loc)}${c&&c.cap?' · '+esc(c.cap.n):''}${a.mar!==MAR?' · vive no '+esc(MARES[a.mar-1]):''}${a!==P&&anchored(a)?' · ancorado':''}</div>${anchored(a)&&a!==P?'':`<div class="acnow">${ic(acNow(a).e)} <span>Agora: ${esc(acNow(a).t)}</span></div>`}</div></div>
+ return`<div class="ficha"><div class="hd"><div class="av">${avatar(a.look,72)}</div><div><h2>${esc(nm(a))}</h2><div class="tag">${facDot(a)} ${esc(rankF(a))} · ${esc(facN(a))}</div><div class="mut" style="font-size:13px">${esc(loc)}${c&&c.cap?' · '+esc(c.cap.n):''}${a.mar!==MAR?' · vive no '+esc(MARES[a.mar-1]):''}${a.st!=='morto'&&a!==P&&anchored(a)?' · Ancorado por inatividade (mais de 36 h)':''}</div>${a.st==='morto'||(anchored(a)&&a!==P)?'':`<div class="acnow">${ic(acNow(a).e)} <span>Agora: ${esc(acNow(a).t)}</span></div>`}</div></div>
  <div class="stats"><div><small>Nível</small><b>${a.lvl}</b></div><div><small>Dobrões</small><b>${fmt(a.gold)}</b></div><div><small>Recompensa</small><b>${money(a.bounty)}</b></div></div>
- <small class="mut">Saúde ${Math.round(a.hp)}%</small><div class="bar hp"><i style="width:${a.hp}%"></i></div>
+ <small class="mut">Saúde ${a.st==='morto'?0:Math.round(a.hp)}%</small><div class="bar hp"><i style="width:${a.st==='morto'?0:a.hp}%"></i></div>
  ${a===P&&P.fome!=null?`<div class="nds">${[['Barriga',100-P.fome,'#e0a040'],['Barco',P.casco,'#5fb0e8'],['Ânimo',P.animo,'#b67cff']].map(([n,v,c])=>`<div><small class="mut">${n} ${Math.round(v)}%</small><div class="bar"><i style="width:${v}%;background:${c}"></i></div></div>`).join('')}</div><small class="mut">Obediência ${Math.round(obV())}% · ${obN(obV())}</small><div class="bar"><i style="width:${obV()}%;background:#3fc59a"></i></div>`:''}
  ${a.xp!=null?`<small class="mut">Experiência ${Math.round(a.xp)} / ${need(a.lvl)}</small><div class="bar"><i style="width:${a.xp/need(a.lvl)*100}%"></i></div>`:''}
  <div class="seals">${sealsOf(a).map(s=>`<span>${esc(s)}</span>`).join('')}${a.ofV&&of?`<span>${ic(OFIC[a.of])} ${esc(of.n)}</span>`:''}${a.fb?`<span>${ic('flag')} ${esc(a.fb.n)}</span>`:''}</div>
@@ -12121,9 +12148,9 @@ async function amPending(){let u=null;try{u=localStorage.getItem('eraPiratas-am'
  if(!AM.length)await store.amLoad();await store.amPedir(u);tab='amigos';view=null;dirty=true}
 function amBtn(a){if(!P||a===P||store.mode!=='sb'||!store.uid||readOnly)return'';const st=amSt(a.uid);
  return st==='ok'?`<button class="btn" disabled>${ic('heart_green')} Amigo</button>`:st==='enviado'?`<button class="btn" disabled>Pedido enviado</button>`:st==='recebido'?`<button class="btn gold" data-amok="${esc(a.uid)}">Aceitar amizade</button>`:`<button class="btn" data-amadd="${esc(a.uid)}">+ Adicionar amigo</button>`}
-function amWhere(d){if(!d)return'pirata sumido';const t=gnow();
+function amWhere(d){if(!d)return'pirata sumido';if(d.st==='morto')return MARES[d.mar-1]+' · Morreu';const t=gnow();
  const loc=d.st==='preso'?G(d,'preso','presa')+' '+prNo(prisDe(d)):d.st==='mar'&&d.via&&t<d.via.t1?'navegando pra '+(d.mar===MAR?isleName(d.via.to):'outra ilha'):d.mar===MAR?'em '+isleName(d.isl):'';
- return[MARES[d.mar-1],loc].filter(Boolean).join(' · ')}
+ return[MARES[d.mar-1],loc,anchored(d)?'Ancorado por inatividade':''].filter(Boolean).join(' · ')}
 function amCard(u,kind){const d=amData(u);const on=onlineNow(d);
  const acts=kind==='ok'?`${d&&d.mar===MAR?`<button class="btn" data-a="${esc(u)}">Ver</button>`:d?`<button class="btn" data-mar="${d.mar}">Ir pro mar</button>`:''}<button class="lnk" data-amdel="${esc(u)}">desfazer</button>`
   :kind==='recebido'?`<button class="btn gold" data-amok="${esc(u)}">Aceitar</button><button class="btn" data-amdel="${esc(u)}">Recusar</button>`
@@ -12309,7 +12336,7 @@ function modal(html,cls){TRO=null;MCLOSE=null;const b=$('#mbox'),k=mKey(html,cls
 // os toques da janela passam por aqui: se um botão der erro, a janela não fica morta (dá pra tentar de novo ou fechar)
 (()=>{const b=$('#mbox');let h=null;Object.defineProperty(b,'onclick',{configurable:true,get:()=>h,set:f=>{h=typeof f==='function'?f:null}});
  b.addEventListener('click',e=>{const f=h;if(!f)return;try{f.call(b,e)}catch(err){console.error(err);if(!$('#modal').hidden&&!h)closeModal();toast('Algo falhou aqui. Tente de novo.')}})})();
-function closeModal(){TRO=null;const mc=MCLOSE;MCLOSE=null;if(ARN)arenaFim();$('#modal').hidden=true;if(TB)tbFim(true);if(mc)mc()}
+function closeModal(){TRO=null;const mc=MCLOSE;MCLOSE=null;if(ARN)arenaFim();$('#modal').hidden=true;uiT=.5;if(TB)tbFim(true);if(mc)mc()}
 // o apelido só chega quando o pirata fica conhecido (primeiro cartaz de PROCURA-SE ou fama)
 // prévia do poder de uma fruta (aba Frutas)
 let FPV=null;
@@ -12655,11 +12682,11 @@ async function acctAction(id){
 /* ---------------- LAÇO ---------------- */
 let last=performance.now(),uiT=0;
 let wnLast=-1,amT=0,hidAt=0,evSeen;
-let ultimoFundo=-Infinity;
+
 function loop(now){
  const dt0=(now-last)/1000,dt=Math.min(.25,dt0);last=now;perfTick(dt0);
  if(P&&!readOnly&&P.mar===MAR&&!MSYNC)step();
- stepAnim();if($('#modal').hidden||now-ultimoFundo>=250){draw();ultimoFundo=now}
+ stepAnim();draw();
  uiT+=dt;if(uiT>.5){uiT=0;const t=gnow();$('#clock').textContent=`Dia ${dayOf(t)} · ${hhmm(t)}`;
   const n=everyone().filter(d=>d.st!=='morto').length;$('#pop').textContent=store.mode==='solo'?'modo solo':`${n} pirata${n===1?'':'s'} neste mar`;
   {const ws=Math.floor(t/WNS);if(ws!==wnLast){wnLast=ws;if(tab==='jornal'&&view==null)dirty=true}}
@@ -12667,9 +12694,13 @@ function loop(now){
   {const e=seaEvent(t);const id=e?MAR+':'+e.s:null;if(id!==evSeen){if(e&&evSeen!==undefined&&t-e.t0<60)toast(`${EVT[e.k].n} ${evPlace(e)}! Começou agora.`,EVT[e.k].i);evSeen=id;dirty=true}}
   amT+=.5;if(amT>=90&&amOK()){amT=0;store.amFetch()}
   {const n=AM.filter(r=>!r.ok&&r.para===store.uid).length;const bg=$('#amBadge');if(bg&&(bg.hidden!==!n||bg.textContent!=String(n))){bg.hidden=!n;bg.textContent=n}}
-  if(dirty)renderDrawer();meCard();qtRender();barAv();if(P&&P.st==='morto'){P.frP=null;P.epAsk=null;if(P.sen)P.sen.v=1}else if(P&&!readOnly&&P.mar===MAR){if(P.frP&&$('#modal').hidden)frModal();if(P.dn&&P.dn.f&&!BLS&&$('#modal').hidden)dnFim(gnow());if(P.corC&&$('#modal').hidden&&!P.frP&&Date.now()-CORLV>90000)corModal();if(P.sen&&!P.sen.v&&$('#modal').hidden)sentModal();if(P.epAsk&&$('#modal').hidden)openApelido()}
+  if($('#modal').hidden){
+   if(dirty&&!$('#drawer').classList.contains('shut'))renderDrawer();
+   meCard();qtRender();barAv()
+  }
+  if(P&&P.st==='morto'){P.frP=null;P.epAsk=null;if(P.sen)P.sen.v=1}else if(P&&!readOnly&&P.mar===MAR){if(P.frP&&$('#modal').hidden)frModal();if(P.dn&&P.dn.f&&!BLS&&$('#modal').hidden)dnFim(gnow());if(P.corC&&$('#modal').hidden&&!P.frP&&Date.now()-CORLV>90000)corModal();if(P.sen&&!P.sen.v&&$('#modal').hidden)sentModal();if(P.epAsk&&$('#modal').hidden)openApelido()}
   CH.poll+=.5;if(CH.poll>=(tab==='conversa'&&!$('#drawer').classList.contains('shut')?4:15)){CH.poll=0;chLoad()}
-  if(sel!=null&&!$('#isle').hidden)openIsle(sel);}
+  if($('#modal').hidden&&sel!=null&&!$('#isle').hidden)openIsle(sel);}
  if(!MSYNC)flush();
  requestAnimationFrame(loop);
 }
