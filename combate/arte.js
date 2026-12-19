@@ -223,21 +223,7 @@ function btRigPinta(g, F, p) {
   if (F.coroa) { const c = F.coroa; for (let k = 0; k < 5; k++) { R(hx + 13 + k * 5, hy + 1 - (k % 2) * 3, 3, 6 + (k % 2) * 3, c); R(hx + 14 + k * 5, hy + 1 - (k % 2) * 3, 1, 2, '#ffffff') } R(hx + 12, hy + 6, 24, 2, btSh(c, .8)) }
   // arma (antes da mão da frente: a mão segura por cima)
   const wa = p.w == null ? 2.4 : p.w, dx = Math.sin(wa), dy = Math.cos(wa);
-  if (F.arma === 'esp' && p.sem !== 1) {
-    const x0 = hF[0], y0 = hF[1];
-    btSeg(g, x0 - dx * 2, y0 - dy * 2, x0 - dx * 6, y0 - dy * 6, 3, '#3a2216');
-    btRect(g, x0 - dx * 7 - 1, y0 - dy * 7 - 1, 3, 3, '#d8a830');
-    btSeg(g, x0 + dx * 3, y0 + dy * 3, x0 + dx * 29, y0 + dy * 29, 3, C.lam, btSh(C.lam, .62));
-    btLine(g, x0 + dx * 4 - dy, y0 + dy * 4 + dx, x0 + dx * 27 - dy, y0 + dy * 27 + dx, '#ffffff');
-    btLine(g, x0 + dx * 2 - dy * 4, y0 + dy * 2 + dx * 4, x0 + dx * 2 + dy * 4, y0 + dy * 2 - dx * 4, '#d8a830');
-  } else if (F.arma === 'fog' && p.sem !== 1) {
-    const x0 = hF[0], y0 = hF[1];
-    btSeg(g, x0 + dx * 2, y0 + dy * 2, x0 + dx * 13, y0 + dy * 13, 3, '#3a3d46', '#22242a');
-    btLine(g, x0 + dx * 3 - dy, y0 + dy * 3 + dx, x0 + dx * 12 - dy, y0 + dy * 12 + dx, '#7a808c');
-    btSeg(g, x0, y0, x0 + dy * 5 - dx, y0 - dx * 5 - dy, 3, '#7a4a24', '#4a2a14');
-    btRect(g, x0 + dx * 13 - 1, y0 + dy * 13 - 1, 2, 2, '#c9a640');
-  }
-  armDraw(sF, eF, hF, 0);
+  if(p.sem!==1&&F.arma!=='mao')Arsenal.hand(g,F,hF,dx,dy);
   const hs = F.arma === 'mao' ? 5 : 4; R(hF[0] - hs / 2, hF[1] - hs / 2, hs, hs, C.ossos ? C.sk : C.sk); R(hF[0] - hs / 2, hF[1] - hs / 2, hs, 1, C.sk3);
   if (F.arma === 'mao' && !C.ossos && !C.rocha) R(hF[0] - hs / 2, hF[1] + hs / 2 - 2, hs, 1, '#e8e2d4');
   if (C.rocha && C.brilho) R(hF[0] - 1, hF[1] - 1, 2, 2, C.brilho);
@@ -249,7 +235,7 @@ function btRigSprite(F, p) {
   const key = [p.bx, p.by, p.cr, p.jy, p.hx, p.hy, p.pF, p.pB, p.jF, p.kF, p.sem].map(v => Math.round(v || 0)).join(',') + '|' + [p.aF[0], p.aF[1], p.aB[0], p.aB[1], p.w].map(q).join(',');
   let c = F.cache.get(key); if (c) return c;
   const s = btCanvas(BT_RW, BT_RW); btRigPinta(s.getContext('2d'), F, p); c = btOutline(s, '#0b0a10');
-  F.cache.set(key, c); if (F.cache.size > 160) F.cache.delete(F.cache.keys().next().value); return c
+  F.cache.set(key, c); if (F.cache.size > (innerWidth<600?40:84)) F.cache.delete(F.cache.keys().next().value); return c
 }
 
 /* ---------- o Devorador de Estrelas: um olho do tamanho de um navio ---------- */

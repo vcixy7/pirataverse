@@ -129,15 +129,15 @@ function btGolpeDe(a, id) { btSigInit(); if (/^fr\d$/.test(id)) return a && a.fr
 
 // os 4 do Lutar: o que o jogador escolheu; se faltar, completa com os melhores pra arma de agora
 function btGolpesEquip(a) {
-  const eq = [...new Set(a.gB || [])].filter(id => btGolpeNormal(btGolpeDe(a, id))).slice(0, 4);
-  if (eq.length < 4) for (const id of btGolpesAuto(a)) if (eq.length < 4 && !eq.includes(id)) eq.push(id);
+  const eq = Mare.distinct([...new Set(a.gB || [])].map(id=>btGolpeDe(a,id)).filter(btGolpeNormal)).map(g=>g.id).slice(0,4);
+  if (eq.length < 4) for (const id of btGolpesAuto(a)) if(eq.length<4&&!eq.some(x=>Mare.key(btGolpeDe(a,x))===Mare.key(btGolpeDe(a,id)))) eq.push(id);
   return eq
 }
 // os da fruta: todos que a maestria já abriu (só pra quem comeu uma)
 function btGolpesFruta(a) {
   if (!a || !a.fruta) return []; const lv = btNivel(a, 'fruta'), L = [];
   for (let k = 0; k < 9; k++) { const g = btGolpeDe(a, 'fr' + k); if (g && lv >= g.req[1]) L.push(g) }
-  return L.sort((x, y) => x.req[1] - y.req[1])
+  return Mare.distinct(L).sort((x, y) => x.req[1] - y.req[1])
 }
 // os das espadas com grau e das armas lendárias que estão na cintura (com o nome delas na etiqueta)
 function btGolpesArma(a, arma) {
@@ -163,15 +163,20 @@ function btGolpesNovos(a) {
   a = a || P; if (!a) return [];
   const first = !Array.isArray(a.gV), eq = btGolpesEquip(a);
   const seen = new Set([...(a.gV||[]), ...(a.gB||[]), ...(a.gQ||[])]);
-  const novos = [];
-  for(const g of btGolpesSabe(a)){
-    if(!first && !seen.has(g.id)){
+  const novos = [], conhecidos=new Set((a.gNomes||[]));
+  const ds=btGolpesSabe(a);
+  for(const id of seen){
+    const g=btGolpeDe(a,id);
+    if(g&&(!g.fruta||!a.gFruta||a.gFruta===a.fruta?.id))conhecidos.add(Mare.key(g))
+  }
+  for(const g of ds){
+    if(!first && !conhecidos.has(Mare.key(g))){
       novos.push(g.id);
       try {diary(nm(a)+' desbloqueou '+g.n+(g.fruta||eq.includes(g.id)?'!':' no repertório de golpes.'))}catch(e){}
     }
-    seen.add(g.id)
+    conhecidos.add(Mare.key(g));seen.add(g.id)
   }
-  a.gB=eq; a.gV=[...seen]; a.gQ=[];
+  a.gNomes=[...conhecidos];a.gFruta=a.fruta?.id||null; a.gB=eq; a.gV=[...seen]; a.gQ=[];
   return novos
 }
 
@@ -194,7 +199,7 @@ function btGolpesNovos(a) {
 // aprender um golpe (o que vem da fila, do treinador ou de relembrar): com 4, esquece o 'sai'
 function btAprende(a, id, sai) {
   if(!btGolpeNormal(btGolpeDe(a,id))) return false;
-  const eq = btGolpesEquip(a).slice(), tira = () => { a.gQ = (a.gQ || []).filter(x => x !== id) }; if (eq.includes(id)) { tira(); return false }
+  const eq = btGolpesEquip(a).slice(), tira = () => { a.gQ = (a.gQ || []).filter(x => x !== id) }; if(eq.some(x=>Mare.key(btGolpeDe(a,x))===Mare.key(btGolpeDe(a,id)))) { tira(); return false }
   if (eq.length < 4) eq.push(id); else { const i = eq.indexOf(sai); if (i < 0) return false; eq[i] = id }
   // sempre fica pelo menos um de graça
   if (!eq.some(x => { const g = btGolpeDe(a, x); return g && !g.c })) return false;
