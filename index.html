@@ -9,7 +9,7 @@
 <meta property="og:description" content="Crie seu pirata e solte no mar. Você só sussurra.">
 <meta name="theme-color" content="#08182c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@700&family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@700&family=Nunito:wght@400;700;800&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/icons/icons.css">
 <style>
 /* VOICE: jornal de porto lido à luz de lanterna numa taverna; histórias contadas, não botões de jogo
@@ -652,10 +652,12 @@ button,select{touch-action:manipulation}
 .bt .mrMana{color:#71efeb;font:600 11px system-ui;white-space:nowrap}
 .bt .btNum{flex-wrap:wrap;gap:3px}
 #mrTimer{position:absolute;right:8px;top:8px;font:600 12px system-ui;color:#fff2d1;background:#122637e0;padding:5px 9px;border-radius:16px}
-#mrTimer:empty{display:none}
+body.pvEspera> :not(#map):not(#pvInicio){pointer-events:none} body.pvEspera #pvInicio{inset:auto 0 0!important;padding:12px!important} body.pvEspera #pvInicio progress{display:none}
+</style>
 </style>
 </head>
 <body>
+<div id="pvInicio" style="position:fixed;inset:0;z-index:2147483646;background:#0d3047;color:#fff5d7;text-align:center;font:600 16px system-ui;padding-top:42vh" role="status"><div id="pvEtapa">Preparando o mar…</div><progress style="width:154px;margin:16px;accent-color:#eab65a" aria-label="Carregando"></progress><br><button hidden id="pvTentar" onclick="location.reload()">Tentar de novo</button></div>
 <canvas id="map" aria-label="Mapa da Era dos Piratas"></canvas>
 <header class="top">
  <div class="chip brand"><svg class="rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M17 6l-3 8-7 4 3-8z"/><path d="M17 6l-7 4 4 4Z" fill="currentColor"/></svg><b>Era dos <i>Piratas</i></b><small id="pop">—</small>
@@ -2332,7 +2334,9 @@ const store={mode:'solo',db:null,sb:null,user:null,uid:'solo',err:'',rows:new Ma
 };
 let wDirty=false,writing=false,lastW=0,wAgain=false;
 const persist=()=>{wDirty=true};
+let abrindo=true;
 async function flush(force){
+ if(abrindo&&!MOTOR)return;
  if(writing&&force){wAgain=true;return}
  if(!P||readOnly||!wDirty||writing)return;if(!force&&Date.now()-lastW<6000)return;
  writing=true;wDirty=false;lastW=Date.now();P.seen=Date.now();P.sess=SESS;P.donoT=Date.now();P.vtm=gnow();
@@ -2342,7 +2346,8 @@ async function flush(force){
 }
 
 /* ---------------- MUNDO (mapa determinístico por mar) ---------------- */
-function genWorld(seed){
+function genWorld(seed){prepararIlhas(seed);buildTerrain();finalizarMar(seed)}
+function prepararIlhas(seed){
  R=mk(seed*7919+13);I=[];
  const place=(n,z,x,y,r,th,fl,sh)=>{const ks=[];const ph=R()*6,ph2=R()*6;for(let i=0;i<24;i++){const a=i/24*Math.PI*2;ks.push(.78+.14*Math.sin(a*2+ph)+.09*Math.sin(a*3+ph2)+R()*.06)}
   let rot=R()*Math.PI*2;if(sh==='navio'||sh==='serpente'||sh==='gemeas')rot=(R()<.5?0:Math.PI)+(R()-.5)*.5;if(sh==='canais'||sh==='coliseu'||sh==='coracao')rot=(R()-.5)*.3;
@@ -2364,7 +2369,8 @@ function genWorld(seed){
  // a capital: cresce até onde os vizinhos deixam (depois de tudo posto, pra não mexer em nenhuma outra ilha)
  {const cb=I.find(i=>i.n==='Cidade da Bússola');if(cb){cb.th='capital';cb.cap=1;let mx=58;for(const o of I){if(o===cb)continue;mx=Math.min(mx,(wdist(o.x,o.y,cb.x,cb.y)-o.r*1.2-18)/1.2)}cb.r=Math.max(cb.r,Math.floor(mx))}}
  R=Math.random;
- buildTerrain();
+}
+function finalizarMar(seed){
  // perigo de cada ilha (gerador separado, para não mexer no mapa de quem já joga)
  for(const i of I){const r=mkS('dg'+seed+':'+i.id);let d=DGFIX[i.n];if(d==null)d=i.z==='ab'||i.z==='ba'?Math.round(seaDg(i.x,i.y)-2+r()*5):Math.max(1,ZDG[i.z]-1+Math.floor(r()*4));i.dg=d}
  // feras que rondam águas fundas, sempre no mesmo lugar e no mesmo ritmo para todo mundo. No Cinturão Calmo elas são maiores
@@ -5923,7 +5929,8 @@ function lazer(t,night){ndIni();
 }
 // a tela de briga está aberta? (a escolha, a luta por turnos ou a arena)
 let LUTA0=null;const emLuta=()=>!!(PV.D||PV.conv||PV.inv||typeof TB!=='undefined'&&TB||ARN||!$('#modal').hidden&&$('#mbox .bgEsc'));
-function step(){
+function step(){passos(false).next()}
+function* passos(fatiar){
  if(!MOTOR&&(PV.D||PV.conv||PV.inv||TB||ARN)){
   if(LUTA0==null)LUTA0=gnow();
   P.tk=Math.floor(gnow()/60);return
@@ -5939,7 +5946,8 @@ function step(){
  SB=nowH-P.tk>12&&P.seen&&P.st!=='morto'?{uid:P.uid,seen:P.seen,st:P.st,isl:P.isl,via:P.via?Object.assign({},P.via):null,lvl:P.lvl,crew:null}:null;
  if(nowH-P.tk>36*60*RATE){P.tk=nowH-36*60*RATE;if(SB)sbSync(P.tk*60,1)}
  if(nowH-P.tk>12&&!AW&&!MOTOR)awayStart(nowH-P.tk);
- let n=0;while(P.tk<nowH&&n<5000){P.tk++;n++;live=nowH-P.tk<=10;SIMT=live?null:P.tk*60;if(SB)sbSync(P.tk*60);SBON=!!SB;hour(P.tk*60);SBON=false;if(AW&&!live)awayHour()}
+ let n=0;while(P.tk<nowH&&n<5000){P.tk++;n++;live=nowH-P.tk<=10;SIMT=live?null:P.tk*60;if(SB)sbSync(P.tk*60);SBON=!!SB;hour(P.tk*60);SBON=false;if(AW&&!live)awayHour();
+  if(fatiar&&!live&&n%4===0){SIMT=null;live=true;yield n}}
  SIMT=null;live=true;SB=null;SBON=false;if(AW&&nowH-P.tk<=10)awayEnd();if(n)persist();
 }
 /* ---------------- MODO AUSENTE ----------------
@@ -7688,9 +7696,51 @@ function polyAt(pts,f){let len=0;const L=[];for(let k=1;k<pts.length;k++){const 
  return{x:pts[0][0],y:pts[0][1],a:0,f:1}}
 
 // imagem-base: 1 pixel por casa
-function buildOff(){
+function buildOff(){instalarPixels(pintarPixels())}
+function instalarPixels(px){
  Costa.reset();
- base=document.createElement('canvas');base.width=W;base.height=H;const g=base.getContext('2d');const img=g.createImageData(W,H);const px=img.data;
+ base=document.createElement('canvas');base.width=W;base.height=H;
+ base.getContext('2d').putImageData(new ImageData(px,W,H),0,0);
+ off=base;GLD=px;GL.src=null;
+}
+// O worker usa as mesmas funções do motor. Transfere os buffers sem copiar o mapa.
+async function cartaEmSegundoPlano(){
+ const dados={W,H,NC,MAR,MID,PASS_Y,MOY,BY0,BY1,CB,CANAIS,NUV,NZ,LAGC,DIRS,ZONES,TH};
+ const funcoes={h2,vn,fbm,hexRGB,mixC,shC,pick2,line,shw,buildTerrain,buildIsle,buildNav,el,sortY,cellOf,belt,clamp,wrapX,zoneAt,pintarPixels};
+ const formas=obj=>'{'+Object.entries(obj).map(([k,f])=>JSON.stringify(k)+':'+f.toString()).join(',')+'}';
+ const src=["'use strict';let T,OWN,SHW,SHC,ROOF,MER,PATHS,NW,NH,NAVG,I;",
+  'const stopRoutes=()=>{},mulMapa=Math.imul,pisoMapa=Math.floor;',
+  ...Object.entries(dados).map(([k,v])=>'const '+k+'='+JSON.stringify(v)+';'),
+  ...Object.entries(funcoes).map(([k,f])=>'const '+k+'='+f.toString()+';'),
+  'const SHAPE='+formas(SHAPE)+',INNER='+formas(INNER)+';',
+  'self.onmessage=({data})=>{I=data;buildTerrain();const px=pintarPixels();self.postMessage({I,T,OWN,SHW,SHC,ROOF,NW,NH,NAVG,px},[T.buffer,OWN.buffer,SHW.buffer,SHC.buffer,NAVG.buffer,px.buffer])}'].join('\n');
+ const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+ let w,timer;
+ try{
+  w=new Worker(url);
+  return await new Promise((resolve,reject)=>{
+   timer=setTimeout(()=>reject(Error('Tempo excedido na geração do mar')),15000);
+   w.onerror=w.onmessageerror=e=>reject(e.error||e.message||e);
+   w.onmessage=e=>resolve(e.data);
+   w.postMessage(I);
+  });
+ }finally{clearTimeout(timer);w?.terminate();URL.revokeObjectURL(url)}
+}
+async function carregarCarta(){
+ const seed=MAR*1013;
+ prepararIlhas(seed);
+ let data;
+ try{data=await cartaEmSegundoPlano()}
+ catch(e){console.warn('Gerando mar em modo compatível',e);genWorld(seed);buildOff();return}
+ stopRoutes();PATHS=new Map();MER=null;
+ ({I,T,OWN,SHW,SHC,ROOF,NW,NH,NAVG}=data);
+ finalizarMar(seed);
+ instalarPixels(data.px);
+}
+function pintarPixels(){
+ const px=new Uint8ClampedArray(W*H*4);
+
+
  const sd=MAR*101;
  const zc={eq:hexRGB('#277cb0'),ne:hexRGB('#297fb8'),ba:hexRGB('#258eae'),se:hexRGB('#246fa6'),sul:hexRGB('#276ca0'),ab:hexRGB('#1f5686')};
  const beltC=hexRGB('#28647a'),SH=[100,212,216],SHK={1:[246,250,255],4:[206,232,244],5:[120,232,224],6:[255,196,220]};
@@ -7720,9 +7770,9 @@ function buildOff(){
    else if(t===8)c=shC(dock,(x+y)&1?.9:1.05);else if(t===9)c=shC(LAG[o]||lag,.95+hv*.08);else if(t===10)c=shC(lava,.85+hv*.3);else if(t===11)c=shC(snow,.95+hv*.05);
    else if(t===12)c=shC(reef,.74+hv*.2+(x%3===0?.07:0));else c=[255,0,255]}
   const p=i*4;px[p]=c[0];px[p+1]=c[1];px[p+2]=c[2];px[p+3]=255}}
- g.putImageData(img,0,0);off=base;
- // fonte do globo: o próprio mapa
- GLD=px;GL.src=null;
+ return px
+
+
 }
 
 /* ---------------- SPRITES EM PIXEL ---------------- */
@@ -12599,11 +12649,12 @@ const roBox=()=>`<div class="reply" style="font-style:normal;margin:8px 0">${roM
 function roModal(){modal(`<button class="x" id="rox" aria-label="Fechar"><i class="ic ic-close"></i></button><h2>${ic('lock',24)} Só assistindo</h2>${roBox()}<div class="nav"><span></span><button class="btn" id="rook">Fechar</button></div>`);
  $('#rox').onclick=closeModal;$('#rook').onclick=closeModal;const tb=$('#mbox [data-take]');if(tb)tb.onclick=async()=>{closeModal();await takeOver()}}
 // a outra aba fechou ou o aparelho dormiu: depois de um tempo sem sinal dela, o pirata volta a viver aqui
-function roCheck(){if(!P||!readOnly||store.canWrite===false)return;const r=mineRemote||P;if(r.sess===SESS||r.sess==='motor'||Date.now()-(r.seen||0)>200e3){takeOver(true);toast('A outra aba parou de comandar. Seu pirata voltou a viver aqui.')}}
-setInterval(roCheck,20e3);setInterval(()=>{if(P&&live&&!readOnly)pvNet()},7e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roCheck()});
+function roCheck(){if(abrindo||!P||!readOnly||store.canWrite===false)return;const r=mineRemote||P;if(r.sess===SESS||r.sess==='motor'||Date.now()-(r.seen||0)>200e3){takeOver(true);toast('A outra aba parou de comandar. Seu pirata voltou a viver aqui.')}}
+setInterval(roCheck,20e3);setInterval(()=>{if(!abrindo&&P&&live&&!readOnly)pvNet()},7e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)roCheck()});
 
 let cr;
 function openCreator(){
+ if(abrindo)return;
  if(P&&P.st==='morto'&&!readOnly){const mar=P.mar;P=null;wDirty=false;updFollow();renderDrawer();(async()=>{for(let k=0;k<60&&writing;k++)await new Promise(r=>setTimeout(r,50));try{await store.del(mar)}catch(e){}openCreator()})();return}
  const me=P;
  if(readOnly&&!P){modal(`<h2>Só assistindo</h2><p>Para jogar neste mar, peça ao dono da página para te convidar por e-mail como Editor.</p><div class="nav"><span></span><button class="btn gold" id="okc">Entendi</button></div>`);$('#okc').onclick=closeModal;return}
@@ -12774,10 +12825,11 @@ function normalize(p){
   p.dia.unshift({t:gnow(),txt:`O mar cresceu. Cartógrafos voltaram com mapas novos: ilhas que ninguém tinha visto, recifes, geleiras e um coração no Mar do Norte. ${p.n} está em ${isl.n}.`})}
  p.uid=store.uid;return p;
 }
-function catchUp(){
+function catchUp(){retomar(false).next()}
+function* retomar(fatiar){
  if(!P||readOnly||P.mar!==MAR)return;
  const before=Math.min((P.tk||0)*60,P.vtm||Infinity),gap=gnow()-before;
- AWS=null;step();
+ AWS=null;yield* passos(fatiar);
  if(gap>120){const n=P.dia.filter(e=>e.t>before).slice(0,14);if(n.length)showAway(n,gap)}
 }
 let mineRemote=null;
@@ -12916,14 +12968,14 @@ function loop(now){
  if(!MSYNC)flush();
  requestAnimationFrame(loop);
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();flush(true)}else{last=performance.now();if(store.mode==='sb'&&P&&!readOnly&&hidAt&&Date.now()-hidAt>4*60e3)motorSync();else catchUp();dirty=true;
+document.addEventListener('visibilitychange',()=>{if(abrindo)return;if(document.hidden){hidAt=Date.now();flush(true)}else{last=performance.now();if(store.mode==='sb'&&P&&!readOnly&&hidAt&&Date.now()-hidAt>4*60e3)motorSync();else catchUp();dirty=true;
   // celular dorme e a conexão morre calada: depois de 1 minuto fora, reconecta e recarrega o mar
   if(store.mode==='sb'&&hidAt&&Date.now()-hidAt>60e3){store.listen(onRows);if(amOK())store.amLoad()}}});
-addEventListener('pagehide',()=>{if(PV.D&&!TB?.fimR)pvCancela(PV.D);flush(true)});
+addEventListener('pagehide',()=>{if(abrindo)return;if(PV.D&&!TB?.fimR)pvCancela(PV.D);flush(true)});
 addEventListener('resize',()=>{resize();clampCam()});
 const ms=$('#marSel');MARES.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=n;ms.appendChild(o)});
 ms.value=MAR;ms.onchange=()=>{location.hash='mar-'+ms.value};
-addEventListener('hashchange',()=>{if(amFromHash()){if(amOK())amPending();else toast('Crie seu pirata e o pedido de amizade sai na hora.');return}const m=marFromHash();if(m===MAR)return;flush(true);glOff();anim=null;follow=false;MAR=m;ms.value=MAR;sel=null;view=null;$('#isle').hidden=true;genWorld(MAR*1013);buildOff();fit();catchUp();updFollow();renderDrawer();if(store.mode==='sb'){OTH=new Map();store.listen(onRows)}});
+addEventListener('hashchange',()=>{if(amFromHash()){if(amOK())amPending();else toast('Crie seu pirata e o pedido de amizade sai na hora.');return}const m=marFromHash();if(m===MAR)return;if(abrindo){location.reload();return}flush(true);glOff();anim=null;follow=false;MAR=m;ms.value=MAR;sel=null;view=null;$('#isle').hidden=true;genWorld(MAR*1013);buildOff();fit();catchUp();updFollow();renderDrawer();if(store.mode==='sb'){OTH=new Map();store.listen(onRows)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden&&!$('#mbox').dataset.lock)closeModal()});
 
 // a aba ficou parada e o servidor vivo seguiu com o pirata: pega o estado dele em vez de refazer o tempo
@@ -12951,16 +13003,69 @@ function motorRun(o){
   catch(e){out.push({id:r.id,err:String(e&&e.stack||e).slice(0,600)});if(back)OTH.set(r.id,back)}}
  P=null;live=true;SIMT=null;return out}
 async function boot(){
- if(MOTOR){genWorld(MAR*1013);resize();buildOff();window.__motor={run:o=>motorRun(o),RATE};return}
+ try{await iniciarJogo()}
+ catch(e){
+  if(MOTOR)throw e;
+  console.error('Erro na abertura do mar',e);
+  $('#pvEtapa').textContent='Não foi possível abrir o mar.';
+  $('#pvInicio progress').hidden=true;$('#pvTentar').hidden=false;
+ }
+}
+async function iniciarJogo(){
+ if(MOTOR){abrindo=false;genWorld(MAR*1013);resize();buildOff();window.__motor={run:o=>motorRun(o),RATE};return}
  amFromHash();
- genWorld(MAR*1013);resize();buildOff();fit();updFollow();renderDrawer();requestAnimationFrame(loop);
- $('#pop').textContent='conectando ao mar…';
- await store.init();
- if(store.shared){store.listen(onRows);if(store.canWrite===false)readOnly=true}
- let mine=null;try{mine=await store.getMine()}catch(e){console.error(e);if(store.mode==='sb'){store.err=dbMsg(e);dirty=true}}
- if(mine&&mine.n){P=normalize(mine);
-  if(P.mar!==MAR){if(!/^#mar-/.test(location.hash)){MAR=P.mar;ms.value=MAR;genWorld(MAR*1013);buildOff();fit();if(store.mode==='sb')store.listen(onRows)}}
-  if(P.sess&&P.sess!==SESS&&P.sess!=='motor'&&Date.now()-(P.seen||0)<90e3)readOnly=true;else{readOnly=false;catchUp();persist()}}
+ const pronto=document.readyState==='loading'?new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true})):Promise.resolve();
+ const conta=store.init().then(async()=>{
+  try{return await store.getMine()}catch(e){console.error(e);if(store.mode==='sb'){store.err=dbMsg(e);dirty=true}return null}
+ });
+ const escolher=m=>{if(m?.n&&Number.isInteger(m.mar)&&m.mar>=1&&m.mar<=MARES.length&&!/^#mar-/.test(location.hash)){MAR=m.mar;ms.value=MAR}};
+ // Aproveita respostas rápidas da conta para construir só o mar certo.
+ escolher(await Promise.race([conta,new Promise(r=>setTimeout(r,80))]));
+ await carregarCarta();
+ $('#pvEtapa').textContent='Conectando ao mar…';
+ await pronto;
+ // A rede pode demorar mais que o mapa. Permite navegar sem iniciar uma partida provisória.
+ let previa=0;
+ const exibir=setTimeout(()=>{
+  resize();fit();document.body.classList.add('pvEspera');
+  $('#pop').textContent='conectando ao mar…';
+  const quadro=t=>{mapaQuadro(t);previa=requestAnimationFrame(quadro)};
+  previa=requestAnimationFrame(quadro);
+ },1000);
+ const aviso=setTimeout(()=>{$('#pvEtapa').textContent='A conexão está demorando…';$('#pvTentar').hidden=false},6000);
+ const mine=await conta.finally(()=>{
+  clearTimeout(exibir);clearTimeout(aviso);
+  if(previa){cancelAnimationFrame(previa);document.body.classList.remove('pvEspera')}
+ });
+ $('#pvTentar').hidden=true;
+ const anterior=MAR;escolher(mine);
+ if(MAR!==anterior){glOff();anim=null;sel=null;view=null;$('#isle').hidden=true;$('#pvEtapa').textContent='Carregando seu mar…';await carregarCarta()}
+ resize();fit();
+ if(store.shared&&store.canWrite===false)readOnly=true;
+ if(mine&&mine.n){
+  P=normalize(mine);
+  if(P.sess&&P.sess!==SESS&&P.sess!=='motor'&&Date.now()-(P.seen||0)<90e3)readOnly=true;
+  else{
+   readOnly=false;
+   let inicio=performance.now();
+   for(const n of retomar(true)){
+    if(performance.now()-inicio<10)continue;
+    $('#pvEtapa').textContent='Atualizando a viagem…';
+    if(globalThis.scheduler?.yield)await globalThis.scheduler.yield();
+    else await new Promise(r=>setTimeout(r,0));
+    inicio=performance.now();
+   }
+   persist();
+  }
+ }
+ if(store.shared)store.listen(onRows);
+
+
+
+
+
+
+
  if(!P&&readOnly===false&&store.shared&&store.canWrite===false)readOnly=true;
  updFollow();dirty=true;renderDrawer();
  if(P&&P.mar===MAR){const p=posOf(P);if(p){follow=true;animZoom(p.x,p.y,14)}}
@@ -12970,6 +13075,7 @@ async function boot(){
   else if(want&&store.real&&!P&&!readOnly){try{sessionStorage.removeItem('eraPiratas-criar')}catch(e){}openCreator()}
   if(P||store.real&&want===false)try{sessionStorage.removeItem('eraPiratas-criar')}catch(e){}}
  if(amOK()){store.amListen();amPending()}
+ last=performance.now();abrindo=false;$('#pvInicio').hidden=true;requestAnimationFrame(loop);
 }
 // versão nova no ar: a aba aberta há muito tempo percebe sozinha e oferece recarregar
 // o navegador do celular injeta scripts próprios na página aberta: por isso a conta é se cada script do servidor existe aqui (os extras não contam)
